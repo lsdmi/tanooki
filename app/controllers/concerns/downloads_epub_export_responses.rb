@@ -16,6 +16,11 @@ module DownloadsEpubExportResponses
     render json: { status: 'waiting' }, status: :too_many_requests
   end
 
+  # JSON with the reader-facing text: the button shows it instead of a bare «Помилка!».
+  def render_epub_too_large_response(message)
+    render json: { status: 'too_large', error_message: message }, status: :unprocessable_content
+  end
+
   def epub_enqueue_payload(export_request, cached:)
     epub_export_status_payload(export_request).merge(cached:)
   end

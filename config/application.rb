@@ -32,7 +32,7 @@ module Tanooki
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    config.time_zone = 'Europe/Kiev'
+    config.time_zone = 'Europe/Kyiv'
 
     config.active_job.queue_name_prefix = Rails.env
     # config.eager_load_paths << Rails.root.join('extras')

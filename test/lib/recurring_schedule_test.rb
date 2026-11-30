@@ -17,12 +17,12 @@ class RecurringScheduleTest < ActiveSupport::TestCase
   end
 
   test 'every schedule names its zone because the container runs in UTC' do
-    @tasks.each_value { |task| assert_match(%r{ (Europe/Kiev|UTC)\z}, task.schedule, task.key) }
+    @tasks.each_value { |task| assert_match(%r{ (Europe/Kyiv|UTC)\z}, task.schedule, task.key) }
   end
 
   test 'nightly jobs run at the intended Kyiv time' do
-    { 'purge_expired_epub_exports' => '04:00', 'purge_orphan_chapter_images' => '04:20',
-      'sync_youtube_videos' => '00:00' }.each do |key, kyiv_time|
+    { 'prebuild_fiction_epubs' => '01:30', 'purge_expired_epub_exports' => '04:00',
+      'purge_orphan_chapter_images' => '04:20', 'sync_youtube_videos' => '00:00' }.each do |key, kyiv_time|
       assert_equal kyiv_time, kyiv(@tasks.fetch(key).next_time).strftime('%H:%M'), key
     end
   end
@@ -40,6 +40,6 @@ class RecurringScheduleTest < ActiveSupport::TestCase
   private
 
   def kyiv(time)
-    time.in_time_zone('Europe/Kiev')
+    time.in_time_zone('Europe/Kyiv')
   end
 end

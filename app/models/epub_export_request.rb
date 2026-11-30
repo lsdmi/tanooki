@@ -5,6 +5,10 @@ require 'digest'
 # Persistent async EPUB export request with an attached generated file.
 class EpubExportRequest < ApplicationRecord
   include EpubExportRequestJobStatusSync
+  include EpubExportRequestShared
+
+  # The message is for the reader: the download button shows it as it is.
+  class TooLarge < ArgumentError; end
 
   DOWNLOAD_TTL = 24.hours
   STALE_PROCESSING_AFTER = 30.minutes
@@ -18,7 +22,7 @@ class EpubExportRequest < ApplicationRecord
     'failed' => 'Помилка'
   }.freeze
 
-  belongs_to :user
+  belongs_to :user, optional: true
   has_one_attached :file
 
   enum :status, { queued: 0, processing: 1, ready: 2, failed: 3 }
@@ -67,7 +71,7 @@ class EpubExportRequest < ApplicationRecord
   def self.reject_if_too_large!(rich_text_ids)
     return unless Books::EpubExportLimits.too_large?(rich_text_ids)
 
-    raise ArgumentError, I18n.t('downloads.epub_export.too_large')
+    raise TooLarge, I18n.t('downloads.epub_export.too_large')
   end
 
   def downloadable?
@@ -108,12 +112,14 @@ class EpubExportRequest < ApplicationRecord
   end
 
   def assign_expiry
-    self.expires_at ||= DOWNLOAD_TTL.from_now
+    self.expires_at ||= (shared? ? SHARED_TTL : DOWNLOAD_TTL).from_now
   end
 
   def normalize_export_content
     self.rich_text_ids = Array(rich_text_ids).map(&:to_i).sort.uniq
     self.volume_title = volume_title.presence
+    return if shared?
+
     self.content_fingerprint = self.class.content_fingerprint(rich_text_ids, volume_title)
   end
 end

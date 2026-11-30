@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Books
-  # Daily pass (Books::PurgeExpiredEpubExportsJob) or operator rake: destroy expired EPUB export requests and files.
+  # Daily pass (Books::PurgeExpiredEpubExportsJob) or operator rake: destroy expired EPUB export requests and files,
+  # and shared whole-fiction files that a newer build has replaced.
   class PurgeExpiredEpubExports
     Result = Data.define(:purged, :errors)
 
@@ -11,7 +12,9 @@ module Books
 
     def call
       tallies = { purged: 0, errors: [] }
-      EpubExportRequest.expired.find_each { |export| purge_one!(tallies, export) }
+      [EpubExportRequest.expired, EpubExportRequest.superseded_shared].each do |scope|
+        scope.find_each { |export| purge_one!(tallies, export) }
+      end
       Result.new(**tallies)
     end
 

@@ -3,6 +3,7 @@
 # Queues EPUB exports and serves generated files once background generation finishes.
 class DownloadsController < ApplicationController
   include DownloadsEpubExportResponses
+  include DownloadsFictionEpub
 
   before_action :authenticate_user!
   before_action :set_epub_export_request, only: %i[epub_export_status epub_export_file]
@@ -23,13 +24,21 @@ class DownloadsController < ApplicationController
     enqueue_epub_export(content_ids, params[:volume_title])
   end
 
+  # The chapter list is computed here, never taken from params: the file is shared by every reader.
+  def epub_fiction
+    eligibility = Books::FictionEpubEligibility.new(Fiction.friendly.find(params.expect(:fiction_id)))
+    return handle_forbidden unless eligibility.eligible?
+
+    enqueue_fiction_epub_export(eligibility)
+  end
+
   def epub_export_status
     @epub_export_request.sync_with_job_status!
     render json: epub_export_status_payload(@epub_export_request)
   end
 
   def epub_export_file
-    return handle_forbidden unless @epub_export_request.downloadable?
+    return handle_forbidden unless @epub_export_request.downloadable? && shared_export_allowed?(@epub_export_request)
 
     redirect_to rails_blob_path(@epub_export_request.file, disposition: :attachment)
   end
@@ -57,7 +66,7 @@ class DownloadsController < ApplicationController
   end
 
   def authorize_epub_export_owner!
-    return if current_user.admin?
+    return if current_user.admin? || @epub_export_request.shared?
     return if current_user.epub_export_requests.exists?(id: @epub_export_request.id)
 
     handle_forbidden
@@ -68,6 +77,8 @@ class DownloadsController < ApplicationController
     return render_epub_wait_response unless export_request
 
     render_epub_enqueue_response(export_request, cached:)
+  rescue EpubExportRequest::TooLarge => e
+    render_epub_too_large_response(e.message)
   rescue StandardError => _e
     handle_error
   end

@@ -47,6 +47,7 @@
             <%= t('fictions.chapters_tab.latest', number: Chapters::Formatting.chapter_ref(latest), date: l(latest.public_at, format: :shortest)) %>
           </p>
         <% end %>
+        <%= render 'fictions/whole_epub_download', fiction: %>
       </div>
       <% if list_progress %>
         <%= render 'fictions/chapter_read_filter', fiction:, order:, read_filter:, team: team_filter.value %>

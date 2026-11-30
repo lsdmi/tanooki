@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_121000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -331,6 +331,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_100000) do
 
   create_table "epub_export_requests", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id"
+    t.bigint "fiction_id"
     t.string "token", null: false
     t.integer "status", default: 0, null: false
     t.json "rich_text_ids", null: false
@@ -339,10 +340,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_100000) do
     t.string "content_fingerprint", limit: 64
     t.text "error_message"
     t.string "processing_step"
+    t.datetime "built_at"
     t.datetime "expires_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["expires_at"], name: "index_epub_export_requests_on_expires_at"
+    t.index ["fiction_id", "content_fingerprint"], name: "index_epub_export_requests_on_fiction_and_fingerprint"
     t.index ["status"], name: "index_epub_export_requests_on_status"
     t.index ["token"], name: "index_epub_export_requests_on_token", unique: true
     t.index ["user_id", "content_fingerprint"], name: "index_epub_export_requests_on_user_id_and_fingerprint"
@@ -351,6 +354,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_100000) do
 
   create_table "epub_export_stats", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "epub_export_request_id", null: false
+    t.string "scope", default: "section", null: false
     t.bigint "source_bytes", null: false
     t.bigint "user_id"
     t.bigint "epub_bytes"

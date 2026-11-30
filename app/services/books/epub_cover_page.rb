@@ -3,14 +3,15 @@
 module Books
   # Renders a complete EPUB cover XHTML document for a chapter.
   class EpubCoverPage
-    def self.generate(chapter, volume_title = nil, cover_href: nil)
-      new(chapter, volume_title, cover_href:).generate
+    def self.generate(chapter, volume_title = nil, cover_href: nil, version_date: nil)
+      new(chapter, volume_title, cover_href:, version_date:).generate
     end
 
-    def initialize(chapter, volume_title = nil, cover_href: nil)
+    def initialize(chapter, volume_title = nil, cover_href: nil, version_date: nil)
       @chapter = chapter
       @volume_title = volume_title
       @cover_href = cover_href
+      @version_date = version_date
     end
 
     def generate
@@ -49,7 +50,7 @@ module Books
     end
 
     def cover_content
-      EpubCoverContent.new(chapter, volume_title:, cover_href: @cover_href).build
+      EpubCoverContent.new(chapter, volume_title:, cover_href: @cover_href, version_date: @version_date).build
     end
   end
 end

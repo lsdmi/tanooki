@@ -39,4 +39,47 @@ class FictionsChaptersTabHeaderTest < ActionDispatch::IntegrationTest
     assert_select '#sort-chapters [data-epub-download-target="button"][title="Завантажити EPUB"] .sr-only',
                   text: 'Завантажити EPUB'
   end
+
+  test 'a finished fiction shows the whole-fiction EPUB button with its version note' do
+    @fiction.update_columns(completed_at: 1.day.ago)
+
+    get fiction_url(@fiction)
+
+    assert_select "#sort-chapters [data-controller='epub-download'] button", text: /Весь твір в EPUB/
+  end
+
+  test 'the whole-fiction button points at the fiction download and says the file is built on demand' do
+    @fiction.update_columns(completed_at: 1.day.ago)
+
+    get fiction_url(@fiction)
+
+    assert_select "[data-epub-download-url-value='#{epub_fiction_downloads_path(fiction_id: @fiction.slug)}']"
+    assert_select '#sort-chapters span', text: 'Файл буде зібрано при завантаженні'
+  end
+
+  test 'an unfinished fiction has no whole-fiction button' do
+    get fiction_url(@fiction)
+
+    assert_select '#sort-chapters button', text: /Весь твір в EPUB/, count: 0
+  end
+
+  test 'a guest has no whole-fiction button' do
+    @fiction.update_columns(completed_at: 1.day.ago)
+    sign_out @user
+
+    get fiction_url(@fiction)
+
+    assert_select '#sort-chapters button', text: /Весь твір в EPUB/, count: 0
+  end
+
+  test 'the kill switch hides the whole-fiction button' do
+    @fiction.update_columns(completed_at: 1.day.ago)
+    ENV[Books::FictionEpubEligibility::KILL_SWITCH_ENV] = 'true'
+
+    get fiction_url(@fiction)
+
+    assert_select '#sort-chapters button', text: /Весь твір в EPUB/, count: 0
+  ensure
+    ENV.delete(Books::FictionEpubEligibility::KILL_SWITCH_ENV)
+  end
 end

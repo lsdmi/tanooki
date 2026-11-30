@@ -289,6 +289,9 @@ Rails.application.routes.draw do
     collection { get :epub_multiple }
   end
   resources :downloads, only: [] do
+    collection { get 'fictions/:fiction_id/epub', to: 'downloads#epub_fiction', as: :epub_fiction }
+  end
+  resources :downloads, only: [] do
     collection do
       get 'epub_exports/:token/status', to: 'downloads#epub_export_status', as: :epub_export_status
       get 'epub_exports/:token/file', to: 'downloads#epub_export_file', as: :epub_export_file

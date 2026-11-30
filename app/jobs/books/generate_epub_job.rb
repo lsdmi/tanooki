@@ -34,15 +34,21 @@ module Books
 
     def generate_epub(export_request)
       epub_export = nil
-      export_request.update!(processing_step: 'starting')
-      export_request.processing!
-      EpubExportProgress.update!(export_request.id, 'building')
-      epub_export = Books::EpubExportMemory.measure(export_request) { build_epub_export(export_request) }
-      mark_export_ready(export_request, epub_export)
+      # One moment for both the date printed in a whole-fiction file and built_at shown beside the button.
+      version_at = Time.current
+      start_generation(export_request)
+      epub_export = Books::EpubExportMemory.measure(export_request) { build_epub_export(export_request, version_at) }
+      mark_export_ready(export_request, epub_export, version_at)
     rescue StandardError => e
       export_request.update!(status: :failed, error_message: export_error_message(e), processing_step: nil)
     ensure
       cleanup_epub_export(epub_export)
+    end
+
+    def start_generation(export_request)
+      export_request.update!(processing_step: 'starting')
+      export_request.processing!
+      EpubExportProgress.update!(export_request.id, 'building')
     end
 
     def missing_vips_for_export?(export_request)
@@ -57,17 +63,20 @@ module Books
       )
     end
 
-    def build_epub_export(export_request)
+    def build_epub_export(export_request, version_at)
       Books::EpubExport.new(
         export_request.rich_text_ids,
         export_request.volume_title,
-        export_request_id: export_request.id
+        export_request_id: export_request.id,
+        fiction_version_at: (version_at if export_request.shared?)
       ).tap(&:generate)
     end
 
-    def mark_export_ready(export_request, epub_export)
+    def mark_export_ready(export_request, epub_export, version_at)
       attach_epub(export_request, epub_export)
-      export_request.update!(status: :ready, filename: epub_export.filename, error_message: nil, processing_step: nil)
+      export_request.update!(
+        status: :ready, filename: epub_export.filename, built_at: version_at, error_message: nil, processing_step: nil
+      )
     end
 
     def cleanup_epub_export(epub_export)

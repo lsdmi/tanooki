@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Three quests per trainer per calendar day (Europe/Kiev); progress bumps from Catch / BattleStart / Training / reading.
+# Three quests per trainer per calendar day (Europe/Kyiv); progress bumps from Catch / BattleStart / Training / reading.
 class CreateTrainerDailyQuests < ActiveRecord::Migration[8.1]
   def change
     create_table :trainer_daily_quests, charset: 'utf8mb4', collation: 'utf8mb4_0900_ai_ci' do |t|

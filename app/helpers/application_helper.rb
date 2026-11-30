@@ -16,6 +16,7 @@ module ApplicationHelper
   include Fictions::HotNoveltyHelper
   include Fictions::IndexNavigationHubHelper
   include Fictions::TagFieldHelper
+  include Fictions::WholeEpubHelper
   include Layout::Helper
   include Meta::CanonicalUrlHelper
   include Meta::CoverUrlsHelper

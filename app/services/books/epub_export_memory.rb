@@ -56,7 +56,8 @@ module Books
     def stat_attributes(before, sampler, started, epub_export)
       after = @memory.rss_mb.to_i
       ids = @export_request.rich_text_ids
-      { epub_export_request_id: @export_request.id, user_id: @export_request.user_id, chapters: ids.size,
+      { epub_export_request_id: @export_request.id, scope: @export_request.shared? ? 'fiction' : 'section',
+        user_id: @export_request.user_id, chapters: ids.size,
         source_bytes: EpubExportLimits.source_bytes(ids), epub_bytes: epub_export && File.size?(epub_export.file_path),
         rss_before_mb: before, rss_peak_mb: [sampler.value, after].max, rss_after_mb: after,
         seconds: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(1) }

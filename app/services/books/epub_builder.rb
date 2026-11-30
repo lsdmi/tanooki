@@ -9,10 +9,11 @@ module Books
       Chapter.where(id: chapter_ids).released.ordered_by_volume_and_number
     end
 
-    def initialize(rich_text_ids, volume_title = nil, export_request_id: nil)
+    def initialize(rich_text_ids, volume_title = nil, export_request_id: nil, fiction_version_at: nil)
       @rich_text_ids = Array(rich_text_ids).map(&:to_i)
       @volume_title = volume_title
       @export_request_id = export_request_id
+      @fiction_version_at = fiction_version_at
     end
 
     def build
@@ -33,12 +34,23 @@ module Books
 
     def add_cover(book)
       chapter = chapters_scope.first
-      cover_title = @volume_title || EpubChapterHtml.title(chapter)
       cover_href = attach_cover_image(book, chapter)
-      cover_page = EpubCoverPage.generate(chapter, cover_title, cover_href: cover_href)
+      cover_page = EpubCoverPage.generate(chapter, cover_title(chapter), cover_href:, version_date:)
       book.add_item('text/cover.xhtml', content: StringIO.new(cover_page))
           .landmark(type: 'cover', title: 'Обкладинка')
       GC.start(full_mark: false)
+    end
+
+    # A whole-fiction file is titled by the fiction, not by whichever chapter happens to come first.
+    def cover_title(chapter)
+      return @volume_title if @volume_title
+      return chapter.fiction_title if @fiction_version_at
+
+      EpubChapterHtml.title(chapter)
+    end
+
+    def version_date
+      @fiction_version_at&.in_time_zone&.to_date
     end
 
     def attach_cover_image(book, chapter)

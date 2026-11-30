@@ -47,6 +47,14 @@ module Books
                                                  :rss_peak_mb, :rss_after_mb)
     end
 
+    test 'a section build and a whole-fiction build are told apart in the stats' do
+      measure(FakeMemory.new(400)) { Struct.new(:file_path).new(@epub.path) }
+      @export_request = EpubExportRequest.new(id: 43, fiction: fictions(:one), rich_text_ids: [1])
+      measure(FakeMemory.new(400)) { Struct.new(:file_path).new(@epub.path) }
+
+      assert_equal %w[section fiction], EpubExportStat.order(:id).last(2).map(&:scope)
+    end
+
     test 'keeps a failed build without an EPUB size and re-raises its error' do
       assert_raises(RuntimeError) { measure(FakeMemory.new(400, 410)) { raise 'boom' } }
 

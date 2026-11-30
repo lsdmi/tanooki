@@ -1,41 +1,47 @@
 # Solid Queue recurring tasks, production only (development runs none).
 # Schedules are parsed by Fugit in the container's zone (UTC), not config.time_zone,
-# so every cron names its zone. Europe/Kiev follows summer and winter time.
+# so every cron names its zone. Europe/Kyiv follows summer and winter time.
 
 development: {}
 
 production:
   warm_fiction_index_cache:
     class: Fictions::WarmIndexCacheJob
-    schedule: "5 * * * * Europe/Kiev"
+    schedule: "5 * * * * Europe/Kyiv"
 
   clear_solid_queue_finished:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
-    schedule: "12 */2 * * * Europe/Kiev"
+    schedule: "12 */2 * * * Europe/Kyiv"
 
   triage_solid_queue_failed:
     class: SolidQueue::TriageFailedJobsJob
-    schedule: "45 */2 * * * Europe/Kiev"
+    schedule: "45 */2 * * * Europe/Kyiv"
 
   sync_youtube_videos:
     class: Youtube::SyncAllChannelsJob
-    schedule: "0 0 * * * Europe/Kiev"
+    schedule: "0 0 * * * Europe/Kyiv"
 
   close_pokemon_season:
     class: Pokemons::CloseSeasonJob
-    schedule: "5 0 * * * Europe/Kiev"
+    schedule: "5 0 * * * Europe/Kyiv"
+
+  # Heavy builds spaced five minutes apart from here; the window is free between the pokemon season (00:05)
+  # and the export purge (04:00).
+  prebuild_fiction_epubs:
+    class: Books::PrebuildFictionEpubsJob
+    schedule: "30 1 * * * Europe/Kyiv"
 
   purge_expired_epub_exports:
     class: Books::PurgeExpiredEpubExportsJob
-    schedule: "0 4 * * * Europe/Kiev"
+    schedule: "0 4 * * * Europe/Kyiv"
 
   purge_orphan_chapter_images:
     class: Chapters::PurgeOrphanImagesJob
-    schedule: "20 4 * * * Europe/Kiev"
+    schedule: "20 4 * * * Europe/Kyiv"
 
   prune_chapter_revisions:
     class: Chapters::PruneRevisionsJob
-    schedule: "30 4 * * * Europe/Kiev"
+    schedule: "30 4 * * * Europe/Kyiv"
 
   # Soft-delete cleanup only (no full reindex). Was Sunday 05:00 UTC; moved to 02:00 so any
   # residual RSS does not overlap morning EPUB builds (see Stream 6 / 2026-10-11).
@@ -52,23 +58,23 @@ production:
   telegram_digest_youtube:
     class: TelegramDigests::PostJob
     args: [youtube]
-    schedule: "0 12 * * 0 Europe/Kiev"
+    schedule: "0 12 * * 0 Europe/Kyiv"
 
   telegram_digest_weekly_stats:
     class: TelegramDigests::PostJob
     args: [weekly_stats]
-    schedule: "0 15 * * 3 Europe/Kiev"
+    schedule: "0 15 * * 3 Europe/Kyiv"
 
   telegram_digest_fictions:
     class: TelegramDigests::PostJob
     args: [fictions]
-    schedule: "0 14 * * 4 Europe/Kiev"
+    schedule: "0 14 * * 4 Europe/Kyiv"
 
   telegram_digest_publications:
     class: TelegramDigests::PostJob
     args: [publications]
-    schedule: "0 15 * * 5 Europe/Kiev"
+    schedule: "0 15 * * 5 Europe/Kyiv"
 
   contests_tick:
     class: Contests::TickJob
-    schedule: "*/15 * * * * Europe/Kiev"
+    schedule: "*/15 * * * * Europe/Kyiv"

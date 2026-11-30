@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { showErrorMessage } from "flash_toast"
 
 export default class extends Controller {
   static targets = ["button", "icon", "text"]
@@ -39,6 +40,8 @@ export default class extends Controller {
     } catch (error) {
       console.error('Download failed:', error)
       this.showErrorState()
+      // Only text the server wrote for the reader (too large, build failed); network errors stay on the button.
+      if (error.userMessage) showErrorMessage(error.userMessage)
     } finally {
       // Re-enable button after a short delay
       this._resetTimeout = setTimeout(() => {
@@ -67,6 +70,10 @@ export default class extends Controller {
         this.showWaitingState()
         await this.delay(5000)
         continue
+      }
+
+      if (response.status === 422 && this.jsonResponse(response)) {
+        throw await this.serverError(response)
       }
 
       if (!response.ok || !this.jsonResponse(response)) {
@@ -98,6 +105,17 @@ export default class extends Controller {
     return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
   }
 
+  async serverError(response) {
+    const payload = await response.json()
+    return this.exportError(payload.error_message, `Export request failed with status ${response.status}`)
+  }
+
+  exportError(userMessage, fallback) {
+    const error = new Error(userMessage || fallback)
+    error.userMessage = userMessage
+    return error
+  }
+
   jsonResponse(response) {
     return response.headers.get('content-type')?.includes('application/json')
   }
@@ -110,7 +128,7 @@ export default class extends Controller {
       const payload = await response.json()
       if (payload.status === 'ready' && payload.download_url) return payload.download_url
       if (payload.status === 'failed' || payload.status === 'expired') {
-        throw new Error(payload.error_message || `Export ${payload.status}`)
+        throw this.exportError(payload.error_message, `Export ${payload.status}`)
       }
 
       await this.delay(2000)

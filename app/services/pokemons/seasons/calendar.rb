@@ -2,7 +2,7 @@
 
 module Pokemons
   module Seasons
-    # Two-month ladder blocks: Jan–Feb, Mar–Apr, May–Jun, Jul–Aug, Sep–Oct, Nov–Dec (Europe/Kiev dates).
+    # Two-month ladder blocks: Jan–Feb, Mar–Apr, May–Jun, Jul–Aug, Sep–Oct, Nov–Dec (Europe/Kyiv dates).
     module Calendar
       module_function
 

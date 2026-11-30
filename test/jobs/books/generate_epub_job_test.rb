@@ -27,6 +27,14 @@ module Books
       assert_equal 'generated_book.epub', @export_request.filename
     end
 
+    test 'perform stamps the build time shown as the file version' do
+      freeze_time do
+        run_successful_export
+
+        assert_equal Time.current, @export_request.reload.built_at
+      end
+    end
+
     test 'perform attaches generated epub and removes temporary file' do
       run_successful_export
       @export_request.reload

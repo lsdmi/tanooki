@@ -17,6 +17,16 @@ module Fictions
                       text: /Завантаження EPUB.*По томах у вкладці «Розділи»/m
     end
 
+    test 'a reader is told the whole fiction is available when it can be downloaded as one file' do
+      @fiction.update_columns(completed_at: 1.day.ago)
+      Library::RequestMemo.reset
+      with_epub_support(:all) do
+        render_inline(EpubCardComponent.new(fiction: @fiction, user: users(:user_one)))
+      end
+
+      assert_selector 'a[href="#chapters"]', text: /Весь твір або по томах у вкладці «Розділи»/
+    end
+
     test 'a guest is asked to log in' do
       with_epub_support(:mixed) do
         render_inline(EpubCardComponent.new(fiction: @fiction, user: nil))

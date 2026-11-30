@@ -36,6 +36,22 @@ module Books
       FileUtils.rm_f(export.file_path)
     end
 
+    test 'a multi-chapter export without a volume title is named after the fiction alone' do
+      export = EpubExport.new([3, 4]).generate
+
+      assert_equal 'Test Fiction.epub', export.filename
+    ensure
+      FileUtils.rm_f(export.file_path)
+    end
+
+    test 'a whole-fiction export is named after the fiction even with a single chapter' do
+      export = EpubExport.new([3], nil, fiction_version_at: Time.current).generate
+
+      assert_equal 'Test Fiction.epub', export.filename
+    ensure
+      FileUtils.rm_f(export.file_path)
+    end
+
     test 'should generate epub file' do
       @epub_export.generate
 

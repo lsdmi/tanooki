@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Compact EPUB card in the About sidebar (Figma «EPUB / Login Download Banner» 4040:5904, Compact). Exports stay per
-  # section in the Chapters tab (D7), so the card only points there; guests get a login prompt instead.
-  # Shown only when some section allows EPUB.
+  # Compact EPUB card in the About sidebar (Figma «EPUB / Login Download Banner» 4040:5904, Compact). Downloads live
+  # in the Chapters tab (per section; a finished fiction also as one file, reopened D7), so the card only points
+  # there; guests get a login prompt instead. Shown only when some section allows EPUB.
   class EpubCardComponent < ViewComponent::Base
     include Ui::StrokeIconHelper
 
@@ -30,7 +30,13 @@ module Fictions
     end
 
     def hint
-      t(user ? 'hint' : 'login_hint', scope: 'fictions.about.epub')
+      return t('login_hint', scope: 'fictions.about.epub') unless user
+
+      t(whole_fiction? ? 'hint_whole' : 'hint', scope: 'fictions.about.epub')
+    end
+
+    def whole_fiction?
+      Books::FictionEpubEligibility.for(fiction).eligible?
     end
   end
 end

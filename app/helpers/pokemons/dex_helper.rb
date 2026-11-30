@@ -103,7 +103,7 @@ module Pokemons
       "#{streak.days}/#{streak.required}"
     end
 
-    # «Сезон 1 · вересень–жовтень» from the season's dates (Europe/Kiev).
+    # «Сезон 1 · вересень–жовтень» from the season's dates (Europe/Kyiv).
     def season_label(season)
       t('pokemons.seasons.label', number: season.number, range: season_month_range(season))
     end

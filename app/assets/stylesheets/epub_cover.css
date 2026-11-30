@@ -38,6 +38,11 @@
   margin: 15px 0;
   color: #7f8c8d;
 }
+.epub-cover .version {
+  font-size: 14px;
+  margin: 15px 0;
+  color: #95a5a6;
+}
 .epub-cover .source {
   font-size: 16px;
   margin: 30px 0;

@@ -1,0 +1,18 @@
+<%# locals: fiction: %>
+<%# Phone: full-width like the filter and search controls below, note centred under it. md and up: compact, note beside. %>
+<% eligibility = whole_epub_eligibility(fiction) %>
+<% if eligibility %>
+  <div class="mt-3 flex flex-col gap-1.5 md:mt-2 md:flex-row md:items-center md:gap-3"
+       data-controller="epub-download"
+       data-epub-download-url-value="<%= epub_fiction_downloads_path(fiction_id: fiction.to_param) %>">
+    <button type="button"
+            data-epub-download-target="button"
+            data-action="click->epub-download#download"
+            title="<%= t('fictions.chapters_tab.whole_epub.title') %>"
+            class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-main px-4 text-sm/5 font-medium text-fg ring-1 ring-inset ring-line transition-colors hover:bg-surface-hover md:w-auto">
+      <%= stroke_icon(:download) %>
+      <span><%= t('fictions.chapters_tab.whole_epub.button') %></span>
+    </button>
+    <span class="text-center text-xs/5 text-fg-muted md:text-left"><%= whole_epub_version_label(eligibility) %></span>
+  </div>
+<% end %>
