@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Root
-  # Card assembly for the home page «Популярні Відео» editorial layout.
+  # Card assembly for the home page «Популярні відео» editorial layout.
   module VideosHelper
     SUPPORTING_VIDEO_COUNT = 3
     HOME_VIDEO_LIMIT = SUPPORTING_VIDEO_COUNT + 1

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Root
-  # Home «Популярні Відео»: last-month by views, padded with newest so the block
+  # Home «Популярні відео»: last-month by views, padded with newest so the block
   # always has featured + 3 supporting when enough videos exist.
   class HomeVideos
     CACHE_KEY = 'home_videos/v2'

@@ -95,7 +95,7 @@
 
           <div class="relative z-10">
             <div class="flex items-center mb-4">
-              <h3 class="text-lg font-medium text-fg">Популярні Теґи</h3>
+              <h3 class="text-lg font-medium text-fg">Популярні теґи</h3>
             </div>
             <%= render Ui::TagListComponent.new(
                   labels: @trending_tag_labels,
@@ -127,14 +127,14 @@
 
           <div class="relative z-10">
             <div class="flex items-center mb-4">
-              <h3 class="text-lg font-medium text-fg">Швидкі Посилання</h3>
+              <h3 class="text-lg font-medium text-fg">Швидкі посилання</h3>
             </div>
             <div class="space-y-3">
               <%= link_to fictions_path, class: "flex items-center p-2 rounded-lg hover:bg-surface-strong dark:hover:bg-surface-strong/50 transition duration-300 group" do %>
                 <svg class="w-4 h-4 shrink-0 mr-3 text-fg-subtle group-hover:text-fg-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
-                <span class="text-fg-secondary text-sm group-hover:text-fg">Всі Ранобе</span>
+                <span class="text-fg-secondary text-sm group-hover:text-fg">Всі ранобе</span>
               <% end %>
               <%= link_to tales_path, class: "flex items-center p-2 rounded-lg hover:bg-surface-strong dark:hover:bg-surface-strong/50 transition duration-300 group" do %>
                 <svg class="w-4 h-4 shrink-0 mr-3 text-fg-subtle group-hover:text-fg-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
@@ -146,7 +146,7 @@
                 <svg class="w-4 h-4 shrink-0 mr-3 text-fg-subtle group-hover:text-fg-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span class="text-fg-secondary text-sm group-hover:text-fg">Всі Відео</span>
+                <span class="text-fg-secondary text-sm group-hover:text-fg">Всі відео</span>
               <% end %>
 
               <% if user_signed_in? %>

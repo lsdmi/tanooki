@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Fictions
-  # «Підтримати Команду» in the About sidebar (Figma «Community Support», Dekstop=False 4151:5609): mascot, title and
+  # «Підтримати команду» in the About sidebar (Figma «Community Support», Dekstop=False 4151:5609): mascot, title and
   # copy in a row, a full-width «Підтримати через …» link below. The reader keeps its own wider card. Shown when a
   # team has a support link.
   class SupportCardComponent < ViewComponent::Base

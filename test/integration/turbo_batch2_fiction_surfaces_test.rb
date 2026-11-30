@@ -17,7 +17,7 @@ class TurboBatch2FictionSurfacesTest < ActionDispatch::IntegrationTest
     get fictions_url
 
     assert_response :success
-    assert_select '[aria-label="Нові Релізи"] a[data-turbo-frame="_top"][href*="/fictions/"]', minimum: 1
+    assert_select '[aria-label="Нові релізи"] a[data-turbo-frame="_top"][href*="/fictions/"]', minimum: 1
   end
 
   test 'fiction show details browse links use Turbo Drive' do

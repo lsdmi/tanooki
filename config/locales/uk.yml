@@ -460,7 +460,7 @@ uk:
 
   profiles:
     pokemon_stats:
-      title: Статистика Покемонів
+      title: Статистика покемонів
       dex: Покедекс
       battles: Вдалі Виклики
       rank: Рейтинг
@@ -1452,7 +1452,7 @@ uk:
       chapter_label: Розділ %{number}
       home: Назад на головну
     reader_support_card:
-      title: Підтримати Команду
+      title: Підтримати команду
       description: Допоможемо створити та перекласти ще більше захоплюючих історій рідною мовою!
       support: Підтримати через %{service}
       mascot_alt: Бака — маскот платформи

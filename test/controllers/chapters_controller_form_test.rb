@@ -28,7 +28,7 @@ class ChaptersControllerFormTest < ActionDispatch::IntegrationTest
   test 'new chapter form has no draft badge' do
     get new_chapter_url(fiction: 'one')
 
-    assert_select 'h1', text: 'Додати Розділ'
+    assert_select 'h1', text: 'Додати розділ'
     assert_select 'span', text: I18n.t('chapters.alerts.draft'), count: 0
   end
 

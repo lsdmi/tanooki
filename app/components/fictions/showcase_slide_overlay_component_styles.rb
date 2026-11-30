@@ -21,7 +21,7 @@ module Fictions
     end
 
     def title_classes
-      'text-balance text-2xl/tight font-normal tracking-tighter text-fg ' \
+      'text-balance text-2xl/tight font-medium tracking-tighter text-fg ' \
         'dark:text-white sm:text-3xl/tight md:text-4xl/tight line-clamp-2'
     end
 

@@ -47,7 +47,7 @@ class FictionGenrePageSkeleton
   end
 
   def recommended_title
-    'Нові Релізи'
+    'Нові релізи'
   end
 
   def recommended_subtitle

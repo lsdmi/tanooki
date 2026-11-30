@@ -6,7 +6,7 @@
     <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
     <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
       <h2 id="home-recently-updated" class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Нові Релізи
+        Нові релізи
       </h2>
       <%= render 'root/section_more_link',
                  path: calendar_fictions_path,
@@ -21,7 +21,7 @@
   <div
     class="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] -mr-5 sm:hidden"
     role="group"
-    aria-label="Нові Релізи">
+    aria-label="Нові релізи">
     <% cards.each_slice(4) do |column_cards| %>
       <%# One column + peek of the next; gap-3 = 12px between columns. Slider only below sm. %>
       <div class="flex w-[78%] shrink-0 snap-start flex-col gap-3">
@@ -34,7 +34,7 @@
 
   <ul
     class="hidden list-none gap-x-4 gap-y-6 sm:grid sm:grid-cols-2 lg:grid-cols-4"
-    aria-label="Нові Релізи">
+    aria-label="Нові релізи">
     <% cards.each do |card| %>
       <li>
         <%= render 'root/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter] %>

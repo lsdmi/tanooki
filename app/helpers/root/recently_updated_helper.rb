@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Root
-  # Card copy for the home page «Нові Релізи» grid.
+  # Card copy for the home page «Нові релізи» grid.
   module RecentlyUpdatedHelper
     include Chapters::FormHelper
 

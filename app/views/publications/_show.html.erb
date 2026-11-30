@@ -2,7 +2,7 @@
   <header class="w-full <%= cover_header_height_class(publication.title.size) %> xl:h-96 bg-no-repeat bg-cover bg-center relative" style="background-image: url(<%= publication_cover_header_url(publication.cover) %>);">
     <div class="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
     <div class="absolute top-20 left-1/2 w-full max-w-screen-xl -translate-x-1/2 xl:top-1/2 xl:-translate-y-1/2 z-20 px-4 mx-auto xl:px-0">
-      <%= tag.h1 publication.title, class: 'mb-4 text-4xl font-normal leading-none text-white sm:text-5xl lg:text-6xl  lg:-skew-x-12 ml-4 xl:ml-2' %>
+      <%= tag.h1 publication.title, class: 'mb-4 text-4xl font-medium leading-none text-white sm:text-5xl lg:text-6xl  lg:-skew-x-12 ml-4 xl:ml-2' %>
     </div>
   </header>
   <div class="flex relative z-20 justify-between p-6 bg-gradient-to-r xl:p-9">

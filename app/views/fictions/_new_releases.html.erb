@@ -9,7 +9,7 @@
     <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
     <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
       <h2 id="fictions-index-hot-novelty" class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Гарячі Новинки
+        Гарячі новинки
       </h2>
       <%= render 'root/section_more_link',
                  path: alphabetical_fictions_path,
@@ -24,7 +24,7 @@
     <div
       class="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 [-webkit-overflow-scrolling:touch] [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] lg:mb-4 lg:gap-3"
       role="group"
-      aria-label="Гарячі Новинки — обкладинки">
+      aria-label="Гарячі новинки — обкладинки">
       <% fictions.each do |fiction| %>
         <button
           type="button"

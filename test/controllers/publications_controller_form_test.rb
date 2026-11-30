@@ -28,7 +28,7 @@ class PublicationsControllerFormTest < ActionDispatch::IntegrationTest
   test 'new publication form has no draft badge' do
     get new_publication_path
 
-    assert_select 'h1', text: 'Створити Допис'
+    assert_select 'h1', text: 'Створити допис'
     assert_select 'span', text: I18n.t('chapters.alerts.draft'), count: 0
   end
 

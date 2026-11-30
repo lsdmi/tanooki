@@ -9,7 +9,7 @@ module FictionGenrePageNewReleases
     'token-raw from-indigo-950 via-slate-900 to-slate-950'
   ].freeze
 
-  # Locals for compact genre cards (thumbs / «Нові Релізи» grid).
+  # Locals for compact genre cards (thumbs / «Нові релізи» grid).
   def genre_thumb_card_locals(fiction, accent_index:)
     shared_card_fields(fiction).merge(fiction: fiction, title: fiction.title,
                                       accent: card_accent_at(accent_index))

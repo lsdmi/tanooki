@@ -34,7 +34,7 @@
       <% end %>
 
       <div class="mb-4">
-        <h3 class="text-sm font-medium text-fg mb-2">Щойно Переглянуті Ранобе</h3>
+        <h3 class="text-sm font-medium text-fg mb-2">Щойно переглянуті ранобе</h3>
         <ul class="text-sm font-normal text-fg-muted space-y-2">
           <% recent_ranobe.each do |fiction| %>
             <li class="flex items-center">
@@ -48,7 +48,7 @@
       </div>
 
       <div class="mb-4">
-        <h3 class="text-sm font-medium text-fg mb-2">Варті Уваги Новини</h3>
+        <h3 class="text-sm font-medium text-fg mb-2">Варті уваги новини</h3>
         <ul class="text-sm font-normal text-fg-muted space-y-2">
           <% popular_blogs.each do |blog| %>
             <li class="flex items-center">
@@ -62,7 +62,7 @@
       </div>
 
       <div class="mb-4">
-        <h3 class="text-sm font-medium text-fg mb-2">Обрані Відео</h3>
+        <h3 class="text-sm font-medium text-fg mb-2">Обрані відео</h3>
         <div class="grid grid-cols-2 gap-4">
           <% popular_videos.each do |video| %>
             <%= link_to youtube_video_path(video), class: 'block rounded-lg p-4 bg-surface-strong border border-line-strong group space-y-2' do %>

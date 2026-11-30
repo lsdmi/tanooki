@@ -8,7 +8,7 @@ class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
 
     get fictions_path
 
-    assert_select '#fictions-index-popular-ranobe', text: /Популярне\s+Ранобе/
+    assert_select '#fictions-index-popular-ranobe', text: /Популярне\s+ранобе/
     assert_select '[aria-labelledby="fictions-index-popular-ranobe"] [aria-label="Популярне ранобе"] article',
                   count: expected.size
     assert_select '[aria-labelledby="fictions-index-popular-ranobe"] article > a > span', text: '1', count: 1

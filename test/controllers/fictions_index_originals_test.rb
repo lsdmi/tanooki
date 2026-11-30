@@ -40,7 +40,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
   test 'header copy names Ukrainian authors' do
     get fictions_path
 
-    assert_select '#fictions-index-originals', text: /Українські\s+Автори/
+    assert_select '#fictions-index-originals', text: /Українські\s+автори/
     assert_select '#fictions-index-originals span', text: 'Українські'
     assert_select '[aria-labelledby="fictions-index-originals"] p',
                   text: 'Вигадки, що зродилися тут-таки, на Баці'
@@ -56,7 +56,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
   test 'lists every original with a Ukrainian flag badge' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські Автори"] article',
+    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"] article',
                   count: 2
     assert_select '[aria-labelledby="fictions-index-originals"] article svg[aria-label="Українське"]', count: 2
   end
@@ -115,7 +115,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
   test 'strip is capped at the configured originals count' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські Автори"] article',
+    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"] article',
                   maximum: Fictions::IndexVariablesManager::ORIGINALS_INDEX_CARDS
   end
 end

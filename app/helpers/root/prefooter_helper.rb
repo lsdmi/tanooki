@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Root
-  # Homepage prefooter promo cards below «Популярні Відео».
+  # Homepage prefooter promo cards below «Популярні відео».
   module PrefooterHelper
     include ExternalUrls::UrlsHelper
 

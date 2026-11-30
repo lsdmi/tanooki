@@ -8,8 +8,8 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
   test 'hot novelty section shows cover strip and featured card' do
     get fictions_path
 
-    assert_select '#fictions-index-hot-novelty', text: 'Гарячі Новинки'
-    assert_select '[aria-label="Гарячі Новинки — обкладинки"] button[data-fiction-picker-target="image"]', minimum: 1
+    assert_select '#fictions-index-hot-novelty', text: 'Гарячі новинки'
+    assert_select '[aria-label="Гарячі новинки — обкладинки"] button[data-fiction-picker-target="image"]', minimum: 1
     assert_select '#fiction_details a[data-turbo-frame="_top"][href*="/fictions/"]', minimum: 1
   end
 
@@ -50,7 +50,7 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
   test 'hot novelty section is capped at the configured cover count' do
     get fictions_path
 
-    assert_select '[aria-label="Гарячі Новинки — обкладинки"] button',
+    assert_select '[aria-label="Гарячі новинки — обкладинки"] button',
                   maximum: Fictions::IndexVariablesManager::POPULAR_NOVELTY_INDEX_CARDS
   end
 

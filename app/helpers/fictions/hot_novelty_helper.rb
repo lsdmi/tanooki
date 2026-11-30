@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Featured-card copy for «Гарячі Новинки» on the fictions index.
+  # Featured-card copy for «Гарячі новинки» on the fictions index.
   module HotNoveltyHelper
     def hot_novelty_featured_copy(fiction, released_chapter_count)
       {
