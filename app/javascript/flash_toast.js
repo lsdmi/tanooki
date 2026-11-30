@@ -11,7 +11,7 @@ const TOAST_POPUP_BASE = [
 ].join(' ')
 
 const TOAST_TITLE_CLASSES = [
-  '!m-0 !flex-1 !p-0 !text-left !text-sm !font-medium !leading-snug !tracking-wide',
+  '!m-0 !flex-1 !p-0 !text-left !text-sm !font-medium !leading-snug',
   '!text-fg'
 ].join(' ')
 

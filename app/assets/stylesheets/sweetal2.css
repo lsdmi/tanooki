@@ -19,7 +19,7 @@
 
 .swal2-title.title {
   font-size: 1.125rem !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   line-height: 1.6 !important;
   color: #111827 !important;
 }
@@ -27,7 +27,7 @@
 .swal2-confirm {
   color: #fff !important;
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   border-radius: 0.5rem !important;
   font-size: 0.875rem !important;
   padding: 0.625rem 1.25rem !important;
@@ -94,7 +94,7 @@
   color: #111827 !important;
   line-height: 1.6 !important;
   margin-bottom: 1rem !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 .actions {

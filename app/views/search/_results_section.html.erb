@@ -18,8 +18,8 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
         </svg>
       </div>
-      <h2 class="text-2xl font-extrabold text-fg">Новини</h2>
-      <span class="ml-3 px-2 py-1 bg-status-success-subtle-bg text-green-800 dark:text-green-300 text-sm font-semibold rounded">
+      <h2 class="text-2xl font-medium text-fg">Новини</h2>
+      <span class="ml-3 px-2 py-1 bg-status-success-subtle-bg text-green-800 dark:text-green-300 text-sm font-medium rounded">
         <%= defined?(pagy_results) && pagy_results ? pagy_results.count : results.count %>
       </span>
     </div>
@@ -36,10 +36,10 @@
                   <div class="z-10 rounded-xl absolute top-0 right-0 bottom-0 left-0 w-full h-full overflow-hidden bg-fixed opacity-0 hover:opacity-100 transition duration-300 ease-in-out bg-[rgba(255,255,255,0.2)] dark:bg-[rgba(30,41,59,0.6)]"></div>
                 </div>
               <% end %>
-              <%= tag.h2 class: 'line-clamp-2 my-2 text-2xl font-bold tracking-tight leading-tight text-fg hover:underline hover:text-brand' do %>
+              <%= tag.h2 class: 'line-clamp-2 my-2 text-2xl font-medium leading-tight text-fg hover:underline hover:text-brand' do %>
                 <%= link_to featured_result.title, tale_path(featured_result), turbo_drive_visit_data %>
               <% end %>
-              <%= tag.p featured_result.excerpt || "Цікава стаття про світ аніме та манги.", class: 'line-clamp-3 mb-4 font-light text-fg-muted tracking-tight' %>
+              <%= tag.p featured_result.excerpt || "Цікава стаття про світ аніме та манги.", class: 'line-clamp-3 mb-4 font-normal text-fg-muted' %>
             </article>
           <% end %>
         </div>
@@ -48,10 +48,10 @@
         <div class="space-y-8 lg:pl-8">
           <% results.drop(2).each do |publication| %>
             <article>
-              <%= tag.h2 class: 'line-clamp-3 leading-tight mb-2 text-xl font-bold tracking-tight text-fg hover:underline hover:text-brand' do %>
+              <%= tag.h2 class: 'line-clamp-3 leading-tight mb-2 text-xl font-medium text-fg hover:underline hover:text-brand' do %>
                 <%= link_to publication.title, tale_path(publication), turbo_drive_visit_data %>
               <% end %>
-              <%= tag.p publication.excerpt || "Цікава стаття про світ аніме та манги.", class: 'line-clamp-3 mb-4 font-light text-fg-muted text-base' %>
+              <%= tag.p publication.excerpt || "Цікава стаття про світ аніме та манги.", class: 'line-clamp-3 mb-4 font-normal text-fg-muted text-base' %>
             </article>
           <% end %>
         </div>

@@ -4,7 +4,7 @@
       <div class="relative bg-surface-strong rounded-lg shadow p-3 md:p-5">
 
       <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-fg">Пошук</h3>
+        <h3 class="text-lg font-medium text-fg">Пошук</h3>
         <button type="button" class="ms-auto inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-fg-subtle hover:bg-surface-hover hover:text-fg" data-modal-toggle="ecommerce-search-modal">
           <svg class="h-3 w-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
@@ -34,7 +34,7 @@
       <% end %>
 
       <div class="mb-4">
-        <h3 class="text-sm font-semibold text-fg mb-2">Щойно Переглянуті Ранобе</h3>
+        <h3 class="text-sm font-medium text-fg mb-2">Щойно Переглянуті Ранобе</h3>
         <ul class="text-sm font-normal text-fg-muted space-y-2">
           <% recent_ranobe.each do |fiction| %>
             <li class="flex items-center">
@@ -48,7 +48,7 @@
       </div>
 
       <div class="mb-4">
-        <h3 class="text-sm font-semibold text-fg mb-2">Варті Уваги Новини</h3>
+        <h3 class="text-sm font-medium text-fg mb-2">Варті Уваги Новини</h3>
         <ul class="text-sm font-normal text-fg-muted space-y-2">
           <% popular_blogs.each do |blog| %>
             <li class="flex items-center">
@@ -62,7 +62,7 @@
       </div>
 
       <div class="mb-4">
-        <h3 class="text-sm font-semibold text-fg mb-2">Обрані Відео</h3>
+        <h3 class="text-sm font-medium text-fg mb-2">Обрані Відео</h3>
         <div class="grid grid-cols-2 gap-4">
           <% popular_videos.each do |video| %>
             <%= link_to youtube_video_path(video), class: 'block rounded-lg p-4 bg-surface-strong border border-line-strong group space-y-2' do %>

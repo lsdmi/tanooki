@@ -32,7 +32,7 @@ module Ui
 
     PILL_CURRENT_CLASSES = [
       'token-raw inline-flex size-10 items-center justify-center rounded-lg p-0',
-      'token-raw text-sm font-semibold text-fg',
+      'token-raw text-sm font-medium text-fg',
       'token-raw border-2 border-zinc-800 bg-white/90 shadow-sm backdrop-blur-sm',
       'token-raw dark:border-zinc-100 dark:bg-zinc-950/85',
       'cursor-default pointer-events-none'

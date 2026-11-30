@@ -12,7 +12,7 @@
       <p class="text-sm font-medium text-fg-muted"><%= theme %></p>
       <% %i[scrim tinted].each do |style| %>
         <div class="space-y-3 rounded-xl bg-linear-to-br from-slate-700 via-rose-950 to-zinc-900 p-6 token-raw">
-          <p class="text-xs font-medium uppercase tracking-wide text-fg-on-brand"><%= style %> (on the hero image)</p>
+          <p class="text-xs font-medium uppercase tracking-normal text-fg-on-brand"><%= style %> (on the hero image)</p>
           <% notices.each do |kind, (title, body)| %>
             <%= render Ui::NoticeComponent.new(kind:, style:, title:, body:) do |notice| %>
               <% if kind == :licensed %>
@@ -27,7 +27,7 @@
         </div>
       <% end %>
       <div class="space-y-3 rounded-xl border border-line bg-main py-6">
-        <p class="px-6 text-xs font-medium uppercase tracking-wide text-fg-muted">light (band outside the hero)</p>
+        <p class="px-6 text-xs font-medium uppercase tracking-normal text-fg-muted">light (band outside the hero)</p>
         <% notices.each do |kind, (title, body)| %>
           <%= render Ui::NoticeComponent.new(kind:, title:, body:) %>
         <% end %>

@@ -1,7 +1,7 @@
 <% quiet = local_assigns.fetch(:quiet, false) %>
 <section class="">
   <% if local_assigns.fetch(:show_heading, true) %>
-    <h2 class="text-lg sm:text-xl lg:text-2xl font-semibold text-fg mb-4 sm:mb-6 pb-2 border-b border-line">Коментарі</h2>
+    <h2 class="text-lg sm:text-xl lg:text-2xl font-medium text-fg mb-4 sm:mb-6 pb-2 border-b border-line">Коментарі</h2>
   <% end %>
 
   <% if current_user || comments.any? %>

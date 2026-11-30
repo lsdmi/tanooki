@@ -6,7 +6,7 @@ module Books
   #
   # The chapter list is the public one (no viewer): the file is shared by every reader, so it must not carry
   # chapters only a team member can see. Limits are the largest build the heavy worker has already survived on
-  # production (docs/backlog/EPUB_FULL_FICTION_SPIKE.md); raise them only after a measured run.
+  # production; raise them only after a measured run.
   class FictionEpubEligibility
     MAX_BYTES = 10.megabytes
     MAX_CHAPTERS = 370

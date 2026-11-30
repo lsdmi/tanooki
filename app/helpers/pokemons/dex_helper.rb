@@ -3,7 +3,7 @@
 module Pokemons
   # Dex leaderboard rank labels, battle result badges and training/battle cooldown copy for the dex UI.
   module DexHelper
-    RESULT_BADGE = 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs/4 font-semibold ring-1 ring-inset'
+    RESULT_BADGE = 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs/4 font-medium ring-1 ring-inset'
     RESULT_WON = 'bg-status-success-subtle-bg text-status-success-subtle-fg ring-status-success-subtle-border'
     RESULT_LOST = 'bg-status-danger-subtle-bg text-status-danger-subtle-fg ring-status-danger-subtle-border'
     # Lucide «trophy».

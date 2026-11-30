@@ -51,7 +51,7 @@ module Fictions
     RATING_ICON = 'size-4 shrink-0 text-amber-500'
 
     TITLE_CELL = 'col-span-2 row-start-3 mt-5 flex flex-col gap-2 md:col-span-1 md:col-start-2 md:row-start-2 md:mt-4'
-    TITLE = 'text-2xl/8 font-bold text-balance text-fg md:text-4xl/tight lg:text-5xl/14'
+    TITLE = 'text-2xl/8 font-normal text-balance text-fg md:text-4xl/tight lg:text-5xl/14'
     ORIGINAL_TITLE = 'line-clamp-2 text-sm/5 text-fg-secondary md:text-lg/7'
 
     CREDITS_CELL = [

@@ -15,7 +15,7 @@ class ContestsArchiveSeoTest < ActionDispatch::IntegrationTest
     get contest_path(contests(:results))
 
     assert_response :success
-    assert_select '#other-archives a[href=?] span.font-semibold', contest_path(other), text: other.title
+    assert_select '#other-archives a[href=?] span.font-medium', contest_path(other), text: other.title
     assert_select '#other-archives a[href=?]', rules_path(anchor: 'contest-rules')
   end
 

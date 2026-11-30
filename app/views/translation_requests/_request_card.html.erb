@@ -20,7 +20,7 @@
   <div data-translation-request-card-target="viewMode">
     <div class="<%= compact ? 'mb-2' : 'mb-3' %>">
       <div class="flex items-start justify-between">
-        <h4 class="<%= heading_size %> font-semibold text-fg <%= compact ? 'mb-1.5' : 'mb-2' %> leading-tight flex-1"
+        <h4 class="<%= heading_size %> font-medium text-fg <%= compact ? 'mb-1.5' : 'mb-2' %> leading-tight flex-1"
             data-translation-request-card-target="title"><%= request.title %></h4>
         <% if user_signed_in? && current_user == request.user %>
           <div class="flex items-center gap-<%= compact ? '1' : '2' %> ml-<%= compact ? '2' : '3' %> flex-shrink-0">

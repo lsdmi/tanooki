@@ -32,7 +32,7 @@ module Ui
       'mt-0.5 text-xs leading-relaxed text-amber-900/90 dark:text-amber-100/90 sm:text-sm'
 
     EIGHTEEN_DISMISS = [
-      'adult-content-disclaimer__dismiss w-full shrink-0 rounded-lg bg-white px-5 py-2 text-sm font-bold',
+      'adult-content-disclaimer__dismiss w-full shrink-0 rounded-lg bg-white px-5 py-2 text-sm font-medium',
       'token-raw text-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
       'token-raw focus-visible:ring-offset-2 focus-visible:ring-offset-[#ff4d4f] dark:bg-zinc-100',
       'token-raw dark:text-stone-900 dark:hover:bg-white dark:focus-visible:ring-offset-[#c42f31]',
@@ -40,7 +40,7 @@ module Ui
     ].join(' ').freeze
 
     SIXTEEN_DISMISS = [
-      'w-full shrink-0 rounded-lg border border-amber-800 bg-white px-5 py-2 text-sm font-bold',
+      'w-full shrink-0 rounded-lg border border-amber-800 bg-white px-5 py-2 text-sm font-medium',
       'text-amber-950 hover:bg-amber-50 focus:outline-none focus-visible:ring-2',
       'focus-visible:ring-amber-700 focus-visible:ring-offset-2 dark:border-amber-400',
       'dark:bg-amber-900/40 dark:text-amber-50 dark:hover:bg-amber-900/70',

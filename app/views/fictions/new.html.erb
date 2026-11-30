@@ -11,7 +11,7 @@
           <%= check_box_tag 'fiction[different_work]', '1', params.dig(:fiction, :different_work).to_s == '1',
                             id: 'fiction_different_work',
                             class: 'mt-1 h-4 w-4 rounded border-line-strong bg-surface text-fg-secondary focus:ring-2 focus:ring-line-strong' %>
-          <span class="text-lg font-semibold text-fg-secondary"><%= t('fictions.duplicates.confirm') %></span>
+          <span class="text-lg font-medium text-fg-secondary"><%= t('fictions.duplicates.confirm') %></span>
         </label>
       <% end %>
       <%= render 'form', fiction: @fiction, f: f, genres: @genres, lookup: true %>

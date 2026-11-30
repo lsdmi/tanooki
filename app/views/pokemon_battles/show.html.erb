@@ -1,8 +1,8 @@
 <%# Public shareable battle: result + replay. Same quiet HUD language as Studio. %>
 <div class="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-8 md:gap-8 md:py-12">
   <header class="flex flex-col gap-2">
-    <p class="text-xs/4 tracking-wide text-fg-subtle"><%= t('pokemons.battle.share_label') %></p>
-    <h1 class="text-lg/6 font-semibold text-fg sm:text-xl/7">
+    <p class="text-xs/4 text-fg-subtle"><%= t('pokemons.battle.share_label') %></p>
+    <h1 class="text-lg/6 font-medium text-fg sm:text-xl/7">
       <%= t('pokemons.battle.share_title', winner: @battle.winner.name, loser: @battle.loser.name) %>
     </h1>
     <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm/5 text-fg-secondary">

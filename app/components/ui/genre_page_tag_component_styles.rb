@@ -5,14 +5,14 @@ module Ui
   module GenrePageTagComponentStyles
     RANK_FEATURED_CLASSES = [
       'absolute left-2 top-2 z-10 flex h-7 min-w-[1.75rem] items-center justify-center',
-      'token-raw rounded-lg border border-slate-600/55 bg-slate-400/45 px-2 text-sm font-bold text-slate-950 shadow-sm',
-      'backdrop-blur-[2px] pointer-events-none',
+      'token-raw rounded-lg border border-slate-600/55 bg-slate-400/45 px-2 text-sm font-medium text-slate-950',
+      'shadow-sm backdrop-blur-[2px] pointer-events-none',
       'token-raw dark:border-slate-300/45 dark:bg-slate-900/55 dark:text-white'
     ].join(' ').freeze
 
     RANK_THUMB_CLASSES = [
       'absolute left-2 top-2 z-10 flex h-6 min-w-[1.5rem] items-center justify-center',
-      'token-raw rounded-lg border border-slate-500/70 bg-white/55 px-1.5 text-xs font-bold text-slate-900 shadow-sm',
+      'token-raw rounded-lg border border-slate-500/70 bg-white/55 px-1.5 text-xs font-medium text-slate-900 shadow-sm',
       'backdrop-blur-[2px] pointer-events-none',
       'token-raw dark:border-slate-400/50 dark:bg-slate-900/55 dark:text-white'
     ].join(' ').freeze
@@ -74,7 +74,7 @@ module Ui
     # Thumb's translucent white at the featured badge's dimensions, for the popular cover strip.
     RANK_STRIP_CLASSES = [
       'absolute left-2 top-2 z-10 flex h-7 min-w-[1.75rem] items-center justify-center',
-      'token-raw rounded-lg border border-slate-500/70 bg-white/55 px-1.5 text-sm font-bold text-slate-900 shadow-sm',
+      'token-raw rounded-lg border border-slate-500/70 bg-white/55 px-1.5 text-sm font-medium text-slate-900 shadow-sm',
       'backdrop-blur-[2px] pointer-events-none',
       'token-raw dark:border-slate-400/50 dark:bg-slate-900/55 dark:text-white'
     ].join(' ').freeze

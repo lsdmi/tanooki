@@ -79,7 +79,7 @@ module Ui
 
     def title_classes
       size = light? ? 'text-sm' : 'text-xs md:text-sm'
-      "#{size} font-semibold leading-5 #{light? ? family[:light_title] : family[:media_title]}"
+      "#{size} font-medium leading-5 #{light? ? family[:light_title] : family[:media_title]}"
     end
 
     def body_classes

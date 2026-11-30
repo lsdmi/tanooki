@@ -4,7 +4,7 @@
 
   <% %i[who what rights].each do |section| %>
     <div>
-      <h3 class="mb-2 text-base font-semibold text-fg"><%= t("contests.rules.#{section}.title") %></h3>
+      <h3 class="mb-2 text-base font-medium text-fg"><%= t("contests.rules.#{section}.title") %></h3>
       <ul class="list-disc space-y-1.5 pl-5">
         <% t("contests.rules.#{section}.items").each do |item| %>
           <li><%= item %></li>
@@ -14,7 +14,7 @@
   <% end %>
 
   <div>
-    <h3 class="mb-2 text-base font-semibold text-fg"><%= t('contests.rules.ai.title') %></h3>
+    <h3 class="mb-2 text-base font-medium text-fg"><%= t('contests.rules.ai.title') %></h3>
     <p class="mb-3"><%= t('contests.rules.ai.lead') %></p>
     <p class="mb-1 font-medium text-fg"><%= t('contests.rules.ai.can_title') %></p>
     <ul class="mb-3 list-disc space-y-1.5 pl-5">
@@ -37,7 +37,7 @@
 
   <% %i[volume submit].each do |section| %>
     <div>
-      <h3 class="mb-2 text-base font-semibold text-fg"><%= t("contests.rules.#{section}.title") %></h3>
+      <h3 class="mb-2 text-base font-medium text-fg"><%= t("contests.rules.#{section}.title") %></h3>
       <ul class="list-disc space-y-1.5 pl-5">
         <% t("contests.rules.#{section}.items").each do |item| %>
           <li><%= item %></li>
@@ -47,7 +47,7 @@
   <% end %>
 
   <div>
-    <h3 class="mb-2 text-base font-semibold text-fg"><%= t('contests.rules.scoring.title') %></h3>
+    <h3 class="mb-2 text-base font-medium text-fg"><%= t('contests.rules.scoring.title') %></h3>
     <p class="mb-3"><%= t('contests.rules.scoring.formula') %></p>
     <p class="mb-1 font-medium text-fg"><%= t('contests.rules.scoring.jury_title') %></p>
     <p class="mb-3"><%= t('contests.rules.scoring.jury_body') %></p>
@@ -77,7 +77,7 @@
 
   <% %i[fair prizes after disqualify].each do |section| %>
     <div>
-      <h3 class="mb-2 text-base font-semibold text-fg"><%= t("contests.rules.#{section}.title") %></h3>
+      <h3 class="mb-2 text-base font-medium text-fg"><%= t("contests.rules.#{section}.title") %></h3>
       <ul class="list-disc space-y-1.5 pl-5">
         <% t("contests.rules.#{section}.items").each do |item| %>
           <li><%= item %></li>

@@ -10,7 +10,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
         </svg>
       </div>
-      <h3 class="mb-2 text-lg font-semibold leading-none text-fg relative z-10">Додайте книжкову полицю!</h3>
+      <h3 class="mb-2 text-lg font-medium leading-none text-fg relative z-10">Додайте книжкову полицю!</h3>
       <p class="mb-4 text-fg-muted relative z-10">Згуртуйте улюблені твори в тематичні полиці для зручного доступу!</p>
       <%= ui_button(as: :link, href: new_bookshelf_path, html: { data: { turbo: false }, class: 'relative z-10' }) do %>
         <svg class="w-5 h-5 -ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -27,12 +27,12 @@
         <div class="hidden sm:block rounded-lg relative overflow-x-auto">
           <%= render 'shared/jellyfish_ornament' %>
           <table class="w-full divide-y divide-line text-left text-sm text-fg">
-            <thead class="bg-brand-subtle text-xs uppercase text-fg-muted">
+            <thead class="bg-brand-subtle text-xs uppercase tracking-normal text-fg-muted">
               <tr>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-semibold uppercase text-fg-secondary text-center">Полиця</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-semibold uppercase text-fg-secondary text-center">Статистика</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-semibold uppercase text-fg-secondary text-center">Дата створення</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-semibold uppercase text-fg-secondary text-center">Дії</th>
+                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Полиця</th>
+                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Статистика</th>
+                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Дата створення</th>
+                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Дії</th>
               </tr>
             </thead>
 
@@ -212,7 +212,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
           </svg>
         </div>
-        <h3 class="mb-2 text-lg font-semibold text-fg relative z-10">Книжкові полиці відсутні</h3>
+        <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Книжкові полиці відсутні</h3>
         <p class="mb-2 text-fg-muted relative z-10">Додайте першу полицю та почніть гуртувати твори!</p>
       </div>
     <% end %>

@@ -34,7 +34,7 @@
   </div>
 
   <fieldset class="grid gap-4 rounded-xl border border-line bg-main p-4 sm:grid-cols-2">
-    <legend class="px-1 text-sm font-semibold text-fg">Дати</legend>
+    <legend class="px-1 text-sm font-medium text-fg">Дати</legend>
     <% %i[announced_at submissions_open_at submissions_close_at judging_close_at].each do |field| %>
       <div>
         <%= f.label field, t("admin.contests.fields.#{field}"), class: 'block text-sm font-medium text-fg' %>
@@ -46,7 +46,7 @@
   </fieldset>
 
   <fieldset class="grid gap-4 rounded-xl border border-line bg-main p-4 sm:grid-cols-2">
-    <legend class="px-1 text-sm font-semibold text-fg">Вимоги</legend>
+    <legend class="px-1 text-sm font-medium text-fg">Вимоги</legend>
     <div>
       <%= f.label :required_genre_id, t('admin.contests.fields.required_genre'), class: 'block text-sm font-medium text-fg' %>
       <%= f.collection_select :required_genre_id, Genre.order(:name), :id, :name, { include_blank: true },
@@ -79,7 +79,7 @@
   </fieldset>
 
   <fieldset class="grid gap-4 rounded-xl border border-line bg-main p-4 sm:grid-cols-2">
-    <legend class="px-1 text-sm font-semibold text-fg">Фонд</legend>
+    <legend class="px-1 text-sm font-medium text-fg">Фонд</legend>
     <% %i[prize_pool_uah donations_uah carryover_uah].each do |field| %>
       <div>
         <%= f.label field, t("admin.contests.fields.#{field}"), class: 'block text-sm font-medium text-fg' %>
@@ -93,7 +93,7 @@
   </fieldset>
 
   <fieldset class="grid gap-4 rounded-xl border border-line bg-main p-4 sm:grid-cols-3">
-    <legend class="px-1 text-sm font-semibold text-fg">Зображення</legend>
+    <legend class="px-1 text-sm font-medium text-fg">Зображення</legend>
     <% %i[cover entry_placeholder_cover].each do |field| %>
       <div>
         <%= f.label field, t("admin.contests.fields.#{field}"), class: 'block text-sm font-medium text-fg' %>
@@ -103,7 +103,7 @@
   </fieldset>
 
   <fieldset class="rounded-xl border border-line bg-main p-4">
-    <legend class="px-1 text-sm font-semibold text-fg"><%= t('admin.contests.fields.prizes') %></legend>
+    <legend class="px-1 text-sm font-medium text-fg"><%= t('admin.contests.fields.prizes') %></legend>
     <div class="mt-2 flex flex-col gap-4">
       <%= f.fields_for :prizes do |pf| %>
         <div class="grid gap-2 rounded-lg border border-line bg-surface p-3 sm:grid-cols-3">
@@ -148,7 +148,7 @@
   </fieldset>
 
   <fieldset class="rounded-xl border border-line bg-main p-4">
-    <legend class="px-1 text-sm font-semibold text-fg"><%= t('admin.contests.fields.jurors') %></legend>
+    <legend class="px-1 text-sm font-medium text-fg"><%= t('admin.contests.fields.jurors') %></legend>
     <div class="mt-2 flex flex-col gap-4">
       <%= f.fields_for :jurors do |jf| %>
         <div class="grid gap-2 rounded-lg border border-line bg-surface p-3 sm:grid-cols-3">
@@ -198,8 +198,8 @@
 
   <div class="flex flex-wrap gap-2">
     <%= f.submit t('admin.contests.actions.save'),
-                 class: 'rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-fg-on-brand' %>
+                 class: 'rounded-lg bg-brand px-4 py-2 text-sm font-medium text-fg-on-brand' %>
     <%= link_to t('admin.contests.back'), admin_contests_path,
-                class: 'rounded-lg bg-main px-4 py-2 text-sm font-semibold text-fg ring-1 ring-inset ring-line' %>
+                class: 'rounded-lg bg-main px-4 py-2 text-sm font-medium text-fg ring-1 ring-inset ring-line' %>
   </div>
 <% end %>

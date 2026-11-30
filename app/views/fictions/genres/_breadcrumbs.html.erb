@@ -6,7 +6,7 @@
         <% if i.positive? %>
           <li class="token-raw text-slate-600 dark:text-slate-500 select-none" aria-hidden="true">·</li>
         <% end %>
-        <li class="<%= crumb[:path].blank? ? 'font-semibold text-fg' : '' %>">
+        <li class="<%= crumb[:path].blank? ? 'font-medium text-fg' : '' %>">
           <% if crumb[:path].present? %>
             <%= link_to crumb[:label], crumb[:path], class: 'rounded-lg transition-colors hover:text-fg-brand-hover hover:underline underline-offset-2' %>
           <% else %>

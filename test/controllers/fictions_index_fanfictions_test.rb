@@ -57,7 +57,7 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
   test 'orders fanfictions by latest released chapter in the strip' do
     get fictions_path
 
-    titles = css_select('[aria-labelledby="fictions-index-fanfictions"] article .font-semibold a').map(&:text)
+    titles = css_select('[aria-labelledby="fictions-index-fanfictions"] article .font-medium a').map(&:text)
 
     assert_equal [@newer.title, @older.title], titles
   end

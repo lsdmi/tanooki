@@ -8,13 +8,13 @@ module Chapters
       'px-4 py-8 text-center'
     ].join(' ').freeze
 
-    TITLE = 'text-lg/7 font-semibold text-fg md:text-xl/7'
+    TITLE = 'text-lg/7 font-medium text-fg md:text-xl/7'
     CREDIT = 'text-sm/5 text-fg-muted'
     STATUS = 'text-sm/5 text-fg-secondary'
     SUPPORT = 'text-sm/5 text-fg-muted'
     SUPPORT_LINK = 'font-medium text-fg-brand hover:text-brand-hover'
     GUEST = 'text-sm/5 text-fg-secondary'
-    GUEST_LINK = 'font-semibold text-fg-brand hover:text-brand-hover'
+    GUEST_LINK = 'font-medium text-fg-brand hover:text-brand-hover'
     OWNER_COUNT = 'text-base/6 font-medium text-fg'
 
     PILL = [

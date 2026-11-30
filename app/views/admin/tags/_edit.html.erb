@@ -9,5 +9,5 @@
       <% end %>
     <% end %>
   <% end %>
-  <%= tag.span tg.errors[:name].uniq.join(""), class: " flex items-center font-medium tracking-wide text-red-500 text-sm mt-1 ml-1" if tg.errors[:name].any? %>
+  <%= tag.span tg.errors[:name].uniq.join(""), class: " flex items-center font-medium text-red-500 text-sm mt-1 ml-1" if tg.errors[:name].any? %>
 </div>

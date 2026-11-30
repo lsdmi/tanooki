@@ -7,7 +7,7 @@
                                          icon_only: true, align: :end) %>
   </div>
   <div class="flex items-center gap-4">
-    <%= tag.p average_text, class: 'text-[58px]/11 font-bold text-fg md:text-[64px]/12', data: ({ rating_target: 'average' } if user) %>
+    <%= tag.p average_text, class: 'text-[58px]/11 font-normal text-fg md:text-[64px]/12', data: ({ rating_target: 'average' } if user) %>
     <div class="flex flex-col gap-1">
       <div class="flex items-center gap-1">
         <% (1..5).each do |star| %>
@@ -29,7 +29,7 @@
     <p class="text-xs/5 text-fg-muted"><%= t('fictions.about.rating.hint') %></p>
   <% else %>
     <p class="text-xs/5 text-fg-muted">
-      <%= link_to t('fictions.about.rating.login'), login_path, class: 'font-semibold text-fg-brand hover:text-brand-hover' %>
+      <%= link_to t('fictions.about.rating.login'), login_path, class: 'font-medium text-fg-brand hover:text-brand-hover' %>
       <%= t('fictions.about.rating.login_hint') %>
     </p>
   <% end %>

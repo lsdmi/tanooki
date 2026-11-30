@@ -13,7 +13,7 @@
 
   <div class="<%= featured ? 'flex shrink-0 flex-col pt-3' : 'flex min-h-0 flex-1 flex-col pt-2' %>"
        data-controller="tale-card-text">
-    <h3 class="<%= featured ? 'line-clamp-2 text-base font-bold leading-snug sm:text-lg' : 'line-clamp-2 text-sm font-bold leading-snug sm:text-[15px]' %>"
+    <h3 class="<%= featured ? 'line-clamp-2 text-base font-medium leading-snug sm:text-lg' : 'line-clamp-2 text-sm font-medium leading-snug sm:text-[15px]' %>"
         data-tale-card-text-target="title">
       <%= link_to publication.title, tale_path(publication), turbo_drive_visit_data.merge(class: home_tales_title_link_class) %>
     </h3>

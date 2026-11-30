@@ -12,7 +12,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
         </svg>
       </div>
-      <h3 class="mb-2 text-lg font-semibold leading-none text-fg relative z-10">Додайте новий твір!</h3>
+      <h3 class="mb-2 text-lg font-medium leading-none text-fg relative z-10">Додайте новий твір!</h3>
       <p class="mb-4 text-fg-muted relative z-10">Поділіться творчістю з читачами! Створюйте якісний контент та зрощуйте аудиторію!</p>
       <%= ui_button(as: :link, href: new_fiction_path, html: { data: { turbo: false }, class: 'relative z-10' }) do %>
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 -ml-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -29,10 +29,10 @@
         <div class="hidden sm:block rounded-lg relative overflow-x-auto overflow-y-visible">
           <%= render 'shared/jellyfish_ornament' %>
           <table class="w-full divide-y divide-line text-left text-sm text-fg">
-            <thead class="bg-brand-subtle text-xs uppercase text-fg-muted">
+            <thead class="bg-brand-subtle text-xs uppercase tracking-normal text-fg-muted">
               <tr>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-semibold uppercase text-fg-secondary">Твір</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-right text-xs font-semibold uppercase text-fg-secondary">Дії</th>
+                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary">Твір</th>
+                <th scope="col" class="whitespace-nowrap p-4 text-right text-xs font-medium uppercase tracking-normal text-fg-secondary">Дії</th>
               </tr>
             </thead>
 
@@ -182,7 +182,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
-        <h3 class="mb-2 text-lg font-semibold text-fg relative z-10">Твори відсутні</h3>
+        <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Твори відсутні</h3>
         <p class="mb-2 text-fg-muted relative z-10">Створіть перший твір та почніть ділитися своєю творчістю з читачами</p>
       </div>
     <% end %>

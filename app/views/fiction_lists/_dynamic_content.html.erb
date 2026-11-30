@@ -36,12 +36,12 @@
         <%= ui_pagination(pagy, frame_id: 'fiction-list-page', custom_params: fiction_list_pagy_custom_params, html: { class: 'pt-12' }) %>
       <% elsif params[:q].present? %>
         <div class="py-16 text-center">
-          <p class="font-semibold text-fg"><%= t('fiction_lists.empty.search_title', query: params[:q]) %></p>
+          <p class="font-medium text-fg"><%= t('fiction_lists.empty.search_title', query: params[:q]) %></p>
           <p class="mt-1 text-sm text-fg-muted"><%= t('fiction_lists.empty.search_hint') %></p>
         </div>
       <% elsif catalog_tags_selected? %>
         <div class="py-16 text-center">
-          <p class="font-semibold text-fg"><%= t('fiction_lists.empty.tags_title') %></p>
+          <p class="font-medium text-fg"><%= t('fiction_lists.empty.tags_title') %></p>
           <p class="mt-1 text-sm text-fg-muted">
             <%= catalog_adult_tag_hidden? ? t('fiction_lists.empty.tags_adult_hint') : t('fiction_lists.empty.tags_hint') %>
           </p>
@@ -50,9 +50,9 @@
                       data: { turbo_frame: 'fiction-list-page', turbo_action: 'advance' } %>
         </div>
       <% elsif local_assigns[:content_filter_notice] && current_content_filter.active? %>
-        <p class="py-16 text-center text-lg font-semibold text-fg"><%= t('content_filters.empty') %></p>
+        <p class="py-16 text-center text-lg font-medium text-fg"><%= t('content_filters.empty') %></p>
       <% else %>
-        <p class="py-16 text-center text-lg font-semibold text-fg"><%= t('fiction_lists.empty.none') %></p>
+        <p class="py-16 text-center text-lg font-medium text-fg"><%= t('fiction_lists.empty.none') %></p>
       <% end %>
     </div>
   </div>

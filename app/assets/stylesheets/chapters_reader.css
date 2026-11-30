@@ -1,3 +1,8 @@
+/* Long-form chapter text keeps natural spacing: the site body is tracking-tight (VISUAL_GRACE R1.1b). */
+.immersive-reader {
+  letter-spacing: var(--tracking-normal);
+}
+
 /* Adult content gate: blur chapter prose and the thanks bar until the user dismisses the 18+ banner */
 .immersive-reader .adult-content-gate--locked #user-content,
 .immersive-reader .adult-content-gate--locked .chapter-thanks-bar {

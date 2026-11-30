@@ -26,7 +26,7 @@
                cover_preset: featured ? :card : :thumb %>
   </div>
   <div class="shrink-0 <%= featured ? 'mt-4' : 'mt-3' %>">
-    <p class="truncate font-semibold leading-tight text-fg transition-colors group-hover:text-fg-brand <%= featured ? 'text-2xl' : fill ? 'text-base' : 'text-sm' %>">
+    <p class="truncate font-medium leading-tight text-fg transition-colors group-hover:text-fg-brand <%= featured ? 'text-2xl' : fill ? 'text-base' : 'text-sm' %>">
       <%= genre.name %>
     </p>
     <p class="mt-0.5 truncate text-fg-muted <%= featured ? 'text-base' : fill ? 'text-sm' : 'text-xs' %>">

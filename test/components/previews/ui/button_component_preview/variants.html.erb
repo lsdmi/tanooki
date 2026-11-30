@@ -14,7 +14,7 @@
 
         <% sizes.each do |size| %>
           <div>
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-secondary"><%= size %></h2>
+            <h2 class="mb-3 text-sm font-medium uppercase tracking-normal text-fg-secondary"><%= size %></h2>
             <div class="grid grid-cols-[6rem_repeat(3,max-content)] items-center gap-x-4 gap-y-3">
               <span></span>
               <% %w[default disabled loading].each do |state| %>
@@ -31,7 +31,7 @@
         <% end %>
 
         <div>
-          <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-secondary">Icon only</h2>
+          <h2 class="mb-3 text-sm font-medium uppercase tracking-normal text-fg-secondary">Icon only</h2>
           <div class="space-y-3">
             <% variants.each do |variant| %>
               <div class="flex items-center gap-3">
@@ -46,7 +46,7 @@
         </div>
 
         <div>
-          <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-secondary">Legacy sizes, link, full width</h2>
+          <h2 class="mb-3 text-sm font-medium uppercase tracking-normal text-fg-secondary">Legacy sizes, link, full width</h2>
           <div class="flex flex-wrap items-center gap-3">
             <%= render Ui::ButtonComponent.new(label: 'xs', size: :xs) %>
             <%= render Ui::ButtonComponent.new(label: 'responsive', size: :responsive) %>

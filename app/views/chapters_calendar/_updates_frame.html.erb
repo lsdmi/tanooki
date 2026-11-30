@@ -9,7 +9,7 @@
                     data: { turbo_stream: "" },
                     html: { class: "inline m-0 align-middle" } do %>
         <button type="submit"
-                class="rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 <%= all_active ? 'token-raw bg-stone-800 text-stone-50 shadow dark:bg-zinc-700 dark:text-white' : 'text-fg-muted hover:text-fg' %>">
+                class="rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 <%= all_active ? 'token-raw bg-stone-800 text-stone-50 shadow dark:bg-zinc-700 dark:text-white' : 'text-fg-muted hover:text-fg' %>">
           <%= t('chapters_calendar.all_updates') %>
         </button>
       <% end %>
@@ -18,7 +18,7 @@
                     html: { class: "inline m-0 align-middle" } do %>
         <%= hidden_field_tag :subscriptions, true %>
         <button type="submit"
-                class="rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 <%= subs_active ? 'token-raw bg-stone-800 text-stone-50 shadow dark:bg-zinc-700 dark:text-white' : 'text-fg-muted hover:text-fg' %>">
+                class="rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 <%= subs_active ? 'token-raw bg-stone-800 text-stone-50 shadow dark:bg-zinc-700 dark:text-white' : 'text-fg-muted hover:text-fg' %>">
           <%= t('chapters_calendar.my_subscriptions') %>
         </button>
       <% end %>

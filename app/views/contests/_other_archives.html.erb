@@ -13,7 +13,7 @@
       <li>
         <%= link_to contest_path(other),
                     class: 'group inline-flex max-w-full flex-col gap-0.5 rounded-md text-fg transition-colors hover:text-fg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-row sm:items-baseline sm:gap-2' do %>
-          <span class="font-semibold underline-offset-2 group-hover:underline"><%= other.title %></span>
+          <span class="font-medium underline-offset-2 group-hover:underline"><%= other.title %></span>
           <% if other.tagline.present? %>
             <span class="text-sm text-fg-muted line-clamp-1"><%= other.tagline %></span>
           <% end %>

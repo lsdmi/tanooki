@@ -48,7 +48,7 @@ module Fictions
       content_class: 'max-w-[15.5rem] w-full items-start text-left',
       content_stack: true,
       content_stack_class: 'gap-1.5',
-      title_class: 'text-left text-xl font-bold leading-tight tracking-tight text-white drop-shadow-md',
+      title_class: 'text-left text-xl font-medium leading-tight text-white drop-shadow-md',
       description_class: 'text-left text-sm font-normal leading-snug text-white/90 drop-shadow-sm',
       button_class: [
         '!mt-3 !mb-0 !border !border-white/70 !bg-transparent !text-white !rounded-md',

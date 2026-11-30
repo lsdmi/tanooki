@@ -7,7 +7,7 @@ module Root
     EDITORIAL_TALE_LIMIT = EDITORIAL_SIDE_COUNT * 2
 
     TITLE_LINK_CLASS =
-      'token-raw rounded-lg font-bold text-white transition-colors hover:text-cyan-300 hover:underline ' \
+      'token-raw rounded-lg font-medium text-white transition-colors hover:text-cyan-300 hover:underline ' \
       'token-raw underline-offset-2 dark:hover:text-rose-300 focus:outline-none focus-visible:ring-2 ' \
       'token-raw focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 ' \
       'token-raw dark:focus-visible:ring-rose-400'

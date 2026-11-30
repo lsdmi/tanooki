@@ -47,7 +47,7 @@ end %>
            tabindex="0"
            aria-expanded="<%= preload_section || accordion_open ? 'true' : 'false' %>"
            data-action="click->chapters-accordion#toggle keydown.enter->chapters-accordion#toggle keydown.space->chapters-accordion#toggle">
-        <h3 class="min-w-0 flex-1 truncate text-left <%= reader_drawer ? 'text-sm font-medium' : 'text-sm/5 font-semibold md:text-base/6' %> text-fg">
+        <h3 class="min-w-0 flex-1 truncate text-left <%= reader_drawer ? 'text-sm font-medium' : 'text-sm/5 font-medium md:text-base/6' %> text-fg">
           <%= reader_drawer ? reader_drawer_section_title(section) : chapter_list_section_title(fiction, section) %>
         </h3>
         <div class="flex shrink-0 items-center <%= reader_drawer ? 'gap-1' : 'gap-2 md:gap-3' %>">

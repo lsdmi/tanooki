@@ -2,7 +2,7 @@
   <div class="container mx-auto px-4 py-8">
     <div class="max-w-4xl mx-auto">
       <header class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h1 class="text-3xl font-bold text-fg mb-4">API для команд</h1>
+        <h1 class="text-3xl font-normal text-fg mb-4">API для команд</h1>
         <p class="text-lg text-fg-muted leading-relaxed">
           Експериментальна можливість. Ключ бачить і змінює лише розділи команд, у яких ви зараз є.
           Чужий розділ для нього не існує.
@@ -10,7 +10,7 @@
       </header>
 
       <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-bold text-fg mb-4">Ключ</h2>
+        <h2 class="text-2xl font-medium text-fg mb-4">Ключ</h2>
         <p class="text-fg-secondary leading-relaxed mb-4">
           Відкрийте <%= link_to 'Студію, вкладку команд', studio_index_path(tab: 'teams'), class: 'underline underline-offset-2' %>
           і створіть ключ. Секрет починається з <code class="text-fg">baka_</code> і показується один раз.
@@ -26,7 +26,7 @@
       </section>
 
       <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-bold text-fg mb-4">Розділи</h2>
+        <h2 class="text-2xl font-medium text-fg mb-4">Розділи</h2>
         <p class="text-fg-secondary leading-relaxed mb-4">
           Список творів ваших команд: <code class="text-fg">GET /api/v1/me/fictions</code>.
         </p>
@@ -75,7 +75,7 @@
       </section>
 
       <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-bold text-fg mb-4">Абзаци, історія, зображення</h2>
+        <h2 class="text-2xl font-medium text-fg mb-4">Абзаци, історія, зображення</h2>
         <p class="text-fg-secondary leading-relaxed mb-4">
           Правка одного абзацу не переписує сусідні. <code class="text-fg">n</code> рахується з 1.
           <code class="text-fg">old</code> має збігатися з поточним Markdown абзацу з
@@ -119,7 +119,7 @@
       </section>
 
       <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-bold text-fg mb-4">Помічник</h2>
+        <h2 class="text-2xl font-medium text-fg mb-4">Помічник</h2>
         <p class="text-fg-secondary leading-relaxed mb-4">
           Той самий ключ підходить для Claude Code, Cursor і Codex. Адреса сервера —
           <code class="text-fg">https://baka.in.ua/mcp</code>. Заголовок той самий:
@@ -152,7 +152,7 @@
       </section>
 
       <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-bold text-fg mb-4">Ліміти</h2>
+        <h2 class="text-2xl font-medium text-fg mb-4">Ліміти</h2>
         <ul class="list-disc list-inside space-y-2 text-fg-secondary">
           <li>300 читань і 30 записів на хвилину для одного ключа.</li>
           <li>100 нових розділів на день.</li>
@@ -173,7 +173,7 @@
       </section>
 
       <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-bold text-fg mb-4">Публічний список творів</h2>
+        <h2 class="text-2xl font-medium text-fg mb-4">Публічний список творів</h2>
         <p class="text-fg-secondary leading-relaxed mb-4">
           Для сайтів-партнерів, наприклад Хіки. Ключ не потрібен:
           <code class="text-fg">GET /api/v1/fictions</code> віддає всі твори одним списком.

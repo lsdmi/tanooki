@@ -6,7 +6,7 @@
 <% else %>
   <%= turbo_frame_tag 'fiction_comments' do %>
     <div class="flex items-center justify-between gap-3">
-      <h2 class="text-base/6 font-semibold text-fg"><%= t('fictions.comments.count', count: @fiction.comments_count) %></h2>
+      <h2 class="text-base/6 font-medium text-fg"><%= t('fictions.comments.count', count: @fiction.comments_count) %></h2>
       <% if presenter.comments.size > 1 || presenter.more_comments? %>
         <% newest_first = presenter.comments_order == :desc %>
         <%= ui_button(as: :link, variant: :outline, size: :lg,
@@ -59,7 +59,7 @@
           <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
         </svg>
       </span>
-      <p class="text-2xl/8 font-bold text-fg"><%= t('fictions.comments.empty_title') %></p>
+      <p class="text-2xl/8 font-medium text-fg"><%= t('fictions.comments.empty_title') %></p>
       <p class="text-sm/5 text-fg-secondary"><%= t('fictions.comments.empty_body') %></p>
     </div>
   <% end %>

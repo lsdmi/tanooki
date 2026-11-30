@@ -4,17 +4,17 @@
   <h2 class="<%= contest_section_label_class %>"><%= t('contests.show.sections.my_participation') %></h2>
   <div class="mt-4">
     <% if entry&.rejected? %>
-      <p class="font-semibold text-fg"><%= t('contests.show.my_participation.rejected') %></p>
+      <p class="font-medium text-fg"><%= t('contests.show.my_participation.rejected') %></p>
       <% if entry.status_reason.present? %>
         <p class="mt-2 text-sm text-fg-secondary"><%= t('contests.show.my_participation.reason', reason: entry.status_reason) %></p>
       <% end %>
     <% elsif entry&.disqualified? %>
-      <p class="font-semibold text-fg"><%= t('contests.show.my_participation.disqualified') %></p>
+      <p class="font-medium text-fg"><%= t('contests.show.my_participation.disqualified') %></p>
       <% if entry.status_reason.present? %>
         <p class="mt-2 text-sm text-fg-secondary"><%= t('contests.show.my_participation.reason', reason: entry.status_reason) %></p>
       <% end %>
     <% else %>
-      <p class="font-semibold text-fg"><%= t('contests.show.my_participation.in') %></p>
+      <p class="font-medium text-fg"><%= t('contests.show.my_participation.in') %></p>
       <p class="mt-1 text-sm text-fg-secondary"><%= t('contests.show.my_participation.next') %></p>
     <% end %>
 
@@ -36,7 +36,7 @@
                         contest_participation_path(contest),
                         method: :delete,
                         form: { data: { turbo_confirm: t('contests.show.my_participation.withdraw_confirm') } },
-                        class: 'inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold text-fg-secondary ring-1 ring-line hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                        class: 'inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium text-fg-secondary ring-1 ring-line hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
         <% end %>
       </div>
     <% elsif fiction && (entry.rejected? || entry.disqualified?) %>

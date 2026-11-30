@@ -8,7 +8,7 @@ module Ui
       render_inline(NoticeComponent.new(kind: :adult, title: 'Контент 18+', body: 'Лише для дорослих.'))
 
       assert_selector 'div[role="note"].bg-status-danger-subtle-bg svg.size-4.text-status-danger-solid'
-      assert_selector 'p.text-status-danger-solid.font-semibold', text: 'Контент 18+'
+      assert_selector 'p.text-status-danger-solid.font-medium', text: 'Контент 18+'
       assert_selector 'div.text-fg-secondary', text: 'Лише для дорослих.'
     end
 

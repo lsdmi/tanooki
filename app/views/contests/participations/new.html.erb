@@ -7,12 +7,12 @@
       <p class="text-sm text-fg-muted">
         <%= link_to @contest.title, contest_path(@contest), class: 'hover:text-fg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
       </p>
-      <h1 class="mt-2 text-2xl font-bold text-fg md:text-3xl">
+      <h1 class="mt-2 text-2xl font-normal text-fg md:text-3xl">
         <%= t('contests.participation.heading', title: @fiction.title) %>
       </h1>
       <p class="mt-2 text-sm text-fg-secondary"><%= t('contests.participation.subhead') %></p>
       <button type="button"
-              class="mt-3 text-sm font-semibold text-fg-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              class="mt-3 text-sm font-medium text-fg-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               data-action="contests--rules-modal#open">
         <%= t('contests.submit.rules_link') %>
       </button>
@@ -35,7 +35,7 @@
       <% end %>
 
       <fieldset data-action="change->contests--ai-usage#sync">
-        <legend class="text-sm font-semibold text-fg"><%= t('contests.submit.fields.ai_usage') %></legend>
+        <legend class="text-sm font-medium text-fg"><%= t('contests.submit.fields.ai_usage') %></legend>
         <div class="mt-3 space-y-2">
           <% [
                %w[none contests.submit.ai.none],
@@ -51,7 +51,7 @@
           <% end %>
         </div>
         <div class="mt-3" data-contests--ai-usage-target="note" hidden>
-          <label for="participation_ai_note" class="block text-sm font-semibold text-fg"><%= t('contests.submit.fields.ai_note') %></label>
+          <label for="participation_ai_note" class="block text-sm font-medium text-fg"><%= t('contests.submit.fields.ai_note') %></label>
           <textarea name="participation[ai_note]" id="participation_ai_note" rows="2" disabled
                     class="mt-2 w-full rounded-lg border border-line bg-main px-3 py-3 text-sm text-fg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"><%= values[:ai_note] %></textarea>
           <p class="mt-1 text-xs text-fg-muted"><%= t('contests.submit.fields.ai_private') %></p>
@@ -67,13 +67,13 @@
 
       <% unless confirmed %>
         <div class="rounded-xl bg-status-warning-subtle-bg px-4 py-3 text-sm text-status-warning-subtle-fg ring-1 ring-status-warning-subtle-border">
-          <p class="font-semibold"><%= t('contests.submit.confirm_email') %></p>
+          <p class="font-medium"><%= t('contests.submit.confirm_email') %></p>
           <%= button_to t('contests.submit.resend_confirmation'),
                         user_confirmation_path,
                         params: { user: { email: current_user.email } },
                         method: :post,
                         form: { class: 'mt-3 inline-block' },
-                        class: 'text-sm font-semibold underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                        class: 'text-sm font-medium underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
         </div>
       <% end %>
 
@@ -91,7 +91,7 @@
             data-contests--rules-modal-target="dialog"
             data-action="click->contests--rules-modal#backdrop">
       <div class="sticky top-0 flex items-center justify-between border-b border-line bg-main px-4 py-3">
-        <h2 class="text-base font-semibold"><%= t('contests.submit.rules_link') %></h2>
+        <h2 class="text-base font-medium"><%= t('contests.submit.rules_link') %></h2>
         <button type="button" class="rounded-lg px-2 py-1 text-sm text-fg-muted hover:bg-surface"
                 data-action="contests--rules-modal#close">
           <%= t('contests.submit.rules_close') %>
@@ -101,7 +101,7 @@
         <%= render 'contests/general_rules' %>
         <% if @contest.rules.present? %>
           <div class="prose prose-slate max-w-none border-t border-line pt-4 text-sm dark:prose-invert">
-            <h3 class="mb-2 text-base font-semibold text-fg"><%= t('contests.show.rules.extra') %></h3>
+            <h3 class="mb-2 text-base font-medium text-fg"><%= t('contests.show.rules.extra') %></h3>
             <%= @contest.rules %>
           </div>
         <% end %>

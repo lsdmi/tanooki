@@ -5,14 +5,14 @@
   <div class="flex items-baseline gap-3 text-sm/5">
     <%= tag.button type: 'button',
                    data: { pokemon_team_target: 'roleButton', pokemon_team_role_param: 'attack', action: 'pokemon-team#switchRole' },
-                   class: 'font-semibold text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
+                   class: 'font-medium text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
                    aria: { pressed: true } do %>
       <%= t('pokemons.teams.attack') %>
     <% end %>
     <span class="text-fg-subtle" aria-hidden="true">·</span>
     <%= tag.button type: 'button',
                    data: { pokemon_team_target: 'roleButton', pokemon_team_role_param: 'defense', action: 'pokemon-team#switchRole' },
-                   class: 'font-semibold text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
+                   class: 'font-medium text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
                    aria: { pressed: false } do %>
       <%= t('pokemons.teams.defense') %>
     <% end %>

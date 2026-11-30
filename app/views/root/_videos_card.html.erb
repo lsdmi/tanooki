@@ -22,7 +22,7 @@
   <% end %>
 
   <div class="<%= mobile ? 'min-w-0' : 'flex min-h-0 min-w-0 flex-1 flex-col justify-start' %>">
-    <h3 class="<%= mobile ? 'text-xs font-semibold leading-snug' : 'text-sm font-semibold leading-snug sm:text-base' %>">
+    <h3 class="<%= mobile ? 'text-xs font-medium leading-snug' : 'text-sm font-medium leading-snug sm:text-base' %>">
       <%= link_to video.title,
                   youtube_video_path(video),
                   turbo_drive_visit_data.merge(

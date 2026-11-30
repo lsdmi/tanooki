@@ -6,7 +6,7 @@
       <%= image_tag scanlator_avatar_url(scanlator.avatar), alt: scanlator.title, class: "h-12 w-12 rounded-full object-cover" %>
     </div>
     <div>
-      <div class="font-semibold text-fg">
+      <div class="font-medium text-fg">
         <%= link_to scanlator.title, scanlator_path(scanlator), turbo_drive_visit_data.merge(class: "hover:text-fg-brand transition-colors duration-200") %>
       </div>
       <div class="flex gap-2 mt-1">

@@ -8,7 +8,7 @@
       <li class="relative flex gap-3 pb-3.5 last:pb-0 sm:gap-3.5 sm:pb-4 md:block md:gap-4 md:px-2 md:pb-0 md:text-center xl:pb-0">
         <span class="relative z-[1] shrink-0 rounded-full md:mx-auto <%= step[:current] ? 'mt-0.5 size-2.5 bg-brand ring-4 ring-brand/20 md:mt-0' : 'mt-1 size-2 bg-fg/35 md:mt-0' %>" aria-hidden="true"></span>
         <div class="min-w-0 md:mt-2.5 lg:mt-3 xl:mt-3">
-          <p class="text-xs sm:text-sm <%= step[:current] ? 'font-semibold text-fg-brand' : 'font-medium text-fg-secondary' %>">
+          <p class="text-xs sm:text-sm <%= step[:current] ? 'font-medium text-fg-brand' : 'font-normal text-fg-secondary' %>">
             <% if step[:at] %>
               <%= l(step[:at].to_date) %>
             <% else %>

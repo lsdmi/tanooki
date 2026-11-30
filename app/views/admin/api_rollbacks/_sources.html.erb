@@ -1,11 +1,11 @@
 <% if rows.any? %>
-  <h2 class="mt-8 text-lg font-semibold text-fg"><%= title %></h2>
+  <h2 class="mt-8 text-lg font-medium text-fg"><%= title %></h2>
   <div class="mt-4 flex flex-col gap-4">
     <% rows.each do |row| %>
       <% owner = kind == :token ? row.token.user : row.user %>
       <% label = kind == :token ? row.token.name : row.application.name %>
       <article class="rounded-xl border border-line bg-main p-4">
-        <h3 class="text-base/6 font-semibold text-fg"><%= owner.name %></h3>
+        <h3 class="text-base/6 font-medium text-fg"><%= owner.name %></h3>
         <p class="mt-1 text-sm/5 text-fg-muted">
           <%= label %>
           · <%= t('admin.api_rollbacks.revisions', count: row.count) %>

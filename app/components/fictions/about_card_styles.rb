@@ -10,7 +10,7 @@ module Fictions
     HONORS_CARD = "#{SHELL} gap-4 p-5".freeze
     SHELVES_CARD = "#{SHELL} gap-3 p-4 md:gap-4 md:p-5".freeze
     RATING_CARD = "#{SHELL} gap-3 p-5 md:gap-4".freeze
-    TITLE = 'text-lg/7 font-semibold text-fg'
-    SMALL_TITLE = 'text-base/6 font-semibold text-fg md:text-lg/7'
+    TITLE = 'text-lg/7 font-medium text-fg'
+    SMALL_TITLE = 'text-base/6 font-medium text-fg md:text-lg/7'
   end
 end

@@ -1,8 +1,8 @@
 <div class="flex items-center my-6">
   <div class="w-full h-0.5 bg-surface"></div>
-  <div class="px-5 text-center leading-8 text-base sm:text-xl md:text-base lg:text-lg xl:text-xl text-fg-muted font-light">або</div>
+  <div class="px-5 text-center leading-8 text-base sm:text-xl md:text-base lg:text-lg xl:text-xl text-fg-muted font-normal">або</div>
   <div class="w-full h-0.5 bg-surface"></div>
 </div>
 <div class="space-y-3">
-  <%= button_to 'Увійти через Google', user_google_oauth2_omniauth_authorize_path, id: 'sign-in-with-google', class: 'token-raw w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 font-bold text-lg tracking-wide uppercase transition hover:bg-gray-100 hover:cursor-pointer', method: :post, data: { turbo: false } %>
+  <%= button_to 'Увійти через Google', user_google_oauth2_omniauth_authorize_path, id: 'sign-in-with-google', class: 'token-raw w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 font-medium text-lg uppercase tracking-normal transition hover:bg-gray-100 hover:cursor-pointer', method: :post, data: { turbo: false } %>
 </div>

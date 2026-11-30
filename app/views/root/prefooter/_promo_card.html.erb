@@ -21,7 +21,7 @@
   <% stacked_button_classes = [button_class, button_stack_class].compact.join(' ') %>
   <% default_button_classes = button_variant == :outline ? [ghost_on_dark_button_classes, button_class] : [button_class, 'mt-3 mb-3 w-auto sm:my-3 md:mt-3 md:mb-0'] %>
   <% promo_button_classes = content_stack ? stacked_button_classes : default_button_classes %>
-  <% title_classes = title_class.presence || 'text-base font-extrabold leading-tight text-white sm:text-lg md:text-base lg:text-lg lg:leading-snug xl:text-xl' %>
+  <% title_classes = title_class.presence || 'text-base font-medium leading-tight text-white sm:text-lg md:text-base lg:text-lg lg:leading-snug xl:text-xl' %>
   <% description_classes = description_class.presence || 'token-raw mt-3 text-xs leading-snug text-slate-200/90 sm:text-[0.8125rem] md:text-xs lg:text-sm lg:leading-snug xl:text-[0.9375rem]' %>
   <% content_stack_classes = content_stack ? "flex flex-col [&>*]:m-0 #{content_stack_class}" : '' %>
   <div class="relative z-10 min-w-0 <%= content_class.presence ? '' : 'max-w-[16rem] md:max-w-[14rem] lg:max-w-[16rem] xl:max-w-[18rem]' %> <%= content_stack_classes %> <%= content_class %>">

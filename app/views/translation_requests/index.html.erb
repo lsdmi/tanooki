@@ -1,15 +1,15 @@
-<section class="relative flex min-h-screen flex-col items-center overflow-hidden bg-gradient-to-br from-page to-surface p-8 font-sans">
+<section class="relative flex min-h-screen flex-col items-center overflow-hidden bg-gradient-to-br from-page to-surface p-8">
   <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url(<%= asset_path('request-page.webp') %>);"></div>
   <div class="absolute inset-0 bg-page/95"></div>
 
   <div class="max-w-5xl mx-auto px-4 z-10 relative">
     <div class="p-4 sm:p-8 mb-4">
       <div class="text-center">
-        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-black text-fg tracking-tight leading-none">
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-normal text-fg tracking-tighter leading-none">
           Запити на<br><span class="text-fg-muted">Переклад</span>
         </h1>
       </div>
-      <p class="text-fg-secondary text-lg sm:text-xl lg:text-2xl font-light mt-4 text-center">
+      <p class="text-fg-secondary text-lg sm:text-xl lg:text-2xl font-normal mt-4 text-center">
         Знайдіть досвідчених перекладачів для перекладу улюбленого твору!
       </p>
     </div>
@@ -28,7 +28,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 class="text-lg font-extrabold text-fg">Найновіший Запит</h3>
+              <h3 class="text-lg font-medium text-fg">Найновіший Запит</h3>
             </div>
 
             <div class="border border-line bg-card/80 backdrop-filter backdrop-blur-xl rounded-2xl shadow-2xl p-6 relative overflow-hidden" id="newest-request-section">
@@ -101,7 +101,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                   </svg>
                 </div>
-                <h2 class="text-2xl font-extrabold text-fg">Додати Запит</h2>
+                <h2 class="text-2xl font-medium text-fg">Додати Запит</h2>
               </div>
               <% if @translation_request&.errors&.any? %>
                 <div class="bg-status-danger-subtle-bg border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
@@ -129,23 +129,23 @@
               <%= form_with model: @translation_request, url: translation_requests_path, method: :post, local: true, class: "space-y-6" do |f| %>
                 <div class="grid grid-cols-1 gap-4">
                   <div>
-                    <%= f.label :title, 'Назва проекту', class: 'block text-fg-secondary text-sm font-semibold mb-2' %>
+                    <%= f.label :title, 'Назва проекту', class: 'block text-fg-secondary text-sm font-medium mb-2' %>
                     <%= f.text_field :title, placeholder: 'Наприклад: Solo Leveling - розділи 100-150',
                         class: "w-full bg-surface-strong text-fg placeholder-fg-muted border border-line-strong rounded-lg p-3 focus:ring-2 focus:ring-brand focus:border-brand" %>
                   </div>
                   <div>
-                    <%= f.label :author, 'Автор оригіналу', class: 'block text-fg-secondary text-sm font-semibold mb-2' %>
+                    <%= f.label :author, 'Автор оригіналу', class: 'block text-fg-secondary text-sm font-medium mb-2' %>
                     <%= f.text_field :author, placeholder: 'Наприклад: Tatsuki Fujimoto',
                         class: "w-full bg-surface-strong text-fg placeholder-fg-muted border border-line-strong rounded-lg p-3 focus:ring-2 focus:ring-brand focus:border-brand" %>
                   </div>
                 </div>
                 <div>
-                  <%= f.label :source_url, 'Посилання на оригінал', class: 'block text-fg-secondary text-sm font-semibold mb-2' %>
+                  <%= f.label :source_url, 'Посилання на оригінал', class: 'block text-fg-secondary text-sm font-medium mb-2' %>
                   <%= f.url_field :source_url, placeholder: 'https://example.com/manga-original',
                       class: "w-full bg-surface-strong text-fg placeholder-fg-muted border border-line-strong rounded-lg p-3 focus:ring-2 focus:ring-brand focus:border-brand" %>
                 </div>
                 <div>
-                  <%= f.label :notes, 'Опис проекту та деталі', class: 'block text-fg-secondary text-sm font-semibold mb-2' %>
+                  <%= f.label :notes, 'Опис проекту та деталі', class: 'block text-fg-secondary text-sm font-medium mb-2' %>
                   <%= f.text_area :notes, rows: 4, placeholder: 'Детально опишіть ваш проект, вимоги до перекладача, особливості роботи, бюджет, терміни, мову оригіналу тощо...',
                       class: "whitespace-pre-line w-full bg-surface-strong text-fg placeholder-fg-muted border border-line-strong rounded-lg p-3 focus:ring-2 focus:ring-brand focus:border-brand" %>
                 </div>
@@ -186,19 +186,19 @@
               </div>
 
               <!-- Title -->
-              <h2 class="text-2xl font-extrabold text-fg mb-4">
+              <h2 class="text-2xl font-medium text-fg mb-4">
                 Увійдіть до Акаунту
               </h2>
 
               <!-- Description -->
               <p class="text-fg-muted text-lg mb-8 leading-relaxed">
                 Щоб додати запит на переклад, вам потрібно<br>
-                <span class="font-semibold text-fg-secondary">увійти до свого акаунту</span> або створити новий.
+                <span class="font-medium text-fg-secondary">увійти до свого акаунту</span> або створити новий.
               </p>
 
               <!-- Benefits List -->
               <div class="bg-surface/50 dark:bg-surface-strong/30 rounded-xl p-6 mb-8">
-                <h3 class="text-lg font-semibold text-fg-secondary mb-4">
+                <h3 class="text-lg font-medium text-fg-secondary mb-4">
                   Після входу ви зможете:
                 </h3>
                 <div class="space-y-3 text-left">
@@ -241,7 +241,7 @@
               <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <%= ui_button(as: :link, href: new_user_session_path, size: :lg, label: 'Увійти') %>
                 <%= link_to register_new_path,
-                    class: 'bg-surface-strong hover:bg-surface-hover text-fg font-semibold py-3 px-8 rounded-lg transition duration-300 border border-line-strong' do %>
+                    class: 'bg-surface-strong hover:bg-surface-hover text-fg font-medium py-3 px-8 rounded-lg transition duration-300 border border-line-strong' do %>
                   Створити Акаунт
                 <% end %>
               </div>

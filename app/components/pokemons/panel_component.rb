@@ -10,7 +10,7 @@ module Pokemons
       arena: 'group/fold relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-2xl bg-surface px-5 py-6 ' \
              'ring-1 ring-inset ring-line md:px-8 md:py-8'
     }.freeze
-    TITLE = 'text-lg/7 font-semibold tracking-tight text-fg'
+    TITLE = 'text-lg/7 font-medium text-fg'
     WIDE = 'hidden sm:flex lg:hidden lg:group-has-[[data-open]]/row:flex'
     NARROW = 'flex sm:hidden lg:flex lg:group-has-[[data-open]]/row:hidden'
 

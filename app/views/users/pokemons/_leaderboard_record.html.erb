@@ -2,7 +2,7 @@
   <%= render 'users/pokemons/trainer', user: current_user, caption: trainer_caption(current_user, dex_leaderboard), large: true %>
 
   <%= button_to battle_start_path, data: { turbo_stream: '' }, aria: { label: 'Розпочати бій' }, title: 'Розпочати бій',
-                class: 'mt-4 shrink-0 px-1 text-sm/5 font-semibold tracking-wide text-fg-brand underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong sm:mt-5' do %>
+                class: 'mt-4 shrink-0 px-1 text-sm/5 font-medium text-fg-brand underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong sm:mt-5' do %>
     Бій
   <% end %>
 

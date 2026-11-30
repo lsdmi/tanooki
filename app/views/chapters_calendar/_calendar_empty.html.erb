@@ -8,10 +8,10 @@
       </svg>
     </div>
     <% catalog_link = link_to t('chapters_calendar.empty_catalog_link'), '/fictions',
-                                class: 'font-semibold text-fg underline underline-offset-2 hover:text-fg-secondary dark:hover:text-fg-brand',
+                                class: 'font-medium text-fg underline underline-offset-2 hover:text-fg-secondary dark:hover:text-fg-brand',
                                 data: { turbo_frame: '_top' } %>
     <% if subscriptions_filter_active %>
-      <p class="relative z-10 mb-3 text-lg font-semibold text-fg">
+      <p class="relative z-10 mb-3 text-lg font-medium text-fg">
         <%= t('chapters_calendar.empty_subscriptions') %>
       </p>
       <p class="relative z-10 text-sm leading-relaxed text-fg-muted">

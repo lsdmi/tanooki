@@ -4,7 +4,7 @@
       <% presenter.summary_facts.each do |fact| %>
         <li class="border-b border-line py-3">
           <p class="text-xs text-fg-muted"><%= fact[:label] %></p>
-          <p class="mt-1 text-sm font-semibold text-fg"><%= fact[:value] %></p>
+          <p class="mt-1 text-sm font-medium text-fg"><%= fact[:value] %></p>
         </li>
       <% end %>
     </ul>

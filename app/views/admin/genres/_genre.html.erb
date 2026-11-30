@@ -18,5 +18,5 @@
       </svg>
     <% end %>
   <% end %>
-  <%= tag.span genre.errors[:publication_id].uniq.join(""), class: " flex items-center font-medium tracking-wide text-red-500 text-sm mt-1 ml-1" if genre.errors[:publication_id].any? %>
+  <%= tag.span genre.errors[:publication_id].uniq.join(""), class: " flex items-center font-medium text-red-500 text-sm mt-1 ml-1" if genre.errors[:publication_id].any? %>
 </div>

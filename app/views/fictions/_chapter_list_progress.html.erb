@@ -2,7 +2,7 @@
 <% started = list_progress&.started? %>
 <% read = chapter_list_read_count(listed, list_progress) if started %>
 <% license_partial = fiction.license_chapters_state == :partial %>
-<%= tag.p id: 'chapter_list_progress', class: license_partial ? 'text-sm/5 text-fg-muted' : 'text-base/6 font-semibold text-fg',
+<%= tag.p id: 'chapter_list_progress', class: license_partial ? 'text-sm/5 text-fg-muted' : 'text-base/6 font-medium text-fg',
           data: ({ read_progress: true, read:, total: } if started) do %>
   <% if started %>
     <span data-read-progress-text="<%= t('fictions.chapters_tab.progress', read: '{read}', total:) %>"><%= t('fictions.chapters_tab.progress', read:, total:) %></span>

@@ -13,7 +13,7 @@
           <div class="min-w-0">
             <%= link_to comment.username,
                         profile_path(comment.user.sqid),
-                        turbo_drive_visit_data.merge(class: 'block truncate text-sm font-semibold text-fg hover:text-fg-brand') %>
+                        turbo_drive_visit_data.merge(class: 'block truncate text-sm font-medium text-fg hover:text-fg-brand') %>
             <p class="mt-0.5 text-xs text-fg-muted">
               <%= comment_posted_ago(comment) %>
             </p>

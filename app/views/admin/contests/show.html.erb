@@ -2,7 +2,7 @@
   <p class="text-sm text-fg-muted"><%= link_to t('admin.contests.back'), admin_contests_path, class: 'hover:underline' %></p>
   <div class="mt-2 flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h1 class="text-2xl font-bold text-fg"><%= @contest.title %></h1>
+      <h1 class="text-2xl font-normal text-fg"><%= @contest.title %></h1>
       <p class="mt-1 text-sm/6 text-fg-muted">
         <%= t('admin.contests.phase', phase: t("admin.contests.phases.#{@contest.phase}")) %>
         · <%= @contest.slug %>
@@ -13,12 +13,12 @@
     </div>
     <div class="flex flex-wrap gap-2">
       <%= link_to t('admin.contests.edit'), edit_admin_contest_path(@contest),
-                  class: 'rounded-lg bg-main px-3 py-2 text-sm font-semibold text-fg ring-1 ring-inset ring-line' %>
+                  class: 'rounded-lg bg-main px-3 py-2 text-sm font-medium text-fg ring-1 ring-inset ring-line' %>
       <%= link_to t('admin.contests.entries.link'), admin_contest_entries_path(@contest),
-                  class: 'rounded-lg bg-main px-3 py-2 text-sm font-semibold text-fg ring-1 ring-inset ring-line' %>
+                  class: 'rounded-lg bg-main px-3 py-2 text-sm font-medium text-fg ring-1 ring-inset ring-line' %>
       <%= button_to t('admin.contests.actions.duplicate'), duplicate_admin_contest_path(@contest), method: :post,
                     form: { data: { turbo_confirm: t('admin.contests.actions.confirm_duplicate') } },
-                    class: 'rounded-lg bg-main px-3 py-2 text-sm font-semibold text-fg ring-1 ring-inset ring-line' %>
+                    class: 'rounded-lg bg-main px-3 py-2 text-sm font-medium text-fg ring-1 ring-inset ring-line' %>
     </div>
   </div>
 
@@ -26,13 +26,13 @@
     <p class="mt-6 rounded-xl bg-status-warning-subtle-bg px-4 py-3 text-sm text-status-warning-subtle-fg ring-1 ring-status-warning-subtle-border">
       <%= t('admin.contests.warnings.unreviewed') %>
       <%= link_to t('admin.contests.entries.link'), admin_contest_entries_path(@contest),
-                  class: 'ml-1 font-semibold underline' %>
+                  class: 'ml-1 font-medium underline' %>
     </p>
   <% end %>
 
   <% if @readiness %>
     <section class="mt-6 rounded-xl border border-line bg-main p-4">
-      <h2 class="text-sm font-semibold text-fg"><%= t('admin.contests.readiness.title') %></h2>
+      <h2 class="text-sm font-medium text-fg"><%= t('admin.contests.readiness.title') %></h2>
       <ul class="mt-3 space-y-1.5 text-sm">
         <% @readiness.each do |item| %>
           <li class="<%= item.met? ? 'text-status-success-solid' : 'text-status-danger-solid' %>">
@@ -42,7 +42,7 @@
       </ul>
       <p class="mt-3">
         <%= link_to t('admin.contests.readiness.preview'), contest_path(@contest),
-                    class: 'text-sm font-semibold text-fg-brand hover:underline',
+                    class: 'text-sm font-medium text-fg-brand hover:underline',
                     target: '_blank', rel: 'noopener' %>
       </p>
     </section>
@@ -52,7 +52,7 @@
     <% if @contest.published_at.blank? %>
       <%= button_to t('admin.contests.actions.publish'), publish_admin_contest_path(@contest), method: :post,
                     form: { data: { turbo_confirm: t('admin.contests.actions.confirm_publish') } },
-                    class: "rounded-lg px-4 py-2 text-sm font-semibold #{@readiness&.all?(&:met?) ? 'bg-brand text-fg-on-brand' : 'bg-surface text-fg-muted ring-1 ring-inset ring-line'}",
+                    class: "rounded-lg px-4 py-2 text-sm font-medium #{@readiness&.all?(&:met?) ? 'bg-brand text-fg-on-brand' : 'bg-surface text-fg-muted ring-1 ring-inset ring-line'}",
                     disabled: @readiness && !@readiness.all?(&:met?) %>
     <% end %>
     <% if @contest.cancelled_at.blank? && @contest.results_published_at.blank? %>
@@ -63,13 +63,13 @@
                            class: 'rounded-lg border border-line bg-main px-3 py-2 text-sm text-fg' %>
         <%= submit_tag t('admin.contests.actions.cancel'),
                        data: { turbo_confirm: t('admin.contests.actions.confirm_cancel') },
-                       class: 'rounded-lg bg-main px-4 py-2 text-sm font-semibold text-status-danger-solid ring-1 ring-inset ring-line' %>
+                       class: 'rounded-lg bg-main px-4 py-2 text-sm font-medium text-status-danger-solid ring-1 ring-inset ring-line' %>
       <% end %>
     <% end %>
     <% if @contest.results_published_at.blank? && @contest.cancelled_at.blank? %>
       <%= button_to t('admin.contests.actions.publish_results'), publish_results_admin_contest_path(@contest), method: :post,
                     form: { data: { turbo_confirm: t('admin.contests.actions.confirm_publish_results') } },
-                    class: 'rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-fg-on-brand' %>
+                    class: 'rounded-lg bg-brand px-4 py-2 text-sm font-medium text-fg-on-brand' %>
     <% end %>
   </div>
 
@@ -89,7 +89,7 @@
   </div>
 
   <section class="mt-10">
-    <h2 class="text-lg font-semibold text-fg"><%= t('admin.contests.results.section') %></h2>
+    <h2 class="text-lg font-medium text-fg"><%= t('admin.contests.results.section') %></h2>
 
     <% if @awards.any? %>
       <ul class="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-main">
@@ -115,7 +115,7 @@
                                  class: 'rounded-lg border border-line bg-main px-3 py-2 text-sm text-fg' %>
                 <%= hidden_field_tag 'contest_award[mark_paid]', '1' %>
                 <%= f.submit t('admin.contests.results.mark_paid'),
-                             class: 'rounded-lg bg-main px-3 py-2 text-sm font-semibold text-fg ring-1 ring-inset ring-line' %>
+                             class: 'rounded-lg bg-main px-3 py-2 text-sm font-medium text-fg ring-1 ring-inset ring-line' %>
               <% end %>
             <% end %>
           </li>
@@ -140,7 +140,7 @@
                          class: 'mt-1 rounded-lg border border-line bg-main px-3 py-2 text-sm text-fg' %>
         </div>
         <%= submit_tag t('admin.contests.results.assign'),
-                       class: 'rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-fg-on-brand' %>
+                       class: 'rounded-lg bg-brand px-4 py-2 text-sm font-medium text-fg-on-brand' %>
       <% end %>
     <% end %>
   </section>

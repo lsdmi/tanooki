@@ -13,7 +13,7 @@
     </div>
   <% end %>
   <div class="px-2.5 pb-2.5 pt-2">
-    <p class="min-h-[1.25rem] text-sm font-bold leading-tight text-fg">
+    <p class="min-h-[1.25rem] text-sm font-medium leading-tight text-fg">
       <%= link_to card[:title], fiction_path(fiction), class: "block truncate rounded-lg transition-colors hover:text-fg-brand hover:underline underline-offset-2 group-hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card" %>
     </p>
     <%= render 'fictions/genres/thumb_card_pills', card: card %>

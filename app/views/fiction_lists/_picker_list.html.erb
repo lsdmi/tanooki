@@ -47,9 +47,9 @@
         <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
       </svg>
       <% if local_assigns[:content_filter_notice] && current_content_filter.active? %>
-        <div class="text-lg font-semibold text-fg mb-2"><%= t('content_filters.empty') %></div>
+        <div class="text-lg font-medium text-fg mb-2"><%= t('content_filters.empty') %></div>
       <% else %>
-        <div class="text-lg font-semibold text-fg mb-2">Нічого не знайдено</div>
+        <div class="text-lg font-medium text-fg mb-2">Нічого не знайдено</div>
         <div class="text-fg-muted">Спробуйте змінити фільтри або пошукати іншу назву.</div>
       <% end %>
     </div>

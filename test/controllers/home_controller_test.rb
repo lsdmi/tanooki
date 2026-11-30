@@ -120,7 +120,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     Search::TagCounts.stub(:call, {}) { get root_url }
 
     assert_select '[aria-label="Популярне ранобе"][class*="-mr-4"]'
-    assert_select '[aria-label="Популярне ранобе"] .text-sm.font-semibold', minimum: 1
+    assert_select '[aria-label="Популярне ранобе"] .text-sm.font-medium', minimum: 1
     assert_select '[aria-label="Популярне ранобе"] article .pb-2 a.border.text-xs', minimum: 1
   end
 

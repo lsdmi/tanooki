@@ -6,7 +6,7 @@
         <%= image_tag scanlator_avatar_url(team.avatar), alt: '', loading: 'lazy',
                                                           class: 'size-12 shrink-0 rounded-full object-cover' %>
         <div class="flex min-w-0 flex-1 flex-col gap-1">
-          <p class="whitespace-pre-line text-base/6 font-semibold text-fg"><%= linkify_urls(team.notice, link_class: LINK_CLASS) %></p>
+          <p class="whitespace-pre-line text-base/6 font-medium text-fg"><%= linkify_urls(team.notice, link_class: LINK_CLASS) %></p>
           <p class="flex flex-wrap items-center gap-x-2 text-xs/5">
             <%= link_to team.title, scanlator_path(team), class: 'font-medium text-fg hover:text-fg-brand' %>
             <span class="text-fg-muted" aria-hidden="true">·</span>

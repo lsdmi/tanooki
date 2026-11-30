@@ -1,6 +1,6 @@
 <% if matches.any? %>
   <section class="mb-6 rounded-xl border border-line bg-page p-6 shadow-xl" aria-live="polite">
-    <h2 class="text-xl font-bold text-fg"><%= t('fictions.duplicates.heading') %></h2>
+    <h2 class="text-xl font-medium text-fg"><%= t('fictions.duplicates.heading') %></h2>
     <ul class="mt-4 space-y-4">
       <% matches.each do |fiction| %>
         <li class="flex gap-3">
@@ -15,7 +15,7 @@
             </div>
           <% end %>
           <div class="min-w-0">
-            <p class="font-semibold text-fg break-words"><%= fiction.title %></p>
+            <p class="font-medium text-fg break-words"><%= fiction.title %></p>
             <% if fiction.english_title.present? && fiction.english_title != fiction.title %>
               <p class="text-sm text-fg-muted break-words"><%= fiction.english_title %></p>
             <% end %>

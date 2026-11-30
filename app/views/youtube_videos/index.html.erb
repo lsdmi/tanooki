@@ -4,7 +4,7 @@
   <section class="mx-auto xl:w-[1300px]">
     <div class="<%= page_gutter %> pb-8 pt-4">
       <section class="my-10">
-      <p class="drop-shadow uppercase leading-5 text-fg text-lg sm:text-xl lg:text-2xl font-extrabold mb-4 ">
+      <p class="drop-shadow uppercase tracking-normal leading-5 text-fg text-lg sm:text-xl lg:text-2xl font-medium mb-4 ">
         Останні <span class="text-brand-hover">Оновлення</span>
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 gap-y-8 py-2">
@@ -26,7 +26,7 @@
               </div>
             <% end %>
             <div class="py-2 px-2">
-              <%= link_to video.title, youtube_video_path(video), class: 'drop-shadow lg:leading-tight text-sm sm:text-xs lg:text-lg font-semibold text-fg line-clamp-2 hover:text-brand transition-colors duration-300 mb-1' %>
+              <%= link_to video.title, youtube_video_path(video), class: 'drop-shadow lg:leading-tight text-sm sm:text-xs lg:text-lg font-medium text-fg line-clamp-2 hover:text-brand transition-colors duration-300 mb-1' %>
               <p class="drop-shadow text-fg-secondary text-xs lg:text-sm my-2 line-clamp-1">
                 <%= link_to video.youtube_channel.title, search_index_path(search: [video.youtube_channel.title]), class: 'inline text-fg line-clamp-1 hover:text-brand transition-colors duration-300' %> •
                 <%= tag.span l(video.published_at, format: :short).downcase, class: 'inline' %>
@@ -87,7 +87,7 @@
       <% end %>
 
       <section>
-      <p class="drop-shadow uppercase leading-5 text-fg text-lg sm:text-xl lg:text-2xl font-extrabold mb-4">
+      <p class="drop-shadow uppercase tracking-normal leading-5 text-fg text-lg sm:text-xl lg:text-2xl font-medium mb-4">
         Популярні <span class="text-brand">Відео</span>
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 gap-y-4 lg:gap-y-8">

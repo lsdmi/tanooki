@@ -17,7 +17,7 @@
   <% end %>
 
   <div>
-    <label for="fiction_title" class="block text-sm font-semibold text-fg"><%= t('contests.submit.fields.title') %></label>
+    <label for="fiction_title" class="block text-sm font-medium text-fg"><%= t('contests.submit.fields.title') %></label>
     <input type="text" name="fiction[title]" id="fiction_title" required maxlength="100" autocomplete="off"
            value="<%= values[:title] %>"
            class="mt-2 w-full rounded-lg border border-line bg-main px-3 py-3 text-fg placeholder-fg-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
@@ -28,7 +28,7 @@
   </div>
 
   <div data-controller="contests--char-count" data-contests--char-count-min-value="25" data-contests--char-count-max-value="1000">
-    <label for="fiction_description" class="block text-sm font-semibold text-fg"><%= t('contests.submit.fields.description') %></label>
+    <label for="fiction_description" class="block text-sm font-medium text-fg"><%= t('contests.submit.fields.description') %></label>
     <textarea name="fiction[description]" id="fiction_description" required rows="5" maxlength="1000"
               data-contests--char-count-target="input"
               data-action="input->contests--char-count#update"
@@ -44,7 +44,7 @@
        data-action="change->content-rating-hint#show"
        data-content-rating-hint-hints-value="<%= content_rating_hints.to_json %>">
     <fieldset>
-      <legend class="text-sm font-semibold text-fg"><%= t('fictions.form.content_rating.legend') %></legend>
+      <legend class="text-sm font-medium text-fg"><%= t('fictions.form.content_rating.legend') %></legend>
       <div class="mt-3 flex flex-wrap gap-2">
         <% Fiction.content_ratings.each_key do |band| %>
           <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-surface px-3 py-2 ring-1 ring-line has-[:checked]:bg-brand-subtle has-[:checked]:ring-brand">
@@ -62,7 +62,7 @@
   </div>
 
   <div>
-    <label class="block text-sm font-semibold text-fg"><%= t('contests.submit.fields.cover') %></label>
+    <label class="block text-sm font-medium text-fg"><%= t('contests.submit.fields.cover') %></label>
     <p class="mt-1 text-sm text-fg-muted"><%= t('contests.submit.fields.cover_hint') %></p>
     <div class="relative mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-surface px-4 py-8 hover:bg-surface-strong"
          data-controller="dropzone">
@@ -79,7 +79,7 @@
   </div>
 
   <fieldset data-action="change->contests--ai-usage#sync">
-    <legend class="text-sm font-semibold text-fg"><%= t('contests.submit.fields.ai_usage') %></legend>
+    <legend class="text-sm font-medium text-fg"><%= t('contests.submit.fields.ai_usage') %></legend>
     <div class="mt-3 space-y-2">
       <% [
            %w[none contests.submit.ai.none],
@@ -98,7 +98,7 @@
       <p class="mt-1 text-xs text-status-danger-solid"><%= submission.errors[:ai_usage].to_sentence %></p>
     <% end %>
     <div class="mt-3" data-contests--ai-usage-target="note" hidden>
-      <label for="fiction_ai_note" class="block text-sm font-semibold text-fg"><%= t('contests.submit.fields.ai_note') %></label>
+      <label for="fiction_ai_note" class="block text-sm font-medium text-fg"><%= t('contests.submit.fields.ai_note') %></label>
       <textarea name="fiction[ai_note]" id="fiction_ai_note" rows="2" disabled
                 class="mt-2 w-full rounded-lg border border-line bg-main px-3 py-3 text-sm text-fg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"><%= values[:ai_note] %></textarea>
       <p class="mt-1 text-xs text-fg-muted"><%= t('contests.submit.fields.ai_private') %></p>
@@ -117,14 +117,14 @@
 
   <% unless confirmed %>
     <div class="rounded-xl bg-status-warning-subtle-bg px-4 py-3 text-sm text-status-warning-subtle-fg ring-1 ring-status-warning-subtle-border">
-      <p class="font-semibold"><%= t('contests.submit.confirm_email') %></p>
+      <p class="font-medium"><%= t('contests.submit.confirm_email') %></p>
       <p class="mt-1"><%= t('contests.submit.confirm_email_body') %></p>
       <%= button_to t('contests.submit.resend_confirmation'),
                     user_confirmation_path,
                     params: { user: { email: current_user.email } },
                     method: :post,
                     form: { class: 'mt-3 inline-block' },
-                    class: 'text-sm font-semibold underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                    class: 'text-sm font-medium underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
     </div>
   <% end %>
 

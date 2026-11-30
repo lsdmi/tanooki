@@ -122,7 +122,7 @@ class FictionsControllerShowTest < ActionDispatch::IntegrationTest
 
     get fiction_url(@fiction)
 
-    titles = css_select('section[aria-labelledby="fiction-title"] [role="note"] p.font-semibold').map(&:text)
+    titles = css_select('section[aria-labelledby="fiction-title"] [role="note"] p.font-medium').map(&:text)
 
     assert_equal ['Контент 16+', 'НОВИХ РОЗДІЛІВ НЕМАЄ ПОНАД 3 МІСЯЦІ'], titles
   end

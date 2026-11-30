@@ -37,7 +37,7 @@
            data-action="click->battle-replay#stepForward"
            title="<%= t('pokemons.battle.replay.step_forward') %>">
         <div class="flex min-w-0 flex-col items-center gap-1 justify-self-center">
-          <span class="text-[10px]/3 tracking-wide text-fg-subtle"><%= t('pokemons.teams.attack') %></span>
+          <span class="text-[10px]/3 text-fg-subtle"><%= t('pokemons.teams.attack') %></span>
           <div data-battle-replay-target="attackerRing" class="<%= Pokemons::BattleReplayComponent::SPRITE_RING %>">
             <img data-battle-replay-target="attackerSprite" alt="" class="size-12 object-contain sm:size-14" hidden decoding="async">
           </div>
@@ -53,7 +53,7 @@
 
         <div class="flex min-h-[1.25rem] flex-col items-center justify-center gap-1 px-1">
           <p data-battle-replay-target="turn"
-             class="text-[10px]/3 tracking-wide text-fg-muted"
+             class="text-[10px]/3 text-fg-muted"
              aria-live="polite"></p>
           <p data-battle-replay-target="callout"
              class="text-center text-xs/4 font-medium text-fg-brand"
@@ -61,7 +61,7 @@
         </div>
 
         <div class="flex min-w-0 flex-col items-center gap-1 justify-self-center">
-          <span class="text-[10px]/3 tracking-wide text-fg-subtle"><%= t('pokemons.teams.defense') %></span>
+          <span class="text-[10px]/3 text-fg-subtle"><%= t('pokemons.teams.defense') %></span>
           <div data-battle-replay-target="defenderRing" class="<%= Pokemons::BattleReplayComponent::SPRITE_RING %>">
             <img data-battle-replay-target="defenderSprite" alt="" class="size-12 object-contain sm:size-14" hidden decoding="async">
           </div>
@@ -80,12 +80,12 @@
 
   <div class="flex flex-col gap-1 rounded-lg bg-surface p-4 ring-1 ring-inset ring-line">
     <%= tag.h3 battle.legacy? ? 'Бій завершено!' : t('pokemons.battle.finished', count: rounds_count),
-               class: 'text-sm/5 font-semibold text-fg' %>
+               class: 'text-sm/5 font-medium text-fg' %>
     <p class="text-sm/5 text-fg-secondary">
       Останній покемон
-      <span class="font-semibold text-status-danger-solid"><%= loser_name %></span>
+      <span class="font-medium text-status-danger-solid"><%= loser_name %></span>
       вибуває з гри —
-      <span class="font-semibold text-status-success-solid"><%= winner_name %></span>
+      <span class="font-medium text-status-success-solid"><%= winner_name %></span>
       здобуває перемогу у цьому поєдинку!
     </p>
   </div>

@@ -4,7 +4,7 @@
          data-controller="dropzone">
       <div class="pointer-events-none flex flex-col items-center justify-center pt-5 pb-6">
         <svg aria-hidden="true" class="mb-3 h-10 w-10 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-        <p class="mb-2 text-center text-sm text-fg-muted"><span class="font-semibold">Натисніть,</span> аби обрати файл</p>
+        <p class="mb-2 text-center text-sm text-fg-muted"><span class="font-medium">Натисніть,</span> аби обрати файл</p>
         <p class="text-xs text-fg-muted">SVG, PNG, JPEG, WebP чи GIF</p>
         <div class="pointer-events-none mt-2 text-center text-sm text-fg-muted" data-dropzone-target="name"></div>
       </div>
@@ -12,8 +12,8 @@
                        class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
                        aria: { label: 'Обрати зображення' },
                        data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
-      <%= tag.div avatar.errors[:image].uniq.join(""), class: " font-light text-center tracking-wide text-red-500 text-2xl mt-1" if avatar.errors.any? %>
+      <%= tag.div avatar.errors[:image].uniq.join(""), class: " font-normal text-center text-red-500 text-2xl mt-1" if avatar.errors.any? %>
     </div>
   </div>
-  <%= f.submit "Завантажити", class: "space-y-reverse uppercase w-full rounded-lg px-5 py-2 sm:py-3 md:py-2 xl:py-3 text-center  text-lg sm:text-2xl md:text-lg lg:text-xl xl:text-2xl leading-5 font-light bg-emerald-700 text-white mt-6 transition ease-in-out m-0 hover:bg-emerald-800 hover:cursor-pointer" %>
+  <%= f.submit "Завантажити", class: "space-y-reverse uppercase tracking-normal w-full rounded-lg px-5 py-2 sm:py-3 md:py-2 xl:py-3 text-center  text-lg sm:text-2xl md:text-lg lg:text-xl xl:text-2xl leading-5 font-normal bg-emerald-700 text-white mt-6 transition ease-in-out m-0 hover:bg-emerald-800 hover:cursor-pointer" %>
 <% end %>

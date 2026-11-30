@@ -98,7 +98,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
 
     get fictions_path
 
-    titles = css_select('[aria-labelledby="fictions-index-originals"] article .font-semibold a').map(&:text)
+    titles = css_select('[aria-labelledby="fictions-index-originals"] article .font-medium a').map(&:text)
 
     assert_equal expected.map(&:title), titles
   end

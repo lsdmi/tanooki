@@ -1,16 +1,16 @@
-<section class="relative flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-page to-surface p-8 font-sans">
+<section class="relative flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-page to-surface p-8">
   <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url(<%= asset_path('request-page.webp') %>);"></div>
   <div class="absolute inset-0 bg-page/95"></div>
 
   <div class="max-w-7xl mx-auto px-4 z-10 relative w-full">
     <!-- Header Section -->
     <div class="text-center mb-8">
-      <h1 class="text-3xl sm:text-4xl lg:text-6xl font-black text-fg tracking-tight leading-none mb-4">
+      <h1 class="text-3xl sm:text-4xl lg:text-6xl font-normal text-fg tracking-tighter leading-none mb-4">
         Результати<br><span class="text-fg-muted">Пошуку</span>
       </h1>
       <% if params[:search].present? %>
-        <p class="text-fg-secondary text-lg sm:text-xl lg:text-2xl font-light">
-          Знайдено за запитом: "<span class="font-semibold text-brand"><%= Array(params[:search]).join(', ') %></span>"
+        <p class="text-fg-secondary text-lg sm:text-xl lg:text-2xl font-normal">
+          Знайдено за запитом: "<span class="font-medium text-brand"><%= Array(params[:search]).join(', ') %></span>"
         </p>
       <% end %>
     </div>
@@ -35,7 +35,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.707A1 1 0 013 7V4z" />
             </svg>
           </div>
-          <h2 class="text-xl font-extrabold text-fg">Фільтри</h2>
+          <h2 class="text-xl font-medium text-fg">Фільтри</h2>
         </div>
         <%= turbo_frame_tag "filter-buttons", id: "filter-buttons" do %>
           <%= render 'search/filter_buttons', pagy_fictions: @pagy_fictions, pagy_results: @pagy_results, pagy_videos: @pagy_videos %>
@@ -95,7 +95,7 @@
 
           <div class="relative z-10">
             <div class="flex items-center mb-4">
-              <h3 class="text-lg font-bold text-fg">Популярні Теґи</h3>
+              <h3 class="text-lg font-medium text-fg">Популярні Теґи</h3>
             </div>
             <%= render Ui::TagListComponent.new(
                   labels: @trending_tag_labels,
@@ -127,7 +127,7 @@
 
           <div class="relative z-10">
             <div class="flex items-center mb-4">
-              <h3 class="text-lg font-bold text-fg">Швидкі Посилання</h3>
+              <h3 class="text-lg font-medium text-fg">Швидкі Посилання</h3>
             </div>
             <div class="space-y-3">
               <%= link_to fictions_path, class: "flex items-center p-2 rounded-lg hover:bg-surface-strong dark:hover:bg-surface-strong/50 transition duration-300 group" do %>

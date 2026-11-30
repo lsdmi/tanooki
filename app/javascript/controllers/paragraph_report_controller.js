@@ -18,7 +18,7 @@ const CHIP_CLASS = [
   "px-3.5",
   "py-2",
   "text-sm",
-  "font-semibold",
+  "font-medium",
   "leading-tight",
   "text-fg",
   "shadow-lg",

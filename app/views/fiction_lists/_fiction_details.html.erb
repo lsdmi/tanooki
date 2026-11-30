@@ -19,12 +19,12 @@
   <div class="flex-1 my-1 lg:col-span-2">
     <div>
       <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: 'group') do %>
-        <h3 class="text-xl sm:text-2xl line-clamp-2 group-hover:text-brand transition-colors duration-300 font-black text-fg tracking-tight leading-tight">
+        <h3 class="text-xl sm:text-2xl line-clamp-2 group-hover:text-brand transition-colors duration-300 font-medium text-fg leading-tight">
           <%= fiction.title %>
         </h3>
       <% end %>
       <% if fiction.genres.any? %>
-        <div class="hidden text-xs sm:text-sm sm:flex flex-wrap gap-2 mt-2 sm:mt-4 font-black text-fg tracking-tight leading-none">
+        <div class="hidden text-xs sm:text-sm sm:flex flex-wrap gap-2 mt-2 sm:mt-4 font-medium text-fg leading-none">
           <%= render partial: 'fiction_lists/genre_tags', locals: { fiction: fiction, genres: fiction.fiction_genres.map(&:genre) } %>
         </div>
       <% end %>

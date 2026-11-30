@@ -1,6 +1,6 @@
 <%# locals: (video:, video_tag_counts:) %>
 <div class="min-w-0">
-  <h3 class="text-xs font-semibold leading-snug sm:text-base md:text-lg lg:text-xl">
+  <h3 class="text-xs font-medium leading-snug sm:text-base md:text-lg lg:text-xl">
     <%= link_to video.title,
                 youtube_video_path(video),
                 turbo_drive_visit_data.merge(

@@ -25,12 +25,12 @@ module Contests
 
     # Spacing/type: xl+ is the ideal; smaller breakpoints step down from it.
     def contest_section_label_class
-      'border-b border-brand/45 pb-1 text-sm font-semibold text-fg ' \
+      'border-b border-brand/45 pb-1 text-sm font-medium text-fg ' \
         'sm:pb-1.5 sm:text-base md:pb-2 md:text-base lg:text-lg xl:pb-2 xl:text-lg 2xl:text-lg'
     end
 
     def contest_section_label_plain_class
-      'text-sm font-semibold text-fg sm:text-base md:text-base lg:text-lg xl:text-lg 2xl:text-lg'
+      'text-sm font-medium text-fg sm:text-base md:text-base lg:text-lg xl:text-lg 2xl:text-lg'
     end
 
     def contest_section_y_class

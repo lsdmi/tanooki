@@ -228,6 +228,13 @@ html:not(.dark) .contests-page {
   --color-brand: var(--color-cyan-800);
 }
 
+/* Letter-spacing (VISUAL_GRACE R1.1b): site default is tight. Use tracking-normal on uppercase, tracking-tighter on display. */
+@layer base {
+  body {
+    letter-spacing: var(--tracking-tight);
+  }
+}
+
 /* Figma has no dark screens: brand and neutrals follow the site's existing dark palette (rose accent, near-black zinc neutrals). */
 @layer base {
   .dark {

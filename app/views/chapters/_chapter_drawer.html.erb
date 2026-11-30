@@ -24,7 +24,7 @@
         <% end %>
 
         <div class="min-w-0 flex-1">
-          <h2 id="reader-chapter-drawer-title" class="text-base font-semibold leading-snug text-fg">
+          <h2 id="reader-chapter-drawer-title" class="text-base font-medium leading-snug text-fg">
             <%= link_to fiction.title, fiction_path(fiction, anchor: 'chapters'), turbo_drive_visit_data.merge(class: 'block truncate hover:text-fg-brand') %>
           </h2>
           <p class="mt-1 truncate text-sm text-fg-muted">

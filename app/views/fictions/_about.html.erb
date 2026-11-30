@@ -71,7 +71,7 @@
         <% %i[active finished postponed dropped].zip(show_presenter.bookmark_stats).each do |status, count| %>
           <div class="flex min-w-0 flex-col items-center gap-1 text-center">
             <dt class="order-2 w-full text-[10px]/4 text-fg-muted md:text-xs/5"><%= t(status, scope: 'fictions.about.shelves') %></dt>
-            <dd class="order-1 text-lg/7 font-bold text-fg md:text-2xl/8"><%= count.to_i %></dd>
+            <dd class="order-1 text-lg/7 font-medium text-fg md:text-2xl/8"><%= count.to_i %></dd>
           </div>
         <% end %>
       </dl>

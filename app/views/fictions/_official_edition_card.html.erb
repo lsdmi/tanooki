@@ -5,7 +5,7 @@
       <%= stroke_icon(:book_open, 'size-5') %>
     </span>
     <div class="flex min-w-0 flex-col">
-      <h2 id="<%= id %>-title" class="text-xl/7 font-bold text-fg"><%= t('fictions.license.card.title') %></h2>
+      <h2 id="<%= id %>-title" class="text-xl/7 font-medium text-fg"><%= t('fictions.license.card.title') %></h2>
       <% if fiction.license_publisher %>
         <p class="text-sm/5 text-status-licensed-solid">«<%= fiction.license_publisher %>»</p>
       <% end %>

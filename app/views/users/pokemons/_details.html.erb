@@ -11,7 +11,7 @@
   <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
     <%= pokemon_sprite_tag(pokemon, loading: :eager, shiny: selected_pokemon.shiny?, class: 'size-10 object-contain') %>
 
-    <h2 id="pokemon-details-heading" class="text-base/6 font-semibold tracking-tight text-fg">
+    <h2 id="pokemon-details-heading" class="text-base/6 font-medium text-fg">
       <%= selected_pokemon.pokemon_name %>
       <% if selected_pokemon.shiny? %>
         <span class="font-normal text-fg-brand"><%= t('pokemons.shiny.badge') %></span>

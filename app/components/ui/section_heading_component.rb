@@ -14,7 +14,7 @@ module Ui
       tag.div(class: 'flex items-stretch gap-2 md:gap-3') do
         safe_join([
                     tag.span(class: 'w-1 shrink-0 rounded-sm bg-brand', aria: { hidden: true }),
-                    content_tag(@tag, @title, id: @id, class: 'text-lg/7 font-bold text-fg md:text-2xl/8')
+                    content_tag(@tag, @title, id: @id, class: 'text-lg/7 font-medium text-fg md:text-2xl/8')
                   ])
       end
     end

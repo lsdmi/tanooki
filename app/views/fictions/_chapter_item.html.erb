@@ -83,11 +83,11 @@ end %>
           <% end %>
         </p>
         <% if continue_row %>
-          <p class="text-xs/5 font-semibold text-fg-brand md:hidden" aria-hidden="true"><%= t('fictions.chapters_tab.continue_mobile') %></p>
+          <p class="text-xs/5 font-medium text-fg-brand md:hidden" aria-hidden="true"><%= t('fictions.chapters_tab.continue_mobile') %></p>
         <% end %>
       </div>
       <% if continue_row %>
-        <span class="hidden shrink-0 rounded-md bg-brand px-3 py-1 text-xs/5 font-semibold text-fg-on-brand md:inline-flex" aria-hidden="true"><%= t('fictions.chapters_tab.continue') %></span>
+        <span class="hidden shrink-0 rounded-md bg-brand px-3 py-1 text-xs/5 font-medium text-fg-on-brand md:inline-flex" aria-hidden="true"><%= t('fictions.chapters_tab.continue') %></span>
       <% end %>
       <% if toggle %>
         <%= render 'fictions/reader_chapter_read_toggle', chapter:, read: status == :read, marker: status, reader_drawer: false %>

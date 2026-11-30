@@ -1,6 +1,6 @@
 <section class="mx-auto max-w-xl px-4 py-10">
   <p class="text-sm text-fg-muted"><%= link_to t('admin.contests.back'), admin_contests_path, class: 'hover:underline' %></p>
-  <h1 class="mt-2 text-2xl font-bold text-fg"><%= t('admin.contests.from_preset.title') %></h1>
+  <h1 class="mt-2 text-2xl font-normal text-fg"><%= t('admin.contests.from_preset.title') %></h1>
   <p class="mt-2 text-sm text-fg-muted"><%= t('admin.contests.from_preset.intro') %></p>
 
   <%= form_with url: create_from_preset_admin_contests_path, method: :post, class: 'mt-8 space-y-4' do %>
@@ -30,6 +30,6 @@
                          class: 'mt-1 w-full rounded-lg border border-line bg-main px-3 py-2 text-sm text-fg' %>
     </div>
     <%= submit_tag t('admin.contests.from_preset.submit'),
-                   class: 'rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-fg-on-brand' %>
+                   class: 'rounded-lg bg-brand px-4 py-2 text-sm font-medium text-fg-on-brand' %>
   <% end %>
 </section>

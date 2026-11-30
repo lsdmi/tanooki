@@ -7,7 +7,7 @@ module Ui
     test 'renders featured rank badge' do
       render_inline(GenrePageTagComponent.new(variant: :rank, label: '1', rank_size: :featured))
 
-      assert_selector 'span.border-slate-600\\/55.bg-slate-400\\/45.text-sm.font-bold', text: '1'
+      assert_selector 'span.border-slate-600\\/55.bg-slate-400\\/45.text-sm.font-medium', text: '1'
       assert_selector 'span.dark\\:border-slate-300\\/45.dark\\:bg-slate-900\\/55.dark\\:text-white'
       assert_selector 'span[aria-label="Місце в рейтингу: 1"]'
     end
@@ -15,14 +15,14 @@ module Ui
     test 'renders thumb rank badge' do
       render_inline(GenrePageTagComponent.new(variant: :rank, label: '3', rank_size: :thumb))
 
-      assert_selector 'span.border-slate-500\\/70.bg-white\\/55.text-xs.font-bold', text: '3'
+      assert_selector 'span.border-slate-500\\/70.bg-white\\/55.text-xs.font-medium', text: '3'
       assert_selector 'span.dark\\:border-slate-400\\/50.dark\\:bg-slate-900\\/55'
     end
 
     test 'renders strip rank badge with thumb colours at featured size' do
       render_inline(GenrePageTagComponent.new(variant: :rank, label: '1', rank_size: :strip))
 
-      assert_selector 'span.border-slate-500\\/70.bg-white\\/55.text-sm.font-bold', text: '1'
+      assert_selector 'span.border-slate-500\\/70.bg-white\\/55.text-sm.font-medium', text: '1'
       assert_selector 'span.h-7'
       assert_no_selector 'span.text-xs'
     end

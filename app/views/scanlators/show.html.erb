@@ -47,7 +47,7 @@
       </div>
 
       <div class="flex min-w-0 flex-1 flex-col gap-2 text-center md:max-w-2xl md:text-left">
-        <h1 class="text-xl font-bold tracking-tight text-fg md:text-2xl"><%= @scanlator.title %></h1>
+        <h1 class="text-xl font-normal text-fg md:text-2xl"><%= @scanlator.title %></h1>
 
         <% if @scanlator.description? %>
           <div class="text-sm leading-relaxed text-pretty text-fg-secondary md:text-base">
@@ -57,15 +57,15 @@
 
         <ul class="mt-1 flex flex-wrap justify-center gap-2 md:justify-start">
           <li class="<%= scanlator_stat_chip %>">
-            <span class="font-semibold tabular-nums text-fg"><%= format_view_count(@scanlator_stats.chapters_count) %></span>
+            <span class="font-medium tabular-nums text-fg"><%= format_view_count(@scanlator_stats.chapters_count) %></span>
             <span class="text-fg-secondary">Розділів</span>
           </li>
           <li class="<%= scanlator_stat_chip %>">
-            <span class="font-semibold tabular-nums text-fg"><%= format_view_count(@scanlator_stats.total_views) %></span>
+            <span class="font-medium tabular-nums text-fg"><%= format_view_count(@scanlator_stats.total_views) %></span>
             <span class="text-fg-secondary">Прочитань</span>
           </li>
           <li class="<%= scanlator_stat_chip %>">
-            <span class="font-semibold tabular-nums text-status-danger-subtle-fg"><%= format_view_count(@scanlator_stats.total_thanks_count) %></span>
+            <span class="font-medium tabular-nums text-status-danger-subtle-fg"><%= format_view_count(@scanlator_stats.total_thanks_count) %></span>
             <span class="text-fg-secondary"><%= t('chapters.thanks.scanlator_label') %></span>
           </li>
           <% if @scanlator_stats.active_recently? %>
@@ -80,7 +80,7 @@
           <% if @scanlator_stats.average_rating.to_f.positive? %>
             <li class="<%= scanlator_stat_chip %>">
               <%= stroke_icon(:star, 'size-3.5 fill-amber-400 text-amber-400') %>
-              <span class="font-semibold tabular-nums text-fg"><%= number_with_precision(@scanlator_stats.average_rating, precision: 1) %></span>
+              <span class="font-medium tabular-nums text-fg"><%= number_with_precision(@scanlator_stats.average_rating, precision: 1) %></span>
             </li>
           <% end %>
         </ul>

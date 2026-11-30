@@ -22,7 +22,7 @@
       </div>
 
       <div class="youtube-show__title">
-        <h1 class="break-words text-lg font-semibold leading-snug text-fg drop-shadow transition-colors duration-300 sm:text-xl md:text-2xl lg:text-3xl lg:leading-tight">
+        <h1 class="break-words text-lg font-normal leading-snug text-fg drop-shadow transition-colors duration-300 sm:text-xl md:text-2xl lg:text-3xl lg:leading-tight">
           <%= @youtube_video.title %>
         </h1>
       </div>
@@ -41,7 +41,7 @@
 
       <% if @video_tags.any? %>
         <section class="youtube-show__tags">
-          <p class="mb-3 text-sm font-extrabold uppercase tracking-wide text-fg drop-shadow sm:text-base">
+          <p class="mb-3 text-sm font-medium uppercase tracking-normal text-fg drop-shadow sm:text-base">
             Теґи <span class="text-brand">Відео</span>
           </p>
 
@@ -59,7 +59,7 @@
     <aside class="youtube-show__sidebar flex min-w-0 flex-col gap-6 lg:min-h-full">
       <% if @more_videos.any? %>
         <section class="youtube-show__related flex flex-col lg:min-h-0 lg:flex-1">
-          <p class="mb-4 text-lg font-extrabold uppercase leading-5 text-fg drop-shadow sm:text-xl lg:text-2xl">
+          <p class="mb-4 text-lg font-medium uppercase tracking-normal leading-5 text-fg drop-shadow sm:text-xl lg:text-2xl">
             Від <span class="text-brand">Автора</span>
           </p>
 

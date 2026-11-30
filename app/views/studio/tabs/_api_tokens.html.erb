@@ -7,7 +7,7 @@
   <details id="api-access" class="group"<% if flash[:api_token_secret].present? %> open<% end %>>
     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong [&::-webkit-details-marker]:hidden">
       <span class="flex min-w-0 flex-wrap items-center gap-2">
-        <span class="text-lg font-semibold text-fg"><%= t('api_tokens.title') %></span>
+        <span class="text-lg font-medium text-fg"><%= t('api_tokens.title') %></span>
         <span class="inline-flex items-center rounded-full border border-amber-200/90 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 dark:border-amber-800/80 dark:bg-amber-900/25 dark:text-amber-200"><%= t('api_tokens.experimental') %></span>
         <span class="text-sm font-normal text-fg-muted"><%= t('api_tokens.hour_left', **hour_window) %></span>
       </span>

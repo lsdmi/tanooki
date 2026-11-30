@@ -7,7 +7,7 @@
     <% stale = digests[chapter.id].present? && digests[chapter.id] != group.digest %>
     <article class="rounded-lg border border-line bg-card p-4 shadow-sm">
       <div class="mb-3 flex flex-wrap items-center gap-1.5">
-        <span class="text-sm font-semibold text-fg"><%= fiction.title %></span>
+        <span class="text-sm font-medium text-fg"><%= fiction.title %></span>
         <span class="rounded bg-brand-subtle px-2 py-0.5 text-xs text-fg-brand"><%= [
               (chapter.volume_number&.nonzero? ? "Том #{Chapters::Formatting.format_decimal(chapter.volume_number)}." : nil),
               "Розділ #{Chapters::Formatting.format_decimal(chapter.number)}"
