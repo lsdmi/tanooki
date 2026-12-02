@@ -21,10 +21,10 @@ class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
                   maximum: Fictions::IndexVariablesManager::MOST_READS_INDEX_CARDS
   end
 
-  test 'ranked strip renders genres as pills' do
+  test 'ranked strip shows no genre pills under the title' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-popular-ranobe"] article .pb-2 a.border.text-xs', minimum: 1
+    assert_select '[aria-labelledby="fictions-index-popular-ranobe"] article .pb-2 a.border.text-xs', count: 0
   end
 
   test 'header more-link keeps its label for assistive tech' do

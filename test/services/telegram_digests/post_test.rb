@@ -6,11 +6,11 @@ module TelegramDigests
   class PostTest < ActiveSupport::TestCase
     test 'call dispatches known digests' do
       called = nil
-      YoutubeVideos.stub(:call, -> { called = :youtube }) do
-        Post.call('youtube')
+      WeeklyStats.stub(:call, -> { called = :weekly_stats }) do
+        Post.call('weekly_stats')
       end
 
-      assert_equal :youtube, called
+      assert_equal :weekly_stats, called
     end
 
     test 'call raises for unknown digests' do

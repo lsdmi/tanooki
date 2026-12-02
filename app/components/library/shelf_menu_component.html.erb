@@ -21,6 +21,7 @@
     <% end %>
   <% end %>
   <div class="my-1 h-px bg-line" role="separator"></div>
+  <%= render Library::FollowToggleComponent.new(fiction: reading.fiction, mute:) %>
   <%= form_with(**form_options, data: { turbo_confirm: remove_confirm }) do %>
     <%= hidden_field_tag :status, Reading::UpdateStatus::DESTROY_STATUS, id: nil %>
     <%= hidden_field_tag :current_section, section, id: nil %>

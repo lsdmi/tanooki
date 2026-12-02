@@ -81,7 +81,7 @@
     <%= render "shared/adblock_early_check" %>
     <div id="page-background" class="fixed inset-0 -z-10 overflow-hidden">
       <div class="absolute inset-0 bg-cover bg-center bg-no-repeat <%= content_for?(:page_background_motion) ? yield(:page_background_motion) : '' %>"
-           style="background-image: url(<%= content_for?(:page_background_url) ? yield(:page_background_url) : asset_path('bg.webp') %>);"></div>
+           style="background-image: url(<%= content_for?(:page_background_url) ? yield(:page_background_url) : decoration_eager_url('psyduck_background.webp') %>);"></div>
       <div class="token-raw absolute inset-0 bg-gradient-to-br from-white to-slate-50 dark:from-zinc-800 dark:to-zinc-900 <%= content_for?(:page_background_veil) ? yield(:page_background_veil) : 'opacity-95' %>"></div>
     </div>
     <% unless immersive_reader_layout? %>

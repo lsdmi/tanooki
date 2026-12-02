@@ -95,7 +95,7 @@ module Fictions
 
     def hub_card_href(key)
       case key
-      when :writings then user_signed_in? ? readings_path : new_user_session_path
+      when :writings then user_signed_in? ? studio_index_path(tab: 'writings') : new_user_session_path
       when :storage then alphabetical_fictions_path
       when :calendar then calendar_fictions_path
       end

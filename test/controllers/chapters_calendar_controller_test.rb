@@ -10,7 +10,7 @@ class ChaptersCalendarControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select '[data-controller="lazy-bg"][data-lazy-bg-url-value*="psyduck"]', count: 1
-    assert_select '[style*="psyduck"]', count: 0
+    assert_select 'section [style*="psyduck"]', count: 0
   end
 
   test 'subscriptions param without sign in shows all updates' do
@@ -26,6 +26,19 @@ class ChaptersCalendarControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert assigns(:subscriptions_filter_active)
+  end
+
+  test 'a signed-in reader gets a link to the library' do
+    sign_in users(:user_one)
+    get calendar_fictions_path
+
+    assert_select "a[href='#{library_path}']", text: /Читальня/
+  end
+
+  test 'a guest gets no link to the library' do
+    get calendar_fictions_path
+
+    assert_select "a[href='#{library_path}']", text: /Читальня/, count: 0
   end
 
   test 'subscriptions=1 still activates filter when signed in' do

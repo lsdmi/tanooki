@@ -24,6 +24,8 @@ class User < ApplicationRecord
   has_many :epub_export_requests, dependent: :destroy
   has_many :publications, dependent: :destroy
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy
+  has_many :notifications, dependent: :delete_all
+  has_many :notification_mutes, dependent: :delete_all
   has_many :chat_messages, dependent: :destroy
   has_many :fiction_ratings, dependent: :destroy
   has_many :fiction_reviews, dependent: :destroy

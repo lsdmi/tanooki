@@ -33,6 +33,25 @@ module ContentFilters
       assert_empty preference.hidden_genre_ids
     end
 
+    test 'for_accounts gives each reader the same preference as a single lookup' do
+      readers = [users(:user_one), users(:user_two), users(:user_one_one_zero)]
+
+      batched = Resolver.for_accounts(readers.map(&:id))
+
+      readers.each do |reader|
+        assert_equal Resolver.call(user: reader, cookies: nil), batched.fetch(reader.id), reader.id
+      end
+    end
+
+    test 'for_accounts reads the filter tables once for the whole set' do
+      ids = [users(:user_one).id, users(:user_two).id, users(:user_one_one_zero).id]
+
+      queries = sql_queries { Resolver.for_accounts(ids) }
+      filter_reads = queries.count { |sql| sql.include?('user_content_filters') }
+
+      assert_equal 1, filter_reads
+    end
+
     test 'a reader with no row stays open' do
       preference = Resolver.call(user: users(:user_one_one_zero), cookies: cookie_jar('no18'))
 

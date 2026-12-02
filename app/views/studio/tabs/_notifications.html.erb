@@ -1,10 +1,9 @@
 <% groups = local_assigns.fetch(:paragraph_report_groups, []) %>
 <% digests = local_assigns.fetch(:paragraph_report_digests, {}) %>
 <% reports_pagy = local_assigns[:reports_pagy] %>
-<% side_by_side = groups.any? && comments.any? %>
-
+<%# Author notifications only: reports about your paragraphs (left) and comments on your work (right). %>
 <% if groups.any? || comments.any? %>
-  <div class="<%= side_by_side ? 'grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-6' : 'space-y-8' %>">
+  <div class="<%= groups.any? && comments.any? ? 'grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-6' : 'mx-auto w-full max-w-3xl' %>">
     <% if groups.any? %>
       <section class="min-w-0 space-y-3" aria-labelledby="studio-paragraph-reports-heading">
         <h2 id="studio-paragraph-reports-heading" class="text-base font-medium text-fg">
@@ -28,40 +27,36 @@
     <% end %>
 
     <% if comments.any? %>
-      <section class="min-w-0 space-y-4" aria-labelledby="studio-comments-heading">
-        <div class="flex flex-wrap items-end justify-between gap-2">
+      <section class="min-w-0 space-y-3" aria-labelledby="studio-comments-heading">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 id="studio-comments-heading" class="text-base font-medium text-fg">
             <%= t('studio.notifications.comments_title') %>
           </h2>
-          <%= link_to calendar_fictions_path(subscriptions: true), turbo_drive_visit_data.merge(class: "inline-flex items-center gap-1.5 text-sm font-medium text-fg-brand hover:underline") do %>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            Календар оновлень
+          <%= ui_button(as: :link, href: calendar_fictions_path(subscriptions: true), variant: :outline, size: :sm,
+                        html: turbo_drive_visit_data) do %>
+            <%= stroke_icon(:calendar) %>
+            <span><%= t('notifications.inbox.calendar') %></span>
           <% end %>
         </div>
         <div class="space-y-4">
           <% comments.group_by { |n| n.created_at.to_date }.each do |date, notifications| %>
             <div>
-              <div class="text-xs uppercase tracking-normal text-fg-subtle mb-2">
+              <div class="mb-2 text-xs text-fg-muted">
                 <%= l(date, format: :long) == l(Date.today, format: :long) ? "Сьогодні" : l(date, format: :long) %>
               </div>
-              <div class="space-y-2">
+              <div class="flex flex-col gap-3">
                 <% notifications.each do |notification| %>
-                  <div class="relative rounded-lg border border-line bg-card p-4 shadow-sm flex flex-row items-center gap-3 sm:gap-4">
-                    <div class="hidden sm:flex flex-shrink-0 relative mb-2 sm:mb-0">
-                      <%= image_tag avatar_image_url(notification.user.avatar.image), alt: notification.user.name, class: 'w-10 h-10 sm:w-12 sm:h-12 rounded-full', height: '48', width: '48' %>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2 mb-1">
-                        <span class="font-medium text-base sm:text-sm text-fg"><%= link_to notification.user.name, profile_path(notification.user.sqid), turbo_drive_visit_data.merge(class: 'hover:text-brand hover:underline transition-all duration-200') %></span>
-                        <span class="text-xs px-2 py-0.5 rounded bg-brand-subtle text-fg-brand">
-                          <%= link_to commentable_title(notification.commentable), comment_url(notification), turbo_drive_visit_data.merge(class: 'hover:underline') %>
-                        </span>
+                  <div class="relative flex items-start gap-3 rounded-xl border border-line bg-main p-3 transition-colors hover:border-line-strong">
+                    <%= image_tag avatar_image_url(notification.user.avatar.image), alt: '', class: 'hidden size-10 shrink-0 rounded-full object-cover sm:block', height: '40', width: '40' %>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <%= link_to notification.user.name, profile_path(notification.user.sqid), turbo_drive_visit_data.merge(class: 'text-sm font-medium text-fg hover:text-brand hover:underline') %>
+                        <time class="text-[11px] text-fg-subtle" datetime="<%= notification.created_at.iso8601 %>">
+                          <%= time_ago_in_words(notification.created_at) %> тому
+                        </time>
                       </div>
-                      <div class="text-fg font-normal text-sm sm:text-base break-words">
-                        <%= notification.content %>
-                      </div>
+                      <%= link_to commentable_title(notification.commentable), comment_url(notification), turbo_drive_visit_data.merge(class: 'mt-1 inline-block max-w-full truncate rounded bg-brand-subtle px-2 py-0.5 text-xs text-fg-brand hover:underline') %>
+                      <p class="mt-1 break-words text-sm text-fg"><%= notification.content %></p>
                     </div>
                   </div>
                 <% end %>
@@ -74,38 +69,26 @@
               frame_id: 'tab-content',
               turbo_stream: true,
               custom_params: { tab: 'notifications', reports_page: reports_pagy&.page }.compact,
-              html: { class: 'p-4 sm:p-6' }
+              html: { class: 'pt-2' }
             ) %>
       </section>
     <% end %>
   </div>
 <% else %>
   <div class="rounded-lg border border-line bg-card p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none">
-      <svg class="absolute top-0 right-0 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 opacity-20 pointer-events-none" viewBox="0 0 100 100" fill="none">
-        <circle cx="80" cy="20" r="40" fill="#67e8f9" />
-        <rect x="10" y="60" width="30" height="30" fill="#f472b6" rx="8" />
-      </svg>
-    </div>
     <div class="mx-auto h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
       <svg class="w-7 h-7 sm:w-8 sm:h-8 text-fg-brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.556 8.5h8m-8 3.5H12m7.111-7H4.89a.896.896 0 0 0-.629.256.868.868 0 0 0-.26.619v9.25c0 .232.094.455.26.619A.896.896 0 0 0 4.89 16H9l3 4 3-4h4.111a.896.896 0 0 0 .629-.256.868.868 0 0 0 .26-.619v-9.25a.868.868 0 0 0-.26-.619.896.896 0 0 0-.63-.256Z" />
       </svg>
     </div>
-    <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Ще не отримано жодного сповіщення!</h3>
-    <p class="mb-2 text-fg-muted relative z-10 text-sm sm:text-base">Щойно з'явиться щось важливе — ми одразу повідомимо вас!</p>
+    <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Поки що немає сповіщень про ваші твори</h3>
+    <p class="mb-2 text-fg-muted relative z-10 text-sm sm:text-base">Коментарі та повідомлення про помилки з’являтимуться тут.</p>
   </div>
   <div class="mt-8 mb-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
     <%= ui_button(as: :link, href: fictions_path, html: turbo_drive_visit_data.merge(class: 'relative z-10')) do %>
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 -ml-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
-      </svg>
       Читати ранобе
     <% end %>
-    <%= ui_button(as: :link, href: calendar_fictions_path(subscriptions: true), variant: :outline, html: turbo_drive_visit_data.merge(class: 'relative z-10')) do %>
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 -ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-      </svg>
+    <%= ui_button(as: :link, href: calendar_fictions_path, variant: :outline, html: turbo_drive_visit_data.merge(class: 'relative z-10')) do %>
       Календар оновлень
     <% end %>
   </div>

@@ -4,7 +4,6 @@ module TelegramDigests
   # Dispatches a named weekly digest (TelegramDigests::PostJob or operator rake).
   class Post
     DIGESTS = {
-      'youtube' => YoutubeVideos,
       'weekly_stats' => WeeklyStats,
       'fictions' => Fictions,
       'publications' => Publications

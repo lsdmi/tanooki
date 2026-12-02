@@ -1,11 +1,11 @@
 <% digests = local_assigns.fetch(:paragraph_report_digests, {}) %>
 <% groups = local_assigns.fetch(:paragraph_report_groups, []) %>
-<div class="space-y-2">
+<div class="flex flex-col gap-3">
   <% groups.each do |group| %>
     <% chapter = group.chapter %>
     <% fiction = chapter.fiction %>
     <% stale = digests[chapter.id].present? && digests[chapter.id] != group.digest %>
-    <article class="rounded-lg border border-line bg-card p-4 shadow-sm">
+    <article class="rounded-xl border border-line bg-main p-3 transition-colors hover:border-line-strong">
       <div class="mb-3 flex flex-wrap items-center gap-1.5">
         <span class="text-sm font-medium text-fg"><%= fiction.title %></span>
         <span class="rounded bg-brand-subtle px-2 py-0.5 text-xs text-fg-brand"><%= [
@@ -35,6 +35,26 @@
             </span>
           </span>
         <% end %>
+        <div class="ml-auto flex shrink-0 items-center gap-1">
+          <%= button_to studio_paragraph_report_path(group.primary, status: 'fixed'),
+                        method: :patch,
+                        params: { ids: group.report_ids },
+                        form: { class: 'm-0', data: { turbo_frame: '_top' } },
+                        title: t('studio.paragraph_reports.fixed'),
+                        aria: { label: t('studio.paragraph_reports.fixed') },
+                        class: 'inline-flex size-8 items-center justify-center rounded-lg border border-line bg-main text-fg-brand transition-colors hover:bg-brand-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+            <%= stroke_icon(:check) %>
+          <% end %>
+          <%= button_to studio_paragraph_report_path(group.primary, status: 'dismissed'),
+                        method: :patch,
+                        params: { ids: group.report_ids },
+                        form: { class: 'm-0', data: { turbo_frame: '_top' } },
+                        title: t('studio.paragraph_reports.dismissed'),
+                        aria: { label: t('studio.paragraph_reports.dismissed') },
+                        class: 'inline-flex size-8 items-center justify-center rounded-lg border border-line bg-main text-fg-muted transition-colors hover:bg-surface hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+            <%= stroke_icon(:x) %>
+          <% end %>
+        </div>
       </div>
 
       <blockquote class="border-l-2 border-line-strong pl-3 text-sm leading-relaxed text-fg">
@@ -75,21 +95,6 @@
                     edit_chapter_path(chapter),
                     turbo_drive_visit_data.merge(class: 'hover:text-brand hover:underline') %>
       </p>
-
-      <div class="mt-3 flex gap-2">
-        <%= button_to t('studio.paragraph_reports.fixed'),
-                      studio_paragraph_report_path(group.primary, status: 'fixed'),
-                      method: :patch,
-                      params: { ids: group.report_ids },
-                      form: { class: 'min-w-0 flex-1', data: { turbo_frame: '_top' } },
-                      class: 'inline-flex w-full items-center justify-center rounded-lg bg-brand px-3 py-2 text-sm font-medium text-fg-on-brand transition-colors hover:opacity-95' %>
-        <%= button_to t('studio.paragraph_reports.dismissed'),
-                      studio_paragraph_report_path(group.primary, status: 'dismissed'),
-                      method: :patch,
-                      params: { ids: group.report_ids },
-                      form: { class: 'min-w-0 flex-1', data: { turbo_frame: '_top' } },
-                      class: 'inline-flex w-full items-center justify-center rounded-lg border border-line-strong bg-main px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface' %>
-      </div>
     </article>
   <% end %>
 </div>

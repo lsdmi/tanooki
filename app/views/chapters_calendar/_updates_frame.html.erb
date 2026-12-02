@@ -2,7 +2,7 @@
 <% if user_signed_in? %>
   <% all_active = !subscriptions_filter_active %>
   <% subs_active = subscriptions_filter_active %>
-  <div class="mb-8 flex justify-center">
+  <div class="mb-8 flex flex-wrap items-center justify-center gap-3">
     <% segmented ="inline-flex rounded-xl border border-line bg-card/70 p-1 shadow-sm backdrop-blur-sm dark:bg-card/80" %>
     <div class="<%= segmented %>" role="group" aria-label="<%= t('chapters_calendar.all_updates') %> / <%= t('chapters_calendar.my_subscriptions') %>">
       <%= form_with url: calendar_fictions_path, method: :get, local: true,
@@ -23,6 +23,10 @@
         </button>
       <% end %>
     </div>
+    <%= ui_button(as: :link, href: library_path, variant: :outline, size: :md, html: turbo_drive_visit_data) do %>
+      <%= stroke_icon(:bell) %>
+      <span><%= t('chapters_calendar.my_library') %></span>
+    <% end %>
   </div>
 <% end %>
 <%= render "chapters_calendar/calendar_grid",

@@ -44,14 +44,14 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
     assert_select '[aria-labelledby="fictions-index-fanfictions"] article > a > span:not([role="img"])', count: 0
   end
 
-  test 'cards credit the scanlator between title and genres' do
+  test 'cards credit the scanlator under the title and show no genre pills' do
     get fictions_path
 
     creator = scanlators(:one)
 
     assert_select "[aria-labelledby='fictions-index-fanfictions'] a[href='#{scanlator_path(creator)}']",
                   text: creator.title
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] article .pb-2 a.border', minimum: 1
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] article .pb-2 a.border', count: 0
   end
 
   test 'orders fanfictions by latest released chapter in the strip' do

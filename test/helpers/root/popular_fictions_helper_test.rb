@@ -5,25 +5,15 @@ require 'test_helper'
 module Root
   class PopularFictionsHelperTest < ActionView::TestCase
     include PopularFictionsHelper
+    include Fictions::FormattingHelper
 
-    test 'popular_fiction_genre_links returns at most two genres sorted by name' do
+    test 'popular_fiction_card_stats carries only views and rating, never genres' do
       fiction = fictions(:one)
       fiction.genres = [genres(:three), genres(:one), genres(:two)]
 
-      links = popular_fiction_genre_links(fiction)
+      stats = popular_fiction_card_stats(fiction)
 
-      assert_equal 2, links.size
-      assert_equal ['Жанр Альфа', 'Жанр Бета'], links.pluck(:name)
-      assert_equal %w[genre-alpha genre-beta], links.pluck(:slug)
-    end
-
-    test 'popular_fiction_genre_links leaves the content rating to the cover badge' do
-      fiction = fictions(:two)
-      fiction.genres = [genres(:one), genres(:two)]
-
-      links = popular_fiction_genre_links(fiction)
-
-      assert_equal ['Жанр Альфа', 'Жанр Бета'], links.pluck(:name)
+      assert_equal %i[rating views], stats.keys.sort
     end
   end
 end

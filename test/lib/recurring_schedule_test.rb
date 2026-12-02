@@ -28,7 +28,7 @@ class RecurringScheduleTest < ActiveSupport::TestCase
   end
 
   test 'telegram digests post on their weekday and hour in Kyiv' do
-    { 'youtube' => 'Sun 12:00', 'weekly_stats' => 'Wed 15:00',
+    { 'weekly_stats' => 'Wed 15:00',
       'fictions' => 'Thu 14:00', 'publications' => 'Fri 15:00' }.each do |digest, kyiv_slot|
       task = @tasks.fetch("telegram_digest_#{digest}")
 

@@ -426,6 +426,7 @@ uk:
   chapters_calendar:
     all_updates: Усі оновлення
     my_subscriptions: Моя читальня
+    my_library: Читальня
     empty_subscriptions: Оновлення відсутні за обраний період.
     empty_updates: За останні три дні нових розділів не з’явилося. Перегляньте %{catalog_link} і оберіть твір до читання.
     empty_hint_subscriptions: Перемкніть до «Усі оновлення» або відкрийте %{catalog_link}.
@@ -1539,6 +1540,12 @@ uk:
       continue: Продовжити
       start: Почати читати
       chapters: Розділи
+      new_one: "Новий розділ %{number}"
+      new_many:
+        one: "%{count} новий розділ · від розділу %{number}"
+        few: "%{count} нові розділи · від розділу %{number}"
+        many: "%{count} нових розділів · від розділу %{number}"
+        other: "%{count} нового розділу · від розділу %{number}"
     shelf_menu:
       open: "Полиця твору «%{title}»"
       title: Перемістити до
@@ -1546,6 +1553,16 @@ uk:
       remove_confirm: Прибрати «%{title}» з читальні?
       moved: Перенесено до «%{shelf}»
       removed: Прибрано з читальні
+  notifications:
+    inbox:
+      calendar: Календар оновлень
+      read_all: Позначити все прочитаним
+      all_read: Усе позначено прочитаним
+    mute:
+      mute: Не слідкувати за цим твором
+      unmute: Слідкувати знову
+      muted: "Не сповіщатимемо про нові розділи «%{title}»"
+      unmuted: "Знову сповіщатимемо про нові розділи «%{title}»"
   reading_progress:
     alerts:
       invalid_status: Невірний статус читання.

@@ -1,0 +1,13 @@
+<header class="mb-4 flex flex-wrap items-center justify-between gap-2">
+  <h1 class="text-lg font-medium text-fg sm:text-xl">Читальня</h1>
+  <div class="flex flex-wrap gap-2">
+    <%= ui_button(as: :link, href: calendar_fictions_path, variant: :outline, size: :sm) do %>
+      <%= stroke_icon(:calendar) %>
+      <span>Календар</span>
+    <% end %>
+    <%= ui_button(as: :link, href: alphabetical_fictions_path, variant: :outline, size: :sm) do %>
+      <%= stroke_icon(:library) %>
+      <span>Сховище</span>
+    <% end %>
+  </div>
+</header>

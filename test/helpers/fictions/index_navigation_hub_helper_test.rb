@@ -27,7 +27,7 @@ module Fictions
 
       writings = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Твори із Бакою' }
 
-      assert_equal readings_path, writings[:href]
+      assert_equal studio_index_path(tab: 'writings'), writings[:href]
       assert_equal 'Відкрити писальню', writings[:button_label]
     end
 

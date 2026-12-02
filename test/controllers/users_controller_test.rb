@@ -10,15 +10,6 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     @user = users(:user_one)
   end
 
-  test 'should get show' do
-    sign_in @user
-
-    get blogs_path
-
-    assert_response :redirect
-    assert_redirected_to studio_index_path(tab: 'blogs')
-  end
-
   test "should update user's avatar" do
     sign_in @user
 
@@ -30,37 +21,5 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_equal 'text/vnd.turbo-stream.html', response.media_type
-  end
-
-  test 'should get avatars' do
-    sign_in @user
-    get avatars_path
-
-    assert_response :redirect
-    assert_redirected_to studio_index_path(tab: 'profile')
-  end
-
-  test 'should get blogs' do
-    sign_in @user
-    get blogs_path
-
-    assert_response :redirect
-    assert_redirected_to studio_index_path(tab: 'blogs')
-  end
-
-  test 'should get readings' do
-    sign_in @user
-    get readings_path
-
-    assert_response :redirect
-    assert_redirected_to studio_index_path(tab: 'writings')
-  end
-
-  test 'should get pokemons' do
-    sign_in @user
-    get pokemons_path
-
-    assert_response :redirect
-    assert_redirected_to studio_index_path(tab: 'pokemons')
   end
 end

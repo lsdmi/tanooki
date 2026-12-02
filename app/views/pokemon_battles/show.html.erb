@@ -22,7 +22,7 @@
   <%= render Pokemons::BattleReplayComponent.new(battle: @battle) %>
 
   <p class="text-sm/5 text-fg-subtle">
-    <%= link_to t('pokemons.battle.back_to_studio'), pokemons_path,
+    <%= link_to t('pokemons.battle.back_to_studio'), studio_index_path(tab: 'pokemons'),
                 turbo_drive_visit_data.merge(class: 'underline-offset-4 hover:text-fg hover:underline') %>
   </p>
 </div>

@@ -207,6 +207,12 @@ Rails.application.routes.draw do
     resources :paragraph_reports, only: :update
   end
   resource :notification_badge, only: :show
+  # Row actions of the /library cards: read a fiction's new chapters, follow or mute a fiction.
+  resources :notifications, only: [] do
+    collection { post :read_all }
+    member { patch :read }
+  end
+  resources :notification_mutes, only: %i[create destroy]
   resources :tales, only: %i[index show]
   resources :translation_requests, only: %i[index create update destroy], path: 'translate' do
     member do

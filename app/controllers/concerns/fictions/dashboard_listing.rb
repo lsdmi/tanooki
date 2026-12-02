@@ -15,7 +15,7 @@ module Fictions
       pagy(
         ordered_fiction_list,
         limit: 6,
-        request_path: readings_path,
+        request_path: tab_studio_path('writings'),
         page: fiction_page || 1
       )
     end

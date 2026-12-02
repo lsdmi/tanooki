@@ -16,6 +16,24 @@ class LibraryControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'the header links to the calendar and the storage' do
+    get library_url
+
+    assert_select "header a[href='#{calendar_fictions_path}']", text: 'Календар'
+    assert_select "header a[href='#{alphabetical_fictions_path}']", text: 'Сховище'
+  end
+
+  test 'an empty library says so, and one with history does not' do
+    get library_url
+
+    assert_select 'p', text: 'У читальні поки порожньо'
+
+    sign_in users(:user_one)
+    get library_url
+
+    assert_select 'p', text: 'У читальні поки порожньо', count: 0
+  end
+
   test 'should fetch history with related associations' do
     get library_url
 

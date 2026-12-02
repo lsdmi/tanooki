@@ -10,13 +10,22 @@ export default class extends Controller {
     this._onFrameLoad = (event) => {
       if (event.target?.id === "fiction-list-page") this.close()
     }
+    // A snapshot taken (or a page restored from the back/forward cache) with the drawer open would bring it back open.
+    this._onBeforeCache = () => this.close()
+    this._onPageShow = (event) => {
+      if (event.persisted) this.close()
+    }
     document.addEventListener("turbo:load", this._onTurboLoad)
     document.addEventListener("turbo:frame-load", this._onFrameLoad)
+    document.addEventListener("turbo:before-cache", this._onBeforeCache)
+    window.addEventListener("pageshow", this._onPageShow)
   }
 
   disconnect() {
     document.removeEventListener("turbo:load", this._onTurboLoad)
     document.removeEventListener("turbo:frame-load", this._onFrameLoad)
+    document.removeEventListener("turbo:before-cache", this._onBeforeCache)
+    window.removeEventListener("pageshow", this._onPageShow)
     document.removeEventListener("keydown", this._onEscape)
     this.close()
   }
@@ -78,8 +87,11 @@ export default class extends Controller {
     this.formTarget.requestSubmit()
   }
 
+  // The drawer closes as soon as the filters are sent, not when the response arrives: the list updates in the frame
+  // behind it, and closing must not depend on which Turbo events the response happens to fire.
   prepareSubmit() {
     this.omitEmptyGenre()
+    this.close()
   }
 
   applied(event) {

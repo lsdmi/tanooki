@@ -44,7 +44,7 @@ module Fictions
 
       def most_reads(filter: ContentFilters::Preference.open)
         load_fictions_by_cached_ids(cached_most_reads_ids,
-                                    includes: %i[cover_attachment genres fiction_ratings],
+                                    includes: %i[cover_attachment fiction_ratings],
                                     filter:,
                                     limit: IndexVariablesManager::MOST_READS_INDEX_CARDS)
       end

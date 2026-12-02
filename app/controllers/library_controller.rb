@@ -16,6 +16,8 @@ class LibraryController < ApplicationController
     @history = data[:history]
     @history_presenter = data[:history_presenter]
     paginate_readings(data[:section_data])
+    # Covers carry the unread new chapters, which the button reads in the background; Back must refetch.
+    response.headers['Cache-Control'] = 'no-store'
     @related_fictions = related_fictions
     @favourite_translators = favourite_translators
   end
@@ -37,8 +39,9 @@ class LibraryController < ApplicationController
   private
 
   def paginate_readings(readings)
-    @pagy, @paginated_readings = pagy_array(readings, limit: 8)
+    @pagy, @paginated_readings = pagy_array(Library::UpdateOrder.call(readings), limit: 8)
     Library::EntryPreload.call(@paginated_readings, viewer: current_user)
+    @follow_state = Library::FollowState.new(current_user, @paginated_readings)
   end
 
   def update_reading_status(reading_progress)
@@ -66,20 +69,28 @@ class LibraryController < ApplicationController
     render turbo_stream: [turbo_stream.remove("reading-progress-#{reading_progress.id}"), *turbo_stream_notice(notice)]
   end
 
+  # The sidebar caches ids, not records: a cached record comes back without the preload it was saved with, and
+  # the cover and avatar then query one by one.
   def related_fictions
-    Rails.cache.fetch("user:#{current_user.id}:related_fictions:#{@section}", expires_in: 5.minutes) do
+    ids = Rails.cache.fetch("user:#{current_user.id}:related_fictions:#{@section}", expires_in: 5.minutes) do
       Library::RelatedFictionsFromReadings.new(
         @history_presenter.section(:active),
         5,
         exclude_ids: @history.to_set(&:fiction_id)
-      ).call
+      ).call.map(&:id)
     end
+    ordered_records(Fiction.includes(cover_attachment: :blob), ids)
   end
 
   def favourite_translators
-    Rails.cache.fetch("user:#{current_user.id}:favourite_translators:#{@section}", expires_in: 5.minutes) do
-      Library::TopScanlatorsFromReadings.new(@history_presenter.section(:active)).call
+    ids = Rails.cache.fetch("user:#{current_user.id}:favourite_translators:#{@section}", expires_in: 5.minutes) do
+      Library::TopScanlatorsFromReadings.new(@history_presenter.section(:active)).call.map(&:id)
     end
+    ordered_records(Scanlator.includes(avatar_attachment: :blob), ids)
+  end
+
+  def ordered_records(scope, ids)
+    scope.where(id: ids).index_by(&:id).values_at(*ids).compact
   end
 
   def section_param
@@ -97,7 +108,7 @@ class LibraryController < ApplicationController
     turbo_stream.update(
       'library-list',
       partial: 'library/list',
-      locals: { paginated_readings: @paginated_readings, pagy: @pagy, section: section }
+      locals: { paginated_readings: @paginated_readings, pagy: @pagy, section: section, follow_state: @follow_state }
     )
   end
 

@@ -1,46 +1,33 @@
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3 sm:gap-0">
-  <h2 class="text-lg sm:text-xl lg:text-2xl font-medium text-fg mb-2 sm:mb-0">Читальня</h2>
-  <div class="flex gap-1 sm:gap-2 flex-wrap">
+<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+  <div class="flex flex-wrap gap-1.5">
     <% status_filters.each do |label, status| %>
-      <%= link_to label,
-            library_path(section: status),
-            data: { turbo_stream: "" },
-            class: [
-              "px-2 lg:px-3 py-1 rounded-md text-xs font-medium shadow-sm ring-1 transition duration-300 whitespace-nowrap",
-              "hover:cursor-pointer",
-              "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand",
-              status == section ?
-                "bg-brand text-fg-on-brand ring-brand scale-105" :
-                "bg-brand-subtle text-fg-brand-hover ring-brand/30 hover:bg-brand/15 hover:ring-brand/60 hover:scale-105"
-            ].join(' '),
-            "aria-pressed": status == section %>
+      <%= render 'library/section_pill', label: label, path: library_path(section: status), selected: status == section %>
     <% end %>
   </div>
-</div>
-
-<div class="relative p-4 sm:p-6 lg:p-8 bg-surface rounded-lg shadow-md overflow-hidden border border-brand">
-  <!-- Ornament SVG -->
-  <svg class="absolute top-0 right-0 w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 opacity-20 pointer-events-none" viewBox="0 0 100 100" fill="none">
-    <circle cx="80" cy="20" r="40" fill="#67e8f9" />
-    <rect x="10" y="60" width="30" height="30" fill="#f472b6" rx="8" />
-  </svg>
-  <% if paginated_readings.any? %>
-    <ul class="relative flex flex-col gap-3">
-      <% paginated_readings.each_with_index do |reading, index| %>
-        <%= render Library::EntryComponent.new(reading:, section:, viewer: current_user, preload: index.zero?) %>
-      <% end %>
-    </ul>
-    <%= ui_pagination(
-          pagy,
-          frame_id: 'library-list',
-          form_path: library_path,
-          custom_params: { section: section },
-          html: { class: 'mt-6 sm:mt-8' }
-        ) %>
-  <% else %>
-    <div class="text-center text-fg-secondary py-8">
-      <p>Тут так порожньо.</p>
-      <p>Спробуйте змінити фільтри.</p>
-    </div>
+  <%= form_with url: read_all_notifications_path, method: :post, class: 'm-0', data: { turbo_frame: '_top' } do %>
+    <%= ui_button(as: :submit, variant: :outline, size: :sm) do %>
+      <%= stroke_icon(:check_check) %>
+      <span><%= t('notifications.inbox.read_all') %></span>
+    <% end %>
   <% end %>
 </div>
+
+<% if paginated_readings.any? %>
+  <ul class="flex flex-col gap-3">
+    <% paginated_readings.each_with_index do |reading, index| %>
+      <%= render Library::EntryComponent.new(reading:, section:, viewer: current_user, preload: index.zero?, follow_state:) %>
+    <% end %>
+  </ul>
+  <%= ui_pagination(
+        pagy,
+        frame_id: 'library-list',
+        form_path: library_path,
+        custom_params: { section: section },
+        html: { class: 'pt-6' }
+      ) %>
+<% else %>
+  <div class="rounded-xl border border-line bg-main p-6 text-center text-sm text-fg-muted">
+    <p>Тут так порожньо.</p>
+    <p>Спробуйте змінити фільтри.</p>
+  </div>
+<% end %>

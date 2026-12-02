@@ -1,0 +1,8 @@
+<div id="<%= dom_id %>" class="contents">
+  <%= form_with(**form_options) do %>
+    <% if following? %><%= hidden_field_tag :fiction_id, fiction.id, id: nil %><% end %>
+    <%= render Ui::MenuItemComponent.new(label:, as: :submit) do |item| %>
+      <% item.with_icon { stroke_icon(icon) } %>
+    <% end %>
+  <% end %>
+</div>

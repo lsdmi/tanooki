@@ -5,13 +5,12 @@ require 'test_helper'
 class StudioEpubExportsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'epub exports route opens studio epub tab' do
-    user = users(:user_one)
-    sign_in user
+  test 'studio epub tab is remembered in the session' do
+    sign_in users(:user_one)
 
-    get epub_exports_path
+    get studio_index_path(tab: 'epub_exports')
 
-    assert_redirected_to studio_index_path(tab: 'epub_exports')
+    assert_response :success
     assert_equal 'epub_exports', session[:studio_tab]
   end
 

@@ -12,14 +12,31 @@ module ContentFilters
       for_guest(cookies)
     end
 
+    # Preferences for many accounts in one query, keyed by user id. Notification fan-out uses it so that it never
+    # queries the filter once per reader. Same rules as #call for an account.
+    def self.for_accounts(user_ids)
+      ids = Array(user_ids).uniq
+      rows_by_user = account_rows_for(ids).group_by(&:first)
+      genre_cache = {}
+
+      ids.index_with do |id|
+        build(rows_by_user.fetch(id, []).map { |row| row.drop(1) }, genre_cache)
+      end
+    end
+
     def self.for_account(user)
-      rows = account_rows(user)
+      build(account_rows(user))
+    end
+    private_class_method :for_account
+
+    def self.build(rows, genre_cache = {})
       return Preference.open if rows.empty?
 
       keys = package_keys(rows)
-      Preference.new(max_rating: rows.first.first, package_keys: keys, hidden_genre_ids: Packages.genre_ids_for(keys))
+      genre_ids = genre_cache.fetch(keys) { genre_cache[keys] = Packages.genre_ids_for(keys) }
+      Preference.new(max_rating: rows.first.first, package_keys: keys, hidden_genre_ids: genre_ids)
     end
-    private_class_method :for_account
+    private_class_method :build
 
     def self.account_rows(user)
       User.where(id: user.id)
@@ -28,6 +45,16 @@ module ContentFilters
           .pluck('user_content_filters.max_content_rating', 'user_hidden_packages.package_key')
     end
     private_class_method :account_rows
+
+    def self.account_rows_for(user_ids)
+      return [] if user_ids.empty?
+
+      User.where(id: user_ids)
+          .left_outer_joins(:content_filter, :hidden_packages)
+          .order(Arel.sql('users.id ASC, user_hidden_packages.created_at ASC, user_hidden_packages.id ASC'))
+          .pluck('users.id', 'user_content_filters.max_content_rating', 'user_hidden_packages.package_key')
+    end
+    private_class_method :account_rows_for
 
     def self.package_keys(rows)
       rows.filter_map(&:last).uniq.select { |key| Packages.key?(key) }.first(Packages::MAX)

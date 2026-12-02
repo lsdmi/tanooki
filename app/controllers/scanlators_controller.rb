@@ -57,7 +57,7 @@ class ScanlatorsController < ApplicationController
     @pagy, @scanlators = pagy(
       scanlators_scope,
       limit: 8,
-      request_path: scanlators_path,
+      request_path: tab_studio_path('teams'),
       page: params[:page] || 1
     )
 

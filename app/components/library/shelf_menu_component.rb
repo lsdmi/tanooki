@@ -2,22 +2,24 @@
 
 module Library
   # ⋮ on a /library row (Figma «Shelf menu» 10171:15383): «Перемістити до» the other shelves, the current one checked,
-  # then «Прибрати з читальні». A dropdown from md, a bottom sheet below. Moves need no confirm; removing does.
+  # the follow toggle, then «Прибрати з читальні». A dropdown from md, a bottom sheet below. Moves need no confirm;
+  # removing does.
   class ShelfMenuComponent < ViewComponent::Base
     include ReadingStateHelper
     include Ui::StrokeIconHelper
 
     ICONS = { active: :book_open, finished: :circle_check, postponed: :clock, dropped: :circle_pause }.freeze
 
-    def initialize(reading:, section:)
+    def initialize(reading:, section:, mute: nil)
       super()
       @reading = reading
       @section = section
+      @mute = mute
     end
 
     private
 
-    attr_reader :reading, :section
+    attr_reader :reading, :section, :mute
 
     def current_status
       reading.status.to_sym

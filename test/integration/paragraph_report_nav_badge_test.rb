@@ -24,8 +24,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     create_open_paragraph_report!
     sign_in user
 
-    get notifications_path
-    follow_redirect! if response.redirect?
+    get studio_index_path(tab: 'notifications')
     get notification_badge_path
 
     assert_response :success
@@ -38,8 +37,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     create_open_paragraph_report!
     sign_in user
 
-    get notifications_path
-    follow_redirect! if response.redirect?
+    get studio_index_path(tab: 'notifications')
     create_open_paragraph_report!(quote: 'Новий фрагмент', block_index: 1)
     get notification_badge_path
 

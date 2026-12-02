@@ -30,20 +30,6 @@
         <div class="flex min-w-0 flex-col gap-1">
           <%= link_to similar_fiction.title, fiction_path(similar_fiction),
                       turbo_drive_visit_data.merge(class: 'line-clamp-2 text-sm/5 font-medium text-fg hover:text-fg-brand md:text-base/6') %>
-          <% if card[:genres].present? %>
-            <% genre_slugs = card[:genres].to_h { |genre| [genre[:name], genre[:slug]] } %>
-            <%= render Ui::TagListComponent.new(
-                  labels: genre_slugs.keys,
-                  variant: :genre,
-                  size: :snug,
-                  max: 2,
-                  sort_adult_first: true,
-                  genre_slugs:,
-                  href_builder: ->(name) { fiction_genre_fictions_path(genre_slugs[name]) if genre_slugs[name].present? },
-                  tag_html: turbo_drive_visit_data,
-                  html: { class: 'gap-1 nowrap overflow-hidden' }
-                ) %>
-          <% end %>
         </div>
       </article>
     <% end %>

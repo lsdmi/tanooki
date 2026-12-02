@@ -21,7 +21,7 @@ module Studio
 
         @reports_pagy, @paragraph_report_groups = pagy_array(
           ParagraphReports::InboxCollector.new(user).groups,
-          limit: 4,
+          limit: 5,
           page_param: :reports_page
         )
         @paragraph_report_digests = current_digests_for(@paragraph_report_groups.map(&:chapter))

@@ -24,7 +24,7 @@ class LayoutTurboChecklistTest < ActionDispatch::IntegrationTest
 
     assert_select '#cookie-consent-banner[data-turbo-permanent]'
     assert_select '#page-background'
-    assert_match(%r{/assets/bg-\w+\.webp}, response.body)
+    assert_match(%r{/assets/psyduck_background(-sm)?-\w+\.webp}, response.body)
   end
 
   test 'static page layout does not prefetch page background as an img' do

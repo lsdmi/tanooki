@@ -37,24 +37,6 @@
                         turbo_drive_visit_data.merge(class: 'rounded-lg font-medium text-fg-brand transition-colors hover:text-fg-brand-hover hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-main') %>
           </p>
         <% end %>
-        <% if card[:genres].present? %>
-          <% genre_slugs = card[:genres].to_h { |genre| [genre[:name], genre[:slug]] } %>
-          <%= render Ui::TagListComponent.new(
-                labels: genre_slugs.keys,
-                variant: :genre,
-                size: :sm,
-                max: 2,
-                compact_max: 1,
-                sort_adult_first: true,
-                genre_slugs:,
-                href_builder: ->(name) {
-                  slug = genre_slugs[name]
-                  fiction_genre_fictions_path(slug) if slug.present?
-                },
-                tag_html: turbo_drive_visit_data,
-                html: { class: 'mt-1.5 gap-1 nowrap' }
-              ) %>
-        <% end %>
       </div>
     </article>
   <% end %>

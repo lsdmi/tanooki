@@ -37,6 +37,8 @@ class Fiction < ApplicationRecord
   has_one_attached :cover
   has_many :fiction_scanlators, dependent: :destroy
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy
+  has_many :notifications, dependent: :delete_all
+  has_many :notification_mutes, dependent: :delete_all
   has_many :fiction_ratings, dependent: :destroy
   has_many :scanlators, through: :fiction_scanlators
   has_many :users, through: :scanlators

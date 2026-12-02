@@ -29,6 +29,7 @@ class Chapter < ApplicationRecord
   has_many :comments, as: :commentable, dependent: :destroy
   has_many :paragraph_reports, dependent: :delete_all
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy
+  has_many :notifications, dependent: :delete_all
   has_many :scanlators, through: :chapter_scanlators
   has_many :users, through: :scanlators
 

@@ -1,0 +1,11 @@
+<%# One shelf filter of the Читальня list. %>
+<%= link_to label, path,
+      data: { turbo_stream: "" },
+      class: [
+        "rounded-lg border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+        selected ?
+          "border-brand bg-brand text-fg-on-brand" :
+          "border-line bg-main text-fg-secondary hover:border-line-strong hover:text-fg"
+      ].join(' '),
+      "aria-pressed": selected %>

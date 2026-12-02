@@ -21,13 +21,6 @@ class FictionsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'should get dashboard' do
-    get blogs_path
-
-    assert_response :redirect
-    assert_redirected_to studio_index_path(tab: 'blogs')
-  end
-
   test 'should get index' do
     get fictions_path
 

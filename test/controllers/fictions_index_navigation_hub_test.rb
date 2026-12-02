@@ -41,7 +41,7 @@ class FictionsIndexNavigationHubTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select '[aria-label="Писальня, сховище і календар"] a[href=?]',
-                  readings_path,
+                  studio_index_path(tab: 'writings'),
                   text: /Відкрити писальню/
   end
 end

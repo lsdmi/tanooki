@@ -1,33 +1,33 @@
-<li id="reading-progress-<%= reading.id %>" class="<%= ROW %>" data-library-entry-state="<%= state %>">
+<%= tag.li id: "reading-progress-#{reading.id}", class: ROW, data: row_data do %>
   <div class="<%= COVER_CELL %>">
-    <%= helpers.cover_card_picture_tag(fiction.cover, alt: '', class: COVER, loading: 'lazy', data: cover_data) %>
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction: fiction, size: :sm) %>
+    <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: COVER_LINK, tabindex: -1, aria: { hidden: true }) do %>
+      <%= helpers.cover_card_picture_tag(fiction.cover, alt: '', class: COVER, loading: 'lazy', data: cover_data) %>
+    <% end %>
+    <% if unread %>
+      <span class="<%= UNREAD_DOT %>" data-unread-dot aria-hidden="true"></span>
+    <% end %>
   </div>
 
   <div class="<%= INFO_CELL %>">
     <%= link_to fiction.title, fiction_path(fiction), turbo_drive_visit_data.merge(class: TITLE_LINK) %>
-    <p class="<%= META %>"><%= meta %></p>
-    <%= render bar %>
+    <p class="<%= unread ? UNREAD_META : META %>"><%= meta %></p>
   </div>
 
   <div class="<%= ACTION_CELL %>">
     <% case action %>
     <% when :official %>
-      <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, variant: :licensed, size: :md) %>
+      <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, variant: :licensed, size: :sm) %>
     <% when :continue %>
-      <%= render Ui::ButtonComponent.new(label: t('library.entry.continue'), size: :md, as: :link, href: continue_href, html: continue_html) do %>
-        <span><%= t('library.entry.continue') %></span>
-        <%= stroke_icon(:arrow_right) %>
-      <% end %>
+      <%= render Ui::ButtonComponent.new(label: t('library.entry.continue'), variant: :outline, size: :sm, as: :link, href: continue_href, html: continue_html) %>
     <% when :start %>
-      <%= render Ui::ButtonComponent.new(label: t('library.entry.start'), variant: :outline, size: :md, as: :link, href: continue_href, html: continue_html) %>
+      <%= render Ui::ButtonComponent.new(label: t('library.entry.start'), variant: :outline, size: :sm, as: :link, href: continue_href, html: continue_html) %>
     <% else %>
-      <%= render Ui::ButtonComponent.new(label: t('library.entry.chapters'), variant: :outline, size: :md, as: :link,
+      <%= render Ui::ButtonComponent.new(label: t('library.entry.chapters'), variant: :outline, size: :sm, as: :link,
                                          href: fiction_path(fiction, anchor: 'chapters'), html: turbo_drive_visit_data) %>
     <% end %>
   </div>
 
   <div class="<%= MENU_CELL %>">
-    <%= render Library::ShelfMenuComponent.new(reading:, section:) %>
+    <%= render Library::ShelfMenuComponent.new(reading:, section:, mute:) %>
   </div>
-</li>
+<% end %>

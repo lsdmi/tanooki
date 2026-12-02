@@ -26,18 +26,77 @@ module Library
       assert_link 'Продовжити', href: "/chapters/#{chapters(:one).slug}?resume=1"
     end
 
-    test 'the title link covers the row and the shelf menu sits beside it' do
+    test 'the title and the cover open the fiction, and the row itself is not a link' do
       @reading.update!(status: :active)
       render_entry
 
-      assert_selector "a.after\\:absolute[href='/fictions/#{@reading.fiction.slug}']", text: @reading.fiction.title
+      assert_selector "a[href='/fictions/#{@reading.fiction.slug}']", text: @reading.fiction.title
+      assert_selector "a[href='/fictions/#{@reading.fiction.slug}'] img"
+      assert_no_selector 'a.after\\:absolute'
+    end
+
+    test 'the shelf menu sits beside the title, outside any link' do
+      @reading.update!(status: :active)
+      render_entry
+
       assert_selector "#library-shelf-menu-#{@reading.id}[role=dialog]", visible: :all
+    end
+
+    test 'the cover is marked, the meta line names the new chapter and the button reads it' do
+      @reading.update!(status: :active, chapter: chapters(:one), resume_at: Time.current)
+      Notification.create!(user: @user, fiction: @reading.fiction, chapter: chapters(:two))
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_selector "li[data-read='false'][data-controller='notification-read'] span[data-unread-dot]"
+      assert_selector 'p', text: 'Новий розділ 2'
+      assert_selector "a[data-action='notification-read#mark']", text: 'Продовжити'
+    end
+
+    test 'several new chapters are counted from the first of them' do
+      @reading.update!(status: :active, chapter: chapters(:one), resume_at: Time.current)
+      [chapters(:one), chapters(:two)].each do |chapter|
+        Notification.create!(user: @user, fiction: chapter.fiction, chapter:)
+      end
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_selector 'p', text: '2 нові розділи · від розділу 1'
+    end
+
+    test 'the card has no progress bar' do
+      @reading.update!(status: :active, chapter: chapters(:one), resume_at: Time.current)
+      render_entry
+
+      assert_no_selector '[role=progressbar]'
+    end
+
+    test 'without unread chapters there is no mark' do
+      @reading.update!(status: :active)
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_no_selector 'li[data-read]'
+      assert_no_selector "a[data-action='notification-read#mark']"
+    end
+
+    test 'the menu offers to stop following a followed fiction' do
+      @reading.update!(status: :active)
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_selector "#library-follow-#{@reading.fiction_id} button", text: 'Не слідкувати за цим твором',
+                                                                       visible: :all
+    end
+
+    test 'the menu offers to follow a muted fiction again' do
+      @reading.update!(status: :active)
+      NotificationMute.create!(user: @user, fiction: @reading.fiction)
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_selector "#library-follow-#{@reading.fiction_id} button", text: 'Слідкувати знову', visible: :all
     end
 
     private
 
-    def render_entry
-      render_inline(EntryComponent.new(reading: @reading, section: :active, viewer: @user))
+    def render_entry(follow_state: nil)
+      render_inline(EntryComponent.new(reading: @reading, section: :active, viewer: @user, follow_state:))
     end
   end
 end

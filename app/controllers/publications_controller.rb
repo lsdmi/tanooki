@@ -30,7 +30,7 @@ class PublicationsController < ApplicationController
     @pagy, @publications = pagy(
       publications,
       limit: 8,
-      request_path: blogs_path,
+      request_path: tab_studio_path('blogs'),
       page: params[:page] || 1
     )
 

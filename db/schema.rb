@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_121000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_100300) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -155,6 +155,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_121000) do
     t.string "excerpt", limit: 300
     t.string "status", limit: 16, default: "published", null: false
     t.datetime "published_at"
+    t.datetime "notified_at"
     t.datetime "created_at", null: false
     t.string "created_via", limit: 16
     t.bigint "api_token_id"
@@ -502,6 +503,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_121000) do
     t.string "error_sample", limit: 500
     t.datetime "created_at", null: false
     t.index ["period_start", "job_class"], name: "index_job_stats_on_period_start_and_job_class"
+  end
+
+  create_table "notification_mutes", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "fiction_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["fiction_id"], name: "index_notification_mutes_on_fiction_id"
+    t.index ["user_id", "fiction_id"], name: "index_notification_mutes_on_user_id_and_fiction_id", unique: true
+  end
+
+  create_table "notifications", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "fiction_id", null: false
+    t.bigint "chapter_id", null: false
+    t.integer "kind", default: 0, null: false
+    t.integer "source", default: 0, null: false
+    t.datetime "read_at"
+    t.datetime "created_at", null: false
+    t.index ["chapter_id"], name: "index_notifications_on_chapter_id"
+    t.index ["fiction_id"], name: "index_notifications_on_fiction_id"
+    t.index ["user_id", "chapter_id", "kind"], name: "index_notifications_on_user_id_and_chapter_id_and_kind", unique: true
+    t.index ["user_id", "fiction_id"], name: "index_notifications_on_user_id_and_fiction_id"
+    t.index ["user_id", "read_at", "created_at"], name: "index_notifications_on_user_id_and_read_at_and_created_at"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "oauth_access_grants", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -1044,6 +1069,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_121000) do
     t.bigint "latest_read_comment_id"
     t.bigint "latest_read_paragraph_report_id"
     t.date "adult_content_acknowledged_at"
+    t.boolean "notifications_enabled", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "confirmation_token"
@@ -1141,6 +1167,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_121000) do
   add_foreign_key "fiction_tag_links", "fiction_tags", on_delete: :cascade
   add_foreign_key "fiction_tag_links", "fictions", on_delete: :cascade
   add_foreign_key "fictions", "fictions", column: "merged_into_id", on_delete: :nullify
+  add_foreign_key "notification_mutes", "fictions"
+  add_foreign_key "notification_mutes", "users"
+  add_foreign_key "notifications", "chapters"
+  add_foreign_key "notifications", "fictions"
+  add_foreign_key "notifications", "users"
   add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
   add_foreign_key "oauth_access_grants", "users", column: "resource_owner_id"
   add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id"

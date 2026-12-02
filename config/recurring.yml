@@ -43,6 +43,14 @@ production:
     class: Chapters::PruneRevisionsJob
     schedule: "30 4 * * * Europe/Kyiv"
 
+  purge_old_notifications:
+    class: Notifications::PurgeOldJob
+    schedule: "40 4 * * * Europe/Kyiv"
+
+  detect_new_chapter_notifications:
+    class: Notifications::DetectNewChaptersJob
+    schedule: "*/5 * * * * Europe/Kyiv"
+
   # Soft-delete cleanup only (no full reindex). Was Sunday 05:00 UTC; moved to 02:00 so any
   # residual RSS does not overlap morning EPUB builds (see Stream 6 / 2026-10-11).
   searchkick_sync_soft_deletable:
@@ -54,11 +62,6 @@ production:
     class: Searchkick::SyncSoftDeletableJob
     args: [full_reindex]
     schedule: "0 2 1 * * UTC"
-
-  telegram_digest_youtube:
-    class: TelegramDigests::PostJob
-    args: [youtube]
-    schedule: "0 12 * * 0 Europe/Kyiv"
 
   telegram_digest_weekly_stats:
     class: TelegramDigests::PostJob

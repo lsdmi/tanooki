@@ -28,7 +28,7 @@ class HomeController < ApplicationController
 
   def top_fictions
     shown = Fictions::IndexVariablesManager.hot_updates(filter: current_content_filter)
-                                           .includes(:genres, :fiction_ratings)
+                                           .includes(:fiction_ratings)
                                            .limit(10)
                                            .to_a
     @top_fictions_hidden = hidden_among(Fictions::IndexHotUpdates.head_ids(10), shown)

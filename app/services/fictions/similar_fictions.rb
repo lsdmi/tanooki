@@ -42,7 +42,7 @@ module Fictions
     def fictions
       ids = Rails.cache.fetch("similar-to/v5/#{@fiction.id}", expires_in: CACHE_TTL) { ranked_ids }
       visible = @filter.apply(Fiction.where(id: ids))
-      records = visible.includes(:genres, :fiction_ratings, cover_attachment: :blob).index_by(&:id)
+      records = visible.includes(:fiction_ratings, cover_attachment: :blob).index_by(&:id)
       ordered = ids.filter_map { |id| records[id] }
       @hidden_count = @filter.dropped_from(ids, ordered.map(&:id))
       ordered.first(LIMIT)
