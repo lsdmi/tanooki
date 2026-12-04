@@ -35,6 +35,7 @@
         <% end %>
         <% if shelf_status %>
           <div class="my-1 h-px bg-line" role="separator"></div>
+          <%= render Library::FollowToggleComponent.new(fiction:, mute: follow_mute) %>
           <%= form_with url: status_path, method: :patch, class: 'contents' do %>
             <%= hidden_field_tag :status, Reading::UpdateStatus::DESTROY_STATUS, id: nil %>
             <%= render Ui::MenuItemComponent.new(label: t('fictions.hero.library.remove'), as: :submit, tone: :destructive) do |item| %>

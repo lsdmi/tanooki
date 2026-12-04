@@ -1,0 +1,25 @@
+<section aria-labelledby="notification-telegram-heading" class="rounded-lg bg-surface-strong p-4">
+  <h4 id="notification-telegram-heading" class="mb-1 text-sm font-medium text-fg"><%= t('notifications.settings.telegram.title') %></h4>
+  <p class="mb-3 text-sm text-fg-muted"><%= t('notifications.settings.telegram.hint') %></p>
+
+  <% if connected? %>
+    <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+      <p class="text-sm font-medium text-fg">
+        <%= t(paused? ? 'notifications.settings.telegram.paused' : 'notifications.settings.telegram.connected') %>
+      </p>
+      <%= form_with url: telegram_link_path, method: :delete, class: 'contents' do %>
+        <%= render Ui::ButtonComponent.new(label: t('notifications.settings.telegram.disconnect'), variant: :outline, size: :md, as: :submit) %>
+      <% end %>
+    </div>
+  <% elsif deep_link %>
+    <div class="flex flex-col items-start gap-3">
+      <%= render Ui::ButtonComponent.new(label: t('notifications.settings.telegram.open_bot'), as: :link, href: deep_link, size: :md,
+                                         html: { target: '_blank', rel: 'noopener' }) %>
+      <p class="text-xs/5 text-fg-muted"><%= t('notifications.settings.telegram.link_hint', minutes: TelegramNotifications::Linking::TOKEN_TTL.in_minutes.to_i) %></p>
+    </div>
+  <% else %>
+    <%= form_with url: telegram_link_path, method: :post, class: 'contents' do %>
+      <%= render Ui::ButtonComponent.new(label: t('notifications.settings.telegram.connect'), size: :md, as: :submit) %>
+    <% end %>
+  <% end %>
+</section>

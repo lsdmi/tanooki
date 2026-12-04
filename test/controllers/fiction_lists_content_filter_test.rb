@@ -59,7 +59,7 @@ class FictionListsContentFilterTest < ActionDispatch::IntegrationTest
     assert_select '#fiction-list-page a[href=?]', fiction_path(@everyone), count: 0
     assert_includes response.body, I18n.t('content_filters.genre_hidden')
     assert_select 'turbo-frame#fiction-list-page a[href=?][data-turbo-frame=?]',
-                  studio_index_path(tab: 'profile'), '_top',
+                  studio_index_path(tab: 'profile', anchor: 'content'), '_top',
                   text: 'Змінити'
   end
 

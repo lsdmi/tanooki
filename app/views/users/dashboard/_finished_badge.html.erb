@@ -1,0 +1,4 @@
+<%# locals: fiction: %>
+<% return unless fiction.completed_at %>
+
+<span class="ml-2 inline-flex items-center rounded-md bg-brand-subtle px-2 py-0.5 align-middle text-xs font-medium text-fg-muted ring-1 ring-line"><%= fiction.listing_state_label %></span>

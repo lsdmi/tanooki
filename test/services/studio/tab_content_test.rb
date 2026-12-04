@@ -109,6 +109,18 @@ module Studio
       assert_nil counts[fictions(:two).id]
     end
 
+    test 'writings tab lists completed fictions after unfinished ones' do
+      user = users(:user_one)
+      user.fictions.update_all(completed_at: nil)
+      user.fictions.reorder(:title).first.update_columns(completed_at: Time.current)
+      service = TabContent.new(user, 'writings', { page: 1 })
+
+      service.call
+      fictions = service.instance_variable_get(:@fictions).to_a
+
+      assert_equal fictions.sort_by { |f| [f.completed_at ? 1 : 0, f.title] }, fictions
+    end
+
     test 'current_digests_for preloads chapter rich text' do
       chapters = [chapters(:one), chapters(:two)]
       service = TabContent.new(users(:user_one), 'notifications', {})

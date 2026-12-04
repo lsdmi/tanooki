@@ -99,6 +99,13 @@ module Fictions
       shelf_status ? t('fictions.hero.library.move_to') : t('fictions.hero.library.add')
     end
 
+    # Only a reader who has the fiction on a shelf can be notified, so the follow switch lives in the shelf menu.
+    def follow_mute
+      return @follow_mute if defined?(@follow_mute)
+
+      @follow_mute = user.notification_mutes.find_by(fiction_id: fiction.id)
+    end
+
     def status_path
       update_status_fiction_reading_progress_path(fiction)
     end

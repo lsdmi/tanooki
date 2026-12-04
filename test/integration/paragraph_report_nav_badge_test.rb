@@ -5,6 +5,7 @@ require 'test_helper'
 # Nav «Сповіщення» badge for unseen open paragraph-error reports.
 class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
+  include NotificationReadersHelper
 
   test 'notification badge shows when open paragraph reports await the team' do
     user = users(:user_one)
@@ -55,6 +56,24 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'turbo-frame#nav-notification-badge svg', count: 0
+  end
+
+  test 'unread new-chapter rows do not light the badge' do
+    user = users(:user_two)
+    mark_comment_inbox_read!(user)
+    create_notification(user, chapters(:one))
+    sign_in user
+
+    get notification_badge_path
+
+    assert_response :success
+    assert_select 'turbo-frame#nav-notification-badge svg', count: 0
+  end
+
+  test 'guests cannot load the badge' do
+    get notification_badge_path
+
+    assert_redirected_to new_user_session_path
   end
 
   private

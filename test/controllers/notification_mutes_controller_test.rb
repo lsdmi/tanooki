@@ -87,6 +87,12 @@ class NotificationMutesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#{@target} button", text: 'Не слідкувати за цим твором'
   end
 
+  test 'unmuting also drops the row from the Studio muted list' do
+    delete notification_mute_path(NotificationMute.create!(user: @reader, fiction: @fiction)), as: :turbo_stream
+
+    assert_select "turbo-stream[action=remove][target='notification-muted-#{@fiction.id}']"
+  end
+
   test 'another reader mute cannot be removed' do
     foreign = NotificationMute.create!(user: users(:user_one), fiction: @fiction)
 

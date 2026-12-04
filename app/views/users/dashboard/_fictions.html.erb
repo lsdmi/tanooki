@@ -39,7 +39,7 @@
             <tbody class="divide-y divide-line">
               <% fictions.each do |fiction| %>
                 <% open_reports = fiction_open_report_counts[fiction.id].to_i %>
-                <tr class="hover:bg-brand-subtle/60 transition-colors duration-200">
+                <tr class="hover:bg-brand-subtle/60 transition-colors duration-200<%= ' opacity-70' if fiction.completed_at %>">
                   <th scope="row" class="p-4 text-sm font-medium text-fg">
                     <div class="flex min-w-0 items-start gap-3">
                       <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-subtle">
@@ -51,7 +51,7 @@
                         <div>
                           <a href="<%= fiction_path(fiction) %>" data-turbo-frame="_top" class="font-medium transition-colors duration-200 hover:text-fg-brand">
                             <%= fiction.title %>
-                          </a>
+                          </a><%= render 'users/dashboard/finished_badge', fiction: %>
                           <p class="mt-1 text-xs text-fg-muted">
                             Створено: <%= l(fiction.created_at, format: :short).downcase %>
                           </p>
@@ -110,7 +110,7 @@
           <div class="grid grid-cols-1 gap-4">
             <% fictions.each do |fiction| %>
               <% open_reports = fiction_open_report_counts[fiction.id].to_i %>
-              <div class="rounded-lg border border-line bg-card p-4 shadow-sm transition-shadow duration-200 hover:shadow-md">
+              <div class="rounded-lg border border-line bg-card p-4 shadow-sm transition-shadow duration-200 hover:shadow-md<%= ' opacity-70' if fiction.completed_at %>">
                 <div class="mb-3 flex items-start gap-3">
                   <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-subtle">
                     <svg class="h-5 w-5 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -121,7 +121,7 @@
                     <div>
                       <a href="<%= fiction_path(fiction) %>" data-turbo-frame="_top" class="block font-medium text-fg transition-colors duration-200 hover:text-fg-brand">
                         <%= fiction.title %>
-                      </a>
+                      </a><%= render 'users/dashboard/finished_badge', fiction: %>
                       <p class="mt-1 text-xs text-fg-muted">
                         Створено: <%= l(fiction.created_at, format: :short).downcase %>
                       </p>

@@ -103,11 +103,11 @@ module Studio
     end
 
     def fiction_all
-      Fiction.order(:title)
+      Fiction.finished_last.order(:title)
     end
 
     def dashboard_fiction_list
-      user.fictions.distinct.order(:title)
+      Fiction.where(id: user.fictions.select(:id)).finished_last.order(:title)
     end
   end
 end

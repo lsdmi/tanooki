@@ -86,10 +86,35 @@ module Notifications
       assert_predicate Chapter.find(@chapter.id).notified_at, :present?
     end
 
+    test 'an 18+ chapter is not announced to a reader who has not confirmed their age' do
+      reader = create_reader('a')
+      adult_chapter_read_by!(reader)
+
+      ChapterFanout.call(@chapter)
+
+      assert_empty Notification.where(chapter: @chapter)
+    end
+
+    test 'an 18+ chapter is announced to a reader who confirmed their age' do
+      reader = create_reader('a')
+      reader.update_column(:adult_content_acknowledged_at, Date.current)
+      adult_chapter_read_by!(reader)
+
+      ChapterFanout.call(@chapter)
+
+      assert_equal [reader.id], Notification.where(chapter: @chapter).pluck(:user_id)
+    end
+
     private
 
     def reader_of!(user)
       ReadingProgress.create!(user:, fiction: @fiction, chapter: @chapter)
+    end
+
+    def adult_chapter_read_by!(user)
+      adult = fictions(:eighteen)
+      @chapter.update_column(:fiction_id, adult.id)
+      ReadingProgress.create!(user:, fiction: adult, chapter: @chapter)
     end
   end
 end

@@ -213,6 +213,9 @@ Rails.application.routes.draw do
     member { patch :read }
   end
   resources :notification_mutes, only: %i[create destroy]
+  resource :notification_settings, only: :update
+  resource :telegram_link, only: %i[create destroy]
+  post 'telegram/webhook', to: 'telegram_webhooks#create', as: :telegram_webhook
   resources :tales, only: %i[index show]
   resources :translation_requests, only: %i[index create update destroy], path: 'translate' do
     member do

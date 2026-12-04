@@ -37,6 +37,12 @@ class RecurringScheduleTest < ActiveSupport::TestCase
     end
   end
 
+  test 'the Telegram notification digest goes out at eight in the evening in Kyiv' do
+    task = @tasks.fetch('telegram_notifications_digest')
+
+    assert_equal '20:00', kyiv(task.next_time).strftime('%H:%M')
+  end
+
   private
 
   def kyiv(time)

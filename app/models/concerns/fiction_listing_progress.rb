@@ -28,6 +28,8 @@ module FictionListingProgress
     validate :paused_at_requires_chapters
 
     scope :finished, -> { where.not(completed_at: nil).where(paused_at: nil) }
+    # Unfinished works first, completed ones sink to the end of the list.
+    scope :finished_last, -> { order(Arel.sql("#{quoted_table_name}.completed_at IS NOT NULL")) }
     scope :live, lambda {
       where(completed_at: nil, paused_at: nil).where.not(chapter_count: 0).where(last_chapter_at: STALE_AFTER.ago..)
     }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_100300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -954,6 +954,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_100300) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "telegram_links", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "chat_id"
+    t.string "token_digest"
+    t.datetime "token_expires_at"
+    t.datetime "linked_at"
+    t.datetime "revoked_at"
+    t.bigint "last_notification_id", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_telegram_links_on_chat_id", unique: true
+    t.index ["token_digest"], name: "index_telegram_links_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_telegram_links_on_user_id", unique: true
+  end
+
   create_table "trainer_daily_quests", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.date "quest_on", null: false
@@ -1210,6 +1225,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_100300) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "telegram_links", "users"
   add_foreign_key "trainer_daily_quests", "users", on_delete: :cascade
   add_foreign_key "trainer_items", "users", on_delete: :cascade
   add_foreign_key "trainer_profiles", "users", on_delete: :cascade

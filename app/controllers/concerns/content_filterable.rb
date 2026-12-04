@@ -13,7 +13,7 @@ module ContentFilterable
   end
 
   def content_filter_settings_path
-    studio_index_path(tab: 'profile')
+    studio_index_path(tab: 'profile', anchor: 'content')
   end
 
   def content_filter_change_path

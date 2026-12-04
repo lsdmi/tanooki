@@ -26,6 +26,7 @@ class User < ApplicationRecord
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy
   has_many :notifications, dependent: :delete_all
   has_many :notification_mutes, dependent: :delete_all
+  has_one :telegram_link, dependent: :delete
   has_many :chat_messages, dependent: :destroy
   has_many :fiction_ratings, dependent: :destroy
   has_many :fiction_reviews, dependent: :destroy

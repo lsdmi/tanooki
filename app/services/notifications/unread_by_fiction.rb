@@ -25,6 +25,11 @@ module Notifications
       end
     end
 
+    # The same unread rows, newer than a notification id (what a Telegram digest has not announced yet).
+    def after(notification_id)
+      unread.where('notifications.id > ?', notification_id)
+    end
+
     private
 
     def unread

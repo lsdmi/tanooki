@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # Per-fiction opt-out from new-chapter notifications. Existing notifications stay unread; only the next fan-out skips
-# the reader (Notifications::Subscribers). Used by the bell of a /library card now, the fiction page and settings later.
+# the reader (Notifications::Subscribers). Used by the ⋮ menu of a /library card, the shelf menu of the fiction page
+# and the muted list of the Studio profile card.
 class NotificationMutesController < ApplicationController
   before_action :authenticate_user!
 
@@ -35,6 +36,9 @@ class NotificationMutesController < ApplicationController
 
   def toggle_streams(fiction, mute, message)
     toggle = Library::FollowToggleComponent.new(fiction:, mute:)
-    turbo_stream_notice(message) + [turbo_stream.replace(toggle.dom_id, html: render_to_string(toggle, layout: false))]
+    turbo_stream_notice(message) + [
+      turbo_stream.replace(toggle.dom_id, html: render_to_string(toggle, layout: false)),
+      turbo_stream.remove(Notifications::SettingsCardComponent.muted_dom_id(fiction))
+    ]
   end
 end

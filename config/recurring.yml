@@ -47,6 +47,10 @@ production:
     class: Notifications::PurgeOldJob
     schedule: "40 4 * * * Europe/Kyiv"
 
+  telegram_notifications_digest:
+    class: TelegramNotifications::DailyDigestJob
+    schedule: "0 20 * * * Europe/Kyiv"
+
   detect_new_chapter_notifications:
     class: Notifications::DetectNewChaptersJob
     schedule: "*/5 * * * * Europe/Kyiv"
