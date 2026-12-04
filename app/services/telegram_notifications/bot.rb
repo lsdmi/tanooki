@@ -3,14 +3,17 @@
 require 'telegram/bot'
 
 module TelegramNotifications
-  # The personal notification bot, separate from the channel bot of TelegramDigests (TELEGRAM_KEY). Its settings come
-  # from credentials (`telegram_notifications: { token:, username:, webhook_secret: }`); the TELEGRAM_NOTIFY_* variables
-  # stand in for them where credentials are not at hand. Without all three the feature stays off: no settings block,
-  # no webhook, no digest.
+  # The personal notification bot, separate from the channel bot of TelegramDigests (TELEGRAM_KEY). Its secrets come
+  # from credentials (`telegram_notifications: { token:, webhook_secret: }`); the TELEGRAM_NOTIFY_* variables stand in
+  # for them where credentials are not at hand. Without both the feature stays off: no settings block, no webhook,
+  # no digest. The username is public (it is in every t.me link), so it lives here, not among the secrets; credentials
+  # or TELEGRAM_NOTIFY_BOT_USERNAME override it, e.g. to point a staging copy at another bot.
   class Bot
+    USERNAME = 'bakachytalnia_bot'
+
     class << self
       def configured?
-        token.present? && username.present? && webhook_secret.present?
+        token.present? && webhook_secret.present?
       end
 
       def token
@@ -18,7 +21,7 @@ module TelegramNotifications
       end
 
       def username
-        setting(:username, 'TELEGRAM_NOTIFY_BOT_USERNAME')
+        setting(:username, 'TELEGRAM_NOTIFY_BOT_USERNAME') || USERNAME
       end
 
       # Telegram sends it back in X-Telegram-Bot-Api-Secret-Token on every webhook call; it is how the call is verified.

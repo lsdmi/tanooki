@@ -9,15 +9,28 @@ module TelegramNotifications
     setup { configure_bot }
     teardown { unconfigure_bot }
 
-    test 'is configured only with token, username and webhook secret' do
+    test 'is configured only with token and webhook secret' do
       assert_predicate Bot, :configured?
-      ENV.delete('TELEGRAM_NOTIFY_BOT_USERNAME')
+
+      ENV.delete('TELEGRAM_NOTIFY_WEBHOOK_SECRET')
+
+      assert_not_predicate Bot, :configured?
+
+      configure_bot
+      ENV.delete('TELEGRAM_NOTIFY_BOT_TOKEN')
 
       assert_not_predicate Bot, :configured?
     end
 
     test 'the deep link opens the bot with the token' do
       assert_equal 'https://t.me/baka_test_bot?start=abc', Bot.deep_link('abc')
+    end
+
+    test 'the username is public and needs no setting' do
+      ENV.delete('TELEGRAM_NOTIFY_BOT_USERNAME')
+
+      assert_equal 'bakachytalnia_bot', Bot.username
+      assert_predicate Bot, :configured?
     end
 
     test 'sends HTML without a link preview' do
