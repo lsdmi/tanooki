@@ -36,8 +36,10 @@ class NotificationMutesController < ApplicationController
 
   def toggle_streams(fiction, mute, message)
     toggle = Library::FollowToggleComponent.new(fiction:, mute:)
+    mark = Library::MutedMarkComponent.new(fiction:, muted: mute.present?)
     turbo_stream_notice(message) + [
       turbo_stream.replace(toggle.dom_id, html: render_to_string(toggle, layout: false)),
+      turbo_stream.replace(mark.dom_id, html: render_to_string(mark, layout: false)),
       turbo_stream.remove(Notifications::SettingsCardComponent.muted_dom_id(fiction))
     ]
   end

@@ -87,6 +87,18 @@ class NotificationMutesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#{@target} button", text: 'Не слідкувати за цим твором'
   end
 
+  test 'muting marks the row and unmuting clears the mark' do
+    mute
+    mark = "turbo-stream[action=replace][target='library-muted-#{@fiction.id}']"
+
+    assert_select "#{mark} [data-muted-mark]", text: 'Без сповіщень'
+
+    delete notification_mute_path(@reader.notification_mutes.sole), as: :turbo_stream
+
+    assert_select mark
+    assert_select "#{mark} [data-muted-mark]", count: 0
+  end
+
   test 'unmuting also drops the row from the Studio muted list' do
     delete notification_mute_path(NotificationMute.create!(user: @reader, fiction: @fiction)), as: :turbo_stream
 

@@ -18,7 +18,7 @@ module TelegramNotifications
       return :empty if builder.empty?
 
       last_id = builder.last_notification_id
-      Bot.deliver(@link.chat_id, builder.text)
+      Bot.deliver(@link.chat_id, builder.text, reply_markup: builder.reply_markup)
       @link.update!(last_notification_id: last_id)
       :sent
     rescue Telegram::Bot::Exceptions::ResponseError => e

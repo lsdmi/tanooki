@@ -21,7 +21,7 @@ module TelegramNotifications
       create_notification(@reader, chapters(:two))
       text = MessageBuilder.new(@link).text
 
-      assert_includes text, '2 нові розділи (від розділу 1)'
+      assert_includes text, '2 нові розділи'
       assert_equal 1, text.scan('📖').size
     end
 
@@ -38,15 +38,41 @@ module TelegramNotifications
 
       url = "https://baka.in.ua/fictions/#{fictions(:one).to_param}"
 
-      assert_includes text, "<a href=\"#{url}\">Тест &lt;b&gt;&amp;&lt;/b&gt;</a>"
+      assert_includes text, "<a href=\"#{url}\"><b>Тест &lt;b&gt;&amp;&lt;/b&gt;</b></a>"
     end
 
-    test 'the footer links to the library and says how to stop' do
+    test 'fictions beyond the limit are counted and left for the library' do
+      stub_const(MessageBuilder, :FICTION_LIMIT, 1) do
+        create_notification(@reader, chapters(:one))
+        create_notification(@reader, chapters(:three))
+        builder = MessageBuilder.new(@link)
+
+        assert_equal 1, builder.text.scan('📖').size
+        assert_includes builder.text, "\n\n…і ще 1 твір у <a href=\"https://baka.in.ua/library\"><b>читальні</b></a>."
+      end
+    end
+
+    test 'no footer, and the library is linked only when fictions are left out' do
       create_notification(@reader, chapters(:one))
       text = MessageBuilder.new(@link).text
 
-      assert_includes text, '<a href="https://baka.in.ua/library">Відкрити читальню</a>'
-      assert_includes text, '/stop'
+      assert_not_includes text, 'href="https://baka.in.ua/library"'
+      assert_not_includes text, '/stop'
+    end
+
+    test 'the header carries today\'s date in Kyiv time' do
+      create_notification(@reader, chapters(:one))
+      today = I18n.l(Time.zone.today, format: '%-d %B', locale: :uk)
+
+      assert_includes MessageBuilder.new(@link).text, "Сьогодні, #{today}, вийшло 1 новий розділ у 1 творі"
+    end
+
+    test 'the digest carries one button to the library' do
+      create_notification(@reader, chapters(:one))
+      button = MessageBuilder.new(@link).reply_markup.inline_keyboard.sole.sole
+
+      assert_equal 'Читати далі', button.text
+      assert_equal 'https://baka.in.ua/library', button.url
     end
 
     test 'read notifications are left out' do

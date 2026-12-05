@@ -34,14 +34,14 @@ module TelegramNotifications
     end
 
     def start(chat_id, token)
-      return reply(chat_id, :start_help) if token.blank?
+      return reply(chat_id, :start_help, url: profile_url) if token.blank?
 
       result = Linking.confirm(token:, chat_id:)
       reply(chat_id, { linked: :linked, invalid: :invalid, chat_taken: :chat_taken }.fetch(result.status))
     end
 
     def stop(chat_id)
-      reply(chat_id, Linking.revoke_chat(chat_id) ? :stopped : :not_linked)
+      reply(chat_id, Linking.revoke_chat(chat_id) ? :stopped : :not_linked, url: profile_url)
     end
 
     def membership_change
@@ -51,9 +51,15 @@ module TelegramNotifications
       Linking.revoke_chat(change.dig('chat', 'id'))
     end
 
+    # The notifications block of the profile, where the connect button is; the anchor is that tab's id.
+    def profile_url
+      Rails.application.routes.url_helpers.studio_index_url(tab: 'profile', anchor: 'notifications',
+                                                            host: ApplicationHelper::PRODUCTION_URL)
+    end
+
     # A reply that fails (the reader blocked the bot meanwhile) must not turn the webhook into an error.
-    def reply(chat_id, key)
-      Bot.deliver(chat_id, I18n.t("telegram_notifications.replies.#{key}"))
+    def reply(chat_id, key, **vars)
+      Bot.deliver(chat_id, I18n.t("telegram_notifications.replies.#{key}", **vars))
     rescue Telegram::Bot::Exceptions::ResponseError => e
       Rails.logger.warn("[TelegramNotifications::Commands] reply failed chat=#{chat_id} code=#{e.error_code}")
     end

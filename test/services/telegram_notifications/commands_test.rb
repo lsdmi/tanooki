@@ -32,10 +32,20 @@ module TelegramNotifications
       assert_includes @api.sent.sole[:text], 'недійсне або застаріло'
     end
 
+    test 'stop unlinks and points back to the profile' do
+      active_link(@user, chat_id: 555)
+
+      handle_update(text_update('/stop'))
+
+      assert_nil TelegramLink.of(@user).reload.chat_id
+      assert_includes @api.sent.sole[:text], 'href="https://baka.in.ua/studio?tab=profile#notifications"'
+    end
+
     test 'start without a token points to the site' do
       handle_update(text_update('/start'))
 
       assert_includes @api.sent.sole[:text], 'налаштування профілю'
+      assert_includes @api.sent.sole[:text], 'href="https://baka.in.ua/studio?tab=profile#notifications"'
     end
 
     test 'start addressed to the bot by name still works' do

@@ -4,7 +4,7 @@ module TelegramNotifications
   # The daily digest of one link: what the reader has not read since the last digest, one line per fiction, newest
   # fiction first. Muted fictions and chapters that are no longer live are left out, like on /library.
   class MessageBuilder
-    FICTION_LIMIT = 15
+    FICTION_LIMIT = 10
     TITLE_LIMIT = 80
 
     def initialize(link)
@@ -19,7 +19,13 @@ module TelegramNotifications
     end
 
     def text
-      [header, '', *lines, '', footer].join("\n")
+      [header, '', *lines].join("\n")
+    end
+
+    def reply_markup
+      button = Telegram::Bot::Types::InlineKeyboardButton.new(text: I18n.t('telegram_notifications.digest.button'),
+                                                              url: library_url)
+      Telegram::Bot::Types::InlineKeyboardMarkup.new(inline_keyboard: [[button]])
     end
 
     private
@@ -34,7 +40,7 @@ module TelegramNotifications
     def rows
       @rows ||= scope.group('notifications.fiction_id').order(Arel.sql('MAX(notifications.id) DESC'))
                      .limit(FICTION_LIMIT)
-                     .pluck('notifications.fiction_id', Arel.sql('COUNT(*)'), Arel.sql('MIN(chapters.number)'))
+                     .pluck('notifications.fiction_id', Arel.sql('COUNT(*)'))
     end
 
     def fictions
@@ -42,32 +48,34 @@ module TelegramNotifications
     end
 
     def lines
-      lines = rows.map { |fiction_id, count, from| line(fictions.fetch(fiction_id), count, from) }
+      lines = rows.map { |fiction_id, count| line(fictions.fetch(fiction_id), count) }
       hidden = scope.distinct.count('notifications.fiction_id') - rows.size
-      lines << I18n.t('telegram_notifications.digest.more', count: hidden) if hidden.positive?
+      lines += ['', I18n.t('telegram_notifications.digest.more', count: hidden, url: library_url)] if hidden.positive?
       lines
     end
 
     def header
-      "📚 <b>#{I18n.t('telegram_notifications.digest.header')}</b>"
+      "📚 <b>#{intro}</b>"
     end
 
-    def footer
-      I18n.t('telegram_notifications.digest.footer', url: url_helpers.library_url(host: ApplicationHelper::PRODUCTION_URL))
+    def intro
+      today = I18n.l(Time.zone.today, format: '%-d %B', locale: :uk)
+      chapters = I18n.t('telegram_notifications.digest.chapters', count: scope.count)
+      fictions = I18n.t('telegram_notifications.digest.fictions',
+                        count: scope.distinct.count('notifications.fiction_id'))
+      I18n.t('telegram_notifications.digest.intro', date: today, chapters:, fictions:)
     end
 
-    def line(fiction, count, from_number)
+    def line(fiction, count)
       title = ERB::Util.html_escape(fiction.title.squish.truncate(TITLE_LIMIT))
       url = url_helpers.fiction_url(fiction, host: ApplicationHelper::PRODUCTION_URL)
 
-      "📖 <a href=\"#{url}\">#{title}</a> — #{chapters_text(count, from_number)}"
+      chapters = I18n.t('telegram_notifications.digest.chapters', count:)
+      "📖 <a href=\"#{url}\"><b>#{title}</b></a> — #{chapters}"
     end
 
-    def chapters_text(count, from_number)
-      chapters = I18n.t('telegram_notifications.digest.chapters', count:)
-      return chapters if count < 2
-
-      "#{chapters} #{I18n.t('telegram_notifications.digest.from', number: Chapters::Formatting.format_decimal(from_number))}"
+    def library_url
+      url_helpers.library_url(host: ApplicationHelper::PRODUCTION_URL)
     end
 
     def url_helpers

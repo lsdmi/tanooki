@@ -38,11 +38,11 @@ module TelegramNotifications
       end
 
       # One HTML message. A 429 waits what Telegram asks and tries once more; any other error is the caller's.
-      def deliver(chat_id, text)
+      def deliver(chat_id, text, reply_markup: nil)
         attempts = 0
         begin
           attempts += 1
-          client.api.send_message(chat_id:, text:, parse_mode: 'HTML', link_preview_options: { is_disabled: true })
+          client.api.send_message(**message_params(chat_id, text, reply_markup))
         rescue Telegram::Bot::Exceptions::ResponseError => e
           raise unless e.error_code == 429 && attempts < 2
 
@@ -55,6 +55,11 @@ module TelegramNotifications
 
       def setting(key, env_name)
         Rails.application.credentials.dig(:telegram_notifications, key).presence || ENV[env_name].presence
+      end
+
+      def message_params(chat_id, text, reply_markup)
+        params = { chat_id:, text:, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }
+        reply_markup ? params.merge(reply_markup:) : params
       end
 
       def retry_after(error)

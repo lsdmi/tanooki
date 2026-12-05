@@ -93,6 +93,22 @@ module Library
       assert_selector "#library-follow-#{@reading.fiction_id} button", text: 'Слідкувати знову', visible: :all
     end
 
+    test 'a muted fiction is marked next to the meta line' do
+      @reading.update!(status: :active)
+      NotificationMute.create!(user: @user, fiction: @reading.fiction)
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_selector "#library-muted-#{@reading.fiction_id} [data-muted-mark]", text: 'Без сповіщень'
+    end
+
+    test 'a followed fiction keeps an empty slot for the mark, with no mark' do
+      @reading.update!(status: :active)
+      render_entry(follow_state: FollowState.new(@user, [@reading]))
+
+      assert_selector "#library-muted-#{@reading.fiction_id}", visible: :all
+      assert_no_selector '[data-muted-mark]'
+    end
+
     private
 
     def render_entry(follow_state: nil)
