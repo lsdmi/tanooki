@@ -10,9 +10,17 @@
     </div>
 
     <div class="catalog-list-body-content">
+      <% if params[:q].present? %>
+        <div hidden data-search-analytics data-term="<%= params[:q].to_s.squish.truncate(100) %>" data-results="<%= pagy.count %>" data-source="storage"></div>
+      <% end %>
       <% if local_assigns[:content_filter_notice] && current_content_filter.active? && !local_assigns[:explicit_hidden_genre] %>
         <div class="px-3">
           <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
+        </div>
+      <% end %>
+      <% if local_assigns[:content_filter_notice] %>
+        <div class="px-3">
+          <%= render 'shared/guest_adult_notice', hidden: guest_adult_hidden?, storage_link: false %>
         </div>
       <% end %>
       <% if local_assigns[:explicit_hidden_genre] %>
@@ -29,9 +37,9 @@
 
       <% if fictions.any? %>
         <% if params[:view] == 'list' %>
-          <%= render 'fiction_lists/catalog_list', fictions: fictions %>
+          <%= render 'fiction_lists/catalog_list', fictions: fictions, storage_search: params[:q].present? %>
         <% else %>
-          <%= render 'fiction_lists/catalog_grid', fictions: fictions %>
+          <%= render 'fiction_lists/catalog_grid', fictions: fictions, storage_search: params[:q].present? %>
         <% end %>
         <%= ui_pagination(pagy, frame_id: 'fiction-list-page', custom_params: fiction_list_pagy_custom_params, html: { class: 'pt-12' }) %>
       <% elsif params[:q].present? %>

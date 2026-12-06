@@ -1,4 +1,5 @@
 <% mid_ads = local_assigns.fetch(:mid_ads, true) %>
+<% storage_search = local_assigns.fetch(:storage_search, false) %>
 <div class="<%= local_assigns.fetch(:wrapper_class, 'mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6') %>">
   <% fictions.each_with_index do |fiction, index| %>
     <% rating = fiction.average_rating %>
@@ -9,7 +10,7 @@
     <article class="group min-w-0">
       <%= link_to fiction_path(fiction),
             class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-md bg-surface-strong transition-[filter,transform] duration-200 ease-out hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
-            data: { turbo_frame: '_top' } do %>
+            data: { turbo_frame: '_top', search_result: ('fiction' if storage_search), search_position: (index + 1 if storage_search), search_source: ('storage' if storage_search) } do %>
         <%= cover_card_picture_tag(
               fiction.cover,
               alt: '',

@@ -16,6 +16,15 @@ module Search
       assign_search_collections(timings)
       load_search_sidebar_tags
       log_search_timings(timings)
+      record_empty_query
+    end
+
+    # One count per full-page search. Tab and turbo-stream refreshes repeat the same query, so they are skipped.
+    def record_empty_query
+      return if turbo_frame_request_id.present? || request.format.turbo_stream?
+      return if @search_unavailable || @fictions.any? || @results.any? || @videos.any?
+
+      Search::EmptyQueryLog.record(Array(params[:search]).join(' '))
     end
 
     def load_search_pagy_results(timings)

@@ -1,3 +1,4 @@
+<% storage_search = local_assigns.fetch(:storage_search, false) %>
 <div class="mt-8 flex flex-col gap-4">
   <% fictions.each_with_index do |fiction, index| %>
     <% rating = fiction.average_rating %>
@@ -9,7 +10,7 @@
     <article class="flex gap-4 rounded-xl border border-line bg-main p-4">
       <%= link_to fiction_path(fiction),
             class: 'relative w-28 shrink-0 self-start overflow-hidden rounded-lg bg-surface-strong sm:w-32',
-            data: { turbo_frame: '_top' } do %>
+            data: { turbo_frame: '_top', search_result: ('fiction' if storage_search), search_position: (index + 1 if storage_search), search_source: ('storage' if storage_search) } do %>
         <div class="aspect-[2/3]">
           <%= cover_card_picture_tag(
                 fiction.cover,

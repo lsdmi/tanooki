@@ -40,6 +40,16 @@ class FictionListsContentFilterTest < ActionDispatch::IntegrationTest
     assert_includes response.body, 'disabled'
   end
 
+  test 'a guest sees why 18+ titles are missing until the switch is on' do
+    get alphabetical_fictions_url
+
+    assert_includes response.body, I18n.t('content_filters.guest_adult_hidden')
+
+    get alphabetical_fictions_url, params: { filters_applied: '1', include_eighteen: '1' }
+
+    assert_select 'p[role=note]', text: /#{I18n.t('content_filters.guest_adult_hidden')}/, count: 0
+  end
+
   test 'a guest who hides 18+ cannot turn them back on from the catalog checkbox' do
     patch content_filter_path, params: { max_content_rating: '16' }
 

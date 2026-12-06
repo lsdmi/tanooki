@@ -28,9 +28,9 @@
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-      <% fictions.each do |fiction| %>
+      <% fictions.each_with_index do |fiction, index| %>
         <div class="group">
-          <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: 'block') do %>
+          <%= link_to fiction_path(fiction), class: 'block', data: { turbo_frame: '_top', search_result: 'fiction', search_position: index + 1, search_source: 'search_page' } do %>
             <div class="relative overflow-hidden rounded-lg mb-2">
               <%= cover_card_picture_tag(fiction.cover, alt: fiction.title, class: "w-full h-36 object-cover transition duration-300 group-hover:scale-105" ) %>
               <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>

@@ -69,6 +69,17 @@ module TelegramNotifications
       assert_equal newest.id, TelegramLink.of(@user).last_notification_id
     end
 
+    test 'reconnecting keeps the digest position, so notifications not yet announced stay pending' do
+      announced = create_notification(@user, chapters(:one))
+      Linking.confirm(token: Linking.issue(@user), chat_id: 555)
+      create_notification(@user, chapters(:two))
+      Linking.revoke(TelegramLink.of(@user))
+
+      Linking.confirm(token: Linking.issue(@user), chat_id: 556)
+
+      assert_equal announced.id, TelegramLink.of(@user).last_notification_id
+    end
+
     test 'revoking clears the chat and records when' do
       Linking.confirm(token: Linking.issue(@user), chat_id: 555)
 

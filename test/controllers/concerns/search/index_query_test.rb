@@ -15,6 +15,10 @@ class SearchIndexQueryTest < ActiveSupport::TestCase
     def current_content_filter
       ContentFilters::Preference.open
     end
+
+    def catalog_include_eighteen?
+      false
+    end
   end
 
   setup do

@@ -6,11 +6,38 @@ class SearchContentFilterTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include SearchControllerTesting
 
-  test 'open fiction search does not add a content filter' do
+  test 'a guest search hides 18+ and says so until the Сховище switch is on' do
     captured = capture_fiction_search { get search_index_url, params: { search: ['test'], filter: 'fiction' } }
 
-    assert_nil captured[:where]
+    assert_equal({ content_rating: { lte: 16 } }, captured[:where])
+    assert_includes response.body, I18n.t('content_filters.guest_adult_hidden')
     assert_not_includes response.body, I18n.t('content_filters.some_hidden')
+  end
+
+  test 'a guest who switched 18+ on in the Сховище gets the open search' do
+    captured = capture_fiction_search do
+      get alphabetical_fictions_url, params: { filters_applied: '1', include_eighteen: '1' }
+      get search_index_url, params: { search: ['test'], filter: 'fiction' }
+    end
+
+    assert_nil captured[:where]
+    assert_not_includes response.body, I18n.t('content_filters.guest_adult_hidden')
+  end
+
+  test 'a signed-in reader without a rating filter hides 18+ until the Сховище switch is on, with no guest notice' do
+    sign_in users(:user_two)
+    closed = capture_fiction_search { get search_index_url, params: { search: ['test'], filter: 'fiction' } }
+    reader_part, adult_cap = closed[:where][:_and]
+
+    assert_equal({ content_rating: { lte: 16 } }, adult_cap)
+    assert_not_includes response.body, I18n.t('content_filters.guest_adult_hidden')
+
+    opened = capture_fiction_search do
+      get alphabetical_fictions_url, params: { filters_applied: '1', include_eighteen: '1' }
+      get search_index_url, params: { search: ['test'], filter: 'fiction' }
+    end
+
+    assert_equal reader_part, opened[:where]
   end
 
   test 'fiction search merges the account filter and paginates the filtered total' do

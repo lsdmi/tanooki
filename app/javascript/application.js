@@ -28,6 +28,7 @@ function importWhenIdle(moduleId) {
 function deferSecondaryModules() {
   importWhenIdle("channels")
   importWhenIdle("cookie_consent")
+  importWhenIdle("search_analytics")
   importWhenIdle("adsense_turbo")
 }
 

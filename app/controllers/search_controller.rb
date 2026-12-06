@@ -9,9 +9,12 @@ class SearchController < ApplicationController
 
   helper Pagination::SearchIndexHelper
 
+  include Fictions::CatalogIncludeEighteenPreference
   include Search::IndexQuery
 
   before_action :pokemon_appearance, only: [:index]
+  before_action :resolve_catalog_include_eighteen, only: [:index]
+  helper_method :guest_adult_hidden?
 
   def index
     return redirect_to root_path if transformed_param.nil?

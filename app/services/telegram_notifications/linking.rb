@@ -13,7 +13,7 @@ module TelegramNotifications
       def issue(user)
         token = SecureRandom.urlsafe_base64(24)
         link = TelegramLink.find_or_initialize_by(user_id: user.id)
-        link.update!(chat_id: nil, linked_at: nil, revoked_at: nil, token_digest: digest(token),
+        link.update!(chat_id: nil, revoked_at: nil, token_digest: digest(token),
                      token_expires_at: TOKEN_TTL.from_now)
         token
       end
@@ -55,11 +55,17 @@ module TelegramNotifications
         TelegramLink.where(chat_id:).where.not(id: link.id).exists?
       end
 
-      # last_notification_id starts at the newest notification so the first digest is not the whole backlog.
+      # last_notification_id starts at the newest notification so the first digest is not the whole backlog. A chat that
+      # was linked before keeps its position instead: what was not yet announced stays for the next digest.
       def activate(link, chat_id)
+        position = link.linked_at ? link.last_notification_id : newest_notification_id(link)
         link.update!(chat_id:, linked_at: Time.current, revoked_at: nil, token_digest: nil, token_expires_at: nil,
-                     last_notification_id: Notification.where(user_id: link.user_id).maximum(:id).to_i)
+                     last_notification_id: position)
         link
+      end
+
+      def newest_notification_id(link)
+        Notification.where(user_id: link.user_id).maximum(:id).to_i
       end
     end
   end

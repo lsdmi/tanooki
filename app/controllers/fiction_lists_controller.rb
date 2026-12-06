@@ -8,7 +8,7 @@ class FictionListsController < ApplicationController
   helper Fictions::ListPaginationHelper
   helper Fictions::CatalogTagFilterHelper
   helper Fictions::ShowCacheHelper
-  helper_method :catalog_explicit_tags?
+  helper_method :catalog_explicit_tags?, :guest_adult_hidden?
 
   before_action :pokemon_appearance, only: [:alphabetical], unless: :guest_alphabetical_request?
   before_action :resolve_catalog_include_eighteen, only: [:alphabetical]
@@ -54,6 +54,11 @@ class FictionListsController < ApplicationController
   # 18+ tags count only when 18+ is on and the reader's own content filter does not cap the rating.
   def catalog_explicit_tags?
     catalog_include_eighteen? && !current_content_filter.hides_eighteen?
+  end
+
+  # Guests get 18+ only through the «Показувати 18+» switch. The notice explains why a title is missing.
+  def guest_adult_hidden?
+    !user_signed_in? && !catalog_include_eighteen?
   end
 
   def explicit_hidden_genre?

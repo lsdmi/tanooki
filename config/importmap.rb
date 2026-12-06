@@ -44,6 +44,7 @@ pin 'mode_toggler', preload: false
 pin 'adblock_detect', preload: false
 pin 'adblock_early', preload: true
 pin 'cookie_consent', preload: false
+pin 'search_analytics', preload: false
 pin 'adsense_turbo', preload: false
 pin 'font_toggler', preload: false
 

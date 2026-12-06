@@ -43,6 +43,12 @@
       </div>
     </div>
 
+    <%= render 'shared/guest_adult_notice', hidden: guest_adult_hidden?, storage_link: true %>
+
+    <% if params[:search].present? && !@search_unavailable %>
+      <div hidden data-search-analytics data-term="<%= Array(params[:search]).join(' ').squish.truncate(100) %>" data-results="<%= [@pagy_fictions, @pagy_results, @pagy_videos].compact.sum(&:count) %>" data-source="search_page"></div>
+    <% end %>
+
     <!-- Main Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
       <!-- Main Results Column -->

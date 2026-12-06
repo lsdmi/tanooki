@@ -1,0 +1,11 @@
+<%# locals: hidden:, storage_link: %>
+<% if hidden %>
+  <p class="mb-6 rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm text-fg-muted" role="note">
+    <span class="font-medium text-fg"><%= t('content_filters.guest_adult_hidden') %>.</span>
+    <%= t('content_filters.guest_adult_hint') %>
+    <% if local_assigns.fetch(:storage_link, false) %>
+      <%= link_to t('content_filters.guest_adult_link'), alphabetical_fictions_path,
+                  class: 'text-fg-brand underline-offset-2 hover:underline' %>
+    <% end %>
+  </p>
+<% end %>
