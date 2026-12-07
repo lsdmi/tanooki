@@ -58,8 +58,14 @@ module TelegramNotifications
       end
 
       def message_params(chat_id, text, reply_markup)
-        params = { chat_id:, text:, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }
+        params = { chat_id:, text:, parse_mode: 'HTML', link_preview_options: no_link_preview }
         reply_markup ? params.merge(reply_markup:) : params
+      end
+
+      # Must be a gem type: the client JSON-encodes only its own types and arrays, and a plain Hash goes out as
+      # form fields (`link_preview_options[is_disabled]=true`) that Telegram ignores, so the preview stays on.
+      def no_link_preview
+        Telegram::Bot::Types::LinkPreviewOptions.new(is_disabled: true)
       end
 
       def retry_after(error)

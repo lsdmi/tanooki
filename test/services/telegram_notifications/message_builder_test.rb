@@ -52,12 +52,22 @@ module TelegramNotifications
       end
     end
 
-    test 'no footer, and the library is linked only when fictions are left out' do
+    test 'the library is linked only when fictions are left out' do
       create_notification(@reader, chapters(:one))
       text = MessageBuilder.new(@link).text
 
       assert_not_includes text, 'href="https://baka.in.ua/library"'
       assert_not_includes text, '/stop'
+    end
+
+    test 'the footer is a quote that thanks the reader and links the support page, in bold' do
+      create_notification(@reader, chapters(:one))
+      text = MessageBuilder.new(@link).text
+
+      assert_includes text, "\n\n<blockquote><b>💛 Дякуємо, що читаєте з нами!</b>\n"
+      assert_includes text, '<b>Підтримати проєкт: ' \
+                            '<a href="https://www.buymeacoffee.com/bakainua">Buy Me a Coffee</a></b></blockquote>'
+      assert text.end_with?('</blockquote>')
     end
 
     test 'the header carries today\'s date in Kyiv time' do

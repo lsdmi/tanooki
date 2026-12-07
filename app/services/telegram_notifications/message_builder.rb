@@ -6,6 +6,7 @@ module TelegramNotifications
   class MessageBuilder
     FICTION_LIMIT = 10
     TITLE_LIMIT = 80
+    SUPPORT_URL = 'https://www.buymeacoffee.com/bakainua'
 
     def initialize(link)
       @link = link
@@ -19,7 +20,7 @@ module TelegramNotifications
     end
 
     def text
-      [header, '', *lines].join("\n")
+      [header, '', *lines, '', footer].join("\n")
     end
 
     def reply_markup
@@ -56,6 +57,10 @@ module TelegramNotifications
 
     def header
       "📚 <b>#{intro}</b>"
+    end
+
+    def footer
+      I18n.t('telegram_notifications.digest.footer', url: SUPPORT_URL)
     end
 
     def intro

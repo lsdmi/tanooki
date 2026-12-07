@@ -37,8 +37,11 @@ module TelegramNotifications
       api = FakeApi.new
       with_bot_api(api) { Bot.deliver(7, '<b>hi</b>') }
 
-      assert_equal [{ chat_id: 7, text: '<b>hi</b>', parse_mode: 'HTML', link_preview_options: { is_disabled: true } }],
-                   api.sent
+      params = api.sent.sole
+
+      assert_equal({ chat_id: 7, text: '<b>hi</b>', parse_mode: 'HTML' }, params.except(:link_preview_options))
+      # The gem JSON-encodes only its own types; a plain Hash would reach Telegram as form fields and be ignored.
+      assert_equal '{"is_disabled":true}', params[:link_preview_options].to_json
     end
 
     test 'a 429 waits and tries once more' do
