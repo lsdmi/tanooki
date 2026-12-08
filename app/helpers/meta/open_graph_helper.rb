@@ -7,6 +7,7 @@ module Meta
 
     def meta_type
       return 'website' if genre_show_page? || website_meta_assign? || website_meta_path?
+      return 'website' if meta_assign(:annual_awards_year)
 
       'article'
     end

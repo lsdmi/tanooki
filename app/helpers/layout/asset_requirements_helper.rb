@@ -87,6 +87,10 @@ module Layout
       controller_path == 'bookshelves' && action_name.in?(%w[index show])
     end
 
+    def requires_annual_awards_styles?
+      controller_path == 'annual_awards'
+    end
+
     def requires_sweetalert_styles?
       mapped_page?(SWEETALERT_PAGES)
     end

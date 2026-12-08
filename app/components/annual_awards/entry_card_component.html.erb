@@ -1,0 +1,54 @@
+<article class="<%= article_class %>"<%= %( style="#{article_style}") if article_style %>>
+  <% if avatar? %>
+    <div class="relative mx-auto mb-4 size-28 sm:size-32">
+      <% if row.rank %>
+        <span class="<%= rank_badge_class %>" aria-hidden="true"><%= rank_label %></span>
+      <% end %>
+      <% avatar_img = image_tag(scanlator_avatar_url(row.record&.avatar), alt: row.title,
+                                class: 'size-full object-cover transition-transform duration-200 ease-out group-hover/cover:scale-[1.03]',
+                                loading: 'lazy', decoding: 'async') %>
+      <% if row.href %>
+        <%= link_to avatar_img, row.href, class: frame_class %>
+      <% else %>
+        <div class="<%= frame_class %>"><%= avatar_img %></div>
+      <% end %>
+    </div>
+  <% else %>
+    <% cover_content = capture do %>
+      <% if row.rank %>
+        <span class="<%= rank_badge_class %>" aria-hidden="true"><%= rank_label %></span>
+      <% elsif badge_label.present? %>
+        <span class="<%= nomination_badge_class %>"><%= nomination_label %></span>
+      <% end %>
+      <% if row.blur %>
+        <span class="<%= adult_badge_class %>">18+</span>
+      <% end %>
+
+      <% if row.record&.cover&.attached? %>
+        <%= cover_card_picture_tag(row.record.cover, preset: :card, alt: row.blur ? '' : row.title,
+                                   class: cover_class, picture_html: { class: 'absolute inset-0 block h-full w-full' },
+                                   srcset: true, sizes: Meta::CoverCardPresets::CARD_GRID_SIZES,
+                                   loading: 'lazy', decoding: 'async') %>
+      <% end %>
+    <% end %>
+
+    <% if row.href %>
+      <%= link_to cover_content, row.href, class: frame_class %>
+    <% else %>
+      <div class="<%= frame_class %>"><%= cover_content %></div>
+    <% end %>
+  <% end %>
+
+  <div class="<%= caption_class %>">
+    <h3 class="<%= title_class %>">
+      <% if row.href %>
+        <%= link_to row.title, row.href, class: title_link_class %>
+      <% else %>
+        <span class="line-clamp-2"><%= row.title %></span>
+      <% end %>
+    </h3>
+    <% if row.metric %>
+      <p class="mt-1 text-xs text-fg-muted"><%= row.metric %></p>
+    <% end %>
+  </div>
+</article>

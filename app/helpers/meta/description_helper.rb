@@ -19,7 +19,7 @@ module Meta
     end
 
     def page_description_assigns
-      %i[publication fiction chapter youtube_video bookshelf scanlator genre contest]
+      %i[publication fiction chapter youtube_video bookshelf scanlator genre contest annual_awards_year]
         .index_with { |name| meta_assign(name) }
     end
 

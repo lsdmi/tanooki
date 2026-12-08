@@ -18,6 +18,7 @@ module Sitemaps
       entries = static_entries + fiction_entries + tale_entries + youtube_video_entries + scanlator_entries +
                 genre_entries + bookshelf_entries
       entries += contest_show_entries
+      entries += award_entries
       entries
     end
 
@@ -74,6 +75,11 @@ module Sitemaps
     # Discoverable contest shows only — there is no public /contests index.
     def contest_show_entries
       contest_url_entries(Contests::PublicAccess.discoverable_contests)
+    end
+
+    # Closed years only: an open year has no page yet (PB-19). A year joins the sitemap on its first day closed.
+    def award_entries
+      AnnualAwards::Period.closed_years.map { |year| entry(:annual_awards_url, year:) }
     end
 
     def contest_url_entries(scope)

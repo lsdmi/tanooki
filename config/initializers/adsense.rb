@@ -28,7 +28,8 @@ module Adsense
     contests_show_mid: '3929591319',
     fiction_show: '8311601798',
     scanlator_show: '2428656082',
-    profile: '3053404245'
+    profile: '3053404245',
+    annual_awards: nil
   }.freeze
 
   HOME_BANNER_PLACEMENTS = {

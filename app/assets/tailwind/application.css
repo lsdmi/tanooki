@@ -331,3 +331,4 @@ html:not(.dark) .contests-page {
 .dark .dark\:bg-gray-900\/80 {
   background-color: --alpha(var(--color-zinc-900) / 80%);
 }
+

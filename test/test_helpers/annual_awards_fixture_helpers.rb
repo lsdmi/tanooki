@@ -9,6 +9,8 @@ module AnnualAwardsFixtureHelpers
     Chapter.unscoped.update_all(status: 'draft')
     Fiction.unscoped.update_all(deleted_at: Time.current)
     ReadingProgress.update_all(status: ReadingProgress.statuses.fetch('postponed'))
+    Comment.update_all(created_at: kyiv(2020, 1, 1))
+    User.update_all(created_at: kyiv(2020, 1, 1))
   end
 
   def kyiv(*)
@@ -59,6 +61,17 @@ module AnnualAwardsFixtureHelpers
       }
     end
     ReadingProgress.insert_all(rows)
+  end
+
+  # Attaches through the attachment row: `cover.attach` re-saves the fiction, and fiction validations would drop it.
+  def attach_annual_cover(fiction)
+    blob = ActiveStorage::Blob.create_and_upload!(io: File.open(file_fixture('cover_valid.webp')),
+                                                  filename: 'cover.webp', content_type: 'image/webp')
+    ActiveStorage::Attachment.create!(name: 'cover', record: fiction, blob:)
+  end
+
+  def annual_read(chapter, user:, completed_at:)
+    ReadingChapterRead.create!(user:, fiction: chapter.fiction, chapter:, completed_at:, source: 'scroll')
   end
 
   def annual_thank(chapter, user:, created_at:)

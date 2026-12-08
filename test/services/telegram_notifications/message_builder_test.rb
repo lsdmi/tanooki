@@ -48,7 +48,7 @@ module TelegramNotifications
         builder = MessageBuilder.new(@link)
 
         assert_equal 1, builder.text.scan('📖').size
-        assert_includes builder.text, "\n\n…і ще 1 твір у <a href=\"https://baka.in.ua/library\"><b>читальні</b></a>."
+        assert_includes builder.text, "\n\n…і ще 1 твір у <a href=\"https://baka.in.ua/library\"><b>читальні</b></a> 📚"
       end
     end
 

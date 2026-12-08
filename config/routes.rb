@@ -278,6 +278,8 @@ Rails.application.routes.draw do
   get :privacy, to: 'pages#privacy'
   get '/privacy-policy', to: redirect('/privacy', status: 301)
 
+  get '/awards/:year', to: 'annual_awards#show', as: :annual_awards, constraints: { year: /\d{4}/ }
+
   get '/pokemon/wild', to: 'wild_encounters#show', as: :wild_encounter
   get '/pokemon/dex', to: 'pokemon_dex#show', as: :pokemon_dex
   post '/pokemon/catch', to: 'user_pokemons#create', as: :catch_pokemon

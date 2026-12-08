@@ -14,6 +14,7 @@ module Meta
       title_from_search ||
         title_from_i18n ||
         title_from_record ||
+        title_from_annual_awards ||
         default_title
     end
 
@@ -70,6 +71,11 @@ module Meta
       return ContestSeo.new(contest).page_title if contest&.persisted?
 
       DEFAULT_TITLE
+    end
+
+    def title_from_annual_awards
+      year = context[:annual_awards_year]
+      I18n.t('meta.title.annual_awards.show', year:) if year
     end
 
     def chapter_title(chapter)

@@ -33,7 +33,7 @@ module Meta
 
     def resolve
       description_from_record || description_from_genre || description_from_scanlator ||
-        description_from_static_path || DEFAULT_DESCRIPTION
+        description_from_static_path || description_from_annual_awards || DEFAULT_DESCRIPTION
     end
 
     private
@@ -43,6 +43,11 @@ module Meta
     def description_from_record = (object_description if description_object.present?)
     def description_from_genre = (genre_meta_description if context[:genre_show_page])
     def description_from_scanlator = (scanlator_description if scanlator&.persisted?)
+
+    def description_from_annual_awards
+      year = context[:annual_awards_year]
+      I18n.t('meta.description.annual_awards.show', year:) if year
+    end
 
     def description_from_static_path
       return unless self.class.static_path?(context.fetch(:request_path))

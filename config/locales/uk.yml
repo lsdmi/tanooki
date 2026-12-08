@@ -307,6 +307,8 @@ uk:
         show: 'Твори в жанрі «%{name}»: ранобе, веб-новели та фанфіки українською на Бака. У добірці %{count} творів.'
       pokemon_battles:
         show: '%{winner} перемагає %{loser} у поєдинку покемонів на Баці. Дивіться повтор раундів.'
+      annual_awards:
+        show: "Підсумки %{year} року на Баці: команда року, твір року, дебют року й жанрові нагороди українською."
     title:
       chapters_calendar:
         index: Оновлення Ранобе та Фанфіків Українською - Бака
@@ -330,6 +332,8 @@ uk:
         show: '%{name} — Ранобе та Фанфіки | Бака'
       pokemon_battles:
         show: '%{winner} проти %{loser} — бій покемонів | Бака'
+      annual_awards:
+        show: "Підсумки %{year} року | Бака"
   number:
     currency:
       format:
@@ -1007,6 +1011,80 @@ uk:
       few: Показати ще %{count} відповіді
       many: Показати ще %{count} відповідей
       other: Показати ще %{count} відповіді
+  annual_awards:
+    show:
+      heading: "Підсумки %{year}"
+      heading_prefix: Підсумки
+      eyebrow: "Найкраще з %{year} року"
+      empty: "За %{year} рік ще немає підсумків."
+      ad_label: Реклама
+      closing: "Дякуємо всім, хто читав і перекладав у %{year} році."
+      closing_next: "До зустрічі в підсумках %{next_year} року."
+    sections:
+      team: Команда року
+      fiction: Твір року
+      genres: Номінації року
+      debut: Дебют року
+      new_fictions: Нові твори року
+      previous: Попередні підсумки
+    explain:
+      team: "Ті, хто тримав ритм перекладів увесь %{year} рік"
+      fiction: "Історії, які читали й чекали найбільше у %{year} році"
+      genres: Дебют року та найпомітніші твори у своїх жанрах
+      new_fictions: "Дебюти %{year} року, що одразу знайшли своїх читачів"
+    metric:
+      team:
+        one: "%{count} розділ у %{year}"
+        few: "%{count} розділи у %{year}"
+        many: "%{count} розділів у %{year}"
+        other: "%{count} розділів у %{year}"
+      subscriptions:
+        one: "%{count} активна підписка у %{year}"
+        few: "%{count} активні підписки у %{year}"
+        many: "%{count} активних підписок у %{year}"
+        other: "%{count} активних підписок у %{year}"
+      runner_up: "другий: %{count}"
+    stats:
+      chapters:
+        one: розділ
+        few: розділи
+        many: розділів
+        other: розділів
+      new_fictions:
+        one: новий твір
+        few: нові твори
+        many: нових творів
+        other: нових творів
+      active_teams:
+        one: активна команда
+        few: активні команди
+        many: активних команд
+        other: активних команд
+      reads:
+        one: прочитання
+        few: прочитання
+        many: прочитань
+        other: прочитань
+      thanks:
+        one: подяка
+        few: подяки
+        many: подяк
+        other: подяк
+      reviews:
+        one: відгук
+        few: відгуки
+        many: відгуків
+        other: відгуків
+      comments:
+        one: коментар
+        few: коментарі
+        many: коментарів
+        other: коментарів
+      new_users:
+        one: новий читач
+        few: нові читачі
+        many: нових читачів
+        other: нових читачів
   contests:
     rules:
       title: Загальні правила конкурсів
@@ -1607,10 +1685,10 @@ uk:
         many: "%{count} нових розділів"
         other: "%{count} нового розділу"
       more:
-        one: "…і ще %{count} твір у <a href=\"%{url}\"><b>читальні</b></a>."
-        few: "…і ще %{count} твори у <a href=\"%{url}\"><b>читальні</b></a>."
-        many: "…і ще %{count} творів у <a href=\"%{url}\"><b>читальні</b></a>."
-        other: "…і ще %{count} твору у <a href=\"%{url}\"><b>читальні</b></a>."
+        one: "…і ще %{count} твір у <a href=\"%{url}\"><b>читальні</b></a> 📚"
+        few: "…і ще %{count} твори у <a href=\"%{url}\"><b>читальні</b></a> 📚"
+        many: "…і ще %{count} творів у <a href=\"%{url}\"><b>читальні</b></a> 📚"
+        other: "…і ще %{count} твору у <a href=\"%{url}\"><b>читальні</b></a> 📚"
       footer: "<blockquote><b>💛 Дякуємо, що читаєте з нами!</b>\n<b>Підтримати проєкт: <a href=\"%{url}\">Buy Me a Coffee</a></b></blockquote>"
     replies:
       linked: "Готово! Щовечора о 20:00 я присилатиму нові розділи з вашої читальні. Вимкнути: /stop"

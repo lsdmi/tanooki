@@ -13,6 +13,10 @@ module AnnualAwards
       year.is_a?(Integer) && year.between?(FIRST_YEAR, now.in_time_zone(ZONE).year)
     end
 
+    def self.closed_years(now: Time.current)
+      (FIRST_YEAR...now.in_time_zone(ZONE).year).to_a.reverse
+    end
+
     def initialize(year:)
       @year = Integer(year)
     end

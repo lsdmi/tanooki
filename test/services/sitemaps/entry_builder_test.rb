@@ -45,6 +45,27 @@ module Sitemaps
       assert_not_includes listed_locs, "http://example.com/contests/#{contests(:draft).slug}"
     end
 
+    test 'lists closed award years and leaves out the open one' do
+      zone = Time.find_zone!('Europe/Kyiv')
+
+      travel_to zone.local(2026, 12, 8) do
+        locs = EntryBuilder.new({ host: 'example.com' }).to_a.pluck(:loc)
+
+        assert_includes locs, 'http://example.com/awards/2025'
+        assert_not_includes locs, 'http://example.com/awards/2026'
+      end
+    end
+
+    test 'lists 2026 once it closes on January 1' do
+      zone = Time.find_zone!('Europe/Kyiv')
+
+      travel_to zone.local(2027, 1, 1) do
+        locs = EntryBuilder.new({ host: 'example.com' }).to_a.pluck(:loc)
+
+        assert_includes locs, 'http://example.com/awards/2026'
+      end
+    end
+
     test 'includes the bookshelves hub and sized public shelves' do
       shelf = sized_bookshelf!
       locs = EntryBuilder.new({ host: 'example.com' }).to_a.pluck(:loc)

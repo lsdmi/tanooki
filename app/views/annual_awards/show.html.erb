@@ -1,0 +1,144 @@
+<% content_for :head do %>
+  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('annual_awards_background.webp'),
+               type: 'image/webp' %>
+<% end %>
+
+<div class="bookshelves-hub relative min-h-screen overflow-x-clip bg-page">
+  <%= tag.div **eager_decoration_background(
+        'annual_awards_background.webp',
+        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
+        aria: { hidden: true }
+      ) %>
+  <div class="pointer-events-none absolute inset-0 bg-page/95 dark:bg-page/90" aria-hidden="true"></div>
+  <div class="annual-awards-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div class="annual-awards-stars pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div class="annual-awards-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <% 14.times do %><span></span><% end %>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-screen-xl px-4 pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pt-14 2xl:px-0">
+    <header class="bookshelves-hub-reveal relative mb-10 text-center sm:mb-12">
+      <span class="pointer-events-none absolute inset-x-0 -top-6 z-0 select-none text-center text-[7rem] font-normal leading-none text-fg/[0.06] sm:-top-8 sm:text-[11rem]" aria-hidden="true"><%= @awards.year %></span>
+      <div class="relative z-10 flex flex-col items-center">
+        <div class="min-w-0 max-w-2xl">
+          <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
+            <%= t('annual_awards.show.eyebrow', year: @awards.year) %>
+          </p>
+          <div class="inline-flex max-w-full items-center justify-center gap-3 sm:gap-4">
+            <h1 class="annual-awards-title min-w-0 break-words text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+              <%= t('annual_awards.show.heading_prefix') %>
+              <span class="inline-block pb-[0.1em] pr-[0.14em] bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text font-medium text-transparent dark:from-amber-300 dark:to-amber-500"><%= @awards.year %></span>
+            </h1>
+          </div>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+            <%= t('meta.description.annual_awards.show', year: @awards.year) %>
+          </p>
+        </div>
+      </div>
+
+      <% if @awards.stats.any? %>
+        <dl class="bookshelves-hub-band mt-6 grid grid-cols-2 rounded-2xl border-t-2 border-t-amber-500/40 sm:mt-8 md:grid-cols-3 xl:grid-flow-col xl:grid-cols-none xl:auto-cols-fr xl:divide-x xl:divide-amber-500/15">
+          <% @awards.stats.each do |stat| %>
+            <div class="flex flex-col-reverse p-4 md:p-5 xl:px-3">
+              <dt class="mt-1 text-xs text-fg-muted sm:text-sm"><%= stat.label %></dt>
+              <dd class="inline-block pb-[0.06em] bg-gradient-to-b from-amber-600 to-amber-800 bg-clip-text text-2xl font-semibold tabular-nums text-transparent dark:from-amber-200 dark:to-amber-400 sm:text-3xl xl:text-2xl" data-controller="count-up" data-count-up-to-value="<%= stat.count %>"><%= format_view_count(stat.count) %></dd>
+            </div>
+          <% end %>
+        </dl>
+      <% end %>
+
+      <% if @awards.other_years.any? %>
+        <nav class="mt-6 sm:mt-8" aria-label="<%= t('annual_awards.sections.previous') %>">
+          <p class="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-fg-muted">
+            <span class="text-amber-500 dark:text-amber-400" aria-hidden="true">✦</span>
+            <%= t('annual_awards.sections.previous') %>
+            <span class="text-amber-500 dark:text-amber-400" aria-hidden="true">✦</span>
+          </p>
+          <ul class="flex flex-wrap justify-center gap-2.5">
+            <% @awards.other_years.each do |other_year| %>
+              <li>
+                <%= link_to t('annual_awards.show.heading', year: other_year),
+                            annual_awards_path(year: other_year),
+                            class: 'annual-awards-pill bookshelves-hub-band inline-flex items-center rounded-full border border-amber-500/35 px-4 py-1.5 text-sm font-medium text-fg transition-all hover:border-amber-500/70 hover:text-amber-700 dark:hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500' %>
+              </li>
+            <% end %>
+          </ul>
+        </nav>
+      <% end %>
+    </header>
+
+    <% if @awards.empty? %>
+      <div class="bookshelves-hub-band rounded-2xl px-5 py-16 text-center">
+        <p class="text-base text-fg-muted"><%= t('annual_awards.show.empty', year: @awards.year) %></p>
+      </div>
+    <% else %>
+      <% if @awards.team_rows.any? %>
+        <%= render 'annual_awards/section',
+                   title: t('annual_awards.sections.team'),
+                   explain: t('annual_awards.explain.team', year: @awards.year),
+                   rows: @awards.team_rows,
+                   media: :avatar %>
+      <% end %>
+
+      <% if adsense_slot_renderable?(:annual_awards) %>
+        <section class="bookshelves-hub-reveal mt-10 empty:hidden md:mt-12 has-[.reader-ad-slot--adsense-filled]:block has-[.reader-ad-slot--preview]:block has-[.reader-ad-slot--collapsed]:hidden"
+                 aria-label="<%= t('annual_awards.show.ad_label') %>">
+          <%= render 'shared/adsense_slot',
+                     placement: :annual_awards,
+                     navigation_key: @awards.year.to_s,
+                     measure_as: 'top' %>
+        </section>
+      <% end %>
+
+      <% if @awards.fiction_rows.any? %>
+        <%= render 'annual_awards/section',
+                   title: t('annual_awards.sections.fiction'),
+                   explain: t('annual_awards.explain.fiction', year: @awards.year),
+                   rows: @awards.fiction_rows %>
+      <% end %>
+
+      <% if @awards.category_awards.any? %>
+        <section class="bookshelves-hub-reveal mt-12 md:mt-14">
+          <header class="mb-5 sm:mb-6">
+            <div class="flex items-center gap-3">
+              <span class="text-base leading-none text-amber-500 dark:text-amber-400" aria-hidden="true">✦</span>
+              <h2 class="text-xl font-semibold tracking-tight text-fg sm:text-2xl">
+                <%= t('annual_awards.sections.genres') %>
+              </h2>
+              <div class="h-px min-w-0 flex-1 bg-gradient-to-r from-amber-500/40 via-amber-500/15 to-transparent" aria-hidden="true"></div>
+            </div>
+            <p class="mt-1.5 text-sm text-fg-muted"><%= t('annual_awards.explain.genres') %></p>
+          </header>
+          <div class="bookshelves-hub-band rounded-2xl px-3 py-5 sm:px-5 sm:py-6">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-5">
+              <% @awards.category_awards.each_with_index do |award, index| %>
+                <%= render AnnualAwards::EntryCardComponent.new(
+                      row: award.row,
+                      badge_label: award.label,
+                      badge_tone: award.genre_slug.to_sym,
+                      stagger_index: index
+                    ) %>
+              <% end %>
+            </div>
+          </div>
+        </section>
+      <% end %>
+
+      <footer class="bookshelves-hub-reveal mt-12 md:mt-16">
+        <div class="bookshelves-hub-band mx-auto max-w-2xl overflow-hidden rounded-2xl border-t-2 border-t-amber-500/40 px-6 py-8 text-center sm:px-10 sm:py-10">
+          <p class="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
+            <span aria-hidden="true">✦</span>
+            <%= @awards.year %> → <%= @awards.year + 1 %>
+            <span aria-hidden="true">✦</span>
+          </p>
+          <p class="text-lg font-semibold tracking-tight text-fg sm:text-xl">
+            <%= t('annual_awards.show.closing', year: @awards.year) %>
+          </p>
+          <p class="mt-2 text-sm text-fg-secondary">
+            <%= t('annual_awards.show.closing_next', next_year: @awards.year + 1) %>
+          </p>
+        </div>
+      </footer>
+    <% end %>
+  </div>
+</div>

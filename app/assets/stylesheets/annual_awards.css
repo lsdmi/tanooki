@@ -1,0 +1,308 @@
+/* Annual awards page motion & festive backdrop (loaded only on /awards/:year). */
+
+/* Podium & nomination medals pop in after their card and get a slow light sweep. */
+@keyframes annual-awards-medal-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes annual-awards-medal-shine {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.annual-awards-medal {
+  overflow: hidden;
+  isolation: isolate;
+  animation: annual-awards-medal-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--award-stagger, 0ms) + 240ms);
+}
+
+.annual-awards-medal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  animation: annual-awards-medal-shine 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--award-stagger, 0ms) + 1200ms);
+}
+
+/* Festive warm bokeh & subtle twinkling stars along the page edges. */
+.annual-awards-backdrop {
+  background-image:
+    radial-gradient(38rem 26rem at 12% 8%, rgb(251 191 36 / 0.16), transparent 70%),
+    radial-gradient(32rem 24rem at 88% 12%, rgb(245 158 11 / 0.14), transparent 70%),
+    radial-gradient(28rem 28rem at 6% 52%, rgb(251 146 60 / 0.1), transparent 70%),
+    radial-gradient(30rem 26rem at 94% 62%, rgb(56 189 248 / 0.1), transparent 70%),
+    radial-gradient(36rem 24rem at 50% 96%, rgb(251 191 36 / 0.14), transparent 70%);
+}
+
+html:not(.dark) .annual-awards-backdrop {
+  background-image:
+    radial-gradient(40rem 28rem at 12% 8%, rgb(251 191 36 / 0.22), transparent 70%),
+    radial-gradient(34rem 26rem at 88% 12%, rgb(251 146 60 / 0.16), transparent 70%),
+    radial-gradient(28rem 28rem at 6% 52%, rgb(251 191 36 / 0.14), transparent 70%),
+    radial-gradient(30rem 26rem at 94% 62%, rgb(56 189 248 / 0.12), transparent 70%),
+    radial-gradient(36rem 24rem at 50% 96%, rgb(245 158 11 / 0.18), transparent 70%);
+}
+
+@keyframes annual-awards-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.annual-awards-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 14%, rgb(251 191 36 / 0.85) 50%, transparent 100%),
+    radial-gradient(2px 2px at 18% 28%, rgb(245 158 11 / 0.7) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 84% 18%, rgb(251 191 36 / 0.85) 50%, transparent 100%),
+    radial-gradient(2px 2px at 92% 34%, rgb(251 146 60 / 0.65) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 6% 64%, rgb(245 158 11 / 0.75) 50%, transparent 100%),
+    radial-gradient(2px 2px at 94% 72%, rgb(251 191 36 / 0.8) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 14% 88%, rgb(251 191 36 / 0.75) 50%, transparent 100%),
+    radial-gradient(2px 2px at 86% 90%, rgb(245 158 11 / 0.75) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 6%, rgb(251 191 36 / 0.7) 50%, transparent 100%);
+  animation: annual-awards-twinkle 5s ease-in-out infinite;
+}
+
+@keyframes annual-awards-spark-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-dx, 14px), -105vh, 0) scale(1.1);
+  }
+}
+
+.annual-awards-sparks > span {
+  position: absolute;
+  bottom: -1rem;
+  border-radius: 9999px;
+  background: rgb(251 191 36 / 0.9);
+  box-shadow: 0 0 8px rgb(251 191 36 / 0.75);
+  will-change: transform, opacity;
+  animation: annual-awards-spark-float var(--spark-dur, 14s) linear infinite;
+}
+
+.annual-awards-sparks > span:nth-child(1) { left: 4%; width: 4px; height: 4px; --spark-dur: 13s; --spark-dx: 16px; animation-delay: -2s; }
+.annual-awards-sparks > span:nth-child(2) { left: 9%; width: 3px; height: 3px; --spark-dur: 17s; --spark-dx: -12px; animation-delay: -9s; }
+.annual-awards-sparks > span:nth-child(3) { left: 15%; width: 5px; height: 5px; --spark-dur: 15s; --spark-dx: 20px; animation-delay: -5s; }
+.annual-awards-sparks > span:nth-child(4) { left: 22%; width: 3px; height: 3px; --spark-dur: 19s; --spark-dx: -18px; animation-delay: -13s; }
+.annual-awards-sparks > span:nth-child(5) { left: 6%; width: 6px; height: 6px; --spark-dur: 16s; --spark-dx: 10px; animation-delay: -11s; }
+.annual-awards-sparks > span:nth-child(6) { left: 12%; width: 4px; height: 4px; --spark-dur: 12s; --spark-dx: -14px; animation-delay: -6s; }
+.annual-awards-sparks > span:nth-child(7) { left: 18%; width: 3px; height: 3px; --spark-dur: 18s; --spark-dx: 12px; animation-delay: -15s; }
+.annual-awards-sparks > span:nth-child(8) { left: 82%; width: 4px; height: 4px; --spark-dur: 14s; --spark-dx: -16px; animation-delay: -3s; }
+.annual-awards-sparks > span:nth-child(9) { left: 87%; width: 5px; height: 5px; --spark-dur: 16s; --spark-dx: 18px; animation-delay: -8s; }
+.annual-awards-sparks > span:nth-child(10) { left: 93%; width: 3px; height: 3px; --spark-dur: 12s; --spark-dx: -12px; animation-delay: -1s; }
+.annual-awards-sparks > span:nth-child(11) { left: 96%; width: 6px; height: 6px; --spark-dur: 18s; --spark-dx: -20px; animation-delay: -12s; }
+.annual-awards-sparks > span:nth-child(12) { left: 79%; width: 3px; height: 3px; --spark-dur: 15s; --spark-dx: 14px; animation-delay: -7s; }
+.annual-awards-sparks > span:nth-child(13) { left: 90%; width: 4px; height: 4px; --spark-dur: 20s; --spark-dx: -10px; animation-delay: -16s; }
+.annual-awards-sparks > span:nth-child(14) { left: 85%; width: 3px; height: 3px; --spark-dur: 13s; --spark-dx: 12px; animation-delay: -10s; }
+
+/* Physical book cover look: spine crease, subtle sheen, page block on the fore-edge, layered drop shadow, hover tilt. */
+.annual-awards-book {
+  --book-pages:
+    1px 0 0 0 rgb(246 242 234),
+    2px 0 0 0 rgb(214 206 190),
+    3px 0.5px 0 0 rgb(248 244 236),
+    4px 0.5px 0 0 rgb(212 204 188),
+    5px 1px 0 0 rgb(246 242 234),
+    6px 1px 0 0 rgb(210 202 186),
+    7px 1.5px 0 0 rgb(246 242 234),
+    8px 1.5px 0 0 rgb(206 198 182),
+    9px 2px 0 0 rgb(244 239 230),
+    10px 2px 0 0 rgb(188 179 162);
+  box-shadow:
+    var(--book-pages),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    -2px 4px 10px -2px rgb(0 0 0 / 0.28),
+    0 12px 20px -8px rgb(0 0 0 / 0.35);
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, filter 200ms ease;
+  transform-origin: left center;
+}
+
+.annual-awards-book::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0.32) 0%,
+    rgb(0 0 0 / 0.14) 2.5%,
+    rgb(255 255 255 / 0.28) 4.5%,
+    rgb(0 0 0 / 0.16) 6.5%,
+    transparent 12%,
+    transparent 96%,
+    rgb(255 255 255 / 0.14) 100%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .annual-awards-book:hover {
+    transform: perspective(800px) rotateY(-5deg) translateY(-3px);
+    box-shadow:
+      var(--book-pages),
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      -6px 10px 18px -4px rgb(0 0 0 / 0.32),
+      0 18px 28px -10px rgb(0 0 0 / 0.42);
+  }
+}
+
+/* Tactile medallion depth for circular team avatars: soft dome sheen, rim bevel, and hover lift. */
+.annual-awards-medallion {
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.35),
+    inset 0 -3px 6px rgb(0 0 0 / 0.25),
+    0 0 0 2px rgb(255 255 255 / 0.5),
+    0 10px 20px -6px rgb(0 0 0 / 0.35);
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, filter 200ms ease;
+}
+
+.dark .annual-awards-medallion {
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.22),
+    inset 0 -3px 6px rgb(0 0 0 / 0.45),
+    0 0 0 2px rgb(255 255 255 / 0.14),
+    0 12px 24px -6px rgb(0 0 0 / 0.55);
+}
+
+.annual-awards-medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 22%,
+    rgb(255 255 255 / 0.32) 0%,
+    rgb(255 255 255 / 0.08) 38%,
+    transparent 62%,
+    rgb(0 0 0 / 0.22) 100%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .annual-awards-medallion:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      inset 0 2px 4px rgb(255 255 255 / 0.4),
+      inset 0 -3px 6px rgb(0 0 0 / 0.25),
+      0 0 0 2px rgb(251 191 36 / 0.65),
+      0 16px 28px -8px rgb(0 0 0 / 0.42);
+  }
+}
+
+/* Embossed headline: layered text-shadow gives the letters a raised edge. Year span keeps its gradient fill. */
+.annual-awards-title {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.85),
+    0 2px 0 rgb(15 23 42 / 0.08),
+    0 3px 2px rgb(15 23 42 / 0.12),
+    0 6px 14px rgb(15 23 42 / 0.12);
+}
+
+.dark .annual-awards-title {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.18),
+    0 3px 2px rgb(0 0 0 / 0.4),
+    0 8px 18px rgb(0 0 0 / 0.45);
+}
+
+.annual-awards-title > span {
+  text-shadow: none;
+}
+
+/* Tactile depth for previous-year pills: subtle top sheen, crisp bottom bevel, hover lift. */
+.annual-awards-pill {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -2px 3px rgb(245 158 11 / 0.12),
+    0 2px 0 rgb(217 119 6 / 0.18),
+    0 6px 14px -4px rgb(0 0 0 / 0.14);
+}
+
+.dark .annual-awards-pill {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -2px 3px rgb(0 0 0 / 0.35),
+    0 2px 0 rgb(251 191 36 / 0.16),
+    0 8px 16px -4px rgb(0 0 0 / 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .annual-awards-pill:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      inset 0 -2px 3px rgb(245 158 11 / 0.16),
+      0 4px 0 rgb(217 119 6 / 0.24),
+      0 10px 18px -4px rgb(0 0 0 / 0.18);
+  }
+
+  .annual-awards-pill:active {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annual-awards-medal,
+  .annual-awards-medal::after,
+  .annual-awards-stars {
+    animation: none;
+  }
+
+  .annual-awards-book,
+  .annual-awards-medallion {
+    transition: none;
+  }
+
+  .annual-awards-book:hover,
+  .annual-awards-medallion:hover {
+    transform: none;
+  }
+
+  .annual-awards-medal::after,
+  .annual-awards-sparks {
+    display: none;
+  }
+
+  .annual-awards-stars {
+    opacity: 0.55;
+  }
+}
