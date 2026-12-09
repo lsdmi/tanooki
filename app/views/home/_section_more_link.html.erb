@@ -1,0 +1,12 @@
+<%# locals: (path:, link_class: nil, label: nil) %>
+<%# Home-only «Більше →» link. Keeps /fictions shared partial untouched. %>
+<% label ||= 'Більше' %>
+<%= link_to path,
+            class: [
+              'group inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-fg-brand',
+              'focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-main sm:text-xs',
+              link_class
+            ].compact.join(' ') do %>
+  <span><%= label %></span>
+  <span aria-hidden="true" class="leading-none transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+<% end %>

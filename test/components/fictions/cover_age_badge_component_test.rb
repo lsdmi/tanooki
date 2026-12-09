@@ -65,5 +65,13 @@ module Fictions
 
       assert_selector 'span.right-1.top-1 svg.size-4'
     end
+
+    test 'ribbon variant renders a top-hanging gradient text badge' do
+      @fiction.content_rating = :eighteen
+      render_inline(CoverAgeBadgeComponent.new(fiction: @fiction, variant: :ribbon))
+
+      assert_selector 'span.top-0.right-3.from-rose-600\/80', text: '18+'
+      assert_no_selector 'svg'
+    end
   end
 end

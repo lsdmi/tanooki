@@ -1,28 +1,16 @@
 # frozen_string_literal: true
 
 module Root
-  # Card assembly for the home page «Новини та Блоги» editorial grid.
+  # Card assembly for the home page «Новини та відео» mixed media feed.
   module TalesHelper
-    EDITORIAL_SIDE_COUNT = 2
-    EDITORIAL_TALE_LIMIT = EDITORIAL_SIDE_COUNT * 2
-
-    TITLE_LINK_CLASS =
-      'token-raw rounded-lg font-medium text-white transition-colors hover:text-cyan-300 hover:underline ' \
-      'token-raw underline-offset-2 dark:hover:text-rose-300 focus:outline-none focus-visible:ring-2 ' \
-      'token-raw focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 ' \
-      'token-raw dark:focus-visible:ring-rose-400'
+    EDITORIAL_TALE_LIMIT = 4
 
     COVER_IMAGE_CLASS =
       'h-full w-full object-cover object-center transition-transform duration-300 group-hover/cover:scale-[1.03]'
 
-    def home_tales_editorial_cards(top_tale, tales)
-      return home_tales_empty_editorial if top_tale.blank? && tales.blank?
-
-      { hero: top_tale, **home_tales_editorial_columns(home_tales_side_tales(tales, top_tale)) }
-    end
-
-    def home_tales_title_link_class
-      TITLE_LINK_CLASS
+    def home_mixed_media_feed(top_tale, tales, videos, limit: 8)
+      items = mixed_media_items([top_tale, *Array(tales)], :tale) + mixed_media_items(Array(videos), :video)
+      items.sort_by { |item| -item[:timestamp].to_i }.first(limit)
     end
 
     def home_tales_cover_picture(publication, preset:)
@@ -40,23 +28,12 @@ module Root
       l(publication.public_at, format: :short).downcase
     end
 
-    def home_tales_empty_editorial
-      { hero: nil, left: [], right: [], side: [] }
-    end
+    private
 
-    def home_tales_side_tales(tales, hero)
-      tales.to_a
-           .reject { |tale| tale == hero }
-           .uniq
-           .sort_by(&:public_at)
-           .reverse
-           .first(EDITORIAL_TALE_LIMIT)
-    end
-
-    def home_tales_editorial_columns(side)
-      left = side.first(EDITORIAL_SIDE_COUNT) || []
-      right = side.drop(EDITORIAL_SIDE_COUNT).first(EDITORIAL_SIDE_COUNT) || []
-      { left: left, right: right, side: left + right }
+    def mixed_media_items(records, kind)
+      records.compact.uniq(&:id).map do |record|
+        { kind:, record:, timestamp: record.published_at || record.created_at }
+      end
     end
   end
 end

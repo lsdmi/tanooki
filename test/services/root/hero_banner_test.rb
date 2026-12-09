@@ -18,6 +18,12 @@ module Root
       end
     end
 
+    test 'rotates only between the shared-palette banners' do
+      travel_to Time.zone.parse('2026-07-02 12:00') do
+        assert_includes HeroBanner::ROTATION_KEYS, HeroBanner.current[:key]
+      end
+    end
+
     test 'uses a separate cache bucket on the next day' do
       travel_to Time.zone.parse('2026-07-02 12:00') do
         Rails.cache.write(HeroBanner.cache_key_for, 'default')
@@ -26,9 +32,9 @@ module Root
       end
 
       travel_to Time.zone.parse('2026-07-03 12:00') do
-        Rails.cache.write(HeroBanner.cache_key_for, 'husky_1')
+        Rails.cache.write(HeroBanner.cache_key_for, 'husky_2')
 
-        assert_equal 'husky_1', HeroBanner.current[:key]
+        assert_equal 'husky_2', HeroBanner.current[:key]
       end
     end
 
@@ -40,9 +46,9 @@ module Root
     end
 
     test 'falls back to the daily banner when preview key is unknown' do
-      Rails.cache.write(HeroBanner.cache_key_for, 'husky_1')
+      Rails.cache.write(HeroBanner.cache_key_for, 'husky_2')
 
-      assert_equal 'husky_1', HeroBanner.current(preview_key: 'missing')[:key]
+      assert_equal 'husky_2', HeroBanner.current(preview_key: 'missing')[:key]
     end
 
     test 'resolves mobile_wide path for default' do

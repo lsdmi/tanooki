@@ -11,7 +11,9 @@ module Layout
     # Keep sheets that style above-the-fold gates (e.g. adult_content_disclaimer) blocking.
     # pagy: pagination usually below fold; sweetal2: modals after gesture (studio/readings).
     # catalog_storage / bookshelves_hub: above-fold is mostly Tailwind; sheet is chrome/motion.
-    DEFERRED_PAGE_STYLESHEETS = %w[adsense_slots pagy sweetal2 catalog_storage bookshelves_hub annual_awards].freeze
+    DEFERRED_PAGE_STYLESHEETS = %w[
+      adsense_slots pagy sweetal2 catalog_storage bookshelves_hub annual_awards home_showcase
+    ].freeze
 
     FEATURE_STYLESHEETS = [
       ['pagy', :requires_pagy_styles?],
@@ -21,6 +23,7 @@ module Layout
       ['catalog_storage', :requires_catalog_storage_styles?],
       ['bookshelves_hub', :requires_bookshelves_hub_styles?],
       ['annual_awards', :requires_annual_awards_styles?],
+      ['home_showcase', :requires_home_showcase_styles?],
       ['sweetal2', :requires_sweetalert_styles?],
       ['adsense_slots', :requires_adsense_slots_styles?]
     ].freeze

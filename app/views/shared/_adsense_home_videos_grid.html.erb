@@ -1,11 +1,29 @@
-<%# Dual promo row below homepage «Популярні відео»: Telegram + Buy Me a Coffee. %>
-<% mobile_slot_margins = ['', 'mt-3'] %>
+<%# Dual solid_sharp CTA pair below the home news/videos section: Telegram + Buy Me a Coffee. %>
 
-<section class="home-videos-ads mt-8 mb-14 md:mt-14 sm:mb-0" aria-label="Підтримка">
-  <div class="flex flex-col sm:grid sm:grid-cols-2 sm:items-stretch sm:gap-x-[28px] sm:gap-y-8">
+<section class="home-videos-ads mt-10 mb-16 flex justify-center lg:mt-14 lg:mb-24" aria-label="Підтримка">
+  <div class="flex flex-wrap items-stretch justify-center">
     <% home_videos_grid_promos.each_with_index do |promo, index| %>
-      <div class="home-videos-ads__slot flex h-full <%= mobile_slot_margins[index] %> sm:mt-0">
-        <%= render 'root/prefooter/promo_card', **home_videos_grid_promo_card(promo) %>
+      <% card = home_videos_grid_promo_card(promo) %>
+      <% primary = index.zero? %>
+      <div class="home-videos-ads__slot flex">
+        <%= link_to card[:href],
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    class: [
+                      card[:banner_class],
+                      'inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] transition sm:px-6 sm:py-3.5 sm:text-sm sm:tracking-[0.14em]',
+                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                      if primary
+                        'bg-fg text-main hover:bg-fg/85'
+                      else
+                        'border border-l-0 border-fg/80 bg-transparent text-fg hover:bg-fg/10'
+                      end
+                    ].join(' ') do %>
+          <span class="inline-flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
+            <%= render card[:button_icon] %>
+          </span>
+          <span><%= card[:button_label] %></span>
+        <% end %>
       </div>
     <% end %>
   </div>

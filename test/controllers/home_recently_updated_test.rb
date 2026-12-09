@@ -18,10 +18,17 @@ class HomeRecentlyUpdatedTest < ActionDispatch::IntegrationTest
     assert_no_match(/\uFFFD/, response.body)
   end
 
-  test 'recently updated section uses mobile column slider layout' do
+  test 'recently updated section uses a 6-col mobile and 8-col desktop grid' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select '[aria-label="Нові релізи"].snap-x.snap-mandatory', minimum: 1
-    assert_select '[aria-label="Нові релізи"].snap-x .snap-start.flex-col', minimum: 1
+    assert_select 'ul[aria-label="Нові релізи"].grid.grid-cols-6.lg\\:grid-cols-8', minimum: 1
+  end
+
+  test 'recently updated section hides cards past eight on mobile' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'ul[aria-label="Нові релізи"] > li.max-sm\\:hidden',
+                  minimum: 0,
+                  maximum: Fictions::IndexVariablesManager::LATEST_UPDATES_HOME_LIMIT - 8
   end
 end

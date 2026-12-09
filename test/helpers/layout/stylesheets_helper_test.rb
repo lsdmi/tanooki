@@ -87,7 +87,7 @@ module Layout
       define_singleton_method(:adsense_adblock_check?) { true }
       assign_controller(:home, :index)
 
-      assert_equal %w[adsense_slots], page_stylesheets
+      assert_equal %w[home_showcase adsense_slots], page_stylesheets
       assert deferred_page_stylesheet?('adsense_slots')
       assert_not deferred_page_stylesheet?('adult_content_disclaimer')
     end

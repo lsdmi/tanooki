@@ -8,7 +8,7 @@ module AnnualAwards
 
     PODIUM_MEDALS = { 1 => '🏆', 2 => '🥈', 3 => '🥉' }.freeze
 
-    COVER_SHAPE = 'annual-awards-book mx-auto w-[88%] aspect-[2/3] rounded-l-[3px] rounded-r-md'
+    COVER_SHAPE = 'annual-awards-book mx-auto w-[88%] aspect-[2/3] rounded-none'
 
     NOMINATION_BADGES = {
       debut: 'bg-gradient-to-b from-emerald-500 to-emerald-700 text-white ring-1 ring-white/20',
@@ -74,7 +74,7 @@ module AnnualAwards
           'px-2.5 py-1 text-sm ring-2 ring-page'
       else
         ring = row.rank <= 3 ? 'ring-1 ring-black/15' : 'ring-1 ring-white/30 backdrop-blur-sm'
-        "left-3 top-0 rounded-b-md px-2.5 py-1 text-xs #{ring}"
+        "left-3 top-0 px-2.5 py-1 text-xs #{ring}"
       end
     end
 
@@ -97,14 +97,13 @@ module AnnualAwards
 
     def nomination_badge_class
       tone = NOMINATION_BADGES.fetch(badge_tone, DEFAULT_NOMINATION_BADGE)
-      max_width = row.blur ? 'max-w-[calc(100%-4.5rem)]' : 'max-w-[calc(100%-1.5rem)]'
-      "pointer-events-none absolute left-3 top-0 z-10 #{max_width} truncate rounded-b-md px-2.5 py-1 " \
+      max_width = age_badge? ? 'max-w-[calc(100%-4.5rem)]' : 'max-w-[calc(100%-1.5rem)]'
+      "pointer-events-none absolute left-3 top-0 z-10 #{max_width} truncate px-2.5 py-1 " \
         "text-xs font-semibold shadow-md annual-awards-medal #{tone}"
     end
 
-    def adult_badge_class
-      'pointer-events-none absolute right-3 top-0 z-10 rounded-b-md px-2.5 py-1 text-xs font-semibold ' \
-        'token-raw tabular-nums shadow-md bg-gradient-to-b from-rose-600 to-rose-800 text-white ring-1 ring-white/20'
+    def age_badge?
+      row.blur || %w[sixteen eighteen].include?(row.record&.try(:content_rating)&.to_s)
     end
 
     def caption_class

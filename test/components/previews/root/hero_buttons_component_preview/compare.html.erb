@@ -1,0 +1,14 @@
+<div class="space-y-12 bg-zinc-950 p-8 text-white">
+  <% Root::HeroButtonsComponent::VARIANTS.each do |variant| %>
+    <section class="space-y-4">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-white/50"><%= variant %></p>
+      <%= render Root::HeroButtonsComponent.new(
+            variant:,
+            primary_href: '#',
+            primary_label: 'До оповідей',
+            secondary_href: '#',
+            secondary_label: 'Увійти'
+          ) %>
+    </section>
+  <% end %>
+</div>

@@ -144,7 +144,13 @@ html:not(.dark) .annual-awards-backdrop {
     7px 1.5px 0 0 rgb(246 242 234),
     8px 1.5px 0 0 rgb(206 198 182),
     9px 2px 0 0 rgb(244 239 230),
-    10px 2px 0 0 rgb(188 179 162);
+    10px 2px 0 0 rgb(188 179 162),
+    11px 2.5px 0 0 rgb(246 242 234),
+    12px 2.5px 0 0 rgb(204 196 180),
+    13px 3px 0 0 rgb(240 234 224),
+    14px 3px 0 0 rgb(184 175 158),
+    15px 3.5px 0 0 rgb(236 230 218),
+    16px 3.5px 0 0 rgb(170 160 142);
   box-shadow:
     var(--book-pages),
     inset 0 0 0 1px rgb(255 255 255 / 0.12),
@@ -305,4 +311,18 @@ html:not(.dark) .annual-awards-backdrop {
   .annual-awards-stars {
     opacity: 0.55;
   }
+}
+
+.annual-awards-heading {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8),
+    1px 2px 0 rgb(148 163 184 / 0.3),
+    0 4px 10px rgb(15 23 42 / 0.12);
+}
+
+.dark .annual-awards-heading {
+  text-shadow:
+    0 1px 0 rgb(0 0 0 / 0.7),
+    1px 2px 0 rgb(15 23 42 / 0.5),
+    0 4px 14px rgb(0 0 0 / 0.5);
 }

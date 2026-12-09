@@ -6,92 +6,24 @@ module Root
   class TalesHelperTest < ActionView::TestCase
     include TalesHelper
 
-    test 'home_tales_editorial_cards partitions top tale as hero and four side tales' do
-      hero = publications(:tale_approved_one)
-      side = [
-        publications(:tale_created_one),
-        publications(:three),
-        publications(:four),
-        publications(:five)
-      ]
+    Item = Struct.new(:id, :published_at, :created_at, keyword_init: true)
 
-      assert_equal(
-        { hero: hero, left: side.first(2), right: side.last(2), side: side },
-        home_tales_editorial_cards(hero, side)
-      )
+    test 'home_mixed_media_feed merges tales and videos newest first and respects limit' do
+      top = Item.new(id: 1, published_at: 1.hour.ago, created_at: 2.days.ago)
+      older_tale = Item.new(id: 2, published_at: 3.hours.ago, created_at: 3.days.ago)
+      video = Item.new(id: 10, published_at: 2.hours.ago, created_at: 2.days.ago)
+
+      feed = home_mixed_media_feed(top, [top, older_tale], [video], limit: 2)
+
+      assert_equal %i[tale video], feed.pluck(:kind)
+      assert_equal([1, 10], feed.map { |entry| entry[:record].id })
     end
 
-    test 'home_tales_editorial_cards leaves the hero empty when no highlight exists' do
-      tales = [
-        publications(:tale_created_one),
-        publications(:three),
-        publications(:four)
-      ]
+    test 'home_mixed_media_feed deduplicates tales and handles empty inputs' do
+      tale = Item.new(id: 1, published_at: nil, created_at: 1.day.ago)
 
-      assert_equal(
-        { hero: nil, left: [tales[0], tales[1]], right: [tales[2]], side: tales },
-        home_tales_editorial_cards(nil, tales)
-      )
-    end
-
-    test 'home_tales_editorial_cards orders side tales by recency before filling columns' do
-      hero = publications(:tale_approved_one)
-      newest = publications(:tale_created_one)
-      middle = publications(:three)
-      older = publications(:four)
-      oldest = publications(:five)
-
-      cards = home_tales_editorial_cards(hero, [oldest, middle, newest, older])
-
-      assert_equal hero, cards[:hero]
-      assert_equal [newest, middle], cards[:left]
-      assert_equal [older, oldest], cards[:right]
-    end
-
-    test 'home_tales_editorial_cards excludes duplicate hero from side columns' do
-      hero = publications(:tale_approved_one)
-      side = [
-        publications(:tale_created_one),
-        publications(:three),
-        publications(:four)
-      ]
-
-      cards = home_tales_editorial_cards(hero, [hero, *side])
-
-      assert_equal [side.first, side.second], cards[:left]
-      assert_equal [side.third], cards[:right]
-    end
-
-    test 'home_tales_editorial_cards returns empty slots for blank input' do
-      assert_equal(
-        { hero: nil, left: [], right: [], side: [] },
-        home_tales_editorial_cards(nil, [])
-      )
-    end
-
-    test 'tale_published_date formats created_at when the post was published immediately' do
-      publication = Publication.new(created_at: Time.zone.parse('2026-06-25 10:00'))
-
-      assert_equal '25 червня 2026', tale_published_date(publication)
-    end
-
-    test 'tale_published_date uses the publish time of a deferred sketch' do
-      publication = Publication.new(
-        created_at: Time.zone.parse('2026-10-19 18:00'),
-        published_at: Time.zone.parse('2026-10-23 12:00')
-      )
-
-      assert_equal '23 жовтня 2026', tale_published_date(publication)
-    end
-
-    test 'home_tales_editorial_cards orders deferred tales by publication time' do
-      hero = publications(:tale_approved_one)
-      deferred = Publication.new(created_at: Time.zone.parse('2026-10-19'), published_at: Time.zone.parse('2026-10-23'))
-      fresh = Publication.new(created_at: Time.zone.parse('2026-10-21'), published_at: Time.zone.parse('2026-10-21'))
-
-      cards = home_tales_editorial_cards(hero, [fresh, deferred])
-
-      assert_equal [deferred, fresh], cards[:left]
+      assert_equal 1, home_mixed_media_feed(tale, [tale], nil).size
+      assert_empty home_mixed_media_feed(nil, nil, nil)
     end
   end
 end

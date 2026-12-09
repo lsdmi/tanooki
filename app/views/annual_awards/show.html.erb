@@ -37,7 +37,7 @@
       </div>
 
       <% if @awards.stats.any? %>
-        <dl class="bookshelves-hub-band mt-6 grid grid-cols-2 rounded-2xl border-t-2 border-t-amber-500/40 sm:mt-8 md:grid-cols-3 xl:grid-flow-col xl:grid-cols-none xl:auto-cols-fr xl:divide-x xl:divide-amber-500/15">
+        <dl class="bookshelves-hub-band mt-6 grid grid-cols-2 rounded-none border-t-2 border-t-amber-500/40 sm:mt-8 md:grid-cols-3 xl:grid-flow-col xl:grid-cols-none xl:auto-cols-fr xl:divide-x xl:divide-amber-500/15">
           <% @awards.stats.each do |stat| %>
             <div class="flex flex-col-reverse p-4 md:p-5 xl:px-3">
               <dt class="mt-1 text-xs text-fg-muted sm:text-sm"><%= stat.label %></dt>
@@ -59,7 +59,7 @@
               <li>
                 <%= link_to t('annual_awards.show.heading', year: other_year),
                             annual_awards_path(year: other_year),
-                            class: 'annual-awards-pill bookshelves-hub-band inline-flex items-center rounded-full border border-amber-500/35 px-4 py-1.5 text-sm font-medium text-fg transition-all hover:border-amber-500/70 hover:text-amber-700 dark:hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500' %>
+                            class: 'annual-awards-pill bookshelves-hub-band inline-flex items-center rounded-none border border-amber-500/35 px-4 py-1.5 text-sm font-medium text-fg transition-all hover:border-amber-500/70 hover:text-amber-700 dark:hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500' %>
               </li>
             <% end %>
           </ul>
@@ -68,7 +68,7 @@
     </header>
 
     <% if @awards.empty? %>
-      <div class="bookshelves-hub-band rounded-2xl px-5 py-16 text-center">
+      <div class="bookshelves-hub-band rounded-none px-5 py-16 text-center">
         <p class="text-base text-fg-muted"><%= t('annual_awards.show.empty', year: @awards.year) %></p>
       </div>
     <% else %>
@@ -100,16 +100,16 @@
       <% if @awards.category_awards.any? %>
         <section class="bookshelves-hub-reveal mt-12 md:mt-14">
           <header class="mb-5 sm:mb-6">
-            <div class="flex items-center gap-3">
-              <span class="text-base leading-none text-amber-500 dark:text-amber-400" aria-hidden="true">✦</span>
-              <h2 class="text-xl font-semibold tracking-tight text-fg sm:text-2xl">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <span class="h-5 w-1 shrink-0 bg-amber-500 dark:bg-amber-400" aria-hidden="true"></span>
+              <h2 class="annual-awards-heading shrink-0 text-base font-bold uppercase tracking-[0.12em] text-fg sm:text-lg lg:text-xl">
                 <%= t('annual_awards.sections.genres') %>
               </h2>
-              <div class="h-px min-w-0 flex-1 bg-gradient-to-r from-amber-500/40 via-amber-500/15 to-transparent" aria-hidden="true"></div>
+              <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-amber-500/40 via-amber-500/15 to-transparent" aria-hidden="true"></div>
             </div>
             <p class="mt-1.5 text-sm text-fg-muted"><%= t('annual_awards.explain.genres') %></p>
           </header>
-          <div class="bookshelves-hub-band rounded-2xl px-3 py-5 sm:px-5 sm:py-6">
+          <div class="bookshelves-hub-band rounded-none px-3 py-5 sm:px-5 sm:py-6">
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-5">
               <% @awards.category_awards.each_with_index do |award, index| %>
                 <%= render AnnualAwards::EntryCardComponent.new(
@@ -125,7 +125,7 @@
       <% end %>
 
       <footer class="bookshelves-hub-reveal mt-12 md:mt-16">
-        <div class="bookshelves-hub-band mx-auto max-w-2xl overflow-hidden rounded-2xl border-t-2 border-t-amber-500/40 px-6 py-8 text-center sm:px-10 sm:py-10">
+        <div class="bookshelves-hub-band mx-auto max-w-2xl overflow-hidden rounded-none border-t-2 border-t-amber-500/40 px-6 py-8 text-center sm:px-10 sm:py-10">
           <p class="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
             <span aria-hidden="true">✦</span>
             <%= @awards.year %> → <%= @awards.year + 1 %>

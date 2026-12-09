@@ -20,9 +20,7 @@
       <% elsif badge_label.present? %>
         <span class="<%= nomination_badge_class %>"><%= nomination_label %></span>
       <% end %>
-      <% if row.blur %>
-        <span class="<%= adult_badge_class %>">18+</span>
-      <% end %>
+      <%= render Fictions::CoverAgeBadgeComponent.new(fiction: row.record, rating: ('eighteen' if row.blur), variant: :ribbon) %>
 
       <% if row.record&.cover&.attached? %>
         <%= cover_card_picture_tag(row.record.cover, preset: :card, alt: row.blur ? '' : row.title,

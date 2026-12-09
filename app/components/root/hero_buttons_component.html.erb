@@ -1,0 +1,45 @@
+<% if variant == :text_arrow %>
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <%= link_to primary_href, class: 'group inline-flex items-center gap-2 text-base font-medium text-white underline decoration-2 decoration-white/60 underline-offset-[6px] transition hover:decoration-white sm:text-lg', **link_options do %>
+      <%= primary_label %>
+      <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+    <% end %>
+    <%= link_to secondary_href, class: 'group inline-flex items-center gap-2 text-sm font-medium text-white/75 transition hover:text-white', **link_options do %>
+      <%= secondary_label %>
+      <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+    <% end %>
+  </div>
+<% elsif variant == :solid_sharp %>
+  <div class="flex flex-wrap items-stretch">
+    <%= link_to primary_href, class: 'inline-flex items-center bg-white px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-black transition hover:bg-white/85 sm:px-5 sm:py-3 sm:text-sm sm:tracking-[0.14em] md:px-6', **link_options do %>
+      <%= primary_label %>
+    <% end %>
+    <%= link_to secondary_href, class: 'inline-flex items-center border border-l-0 border-white/80 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-white transition hover:bg-white/10 sm:px-5 sm:py-3 sm:text-sm sm:tracking-[0.14em] md:px-6', **link_options do %>
+      <%= secondary_label %>
+    <% end %>
+  </div>
+<% elsif variant == :icon_only %>
+  <div class="flex items-center gap-3">
+    <%= link_to primary_href, aria: { label: primary_label }, title: primary_label, class: 'grid size-12 place-items-center rounded-full bg-white text-black shadow-lg transition hover:scale-105', **link_options do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
+      </svg>
+    <% end %>
+    <%= link_to secondary_href, aria: { label: secondary_label }, title: secondary_label, class: 'grid size-12 place-items-center rounded-full border border-white/50 text-white transition hover:bg-white/15', **link_options do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+      </svg>
+    <% end %>
+  </div>
+<% else %>
+  <div class="flex flex-wrap items-center gap-5">
+    <%= link_to primary_href, class: 'group relative flex items-center gap-4 overflow-hidden rounded-l-[4px] rounded-r-xl token-raw bg-gradient-to-br from-white to-zinc-200 py-3 pl-7 pr-5 text-black shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl', **link_options do %>
+      <span aria-hidden="true" class="absolute inset-y-0 left-0 w-2 bg-black/20"></span>
+      <span class="text-base font-semibold"><%= primary_label %></span>
+      <span aria-hidden="true" class="text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
+    <% end %>
+    <%= link_to secondary_href, class: 'text-sm font-medium text-white/85 underline underline-offset-4 transition hover:text-white', **link_options do %>
+      <%= secondary_label %>
+    <% end %>
+  </div>
+<% end %>

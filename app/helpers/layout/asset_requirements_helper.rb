@@ -91,6 +91,10 @@ module Layout
       controller_path == 'annual_awards'
     end
 
+    def requires_home_showcase_styles?
+      controller_path == 'home'
+    end
+
     def requires_sweetalert_styles?
       mapped_page?(SWEETALERT_PAGES)
     end

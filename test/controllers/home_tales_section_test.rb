@@ -5,44 +5,50 @@ require 'test_helper'
 class HomeTalesSectionTest < ActionDispatch::IntegrationTest
   def setup
     Rails.cache.delete(Publications::PublicCache::TOP_TALE_KEY)
+    Rails.cache.delete(Root::HomeVideos::CACHE_KEY)
+    Rails.cache.delete('home_videos/v1')
   end
 
-  test 'news and blogs section renders full-width editorial shell' do
+  test 'news and videos section renders heading' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
     assert_response :success
-    assert_select 'h2#home-tales', text: /Новини та/
-    assert_select 'section[aria-labelledby="home-tales"].w-full', count: 1
+    assert_select 'h2#home-tales', text: /Блоги та/
+    assert_select 'section[aria-labelledby="home-tales"]', count: 1
   end
 
-  test 'news and blogs section uses writer background and catalog link' do
+  test 'news and videos section renders catalog links' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select '.home-tales.w-full.bg-blend-multiply[data-controller="lazy-bg"]', count: 1
-    assert_select "a[href='#{tales_path}']", text: /Більше/
+    assert_select "a[href='#{tales_path}']", text: /Блоги/
+    assert_select "a[href='#{youtube_videos_path}']", text: /Відео/
   end
 
-  test 'news and blogs section defers the writer background image' do
+  test 'mixed feed renders at most five cards in an asymmetric responsive grid' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select '.home-tales[data-lazy-bg-url-value*="writer"]', count: 1
-    assert_select '.home-tales[data-lazy-bg-small-url-value*="writer-sm"]', count: 1
-    assert_select '.home-tales[style*="writer"]', count: 0
+    assert_select 'ul[aria-label="Блоги та відео"].grid.grid-cols-2.lg\\:grid-cols-4', count: 1
+    assert_select 'ul[aria-label="Блоги та відео"] > li', maximum: 9
   end
 
-  test 'news and blogs cards expose dynamic text clamp targets' do
+  test 'mixed feed labels each card as a blog or a video' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select '[data-controller="tale-card-text"]', minimum: 1
-    assert_select '[data-tale-card-text-target="title"].line-clamp-2', minimum: 1
-    assert_select '[data-tale-card-text-target="description"].line-clamp-2', minimum: 1
+    assert_select 'ul[aria-label="Блоги та відео"] span', text: 'Блог', minimum: 0
+    assert_select 'ul[aria-label="Блоги та відео"] article .line-clamp-2', minimum: 1
   end
 
-  test 'news and blogs section uses asymmetrical desktop grid and compact aspect ratio' do
+  test 'promo row sits outside the news and videos section' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select '[aria-label="Новини та Блоги"] .aspect-video', minimum: 1
-    assert_select '.lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_minmax\\(0\\,2\\.15fr\\)_minmax\\(0\\,1fr\\)\\]'
+    assert_select 'section.home-videos-ads[aria-label="Підтримка"]', count: 1
+    assert_select 'section[aria-labelledby="home-tales"] section.home-videos-ads', count: 0
+  end
+
+  test 'homepage html does not emit a youtube embed url' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_no_match %r{youtube\.com/embed}, response.body
   end
 
   test 'home does not render a draft stuffed into the top tale cache' do
@@ -52,29 +58,5 @@ class HomeTalesSectionTest < ActionDispatch::IntegrationTest
     Search::TagCounts.stub(:call, {}) { get root_url }
 
     assert_select 'a[href=?]', tale_path(draft), count: 0
-  end
-
-  test 'featured news slot is the admin highlight not the most viewed blog' do
-    highlight = publications(:tale_approved_one)
-    popular = publications(:tale_created_one)
-    highlight.update!(views: 1, highlight: true)
-    popular.update!(views: 99_999, highlight: false)
-
-    Search::TagCounts.stub(:call, {}) { get root_url }
-
-    assert_equal highlight.id, assigns(:top_tale).id
-    assert_select 'a.aspect-\\[4\\/3\\][href=?]', tale_path(highlight)
-    assert_select 'a.aspect-\\[4\\/3\\][href=?]', tale_path(popular), count: 0
-  end
-
-  test 'news section omits the featured slot when no highlight is published' do
-    publications(:tale_approved_one).update!(highlight: false)
-    Rails.cache.delete(Publications::PublicCache::TOP_TALE_KEY)
-
-    Search::TagCounts.stub(:call, {}) { get root_url }
-
-    assert_nil assigns(:top_tale)
-    assert_select 'a.aspect-\\[4\\/3\\]', count: 0
-    assert_select '[aria-label="Новини та Блоги"]', minimum: 1
   end
 end

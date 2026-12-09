@@ -2,44 +2,32 @@
 <% cards = fictions.present? ? recently_updated_cards(fictions, latest_chapters_by_fiction) : [] %>
 
 <section class="mb-8 mt-8 lg:mb-14 lg:mt-14" aria-labelledby="home-recently-updated">
-  <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-    <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
-    <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
-      <h2 id="home-recently-updated" class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Нові релізи
-      </h2>
-      <%= render 'root/section_more_link',
-                 path: calendar_fictions_path,
-                 link_class: 'text-fg-brand' %>
-    </div>
+  <header class="mb-6 flex items-center gap-3 sm:gap-4 lg:mb-8">
+    <span class="h-5 w-1 shrink-0 bg-brand" aria-hidden="true"></span>
+    <h2 id="home-recently-updated" class="home-heading shrink-0 text-base font-bold uppercase tracking-[0.12em] text-fg sm:text-lg lg:text-xl">
+      Нові <span class="text-fg-brand">релізи</span>
+    </h2>
+    <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-brand/60 via-brand/20 to-transparent" aria-hidden="true"></div>
+    <%= render 'home/section_more_link',
+               path: calendar_fictions_path %>
   </header>
 
   <%= render Ui::FilteredNoticeComponent.new(count: local_assigns[:hidden_count].to_i, change_path: content_filter_change_path) %>
   <% if cards.empty? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% else %>
-  <div
-    class="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] -mr-5 sm:hidden"
-    role="group"
-    aria-label="Нові релізи">
-    <% cards.each_slice(4) do |column_cards| %>
-      <%# One column + peek of the next; gap-3 = 12px between columns. Slider only below sm. %>
-      <div class="flex w-[78%] shrink-0 snap-start flex-col gap-3">
-        <% column_cards.each do |card| %>
-          <%= render 'root/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter] %>
-        <% end %>
-      </div>
-    <% end %>
-  </div>
-
-  <ul
-    class="hidden list-none gap-x-4 gap-y-6 sm:grid sm:grid-cols-2 lg:grid-cols-4"
-    aria-label="Нові релізи">
-    <% cards.each do |card| %>
-      <li>
-        <%= render 'root/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter] %>
-      </li>
-    <% end %>
-  </ul>
+    <ul
+      class="grid list-none grid-cols-6 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-8 md:gap-x-7 md:gap-y-9 lg:grid-cols-8 lg:gap-x-5 lg:gap-y-9"
+      aria-label="Нові релізи">
+      <% mobile_limit = 8 %>
+      <% mobile_count = [cards.size, mobile_limit].min %>
+      <% last_row_pair = mobile_count % 3 == 2 %>
+      <% cards.each_with_index do |card, index| %>
+        <% center_pair = last_row_pair && index == mobile_count - 2 %>
+        <li class="col-span-2 sm:col-span-1 <%= 'max-sm:col-start-2' if center_pair %> <%= 'max-sm:hidden' if index >= mobile_limit %>">
+          <%= render 'home/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter] %>
+        </li>
+      <% end %>
+    </ul>
   <% end %>
 </section>

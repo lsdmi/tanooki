@@ -32,19 +32,16 @@ class HomeAdsenseBannersTest < ActionDispatch::IntegrationTest
   test 'homepage videos grid includes telegram and buymeacoffee promo banners' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select 'section.home-videos-ads .community-banner img[src*="baka-telegram-mockup"]',
-                  count: 1
-    assert_select 'section.home-videos-ads .buymeacoffee-banner a[href*="buymeacoffee.com"]',
+    assert_select 'section.home-videos-ads a.community-banner[href*="telegram"], ' \
+                  'section.home-videos-ads a.community-banner[href*="t.me"]',
+                  minimum: 1
+    assert_select 'section.home-videos-ads a.buymeacoffee-banner[href*="buymeacoffee.com"]',
                   count: 1
   end
 
-  test 'homepage promo banners defer decoration backgrounds' do
+  test 'homepage promo banners do not emit inline background images' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select 'section.home-videos-ads .community-banner [data-lazy-bg-url-value*="psyduck"]',
-                  count: 1
-    assert_select 'section.home-videos-ads .buymeacoffee-banner [data-lazy-bg-url-value*="modal-bg"]',
-                  count: 1
     assert_select 'section.home-videos-ads [style*="background-image"]', count: 0
   end
 end

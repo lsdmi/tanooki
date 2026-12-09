@@ -1,68 +1,104 @@
-<%# locals: (tales:, top_tale:) %>
-<% editorial = home_tales_editorial_cards(top_tale, tales) %>
-<% return if editorial[:hero].blank? && editorial[:side].blank? %>
+<%# locals: (tales:, top_tale:, videos: nil) %>
+<% feed_items = home_mixed_media_feed(top_tale, tales, videos, limit: 9) %>
+<% return if feed_items.empty? %>
 
-<section class="mt-10 w-full lg:mb-14 lg:mt-14" aria-labelledby="home-tales">
-  <%= tag.div **lazy_decoration_background(
-        'writer.webp',
-        html_class: 'token-raw home-tales w-full bg-gray-700 bg-cover bg-center bg-no-repeat bg-blend-multiply pt-8 pb-10 lg:pt-14 lg:pb-14 dark:bg-zinc-900'
-      ) do %>
-    <div class="mx-auto w-full max-w-[1300px] px-5 md:px-6 lg:px-4">
-      <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-        <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
-        <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
-          <h2 id="home-tales" class="text-xl font-medium leading-snug text-white lg:text-2xl">
-            Новини та <span class="token-raw text-cyan-400 dark:text-rose-400">блоги</span>
-          </h2>
-          <%= render 'root/section_more_link',
-                     path: tales_path,
-                     link_class: 'token-raw text-white hover:text-cyan-300 dark:hover:text-rose-300' %>
-        </div>
-      </header>
-
-      <% if editorial[:hero].present? %>
-        <div class="flex flex-col gap-4 lg:hidden">
-          <%= render 'root/tales_card', publication: editorial[:hero], variant: :featured %>
-
-          <% if editorial[:side].any? %>
-            <ul class="grid list-none grid-cols-2 gap-4" aria-label="Новини та Блоги">
-              <% editorial[:side].each do |publication| %>
-                <li>
-                  <%= render 'root/tales_card', publication:, variant: :compact %>
-                </li>
-              <% end %>
-            </ul>
-          <% end %>
-        </div>
-
-        <div class="hidden gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)_minmax(0,1fr)] lg:items-stretch"
-             role="group"
-             aria-label="Новини та Блоги">
-          <div class="flex flex-col gap-4">
-            <% editorial[:left].each do |publication| %>
-              <%= render 'root/tales_card', publication:, variant: :compact %>
-            <% end %>
-          </div>
-
-          <div class="flex min-h-0 flex-col">
-            <%= render 'root/tales_card', publication: editorial[:hero], variant: :featured %>
-          </div>
-
-          <div class="flex flex-col gap-4">
-            <% editorial[:right].each do |publication| %>
-              <%= render 'root/tales_card', publication:, variant: :compact %>
-            <% end %>
-          </div>
-        </div>
-      <% else %>
-        <ul class="grid list-none grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Новини та Блоги">
-          <% editorial[:side].each do |publication| %>
-            <li>
-              <%= render 'root/tales_card', publication:, variant: :compact %>
-            </li>
-          <% end %>
-        </ul>
+<section class="relative z-10 mt-8 w-full border-y border-line/60 bg-surface/45 py-8 backdrop-blur-[2px] lg:mt-14 lg:py-12" aria-labelledby="home-tales">
+  <div class="mx-auto w-full max-w-[1300px] px-5 md:px-6 lg:px-4">
+  <header class="mb-6 flex items-center gap-3 sm:gap-4 lg:mb-8">
+    <span class="h-5 w-1 shrink-0 bg-brand" aria-hidden="true"></span>
+    <h2 id="home-tales" class="home-heading shrink-0 text-base font-bold uppercase tracking-[0.12em] text-fg sm:text-lg lg:text-xl">
+      Блоги та <span class="text-fg-brand">відео</span>
+    </h2>
+    <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-brand/60 via-brand/20 to-transparent" aria-hidden="true"></div>
+    <div class="flex shrink-0 items-stretch">
+      <%= link_to tales_path,
+                  turbo_drive_visit_data.merge(
+                    class: 'inline-flex items-center gap-1.5 bg-fg px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-main transition hover:bg-fg/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:px-3.5 sm:py-2 sm:text-xs'
+                  ) do %>
+        <span>Блоги</span>
+      <% end %>
+      <%= link_to youtube_videos_path,
+                  turbo_drive_visit_data.merge(
+                    class: 'inline-flex items-center gap-1.5 border border-l-0 border-fg/80 bg-transparent px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-fg transition hover:bg-fg/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:px-3.5 sm:py-2 sm:text-xs'
+                  ) do %>
+        <span>Відео</span>
       <% end %>
     </div>
-  <% end %>
+  </header>
+
+  <ul class="grid list-none grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-7 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-4"
+      aria-label="Блоги та відео">
+    <% feed_items.each_with_index do |item, index| %>
+      <% featured = index.zero? %>
+      <% is_video = item[:kind] == :video %>
+      <% record = item[:record] %>
+      <% href = is_video ? youtube_video_path(record) : tale_path(record) %>
+      <li class="<%= 'col-span-2 lg:row-span-2' if featured %>">
+        <% if featured && is_video %>
+          <article class="group flex h-full flex-col">
+            <div class="home-tale-cover relative aspect-video overflow-hidden rounded-none border border-line/70 bg-surface [&>div]:rounded-none">
+              <%= render 'root/videos_featured_player', video: record %>
+            </div>
+            <%= link_to record.title,
+                        href,
+                        turbo_drive_visit_data.merge(class: 'home-card-title mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 lg:mt-3 lg:text-lg') %>
+            <% if item[:timestamp].present? %>
+              <span class="mt-1.5 text-[11px] font-medium tabular-nums text-fg-muted lg:text-xs">
+                <%= l(item[:timestamp].to_date, format: :short) %>
+              </span>
+            <% end %>
+          </article>
+        <% else %>
+          <article class="group flex h-full flex-col">
+            <%= link_to href,
+                        turbo_drive_visit_data.merge(class: [
+                          'home-tale-cover group/cover relative block overflow-hidden rounded-none border border-line/70 bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                          featured ? 'aspect-video' : 'aspect-video sm:aspect-[5/3] lg:aspect-[2/1]'
+                        ].join(' ')) do %>
+              <% if is_video %>
+                <%= image_tag video_thumbnail_url(record.thumbnail),
+                              alt: record.title,
+                              loading: 'lazy',
+                              class: 'h-full w-full object-cover object-center transition-transform duration-300 group-hover/cover:scale-[1.04]' %>
+              <% else %>
+                <%= home_tales_cover_picture(record, preset: featured ? :featured : :wide) %>
+              <% end %>
+
+              <span class="token-raw pointer-events-none absolute bottom-2.5 left-0 z-10 inline-flex items-center gap-1 border border-l-0 border-white/45 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] leading-none text-white shadow-md backdrop-blur-sm <%= is_video ? 'bg-gradient-to-b from-red-600/95 to-red-800/95' : 'bg-gradient-to-b from-cyan-600/95 to-cyan-800/95' %>">
+                <% if is_video %>
+                  <span aria-hidden="true">▶</span>
+                  <span>Відео</span>
+                <% else %>
+                  <svg class="size-2.5 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M12.146.854a.5.5 0 0 1 .708 0l2.292 2.292a.5.5 0 0 1 0 .708l-9.5 9.5a.5.5 0 0 1-.233.131l-3.5 1a.5.5 0 0 1-.617-.617l1-3.5a.5.5 0 0 1 .131-.233l9.5-9.5z" />
+                  </svg>
+                  <span>Блог</span>
+                <% end %>
+              </span>
+            <% end %>
+
+            <%= link_to record.title,
+                        href,
+                        turbo_drive_visit_data.merge(class: [
+                          'home-card-title mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                          featured ? 'lg:mt-3 lg:text-lg' : 'sm:text-sm'
+                        ].join(' ')) %>
+
+            <% if featured && !is_video && record.excerpt.present? %>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-fg-muted sm:text-sm">
+                <%= record.excerpt %>
+              </p>
+            <% end %>
+
+            <% if item[:timestamp].present? %>
+              <span class="mt-1.5 text-[11px] font-medium tabular-nums text-fg-muted">
+                <%= l(item[:timestamp].to_date, format: :short) %>
+              </span>
+            <% end %>
+          </article>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+  </div>
 </section>
