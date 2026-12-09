@@ -1,5 +1,17 @@
 <%= turbo_frame_tag 'fiction-list-page', class: 'catalog-list-frame block' do %>
-  <%= render 'fiction_lists/catalog_toolbar', pagy: pagy %>
+  <div class="relative z-30 border border-line/80 bg-surface/40 p-4 backdrop-blur-[4px] sm:p-5">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand via-brand/40 to-transparent"></div>
+      <div class="absolute -left-16 -top-16 h-48 w-72 rounded-full bg-amber-400/12 blur-3xl dark:bg-amber-300/10"></div>
+    </div>
+    <div class="relative">
+      <%= render 'fiction_lists/active_filters' %>
+      <%= render 'fiction_lists/catalog_toolbar', pagy: pagy %>
+      <%= render 'fiction_lists/quick_discovery_bar' %>
+    </div>
+  </div>
+
+  <div class="mt-6 h-px bg-gradient-to-r from-brand/45 via-brand/15 to-transparent" aria-hidden="true"></div>
 
   <div class="catalog-list-body relative mt-2 min-h-48">
     <div class="catalog-frame-spinner" aria-hidden="true">
@@ -14,12 +26,12 @@
         <div hidden data-search-analytics data-term="<%= params[:q].to_s.squish.truncate(100) %>" data-results="<%= pagy.count %>" data-source="storage"></div>
       <% end %>
       <% if local_assigns[:content_filter_notice] && current_content_filter.active? && !local_assigns[:explicit_hidden_genre] %>
-        <div class="px-3">
+        <div class="mt-4">
           <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
         </div>
       <% end %>
       <% if local_assigns[:content_filter_notice] %>
-        <div class="px-3">
+        <div class="mt-4">
           <%= render 'shared/guest_adult_notice', hidden: guest_adult_hidden?, storage_link: false %>
         </div>
       <% end %>
@@ -33,14 +45,12 @@
         </p>
       <% end %>
 
-      <%= render 'fiction_lists/active_tags' %>
-
       <% if fictions.any? %>
-        <% if params[:view] == 'list' %>
-          <%= render 'fiction_lists/catalog_list', fictions: fictions, storage_search: params[:q].present? %>
-        <% else %>
-          <%= render 'fiction_lists/catalog_grid', fictions: fictions, storage_search: params[:q].present? %>
-        <% end %>
+        <%= render 'fiction_lists/catalog_grid',
+                   fictions: fictions,
+                   storage_search: params[:q].present?,
+                   mid_ads: false,
+                   showcase_style: true %>
         <%= ui_pagination(pagy, frame_id: 'fiction-list-page', custom_params: fiction_list_pagy_custom_params, html: { class: 'pt-12' }) %>
       <% elsif params[:q].present? %>
         <div class="py-16 text-center">

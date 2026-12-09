@@ -1,0 +1,27 @@
+<% chips = catalog_active_filter_chips %>
+<% if chips.any? %>
+  <div class="mb-3 flex flex-wrap items-center gap-2" role="region" aria-label="<%= t('fiction_lists.filters.title') %>">
+    <ul class="flex flex-wrap items-center gap-2">
+      <% chips.each do |chip| %>
+        <li>
+          <%= link_to chip[:href],
+                class: 'group inline-flex items-center gap-1.5 rounded-none border border-brand/55 bg-brand-subtle px-2.5 py-1 text-xs font-medium text-fg-brand transition-colors hover:border-brand hover:bg-brand hover:text-fg-on-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                title: chip[:remove_label],
+                aria: { label: chip[:remove_label] },
+                data: { turbo_frame: 'fiction-list-page', turbo_action: 'advance' } do %>
+            <span><%= chip[:label] %></span>
+            <svg class="h-3 w-3 shrink-0 opacity-75 transition-opacity group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <% if chips.size > 1 %>
+      <%= link_to t('fiction_lists.filters.clear'),
+            alphabetical_fictions_path(filters_applied: '1'),
+            class: 'ml-1 text-xs font-medium text-fg-muted underline-offset-2 transition-colors hover:text-fg-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+            data: { turbo_frame: 'fiction-list-page', turbo_action: 'advance' } %>
+    <% end %>
+  </div>
+<% end %>

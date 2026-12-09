@@ -1,20 +1,24 @@
 <% mid_ads = local_assigns.fetch(:mid_ads, true) %>
 <% storage_search = local_assigns.fetch(:storage_search, false) %>
-<div class="<%= local_assigns.fetch(:wrapper_class, 'mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6') %>">
+<% showcase_style = local_assigns.fetch(:showcase_style, false) %>
+<% default_wrapper = showcase_style ? 'mt-8 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-8 md:grid-cols-4 xl:grid-cols-6' : 'mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6' %>
+<div class="<%= local_assigns.fetch(:wrapper_class, default_wrapper) %>">
   <% fictions.each_with_index do |fiction, index| %>
-    <% rating = fiction.average_rating %>
-    <% rating_text = rating.positive? ? number_with_precision(rating, precision: 1, separator: ',') : nil %>
-    <% genre_slugs = fiction.genres.sort_by(&:name).to_h { |genre| [genre.name, genre.slug] } %>
-    <% genre_labels = Genre.sort_labels_adult_first(genre_slugs.keys, slugs: genre_slugs).first(2) %>
+    <% unless showcase_style %>
+      <% rating = fiction.average_rating %>
+      <% rating_text = rating.positive? ? number_with_precision(rating, precision: 1, separator: ',') : nil %>
+      <% genre_slugs = fiction.genres.sort_by(&:name).to_h { |genre| [genre.name, genre.slug] } %>
+      <% genre_labels = Genre.sort_labels_adult_first(genre_slugs.keys, slugs: genre_slugs).first(2) %>
+    <% end %>
     <% eager_cover = index < 2 %>
     <article class="group min-w-0">
       <%= link_to fiction_path(fiction),
-            class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-md bg-surface-strong transition-[filter,transform] duration-200 ease-out hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+            class: (showcase_style ? 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand' : 'group/cover relative block aspect-[2/3] overflow-hidden rounded-md bg-surface-strong transition-[filter,transform] duration-200 ease-out hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand'),
             data: { turbo_frame: '_top', search_result: ('fiction' if storage_search), search_position: (index + 1 if storage_search), search_source: ('storage' if storage_search) } do %>
         <%= cover_card_picture_tag(
               fiction.cover,
               alt: '',
-              class: 'absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-out group-hover/cover:scale-[1.02]',
+              class: "absolute inset-0 h-full w-full object-cover transition-transform #{showcase_style ? 'duration-300 ease-out group-hover/cover:scale-[1.03]' : 'duration-200 ease-out group-hover/cover:scale-[1.02]'}",
               picture_html: { class: 'absolute inset-0 block h-full w-full' },
               srcset: true,
               sizes: Meta::CoverCardPresets::CARD_GRID_SIZES,
@@ -22,32 +26,36 @@
               decoding: 'async',
               fetchpriority: (eager_cover ? 'high' : nil)
             ) %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10">
-          <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: format_view_count(fiction.views)) %>
-          <%= render Ui::GenrePageTagComponent.new(variant: :stat_rating, label: rating_text) %>
-        </div>
+        <% if showcase_style %>
+          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+        <% else %>
+          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10">
+            <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: format_view_count(fiction.views)) %>
+            <%= render Ui::GenrePageTagComponent.new(variant: :stat_rating, label: rating_text) %>
+          </div>
+        <% end %>
       <% end %>
-      <div class="pt-2">
-        <h2 class="text-[15px] font-medium leading-5 text-fg">
+      <div class="<%= showcase_style ? 'pt-2.5' : 'pt-2' %>">
+        <h2 class="<%= showcase_style ? 'text-xs font-semibold leading-snug text-fg sm:text-sm' : 'text-[15px] font-medium leading-5 text-fg' %>">
           <%= link_to fiction.title, fiction_path(fiction),
-                class: 'line-clamp-2 rounded-md transition-colors hover:text-fg-brand hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                class: (showcase_style ? 'home-card-title line-clamp-2 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' : 'line-clamp-2 rounded-md transition-colors hover:text-fg-brand hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'),
                 data: { turbo_frame: '_top' } %>
         </h2>
-        <% if genre_labels.any? %>
-          <%= render Ui::TagListComponent.new(
-                labels: genre_labels,
-                variant: :genre,
-                size: :sm,
-                sort_adult_first: true,
-                genre_slugs: genre_slugs,
-                href_builder: ->(name) {
-                  slug = genre_slugs[name]
-                  fiction_genre_fictions_path(slug) if slug.present?
-                },
-                tag_html: { data: { turbo_frame: '_top' } },
-                html: { class: 'mt-1.5 gap-1 min-w-0' }
-              ) %>
+        <% if !showcase_style && genre_labels.any? %>
+            <%= render Ui::TagListComponent.new(
+                  labels: genre_labels,
+                  variant: :genre,
+                  size: :sm,
+                  sort_adult_first: true,
+                  genre_slugs: genre_slugs,
+                  href_builder: ->(name) {
+                    slug = genre_slugs[name]
+                    fiction_genre_fictions_path(slug) if slug.present?
+                  },
+                  tag_html: { data: { turbo_frame: '_top' } },
+                  html: { class: 'mt-1.5 gap-1 min-w-0' }
+                ) %>
         <% end %>
       </div>
     </article>

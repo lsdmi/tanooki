@@ -1,6 +1,6 @@
 <% current_genre = params[:genre].to_s %>
 <% filter_on = ->(key) { ActiveModel::Type::Boolean.new.cast(params[key]) } %>
-<% chip = 'relative inline-flex cursor-pointer items-center justify-center rounded-md border border-[var(--catalog-control-line)] bg-main px-3 py-1.5 text-sm text-fg transition-colors hover:bg-surface-hover has-[:checked]:border-brand has-[:checked]:bg-brand-subtle has-[:checked]:font-medium has-[:checked]:text-fg-brand' %>
+<% chip = 'relative inline-flex cursor-pointer items-center justify-center rounded-none border border-[var(--catalog-control-line)] bg-main px-3 py-1.5 text-sm text-fg transition-colors hover:border-brand/50 hover:bg-surface-hover has-[:checked]:border-brand has-[:checked]:bg-brand-subtle has-[:checked]:font-medium has-[:checked]:text-fg-brand' %>
 <% tag_chip = chip.sub('text-sm', 'text-xs') %>
 
 <div data-catalog-filters-target="backdrop"
@@ -39,9 +39,6 @@
                 } do %>
     <% if params[:q].present? %>
       <%= hidden_field_tag :q, params[:q] %>
-    <% end %>
-    <% if params[:view] == 'list' %>
-      <%= hidden_field_tag :view, 'list' %>
     <% end %>
     <% unless catalog_sort_key == FictionListQueryBuilder::DEFAULT_SORT %>
       <%= hidden_field_tag :sort, catalog_sort_key %>
@@ -137,11 +134,11 @@
       <%= button_tag t('fiction_lists.filters.apply'),
             type: 'submit',
             name: nil,
-            class: 'flex w-full items-center justify-center rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+            class: 'flex w-full items-center justify-center rounded-none bg-brand px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
       <%= button_tag t('fiction_lists.filters.clear'),
             type: 'button',
             name: nil,
-            class: 'flex w-full items-center justify-center rounded-md border border-[var(--catalog-control-line)] bg-main px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
+            class: 'flex w-full items-center justify-center rounded-none border border-[var(--catalog-control-line)] bg-main px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-fg transition-colors hover:border-brand/60 hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
             data: { action: 'click->catalog-filters#clear' } %>
     </div>
   <% end %>

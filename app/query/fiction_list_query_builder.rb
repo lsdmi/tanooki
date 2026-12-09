@@ -35,10 +35,12 @@ class FictionListQueryBuilder
     @explicit_tags = explicit_tags == true
   end
 
-  def call
+  DEFAULT_INCLUDES = %i[cover_attachment genres fiction_ratings].freeze
+
+  def call(includes: DEFAULT_INCLUDES)
     scope = FILTER_STEPS.reduce(@relation) { |results, step| send(step, results) }
     FictionListSorter.apply(scope, @params['sort'])
-                     .includes(:cover_attachment, :genres, :fiction_ratings)
+                     .includes(*includes)
   end
 
   def self.normalize_sort(value)

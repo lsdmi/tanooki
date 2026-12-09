@@ -1,11 +1,14 @@
 <%# locals: hidden:, storage_link: %>
 <% if hidden %>
-  <p class="mb-6 rounded-lg border border-line bg-surface-strong px-4 py-3 text-sm text-fg-muted" role="note">
-    <span class="font-medium text-fg"><%= t('content_filters.guest_adult_hidden') %>.</span>
-    <%= t('content_filters.guest_adult_hint') %>
-    <% if local_assigns.fetch(:storage_link, false) %>
-      <%= link_to t('content_filters.guest_adult_link'), alphabetical_fictions_path,
-                  class: 'text-fg-brand underline-offset-2 hover:underline' %>
-    <% end %>
-  </p>
+  <div class="mb-6 flex items-start gap-3 rounded-none border border-line-strong border-l-[3px] border-l-brand bg-surface/65 px-4 py-3 text-xs leading-relaxed text-fg-muted backdrop-blur-[4px] sm:items-center sm:text-sm" role="note">
+    <span class="mt-0.5 inline-flex shrink-0 items-center border border-brand/50 bg-brand-subtle px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-fg-brand sm:mt-0" aria-hidden="true">18+</span>
+    <p class="min-w-0">
+      <span class="font-semibold text-fg"><%= t('content_filters.guest_adult_hidden') %>.</span>
+      <%= t('content_filters.guest_adult_hint') %>
+      <% if local_assigns.fetch(:storage_link, false) %>
+        <%= link_to t('content_filters.guest_adult_link'), alphabetical_fictions_path,
+                    class: 'font-medium text-fg-brand underline-offset-2 hover:underline' %>
+      <% end %>
+    </p>
+  </div>
 <% end %>

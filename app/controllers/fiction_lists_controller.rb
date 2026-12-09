@@ -41,7 +41,8 @@ class FictionListsController < ApplicationController
 
   def paginated_fictions
     pagy(
-      FictionListQueryBuilder.new(catalog_scope, catalog_query_params, catalog_explicit_tags?).call,
+      FictionListQueryBuilder.new(catalog_scope, catalog_query_params, catalog_explicit_tags?)
+                             .call(includes: %i[cover_attachment]),
       limit: 24
     )
   end

@@ -36,6 +36,7 @@ export default class extends Controller {
     if (!this.hasBackdropTarget || !this.hasPanelTarget) return
 
     this.restoreEmptyGenre()
+    this.syncFromUrl()
 
     this.backdropTarget.classList.remove("opacity-0", "pointer-events-none")
     this.backdropTarget.classList.add("opacity-100", "pointer-events-auto")
@@ -117,6 +118,50 @@ export default class extends Controller {
     empty.disabled = false
     if (![...this.formTarget.querySelectorAll('input[type="radio"][name="genre"]')].some((input) => input.checked)) {
       empty.checked = true
+    }
+  }
+
+  syncFromUrl() {
+    if (!this.hasFormTarget) return
+
+    const params = new URLSearchParams(window.location.search)
+    const currentGenre = params.get("genre") || ""
+    const selectedTags = new Set(params.getAll("tags[]"))
+
+    this.formTarget.querySelectorAll('input[type="radio"][name="genre"]').forEach((input) => {
+      input.checked = input.value === currentGenre
+    })
+
+    this.formTarget.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+      if (input.name === "tags[]") {
+        input.checked = selectedTags.has(input.value)
+      } else if (input.name === "include_eighteen") {
+        if (params.has("include_eighteen") || params.has("filters_applied")) {
+          input.checked = ["1", "true", "on"].includes(params.get("include_eighteen"))
+        }
+      } else if (input.name) {
+        input.checked = ["1", "true", "on"].includes(params.get(input.name))
+      }
+    })
+
+    this.syncHiddenInput("q", params.get("q"))
+    this.syncHiddenInput("sort", params.get("sort"))
+  }
+
+  syncHiddenInput(name, value) {
+    const existing = this.formTarget.querySelector(`input[type="hidden"][name="${name}"]`)
+    if (value) {
+      if (existing) {
+        existing.value = value
+      } else {
+        const input = document.createElement("input")
+        input.type = "hidden"
+        input.name = name
+        input.value = value
+        this.formTarget.prepend(input)
+      }
+    } else if (existing) {
+      existing.remove()
     }
   }
 

@@ -92,7 +92,9 @@ module Layout
     end
 
     def requires_home_showcase_styles?
-      controller_path == 'home' || (controller_path == 'fictions' && action_name == 'index')
+      controller_path == 'home' ||
+        (controller_path == 'fictions' && action_name == 'index') ||
+        (controller_path == 'fiction_lists' && action_name == 'alphabetical')
     end
 
     def requires_sweetalert_styles?

@@ -380,13 +380,7 @@ html:not(.dark) .contests-page {
     7px 1.5px 0 0 rgb(246 242 234),
     8px 1.5px 0 0 rgb(206 198 182),
     9px 2px 0 0 rgb(244 239 230),
-    10px 2px 0 0 rgb(188 179 162),
-    11px 2.5px 0 0 rgb(246 242 234),
-    12px 2.5px 0 0 rgb(204 196 180),
-    13px 3px 0 0 rgb(240 234 224),
-    14px 3px 0 0 rgb(184 175 158),
-    15px 3.5px 0 0 rgb(236 230 218),
-    16px 3.5px 0 0 rgb(170 160 142);
+    10px 2px 0 0 rgb(188 179 162);
   box-shadow:
     var(--tactile-book-pages),
     0 10px 22px -6px rgb(15 23 42 / 0.22),
@@ -405,22 +399,14 @@ html:not(.dark) .contests-page {
   --tactile-book-pages:
     1px 0 0 0 rgb(246 242 234),
     2px 0 0 0 rgb(214 206 190),
-    3px 1px 0 0 rgb(242 237 227),
-    4px 1px 0 0 rgb(206 198 182),
-    5px 2px 0 0 rgb(236 230 218),
-    6px 2px 0 0 rgb(188 179 162);
-}
-
-@media (max-width: 639px) {
-  .tactile-book {
-    --tactile-book-pages:
-      1px 0 0 0 rgb(246 242 234),
-      2px 0 0 0 rgb(214 206 190),
-      3px 1px 0 0 rgb(242 237 227),
-      4px 1px 0 0 rgb(206 198 182),
-      5px 2px 0 0 rgb(236 230 218),
-      6px 2px 0 0 rgb(188 179 162);
-  }
+    3px 0.5px 0 0 rgb(248 244 236),
+    4px 0.5px 0 0 rgb(212 204 188),
+    5px 1px 0 0 rgb(246 242 234),
+    6px 1px 0 0 rgb(210 202 186),
+    7px 1.5px 0 0 rgb(246 242 234),
+    8px 1.5px 0 0 rgb(206 198 182),
+    9px 2px 0 0 rgb(244 239 230),
+    10px 2px 0 0 rgb(188 179 162);
 }
 
 .tactile-book::after {
