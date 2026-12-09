@@ -40,11 +40,12 @@ class TurboBatch2FictionSurfacesTest < ActionDispatch::IntegrationTest
     assert_select 'section[aria-labelledby="fiction-title"] a[href*="/scanlators/"]'
   end
 
-  test 'fictions index hot novelty details escape turbo frame for fiction show' do
+  test 'fictions index hot novelty cards link directly to fiction show with Turbo Drive' do
     get fictions_url
 
     assert_response :success
-    assert_select 'turbo-frame#fiction_details a[data-turbo-frame="_top"][href*="/fictions/"]', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] a[href*="/fictions/"]', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] a[data-turbo="false"]', count: 0
   end
 
   test 'fiction details turbo stream replaces details without flash frame streams' do

@@ -1,39 +1,27 @@
 <%# locals: fictions:, latest_chapters_by_fiction: %>
 <% cards = recently_updated_cards(fictions, latest_chapters_by_fiction) %>
-<% card_options = { cover_class: 'w-[68px] lg:w-[92px]', gap_class: 'gap-3 lg:gap-4' } %>
 
 <section aria-labelledby="fictions-index-new-releases">
-  <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-    <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
-    <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
-      <h2 id="fictions-index-new-releases" class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Нові релізи
-      </h2>
-      <%= render 'root/section_more_link',
-                 path: calendar_fictions_path,
-                 label: 'Календар',
-                 link_class: 'text-fg-brand' %>
-    </div>
-  </header>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'fictions-index-new-releases') do %>
+    <%= render 'home/section_more_link', path: calendar_fictions_path, label: 'Календар' %>
+  <% end %>
 
-  <%# Below sm the rows collapse into one snap column per swipe; -mr-6 clears the page gutter so the next column peeks. %>
+  <%# Below sm: horizontal snap strip of vertical cover cards; sm+: 3x2 grid matching home. %>
   <div
     class="-mr-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] sm:hidden"
     role="group"
     aria-label="Нові релізи">
-    <% cards.each_slice(3) do |column_cards| %>
-      <div class="flex w-[78%] shrink-0 snap-start flex-col gap-3">
-        <% column_cards.each do |card| %>
-          <%= render 'root/recently_updated_card', **card_options, fiction: card[:fiction], chapter: card[:chapter] %>
-        <% end %>
+    <% cards.each do |card| %>
+      <div class="w-[34%] shrink-0 snap-start">
+        <%= render 'home/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter], width_class: 'w-full' %>
       </div>
     <% end %>
   </div>
 
-  <ul class="hidden list-none gap-3 sm:grid sm:grid-cols-2 lg:gap-4" aria-label="Нові релізи">
+  <ul class="hidden list-none gap-4 sm:grid sm:grid-cols-3 lg:gap-5" aria-label="Нові релізи">
     <% cards.each do |card| %>
       <li>
-        <%= render 'root/recently_updated_card', **card_options, fiction: card[:fiction], chapter: card[:chapter] %>
+        <%= render 'home/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter], width_class: 'w-[80%]' %>
       </li>
     <% end %>
   </ul>

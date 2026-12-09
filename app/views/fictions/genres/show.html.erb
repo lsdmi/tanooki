@@ -20,9 +20,6 @@
 <% if @genre_showcase.any? %>
   <%= render 'fictions/showcase_carousel',
              showcase: @genre_showcase,
-             popular_novelty_ids: @genre_showcase_popular_ids,
-             top_fiction_ids: @genre_showcase_top_ids,
-             latest_update_ids: @genre_showcase_latest_ids,
              melt_top: true %>
 <% end %>
 

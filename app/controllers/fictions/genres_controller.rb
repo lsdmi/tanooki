@@ -39,11 +39,7 @@ module Fictions
 
     # Same partial as fictions#index; carousel uses IndexVariablesManager.showcase_for_genre (aligned with showcase).
     def assign_genre_showcase_carousel
-      in_genre = @genre.fiction_ids.to_set
       @genre_showcase = Fictions::IndexVariablesManager.showcase_for_genre(@genre, filter: @page_filter)
-      @genre_showcase_popular_ids = @index_presenter.carousel_popular_novelty_ids & in_genre
-      @genre_showcase_top_ids = @index_presenter.carousel_most_read_ids & in_genre
-      @genre_showcase_latest_ids = @index_presenter.carousel_latest_update_ids & in_genre
     end
 
     def assign_genre_recent_releases

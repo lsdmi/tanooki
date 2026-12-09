@@ -31,16 +31,16 @@ module Fictions
       assert_no_text 'singNsong'
     end
 
-    test 'full layout shows title blurb and editorial tag' do
-      render_inline(component(layout: :full, editorial_kinds: %i[popular]))
+    test 'full layout shows title and blurb without editorial tags' do
+      render_inline(component(layout: :full))
 
       assert_text 'Точка зору всезнаючого читача'
-      assert_text 'Популярне'
       assert_text 'Життя Кіма'
+      assert_no_text 'Популярне'
     end
 
     test 'full layout shows meta and read link' do
-      render_inline(component(layout: :full, editorial_kinds: %i[popular]))
+      render_inline(component(layout: :full))
 
       assert_text '4,9'
       assert_text 'singNsong'
@@ -52,8 +52,7 @@ module Fictions
       html = rendered.to_html
 
       assert_includes html, 'max-w-[1300px]'
-      assert_includes html, 'text-fg'
-      assert_includes html, 'dark:text-white'
+      assert_includes html, 'text-white'
     end
 
     test 'responsive layout keeps the blurb visible on small screens' do
@@ -61,7 +60,7 @@ module Fictions
       blurb = rendered.css('p').find { |node| node.text.include?('Життя Кіма') }
 
       assert blurb
-      assert_includes blurb['class'], 'line-clamp-2'
+      assert_includes blurb['class'], 'sm:line-clamp-none'
       assert_not_includes blurb['class'], 'max-sm:hidden'
     end
 
@@ -74,10 +73,9 @@ module Fictions
 
     private
 
-    def component(layout:, editorial_kinds: %i[update], content_rail: true)
+    def component(layout:, content_rail: true)
       ShowcaseSlideOverlayComponent.new(
         fiction: @fiction,
-        editorial_kinds: editorial_kinds,
         links: @links,
         layout: layout,
         content_rail: content_rail

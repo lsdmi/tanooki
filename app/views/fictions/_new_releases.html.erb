@@ -1,53 +1,57 @@
-<%# locals: (fictions:, featured: nil, released_chapter_count: 0) %>
-<% fictions = Array(fictions) %>
-<% featured ||= fictions.first %>
+<%# locals: (fictions:) %>
+<% cards = Array(fictions).first(12) %>
 
-<section aria-labelledby="fictions-index-hot-novelty"
-         data-controller="fiction-picker"
-         data-fiction-picker-variant="hot_novelty">
-  <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-    <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
-    <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
-      <h2 id="fictions-index-hot-novelty" class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Гарячі новинки
-      </h2>
-      <%= render 'root/section_more_link',
-                 path: alphabetical_fictions_path,
-                 label: 'Сховище',
-                 link_class: 'text-fg-brand' %>
-    </div>
-  </header>
+<section aria-labelledby="fictions-index-hot-novelty">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Гарячі', accent: 'новинки', id: 'fictions-index-hot-novelty') do %>
+    <%= render 'home/section_more_link', path: alphabetical_fictions_path, label: 'Сховище' %>
+  <% end %>
 
-  <% if fictions.any? %>
-    <%# Padding keeps the selected/focus ring from being clipped by the scroll container; negative margins preserve alignment. %>
-    <%# The trailing mask fades the overflowing edge so the row reads as scrollable. %>
+  <% if cards.any? %>
+    <%# Below sm: horizontal snap strip; sm+: 3x4 grid of small covers matching «Нові релізи». %>
     <div
-      class="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 [-webkit-overflow-scrolling:touch] [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] lg:mb-4 lg:gap-3"
+      class="-mr-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] sm:hidden"
       role="group"
-      aria-label="Гарячі новинки — обкладинки">
-      <% fictions.each do |fiction| %>
-        <button
-          type="button"
-          class="group/cover relative aspect-[3/4] w-[68px] shrink-0 cursor-pointer overflow-hidden rounded-lg bg-surface shadow-sm transition-shadow duration-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:w-[92px]"
-          data-action="click->fiction-picker#selectFiction"
-          data-fiction-picker-target="image"
-          data-fiction-picker-id-param="<%= fiction.id %>">
-          <%= cover_card_picture_tag(fiction.cover,
-                        preset: :thumb,
-                        alt: fiction.title,
-                        class: 'h-full w-full object-cover object-center transition-transform duration-300 group-hover/cover:scale-105',
-                        loading: 'lazy') %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction: fiction, size: :sm) %>
-        </button>
+      aria-label="Гарячі новинки">
+      <% cards.each do |fiction| %>
+        <div class="w-[31%] shrink-0 snap-start">
+          <article class="group w-full">
+            <%= link_to fiction_path(fiction),
+                        turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
+              <%= cover_card_picture_tag(fiction.cover,
+                            preset: :thumb,
+                            alt: fiction.title,
+                            class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                            loading: 'lazy') %>
+              <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+            <% end %>
+            <%= link_to fiction.title,
+                        fiction_path(fiction),
+                        turbo_drive_visit_data.merge(class: 'home-card-title mt-1.5 line-clamp-1 rounded-sm text-[11px] font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500') %>
+          </article>
+        </div>
       <% end %>
     </div>
 
-    <%= turbo_frame_tag 'fiction_details' do %>
-      <%= render 'fictions/hot_novelty_featured',
-                 fiction: featured,
-                 released_chapter_count: released_chapter_count,
-                 eager_cover: true %>
-    <% end %>
+    <ul class="hidden list-none gap-x-3 gap-y-4 sm:grid sm:grid-cols-4 lg:gap-x-4 lg:gap-y-5" aria-label="Гарячі новинки">
+      <% cards.each do |fiction| %>
+        <li>
+          <article class="group mx-auto w-[68%]">
+            <%= link_to fiction_path(fiction),
+                        turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
+              <%= cover_card_picture_tag(fiction.cover,
+                            preset: :thumb,
+                            alt: fiction.title,
+                            class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                            loading: 'lazy') %>
+              <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+            <% end %>
+            <%= link_to fiction.title,
+                        fiction_path(fiction),
+                        turbo_drive_visit_data.merge(class: 'home-card-title mt-1.5 line-clamp-1 rounded-sm text-[11px] font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:text-xs') %>
+          </article>
+        </li>
+      <% end %>
+    </ul>
   <% elsif current_content_filter.active? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% end %>

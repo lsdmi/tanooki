@@ -13,12 +13,12 @@ class FictionsIndexNavigationHubTest < ActionDispatch::IntegrationTest
     assert_select '.fiction-genre-writings-banner', count: 0
   end
 
-  test 'renders the three hub card titles in order' do
+  test 'renders the three hub action buttons in order' do
     get fictions_path
 
-    titles = css_select('[aria-label="Писальня, сховище і календар"] h3').map { |node| node.text.strip }
+    labels = css_select('[aria-label="Писальня, сховище і календар"] a').map { |node| node.text.squish }
 
-    assert_equal ['Твори із Бакою', 'Сховище', 'Календар'], titles
+    assert_equal ['Увійти та почати писати', 'Відкрити сховище', 'Відкрити календар'], labels
   end
 
   test 'hub omits the library card' do

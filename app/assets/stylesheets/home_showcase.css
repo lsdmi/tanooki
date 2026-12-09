@@ -105,21 +105,6 @@
 .home-sparks > span:nth-child(27) { top: 92%; left: 68%; animation-duration: 6.1s; animation-delay: 2.3s; }
 .home-sparks > span:nth-child(28) { top: 95%; left: 91%; animation-duration: 6.6s; animation-delay: 1.0s; }
 
-/* Section heading: a slightly deeper touch of depth than the base, still no heavy extrusion. */
-.home-heading {
-  text-shadow:
-    0 1px 0 rgb(255 255 255 / 0.8),
-    1px 2px 0 rgb(148 163 184 / 0.3),
-    0 4px 10px rgb(15 23 42 / 0.12);
-}
-
-.dark .home-heading {
-  text-shadow:
-    0 1px 0 rgb(0 0 0 / 0.7),
-    1px 2px 0 rgb(15 23 42 / 0.5),
-    0 4px 14px rgb(0 0 0 / 0.5);
-}
-
 .home-card-title {
   text-shadow:
     0 1px 0 rgb(255 255 255 / 0.85),
@@ -158,89 +143,6 @@
   transform-origin: right top;
   will-change: transform;
   animation: home-hero-ken-burns 26s ease-in-out infinite alternate;
-}
-
-.home-hero-title {
-  text-shadow:
-    0 1px 0 rgb(203 213 225 / 0.65),
-    0 2px 0 rgb(148 163 184 / 0.45),
-    0 3px 0 rgb(71 85 105 / 0.5),
-    0 6px 14px rgb(0 0 0 / 0.7),
-    0 12px 28px rgb(0 0 0 / 0.65);
-}
-
-.home-hero-title > span {
-  text-shadow: none;
-  filter:
-    drop-shadow(0 2px 0 rgb(8 51 68 / 0.85))
-    drop-shadow(0 8px 18px rgb(6 182 212 / 0.32));
-}
-
-.dark .home-hero-title > span {
-  filter:
-    drop-shadow(0 2px 0 rgb(76 5 25 / 0.9))
-    drop-shadow(0 8px 18px rgb(244 63 94 / 0.32));
-}
-
-/* Tactile book cover for home horizontal carousel */
-.home-book {
-  --home-book-pages:
-    1px 0 0 0 rgb(246 242 234),
-    2px 0 0 0 rgb(214 206 190),
-    3px 0.5px 0 0 rgb(248 244 236),
-    4px 0.5px 0 0 rgb(212 204 188),
-    5px 1px 0 0 rgb(246 242 234),
-    6px 1px 0 0 rgb(210 202 186),
-    7px 1.5px 0 0 rgb(246 242 234),
-    8px 1.5px 0 0 rgb(206 198 182),
-    9px 2px 0 0 rgb(244 239 230),
-    10px 2px 0 0 rgb(188 179 162),
-    11px 2.5px 0 0 rgb(246 242 234),
-    12px 2.5px 0 0 rgb(204 196 180),
-    13px 3px 0 0 rgb(240 234 224),
-    14px 3px 0 0 rgb(184 175 158),
-    15px 3.5px 0 0 rgb(236 230 218),
-    16px 3.5px 0 0 rgb(170 160 142);
-  box-shadow:
-    var(--home-book-pages),
-    0 10px 22px -6px rgb(15 23 42 / 0.22),
-    0 2px 6px -1px rgb(15 23 42 / 0.12);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
-
-.dark .home-book {
-  box-shadow:
-    var(--home-book-pages),
-    0 12px 26px -6px rgb(0 0 0 / 0.55),
-    0 2px 6px -1px rgb(0 0 0 / 0.35);
-}
-
-/* "Нові релізи": thinner page edges than the default stack. */
-.home-book-slim {
-  --home-book-pages:
-    1px 0 0 0 rgb(246 242 234),
-    2px 0 0 0 rgb(214 206 190),
-    3px 1px 0 0 rgb(242 237 227),
-    4px 1px 0 0 rgb(206 198 182),
-    5px 2px 0 0 rgb(236 230 218),
-    6px 2px 0 0 rgb(188 179 162);
-}
-
-.home-book::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.26) 0%,
-    rgb(255 255 255 / 0.18) 2.5%,
-    rgb(0 0 0 / 0.1) 5%,
-    transparent 11%
-  );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 
 /* "Новини та відео": tactile covers with a glossy top edge. */
@@ -286,23 +188,6 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-book:hover {
-    transform: perspective(800px) rotateY(-4deg) translateY(-3px);
-    box-shadow:
-      var(--home-book-pages),
-      0 18px 32px -8px rgb(15 23 42 / 0.3),
-      0 6px 12px -2px rgb(15 23 42 / 0.15);
-  }
-
-  .dark .home-book:hover {
-    box-shadow:
-      var(--home-book-pages),
-      0 18px 34px -8px rgb(0 0 0 / 0.7),
-      0 6px 12px -2px rgb(0 0 0 / 0.45);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-sparks > span,
   .home-hero-art {
@@ -312,14 +197,6 @@
   .home-sparks > span {
     opacity: 0.35;
   }
-
-  .home-book {
-    transition: none;
-  }
-
-  .home-book:hover {
-    transform: none;
-  }
 }
 
 /* Navbar link hover follows the home palette only while the home page is open (the navbar sits outside .home-theme). */
@@ -328,7 +205,8 @@ body:has(.home-theme) #site-navbar nav a::after {
 }
 
 body:has(.home-theme) #site-navbar nav a:hover,
-body:has(.home-theme) #site-navbar nav a:focus-visible {
+body:has(.home-theme) #site-navbar nav a:focus-visible,
+body:has(.home-theme) #site-navbar nav a[aria-current="page"] {
   color: var(--color-amber-700);
 }
 
@@ -337,6 +215,55 @@ body:has(.home-theme) #site-navbar nav a:focus-visible {
 }
 
 .dark body:has(.home-theme) #site-navbar nav a:hover,
-.dark body:has(.home-theme) #site-navbar nav a:focus-visible {
+.dark body:has(.home-theme) #site-navbar nav a:focus-visible,
+.dark body:has(.home-theme) #site-navbar nav a[aria-current="page"] {
   color: var(--color-amber-300);
+}
+
+/* Chat FAB follows the home amber palette only on the home page. */
+body:has(.home-theme) [data-chat-widget-target='toggle'] {
+  background-color: var(--color-amber-600);
+  color: #fff;
+}
+
+body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
+  background-color: var(--color-amber-500);
+}
+
+.dark body:has(.home-theme) [data-chat-widget-target='toggle'] {
+  background-color: var(--color-amber-500);
+  color: #fff;
+}
+
+.dark body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
+  background-color: var(--color-amber-400);
+}
+
+/* Clothing-stitches seam along the top and bottom edges of the blogs & videos band. */
+.home-stitched-band::before,
+.home-stitched-band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11px;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--color-brand) 70%, transparent);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M7 1.5 V9.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='1.5' r='1.1' fill='black'/%3E%3Ccircle cx='7' cy='9.5' r='1.1' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M7 1.5 V9.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='1.5' r='1.1' fill='black'/%3E%3Ccircle cx='7' cy='9.5' r='1.1' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.home-stitched-band::before {
+  top: -5px;
+}
+
+.home-stitched-band::after {
+  bottom: -5px;
+}
+
+.dark .home-stitched-band::before,
+.dark .home-stitched-band::after {
+  background-color: color-mix(in srgb, var(--color-brand) 60%, transparent);
 }

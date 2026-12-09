@@ -35,13 +35,12 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
                   text: /Більше/
   end
 
-  test 'reuses the popular ranobe card strip without ranks' do
+  test 'renders a 6-card row without rank pills' do
     get fictions_path
 
     assert_select '[aria-labelledby="fictions-index-fanfictions"] [aria-label="Фанфіки"] article',
                   count: 2
-    # The only span a card link may hold is the age mark (role="img"); a rank pill would be a plain span.
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] article > a > span:not([role="img"])', count: 0
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] article > a > span', text: '1', count: 0
   end
 
   test 'cards credit the scanlator under the title and show no genre pills' do

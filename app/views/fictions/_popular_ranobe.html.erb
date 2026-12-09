@@ -1,20 +1,11 @@
 <%# locals: (fictions:) %>
 <section class="mb-8 lg:mb-14" aria-labelledby="fictions-index-popular-ranobe">
-  <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-    <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
-    <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
-      <h2 id="fictions-index-popular-ranobe"
-          class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Популярне <span class="text-fg-brand">ранобе</span>
-      </h2>
-      <%= render 'root/section_more_link',
-                 path: alphabetical_fictions_path,
-                 link_class: 'text-fg-brand' %>
-    </div>
-  </header>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'fictions-index-popular-ranobe') do %>
+    <%= render 'home/section_more_link', path: alphabetical_fictions_path %>
+  <% end %>
 
   <% if fictions.present? %>
-    <%= render 'root/fictions', fictions:, ranked: true %>
+    <%= render 'home/fictions', fictions: %>
   <% elsif current_content_filter.active? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% end %>

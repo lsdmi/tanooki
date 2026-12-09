@@ -1,18 +1,38 @@
 <%# locals: (fictions:) %>
 <% return if fictions.blank? %>
 <section class="mb-8 lg:mb-14" aria-labelledby="fictions-index-fanfictions">
-  <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-    <div class="w-1.5 shrink-0 rounded-lg bg-brand" aria-hidden="true"></div>
-    <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
-      <h2 id="fictions-index-fanfictions"
-          class="text-xl font-medium leading-snug text-fg lg:text-2xl">
-        Фанфіки
-      </h2>
-      <%= render 'root/section_more_link',
-                 path: fiction_genre_fictions_path(Genre::FANFICTION_SLUG),
-                 link_class: 'text-fg-brand' %>
-    </div>
-  </header>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Фанфіки', id: 'fictions-index-fanfictions') do %>
+    <%= render 'home/section_more_link', path: fiction_genre_fictions_path(Genre::FANFICTION_SLUG) %>
+  <% end %>
 
-  <%= render 'root/fictions', fictions:, show_scanlator: true %>
+  <%# Six compact covers: 3x2 on mobile, single row of 6 on sm+. %>
+  <ul class="grid list-none grid-cols-3 justify-items-center gap-x-5 gap-y-6 sm:grid-cols-6 sm:gap-5 lg:gap-6" aria-label="Фанфіки">
+    <% fictions.first(6).each do |fiction| %>
+      <li class="w-full max-w-[170px] sm:max-w-[196px] lg:max-w-[210px]">
+        <article class="group">
+          <%= link_to fiction_path(fiction),
+                      turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
+            <%= cover_card_picture_tag(fiction.cover,
+                          preset: :thumb,
+                          alt: fiction.title,
+                          class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                          loading: 'lazy') %>
+            <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+          <% end %>
+          <p class="mt-2 text-[11px] font-medium leading-tight text-fg sm:text-xs lg:text-sm">
+            <%= link_to fiction.title,
+                        fiction_path(fiction),
+                        turbo_drive_visit_data.merge(class: 'line-clamp-2 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500') %>
+          </p>
+          <% if (creator = fiction.scanlators.first) %>
+            <p class="mt-0.5 truncate text-[10px] sm:text-[11px] lg:text-xs">
+              <%= link_to creator.title,
+                          scanlator_path(creator),
+                          turbo_drive_visit_data.merge(class: 'rounded-sm font-medium text-fg-brand transition-colors hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500') %>
+            </p>
+          <% end %>
+        </article>
+      </li>
+    <% end %>
+  </ul>
 </section>

@@ -1,37 +1,37 @@
 <%# locals: (fictions:) %>
 <% return if fictions.blank? %>
-<section class="relative z-10 mb-8 w-full lg:mb-14" aria-labelledby="fictions-index-originals">
-  <%= tag.div **lazy_decoration_background(
-        'writer.webp',
-        html_class: 'token-raw fictions-originals w-full bg-zinc-800 bg-cover bg-center bg-no-repeat bg-blend-multiply pt-8 pb-10 lg:pt-14 lg:pb-14 dark:bg-zinc-900'
-      ) do %>
-    <div class="mx-auto w-full max-w-[1300px] px-6 xl:px-4">
-      <header class="mb-6 flex items-stretch gap-3 sm:gap-4 lg:mb-8">
-        <div class="token-raw w-1.5 shrink-0 rounded-lg bg-cyan-400 dark:bg-rose-500" aria-hidden="true"></div>
-        <div class="flex min-w-0 flex-1 items-start justify-between gap-4 sm:items-center">
-          <div class="min-w-0">
-            <h2 id="fictions-index-originals"
-                class="text-xl font-medium leading-snug text-white lg:text-2xl">
-              <span class="token-raw text-cyan-400 dark:text-rose-400">Українські</span> автори
-            </h2>
-            <p class="mt-1 text-xs leading-snug text-fg-subtle sm:text-sm lg:text-base">
-              Вигадки, що зродилися тут-таки, на Баці
-            </p>
-          </div>
-          <%= render 'root/section_more_link',
-                     path: fiction_genre_fictions_path(Genre::ORIGINAL_SLUG),
-                     link_class: 'token-raw text-white hover:text-cyan-300 dark:hover:text-rose-300' %>
-        </div>
-      </header>
+<section class="home-stitched-band relative z-10 mb-8 w-full overflow-x-clip border-y border-line/60 bg-surface/20 py-8 backdrop-blur-[2px] lg:mb-14 lg:py-12"
+         aria-labelledby="fictions-index-originals">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true"
+       style="background-image: radial-gradient(52rem 28rem at 15% 12%, rgb(59 130 246 / 0.15), transparent 70%), radial-gradient(52rem 28rem at 85% 90%, rgb(250 204 21 / 0.17), transparent 70%), linear-gradient(168deg, rgb(37 99 235 / 0.12) 0%, rgb(59 130 246 / 0.07) 45%, rgb(250 204 21 / 0.08) 55%, rgb(245 158 11 / 0.14) 100%);"></div>
 
-      <div
-        class="flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] lg:gap-4 lg:snap-proximity -mr-6 xl:mr-0"
-        role="region"
-        aria-label="Українські автори">
-        <% fictions.each do |fiction| %>
-          <%= render 'originals_card', fiction: %>
-        <% end %>
-      </div>
+  <div class="mx-auto w-full max-w-[1300px] px-6 xl:px-4">
+    <%= render Ui::ShowcaseSectionHeaderComponent.new(
+          title: 'Українські',
+          accent: 'автори',
+          id: 'fictions-index-originals',
+          margin_class: 'mb-1.5'
+        ) do |header| %>
+      <% header.with_badge do %>
+        <svg class="block h-7 w-7 shrink-0 sm:h-10 sm:w-10" viewBox="0 0 32 32" role="img" aria-label="Українське">
+          <polygon fill="#406AB5" points="17,8 21,7 21,9 23,11 25,11 26,11 26,12 30,13 29,15 30,17 29,17 28,19 23,22 24,24 26,23 25,25 21,27 21,26 19,25 19,24 20,22 18,22 17,24 16,23 14,25 13,25 12,24 13,22 15,20 11,16 8,17 7,18 3,18 2,16 4,15 4,13 6,12 5,9 8,8 13,10 14,9 15,11" />
+          <polygon fill="#FCDF65" points="29,17 23,22 24,24 26,23 25,25 21,27 21,26 19,25 19,24 20,22 18,22 17,24 16,23 14,25 13,25 12,24 13,22 15,20 14,19 12,17" />
+          <path fill="currentColor" class="text-fg/75" d="M30.118,15l0.776-1.553c0.136-0.271,0.141-0.589,0.014-0.865c-0.127-0.275-0.372-0.479-0.666-0.552L27,11.219V11c0-0.552-0.448-1-1-1h-2.586L22,8.586V7c0-0.308-0.142-0.599-0.385-0.788c-0.243-0.19-0.561-0.258-0.858-0.182l-4,1c-0.241,0.061-0.451,0.208-0.589,0.416l-1.044,1.566l-0.229-0.459c-0.144-0.288-0.417-0.488-0.734-0.54c-0.314-0.049-0.64,0.054-0.867,0.28l-0.534,0.534L8.372,7.071C8.153,6.984,7.91,6.977,7.684,7.051l-3,1C4.16,8.226,3.876,8.792,4.051,9.316l0.726,2.177l-1.224,0.612C3.214,12.275,3,12.621,3,13v1.382l-1.447,0.724c-0.494,0.247-0.694,0.848-0.447,1.342l1,2C2.275,18.786,2.621,19,3,19h4c0.265,0,0.52-0.105,0.707-0.293l0.833-0.833l2.19-0.73L13.586,20l-1.293,1.293c-0.076,0.076-0.139,0.164-0.188,0.26l-1,2c-0.192,0.385-0.117,0.85,0.188,1.154l1,1C12.48,25.895,12.735,26,13,26h1c0.265,0,0.52-0.105,0.707-0.293L16,24.414l0.293,0.293c0.227,0.227,0.548,0.329,0.867,0.28c0.317-0.052,0.59-0.252,0.734-0.54L18,24.236V25c0,0.379,0.214,0.725,0.553,0.895L20,26.618V27c0,0.347,0.18,0.668,0.474,0.851C20.635,27.95,20.817,28,21,28c0.153,0,0.306-0.035,0.447-0.105l4-2c0.193-0.097,0.351-0.254,0.447-0.447l1-2c0.192-0.385,0.117-0.85-0.188-1.154c-0.303-0.304-0.769-0.379-1.154-0.188l-1.105,0.553l-0.139-0.277l4.206-2.523c0.163-0.098,0.295-0.24,0.38-0.41L29.618,18H30c0.347,0,0.668-0.18,0.851-0.474c0.182-0.295,0.199-0.663,0.044-0.973L30.118,15z M28.105,14.553c-0.141,0.282-0.141,0.613,0,0.895l0.355,0.71c-0.149,0.096-0.273,0.23-0.355,0.395l-0.87,1.74l-4.75,2.85c-0.448,0.269-0.613,0.837-0.38,1.305l1,2c0.054,0.107,0.124,0.201,0.207,0.279l-1.47,0.735c-0.096-0.149-0.23-0.273-0.395-0.355L20,24.382v-0.146l0.895-1.789c0.155-0.31,0.138-0.678-0.044-0.973C20.668,21.18,20.347,21,20,21h-2c-0.379,0-0.725,0.214-0.895,0.553l-0.379,0.759l-0.019-0.019c-0.391-0.391-1.023-0.391-1.414,0L13.586,24h-0.172l-0.197-0.197l0.605-1.21l1.885-1.885c0.391-0.391,0.391-1.023,0-1.414l-4-4c-0.268-0.269-0.664-0.362-1.023-0.242l-3,1c-0.147,0.049-0.281,0.132-0.391,0.242L6.586,17H3.618l-0.276-0.553l1.105-0.553C4.786,15.725,5,15.379,5,15v-1.382l1.447-0.724c0.445-0.223,0.659-0.739,0.501-1.211l-0.684-2.051L7.969,9.064l4.66,1.864c0.372,0.148,0.796,0.062,1.079-0.222l0.019-0.019l0.379,0.759c0.16,0.319,0.477,0.529,0.833,0.551c0.351,0.026,0.696-0.147,0.894-0.443l1.786-2.678L20,8.281V9c0,0.265,0.105,0.52,0.293,0.707l2,2C22.48,11.895,22.735,12,23,12h2c0,0.459,0.313,0.859,0.757,0.97l2.791,0.698L28.105,14.553z" />
+        </svg>
+      <% end %>
+      <%= render 'home/section_more_link', path: fiction_genre_fictions_path(Genre::ORIGINAL_SLUG) %>
+    <% end %>
+    <p class="mb-6 text-xs leading-snug text-fg-muted sm:text-sm lg:mb-8">
+      Вигадки, що зродилися тут-таки, на Баці
+    </p>
+
+    <div
+      class="-mr-6 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch] lg:snap-proximity lg:gap-8 xl:mr-0"
+      role="region"
+      aria-label="Українські автори">
+      <% fictions.each do |fiction| %>
+        <%= render 'originals_card', fiction: %>
+      <% end %>
     </div>
-  <% end %>
+  </div>
 </section>

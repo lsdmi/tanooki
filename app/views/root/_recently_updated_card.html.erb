@@ -4,7 +4,7 @@
 <% text_link_class = 'rounded-lg transition-colors hover:text-fg-brand hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-main' %>
 <article class="flex <%= gap_class %>">
   <%= link_to chapter_path(chapter),
-              turbo_drive_visit_data.merge(class: "group/cover relative aspect-[3/4] #{cover_class} shrink-0 overflow-hidden rounded-lg bg-surface shadow-sm transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-violet-400") do %>
+              turbo_drive_visit_data.merge(class: "tactile-book tactile-book-slim group/cover relative aspect-[3/4] #{cover_class} shrink-0 overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-violet-400") do %>
     <%= cover_card_picture_tag(fiction.cover,
                   preset: :thumb,
                   alt: fiction.title,

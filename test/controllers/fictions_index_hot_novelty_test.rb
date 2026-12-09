@@ -5,12 +5,12 @@ require 'test_helper'
 class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'hot novelty section shows cover strip and featured card' do
+  test 'hot novelty section shows a 3-column grid on desktop and a slider below sm' do
     get fictions_path
 
     assert_select '#fictions-index-hot-novelty', text: 'Гарячі новинки'
-    assert_select '[aria-label="Гарячі новинки — обкладинки"] button[data-fiction-picker-target="image"]', minimum: 1
-    assert_select '#fiction_details a[data-turbo-frame="_top"][href*="/fictions/"]', minimum: 1
+    assert_select 'ul[aria-label="Гарячі новинки"].sm\\:grid-cols-4 li article', minimum: 1
+    assert_select '[aria-label="Гарячі новинки"].snap-x .snap-start', minimum: 1
   end
 
   test 'an empty showcase and hot novelty say the filter removed them' do
@@ -47,11 +47,10 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_select 'section[aria-labelledby="fictions-index-popular-ranobe"] p', text: I18n.t('content_filters.empty')
   end
 
-  test 'hot novelty section is capped at the configured cover count' do
+  test 'hot novelty section is capped at twelve cards' do
     get fictions_path
 
-    assert_select '[aria-label="Гарячі новинки — обкладинки"] button',
-                  maximum: Fictions::IndexVariablesManager::POPULAR_NOVELTY_INDEX_CARDS
+    assert_select 'ul[aria-label="Гарячі новинки"] > li', maximum: 12
   end
 
   test 'cover strip does not preload genres or ratings it never renders' do

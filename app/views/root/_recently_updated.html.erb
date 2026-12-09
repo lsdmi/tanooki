@@ -2,15 +2,9 @@
 <% cards = fictions.present? ? recently_updated_cards(fictions, latest_chapters_by_fiction) : [] %>
 
 <section class="mb-8 mt-8 lg:mb-14 lg:mt-14" aria-labelledby="home-recently-updated">
-  <header class="mb-6 flex items-center gap-3 sm:gap-4 lg:mb-8">
-    <span class="h-5 w-1 shrink-0 bg-brand" aria-hidden="true"></span>
-    <h2 id="home-recently-updated" class="home-heading shrink-0 text-base font-bold uppercase tracking-[0.12em] text-fg sm:text-lg lg:text-xl">
-      Нові <span class="text-fg-brand">релізи</span>
-    </h2>
-    <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-brand/60 via-brand/20 to-transparent" aria-hidden="true"></div>
-    <%= render 'home/section_more_link',
-               path: calendar_fictions_path %>
-  </header>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'home-recently-updated') do %>
+    <%= render 'home/section_more_link', path: calendar_fictions_path %>
+  <% end %>
 
   <%= render Ui::FilteredNoticeComponent.new(count: local_assigns[:hidden_count].to_i, change_path: content_filter_change_path) %>
   <% if cards.empty? %>

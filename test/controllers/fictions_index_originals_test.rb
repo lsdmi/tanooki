@@ -21,27 +21,18 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
                     response.body.index('fictions-index-popular-ranobe')
   end
 
-  test 'section is a full-width band with the writer background' do
+  test 'section is a full-width stitched band aligned with the content rail' do
     get fictions_path
 
-    assert_select 'section[aria-labelledby="fictions-index-originals"].w-full', count: 1
-    assert_select '.fictions-originals.w-full.bg-blend-multiply[data-controller="lazy-bg"]', count: 1
-    assert_select '.fictions-originals .max-w-\\[1300px\\]', count: 1
-  end
-
-  test 'originals band defers the writer background image' do
-    get fictions_path
-
-    assert_select '.fictions-originals[data-lazy-bg-url-value*="writer"]', count: 1
-    assert_select '.fictions-originals[data-lazy-bg-small-url-value*="writer-sm"]', count: 1
-    assert_select '.fictions-originals[style*="writer"]', count: 0
+    assert_select 'section.home-stitched-band[aria-labelledby="fictions-index-originals"].w-full', count: 1
+    assert_select '[aria-labelledby="fictions-index-originals"] .max-w-\\[1300px\\]', count: 1
   end
 
   test 'header copy names Ukrainian authors' do
     get fictions_path
 
     assert_select '#fictions-index-originals', text: /Українські\s+автори/
-    assert_select '#fictions-index-originals span', text: 'Українські'
+    assert_select '#fictions-index-originals span', text: 'автори'
     assert_select '[aria-labelledby="fictions-index-originals"] p',
                   text: 'Вигадки, що зродилися тут-таки, на Баці'
   end
@@ -53,36 +44,29 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
                   text: /Більше/
   end
 
-  test 'lists every original with a Ukrainian flag badge' do
+  test 'lists every original and shows the Ukrainian flag in the section header' do
     get fictions_path
 
     assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"] article',
                   count: 2
-    assert_select '[aria-labelledby="fictions-index-originals"] article svg[aria-label="Українське"]', count: 2
+    assert_select '[aria-labelledby="fictions-index-originals"] header svg[aria-label="Українське"]', count: 1
+    assert_select '[aria-labelledby="fictions-index-originals"] article svg[aria-label="Українське"]', count: 0
   end
 
-  test 'each card includes a scattered vyshyvanka ornament' do
+  test 'each card renders a tactile book cover thumbnail' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-originals"] article svg[aria-hidden="true"] use',
-                  minimum: 8
-  end
-
-  test 'each card pairs a blurred backdrop with the cover thumbnail' do
-    get fictions_path
-
-    assert_select '[aria-labelledby="fictions-index-originals"] article img[aria-hidden="true"].blur-sm', count: 2
+    assert_select '[aria-labelledby="fictions-index-originals"] article a.tactile-book', count: 2
     assert_select '[aria-labelledby="fictions-index-originals"] article img[alt=?]', @newer.title
   end
 
-  test 'cards credit the scanlator and show a synopsis' do
+  test 'cards credit the scanlator' do
     get fictions_path
 
     creator = scanlators(:one)
 
     assert_select "[aria-labelledby='fictions-index-originals'] a[href='#{scanlator_path(creator)}']",
                   text: creator.title
-    assert_select '[aria-labelledby="fictions-index-originals"] article', text: /#{@newer.description}/
   end
 
   test 'cards omit the rating and view stat overlays' do

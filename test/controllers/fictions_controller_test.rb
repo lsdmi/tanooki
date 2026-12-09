@@ -35,8 +35,8 @@ class FictionsControllerTest < ActionDispatch::IntegrationTest
   test 'index renders navigation hub with writings storage and calendar' do
     get fictions_path
 
-    assert_select '[aria-label="Писальня, сховище і календар"]', text: /Твори із Бакою/
-    assert_select '[aria-label="Писальня, сховище і календар"]', text: /Сховище/
+    assert_select '[aria-label="Писальня, сховище і календар"]', text: /Відкрити писальню/
+    assert_select '[aria-label="Писальня, сховище і календар"]', text: /Відкрити сховище/
     assert_select '.fiction-genre-writings-banner', count: 0
   end
 

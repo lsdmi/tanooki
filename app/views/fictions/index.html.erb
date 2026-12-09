@@ -1,11 +1,11 @@
-<div class="min-h-screen">
+<div class="home-theme min-h-screen">
+  <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <% 28.times do %><span></span><% end %>
+  </div>
   <h1 class="sr-only"><%= t('meta.title.fictions.index') %></h1>
   <div class="relative z-10">
-    <%= render 'showcase_carousel',
-               showcase: @index_presenter.showcase,
-               popular_novelty_ids: @index_presenter.carousel_popular_novelty_ids,
-               top_fiction_ids: @index_presenter.carousel_most_read_ids,
-               latest_update_ids: @index_presenter.carousel_latest_update_ids %>
+    <%= render 'showcase_carousel', showcase: @index_presenter.showcase %>
   </div>
 
   <div class="max-w-[1300px] mx-auto px-4 z-10 relative">
@@ -22,10 +22,7 @@
       </div>
 
       <div class="w-full lg:w-2/4">
-        <%= render 'new_releases',
-                   fictions: @index_presenter.popular_novelty,
-                   featured: @index_presenter.popular_novelty_featured,
-                   released_chapter_count: @index_presenter.popular_novelty_featured_chapter_count %>
+        <%= render 'new_releases', fictions: @index_presenter.popular_novelty %>
       </div>
     </div>
 

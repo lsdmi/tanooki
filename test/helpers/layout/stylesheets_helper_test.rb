@@ -78,7 +78,7 @@ module Layout
     test 'pagy stylesheet loads deferred when a pagy assign is present' do
       assign_controller(:fictions, :index, pagy: Pagy.new(count: 20, page: 1, limit: 10))
 
-      assert_equal %w[pagy], page_stylesheets
+      assert_equal %w[pagy home_showcase], page_stylesheets
       assert deferred_page_stylesheet?('pagy')
       assert deferred_page_stylesheet?('catalog_storage')
     end

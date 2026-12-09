@@ -332,3 +332,138 @@ html:not(.dark) .contests-page {
   background-color: --alpha(var(--color-zinc-900) / 80%);
 }
 
+/* Shared visual-benchmark primitives (Stage 0): tactile books, volumetric & display headings. */
+.volumetric-heading {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8),
+    1px 2px 0 rgb(148 163 184 / 0.3),
+    0 4px 10px rgb(15 23 42 / 0.12);
+}
+
+.dark .volumetric-heading {
+  text-shadow:
+    0 1px 0 rgb(0 0 0 / 0.7),
+    1px 2px 0 rgb(15 23 42 / 0.5),
+    0 4px 14px rgb(0 0 0 / 0.5);
+}
+
+.display-heading {
+  text-shadow:
+    0 1px 0 rgb(203 213 225 / 0.65),
+    0 2px 0 rgb(148 163 184 / 0.45),
+    0 3px 0 rgb(71 85 105 / 0.5),
+    0 6px 14px rgb(0 0 0 / 0.7),
+    0 12px 28px rgb(0 0 0 / 0.65);
+}
+
+.display-heading > span {
+  text-shadow: none;
+  filter:
+    drop-shadow(0 2px 0 rgb(8 51 68 / 0.85))
+    drop-shadow(0 8px 18px rgb(6 182 212 / 0.32));
+}
+
+.dark .display-heading > span {
+  filter:
+    drop-shadow(0 2px 0 rgb(76 5 25 / 0.9))
+    drop-shadow(0 8px 18px rgb(244 63 94 / 0.32));
+}
+
+.tactile-book {
+  --tactile-book-pages:
+    1px 0 0 0 rgb(246 242 234),
+    2px 0 0 0 rgb(214 206 190),
+    3px 0.5px 0 0 rgb(248 244 236),
+    4px 0.5px 0 0 rgb(212 204 188),
+    5px 1px 0 0 rgb(246 242 234),
+    6px 1px 0 0 rgb(210 202 186),
+    7px 1.5px 0 0 rgb(246 242 234),
+    8px 1.5px 0 0 rgb(206 198 182),
+    9px 2px 0 0 rgb(244 239 230),
+    10px 2px 0 0 rgb(188 179 162),
+    11px 2.5px 0 0 rgb(246 242 234),
+    12px 2.5px 0 0 rgb(204 196 180),
+    13px 3px 0 0 rgb(240 234 224),
+    14px 3px 0 0 rgb(184 175 158),
+    15px 3.5px 0 0 rgb(236 230 218),
+    16px 3.5px 0 0 rgb(170 160 142);
+  box-shadow:
+    var(--tactile-book-pages),
+    0 10px 22px -6px rgb(15 23 42 / 0.22),
+    0 2px 6px -1px rgb(15 23 42 / 0.12);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.dark .tactile-book {
+  box-shadow:
+    var(--tactile-book-pages),
+    0 12px 26px -6px rgb(0 0 0 / 0.55),
+    0 2px 6px -1px rgb(0 0 0 / 0.35);
+}
+
+.tactile-book-slim {
+  --tactile-book-pages:
+    1px 0 0 0 rgb(246 242 234),
+    2px 0 0 0 rgb(214 206 190),
+    3px 1px 0 0 rgb(242 237 227),
+    4px 1px 0 0 rgb(206 198 182),
+    5px 2px 0 0 rgb(236 230 218),
+    6px 2px 0 0 rgb(188 179 162);
+}
+
+@media (max-width: 639px) {
+  .tactile-book {
+    --tactile-book-pages:
+      1px 0 0 0 rgb(246 242 234),
+      2px 0 0 0 rgb(214 206 190),
+      3px 1px 0 0 rgb(242 237 227),
+      4px 1px 0 0 rgb(206 198 182),
+      5px 2px 0 0 rgb(236 230 218),
+      6px 2px 0 0 rgb(188 179 162);
+  }
+}
+
+.tactile-book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.26) 0%,
+    rgb(255 255 255 / 0.18) 2.5%,
+    rgb(0 0 0 / 0.1) 5%,
+    transparent 11%
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-book:hover {
+    transform: perspective(800px) rotateY(-4deg) translateY(-3px);
+    box-shadow:
+      var(--tactile-book-pages),
+      0 18px 32px -8px rgb(15 23 42 / 0.3),
+      0 6px 12px -2px rgb(15 23 42 / 0.15);
+  }
+
+  .dark .tactile-book:hover {
+    box-shadow:
+      var(--tactile-book-pages),
+      0 18px 34px -8px rgb(0 0 0 / 0.7),
+      0 6px 12px -2px rgb(0 0 0 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-book {
+    transition: none;
+  }
+
+  .tactile-book:hover {
+    transform: none;
+  }
+}
+

@@ -13,15 +13,9 @@
   <section class="relative z-10 mx-auto xl:w-[1300px]">
     <div class="<%= page_gutter %>">
       <div class="mb-8 mt-8 lg:mb-14 lg:mt-14">
-        <header class="mb-6 flex items-center gap-3 sm:gap-4 lg:mb-8">
-          <span class="h-5 w-1 shrink-0 bg-brand" aria-hidden="true"></span>
-          <h2 class="home-heading shrink-0 text-base font-bold uppercase tracking-[0.12em] text-fg sm:text-lg lg:text-xl">
-            Популярне <span class="text-fg-brand">ранобе</span>
-          </h2>
-          <div class="h-px min-w-4 flex-1 bg-gradient-to-r from-brand/60 via-brand/20 to-transparent" aria-hidden="true"></div>
-          <%= render 'home/section_more_link',
-                     path: fictions_path %>
-        </header>
+        <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе') do %>
+          <%= render 'home/section_more_link', path: fictions_path %>
+        <% end %>
 
         <%= render Ui::FilteredNoticeComponent.new(count: @top_fictions_hidden, change_path: content_filter_change_path) %>
         <% if @top_fictions.blank? && @top_fictions_hidden.to_i.positive? %>

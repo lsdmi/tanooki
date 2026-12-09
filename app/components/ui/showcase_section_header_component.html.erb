@@ -1,0 +1,9 @@
+<header class="<%= margin_class %> flex items-center gap-2 sm:gap-4">
+  <span class="h-5 w-1 shrink-0 bg-brand" aria-hidden="true"></span>
+  <%= content_tag tag, id: id, class: 'volumetric-heading min-w-0 text-sm font-bold uppercase tracking-[0.08em] text-fg sm:shrink-0 sm:text-lg sm:tracking-[0.12em] lg:text-xl' do %>
+    <%= title %><% if accent.present? %> <span class="text-fg-brand"><%= accent %></span><% end %>
+  <% end %>
+  <%= badge if badge? %>
+  <div class="h-px min-w-0 flex-1 bg-gradient-to-r from-brand/60 via-brand/20 to-transparent" aria-hidden="true"></div>
+  <%= content %>
+</header>

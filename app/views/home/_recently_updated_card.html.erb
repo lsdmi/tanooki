@@ -1,8 +1,8 @@
-<%# locals: (fiction:, chapter:) %>
-<%# Home-only «Нові релізи» cover card. Keeps /fictions shared partial untouched. %>
-<article class="group">
+<%# locals: (fiction:, chapter:, width_class: 'w-full') %>
+<%# «Нові релізи» cover card shared by home and /fictions. width_class caps the card (and its cover) width. %>
+<article class="group mx-auto <%= width_class %>">
   <%= link_to fiction_path(fiction),
-              turbo_drive_visit_data.merge(class: 'home-book home-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
+              turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
     <%= cover_card_picture_tag(fiction.cover,
                   alt: fiction.title,
                   class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',

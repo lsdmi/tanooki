@@ -55,6 +55,22 @@ export default class extends Controller {
     this.startAutoAdvance();
   }
 
+  prev() {
+    const count = this.slideCount();
+    if (count <= 1) return;
+    this.currentIndex = (this.currentIndex - 1 + count) % count;
+    this.update();
+    this.startAutoAdvance();
+  }
+
+  next() {
+    const count = this.slideCount();
+    if (count <= 1) return;
+    this.currentIndex = (this.currentIndex + 1) % count;
+    this.update();
+    this.startAutoAdvance();
+  }
+
   pointerDown(event) {
     if (!event.isPrimary || event.button > 0 || this.slideCount() <= 1) return;
     if (event.pointerType === "mouse") return;
@@ -147,17 +163,21 @@ export default class extends Controller {
     this.slidesTarget.style.transform = `translateX(${offset}%)`;
 
     if (this.hasIndicatorTarget) {
-      // Keep in sync with _showcase_carousel indicator classes (theme ink on the veil).
-      const inactive = ["w-1.5", "bg-fg/35", "hover:bg-fg/55", "dark:bg-white/45", "dark:hover:bg-white/70"];
-      const active = ["w-6", "bg-fg", "dark:bg-white"];
+      const inactive = ["w-2", "bg-white/35", "hover:bg-white/65"];
+      const active = ["w-8", "bg-amber-300"];
       this.indicatorTargets.forEach((btn, idx) => {
-        const isActive = idx === this.currentIndex;
+        const targetIndex = btn.dataset.index != null ? parseInt(btn.dataset.index, 10) : idx;
+        const isActive = targetIndex === this.currentIndex;
         if (isActive) {
           btn.setAttribute("aria-current", "true");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+        if (btn.dataset.indicatorStyle === "thumb") return;
+        if (isActive) {
           inactive.forEach((c) => btn.classList.remove(c));
           active.forEach((c) => btn.classList.add(c));
         } else {
-          btn.removeAttribute("aria-current");
           active.forEach((c) => btn.classList.remove(c));
           inactive.forEach((c) => btn.classList.add(c));
         }

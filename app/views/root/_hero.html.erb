@@ -5,7 +5,7 @@
 <% end %>
 
 <% hero_theme = @hero_banner[:theme] %>
-<% hero_title_classes = 'home-hero-title mb-3 text-[1.75rem] font-normal leading-[1.08] tracking-tighter text-white sm:text-3xl md:mb-3.5 md:text-[2.25rem] lg:mb-4 lg:text-4xl xl:mb-5 xl:text-5xl 2xl:text-[3.5rem]' %>
+<% hero_title_classes = 'display-heading mb-3 text-[1.75rem] font-normal leading-[1.08] tracking-tighter text-white sm:text-3xl md:mb-3.5 md:text-[2.25rem] lg:mb-4 lg:text-4xl xl:mb-5 xl:text-5xl 2xl:text-[3.5rem]' %>
 <% hero_accent_classes = "token-raw inline-block pb-[0.06em] pr-[0.08em] bg-gradient-to-b #{hero_theme[:accent]} bg-clip-text font-medium text-transparent" %>
 <% hero_body_classes = 'mb-6 max-w-lg text-sm font-normal leading-relaxed text-pretty text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.85)] sm:text-[0.9375rem] md:mb-7 lg:mb-8' %>
 <% hero_copy = Root::HeroCopy.for(signed_in: user_signed_in?) %>

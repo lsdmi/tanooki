@@ -63,7 +63,7 @@ module Fictions
         filter.apply(
           Fiction.not_licensed
                  .where(id: ids)
-                 .includes(:fiction_ratings, :banner_attachment)
+                 .includes(:fiction_ratings, :banner_attachment, :cover_attachment)
                  .in_order_of(:id, ids)
         ).limit(CARD_LIMIT)
       end

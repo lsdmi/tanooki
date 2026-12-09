@@ -3,10 +3,10 @@
 require 'test_helper'
 
 class FictionsIndexAccessibilityTest < ActionDispatch::IntegrationTest
-  test 'section more-links expose their label when the visible text is screen-reader only' do
+  test 'section more-links expose their label text' do
     get fictions_path
 
-    assert_select "a[href='#{alphabetical_fictions_path}'] .sr-only", text: /Більше/
+    assert_select "a[href='#{alphabetical_fictions_path}']", text: /Більше/
   end
 
   test 'buy-me-a-coffee icon is decorative inside the named footer social link' do
