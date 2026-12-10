@@ -1,89 +1,110 @@
 <%# locals: (fiction:, show_presenter:) %>
 <%# DOM order is the mobile order: main blocks, sidebar blocks, then the ad. From lg the ad joins the main column. %>
-<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_25rem]">
-  <div class="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-1">
-    <%# The wrapper only exists when there is something to put in it: an empty flex child still takes a gap-8 slot. %>
-    <% fiction_tags = fiction.visible_fiction_tags %>
-    <% if fiction.genres.any? || fiction_tags.any? %>
-      <div class="flex flex-col gap-3">
-        <%= render Ui::TagListComponent.new(
-              labels: fiction.genres.map(&:name),
-              variant: :genre,
-              sort_adult_first: true,
-              genre_slugs: fiction.genres.to_h { |genre| [genre.name, genre.slug] },
-              size: :snug,
-              href_builder: ->(name) {
-                genre = fiction.genres.find { |g| g.name == name }
-                fiction_genre_fictions_path(genre) if genre
-              }
-            ) %>
-
-        <%# Text, not chips: genres are the navigation chips, tags are keywords. Each tag opens its catalogue filter. %>
-        <% tag_slugs = fiction_tags.to_h { |tag| [tag.name, tag.slug] } %>
-        <%= render Ui::TextTagListComponent.new(
-              caption: t('fictions.about.tags.title'),
-              labels: fiction_tags.map(&:name),
-              explicit_labels: fiction_tags.select(&:explicit?).map(&:name),
-              href_builder: ->(name) { alphabetical_fictions_path(tags: [tag_slugs[name]]) if tag_slugs[name] }
-            ) %>
-      </div>
-    <% end %>
-
-    <section class="flex flex-col gap-6 md:gap-8" aria-labelledby="fiction-description-title"
+<div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_24rem]">
+  <div class="order-2 flex min-w-0 flex-col gap-8 lg:order-none lg:col-start-1 lg:row-start-1">
+    <section class="flex flex-col items-start gap-4" aria-labelledby="fiction-description-title"
              data-controller="clamp" data-clamp-clamped-class="line-clamp-6"
              data-clamp-expand-label-value="<%= t('fictions.about.description.expand') %>"
              data-clamp-collapse-label-value="<%= t('fictions.about.description.collapse') %>">
-      <%= render Ui::SectionHeadingComponent.new(title: t('fictions.about.description.title'), id: 'fiction-description-title') %>
-      <div class="flex flex-col items-start gap-4">
-        <div id="fiction-description" class="line-clamp-6 whitespace-pre-line text-base/6 text-fg-secondary" data-clamp-target="content"><%= fiction.description %></div>
-        <button type="button" class="inline-flex items-center gap-1 rounded-sm text-sm/5 font-medium text-fg-brand hover:text-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
-                aria-controls="fiction-description" aria-expanded="false" hidden
-                data-clamp-target="toggle" data-action="clamp#toggle">
-          <span data-clamp-target="label"><%= t('fictions.about.description.expand') %></span>
-          <svg class="size-4 transition-transform" data-clamp-target="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-        </button>
-      </div>
+      <h2 id="fiction-description-title" class="<%= Fictions::AboutCardStyles::TITLE %>"><%= t('fictions.about.description.title') %></h2>
+      <div id="fiction-description" class="line-clamp-6 max-w-prose whitespace-pre-line text-base/7 text-fg-secondary md:text-[17px]/8" data-clamp-target="content"><%= fiction.description %></div>
+      <button type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-fg-brand transition-colors hover:text-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              aria-controls="fiction-description" aria-expanded="false" hidden
+              data-clamp-target="toggle" data-action="clamp#toggle">
+        <span data-clamp-target="label"><%= t('fictions.about.description.expand') %></span>
+        <svg class="size-3.5 transition-transform" data-clamp-target="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
     </section>
+
+    <% fiction_tags = fiction.visible_fiction_tags %>
+    <% if fiction.genres.any? || fiction_tags.any? %>
+      <div class="flex flex-col gap-3.5 border-t border-line-strong/70 pt-6">
+        <% if fiction.genres.any? %>
+          <% genres_by_name = fiction.genres.index_by(&:name) %>
+          <% ordered_genre_names = Genre.sort_labels_adult_first(genres_by_name.keys, slugs: fiction.genres.to_h { |g| [g.name, g.slug] }) %>
+          <ul class="flex flex-wrap items-center gap-2" aria-label="Жанри">
+            <% ordered_genre_names.each do |name| %>
+              <% genre = genres_by_name[name] %>
+              <% adult = Genre.adult_tag?(name, slug: genre.slug) %>
+              <li>
+                <%= link_to fiction_genre_fictions_path(genre),
+                            class: adult ? 'token-raw inline-flex items-center gap-1 border border-rose-500/45 bg-rose-500/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-rose-700 transition-colors duration-200 hover:border-rose-500/75 hover:bg-rose-500/20 dark:text-rose-300' : 'inline-flex items-center border border-line-strong/80 bg-surface/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-secondary backdrop-blur-sm transition-colors duration-200 hover:border-brand/60 hover:text-fg-brand' do %>
+                  <%= name %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+
+        <% if fiction_tags.any? %>
+          <% ordered_tags = fiction_tags.sort_by { |t| [t.explicit? ? 0 : 1, t.name] } %>
+          <section class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs" aria-label="<%= t('fictions.about.tags.title') %>">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('fictions.about.tags.title') %></span>
+            <% ordered_tags.each_with_index do |tag, idx| %>
+              <% if idx.positive? %>
+                <span class="select-none text-brand/50" aria-hidden="true">·</span>
+              <% end %>
+              <% if tag.explicit? %>
+                <span class="inline-flex items-center gap-1 font-medium text-status-danger-solid">
+                  <svg class="size-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+                  <%= link_to "##{tag.name}",
+                              alphabetical_fictions_path(tags: [tag.slug]),
+                              class: 'transition-colors hover:underline underline-offset-2' %>
+                </span>
+              <% else %>
+                <%= link_to alphabetical_fictions_path(tags: [tag.slug]),
+                            class: 'font-medium text-fg-secondary transition-colors hover:text-fg-brand' do %>
+                  <span>#<%= tag.name %></span>
+                <% end %>
+              <% end %>
+            <% end %>
+          </section>
+        <% end %>
+      </div>
+    <% end %>
 
     <%= render Fictions::TeamNoticesComponent.new(fiction:) %>
 
     <% curated_bookshelves = show_presenter.curated_bookshelves %>
     <% if curated_bookshelves.any? %>
-      <%= render 'fictions/on_bookshelves', shelves: curated_bookshelves %>
+      <%= render 'fictions/on_bookshelves', shelves: curated_bookshelves, counts: show_presenter.curated_bookshelf_counts %>
     <% end %>
-
   </div>
 
-  <aside class="flex min-w-0 flex-col gap-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-6">
+  <aside class="order-1 flex min-w-0 flex-col gap-6 border-b border-line-strong/70 pb-8 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:border-line-strong/70 lg:pb-0 lg:pl-10">
     <%= render 'fictions/official_edition_card', fiction: fiction if fiction.licensed? %>
-    <%# Warm ranks → inline (no CLS). Cold miss → lazy frame; empty response collapses via :not(:has(section)). %>
-    <% cached_ranks = show_presenter.ranks_if_cached %>
-    <% if cached_ranks %>
-      <%= render Fictions::HonorsCardComponent.new(ranks: cached_ranks, fiction:, user: current_user) %>
-    <% else %>
-      <%= turbo_frame_tag 'fiction_sidebar_stats', src: sidebar_stats_fiction_path(fiction), loading: :lazy,
-                                                   class: 'block [&:not(:has(section))]:-mb-8 lg:[&:not(:has(section))]:-mb-6' %>
-    <% end %>
+    <div class="<%= Fictions::AboutCardStyles::PANEL %>">
+      <%= render Fictions::RatingCardComponent.new(fiction:, user: current_user) %>
 
-    <section class="<%= Fictions::AboutCardStyles::SHELVES_CARD %>" aria-labelledby="fiction-shelves-title">
-      <h2 id="fiction-shelves-title" class="<%= Fictions::AboutCardStyles::SMALL_TITLE %>"><%= t('fictions.about.shelves.title') %></h2>
-      <dl class="grid grid-cols-4 gap-1 sm:gap-2">
-        <% %i[active finished postponed dropped].zip(show_presenter.bookmark_stats).each do |status, count| %>
-          <div class="flex min-w-0 flex-col items-center gap-1 text-center">
-            <dt class="order-2 w-full text-[10px]/4 text-fg-muted md:text-xs/5"><%= t(status, scope: 'fictions.about.shelves') %></dt>
-            <dd class="order-1 text-lg/7 font-medium text-fg md:text-2xl/8"><%= count.to_i %></dd>
-          </div>
-        <% end %>
-      </dl>
-    </section>
+      <section class="<%= Fictions::AboutCardStyles::SHELVES_CARD %>" aria-labelledby="fiction-shelves-title">
+        <h2 id="fiction-shelves-title" class="<%= Fictions::AboutCardStyles::SMALL_TITLE %>"><%= t('fictions.about.shelves.title') %></h2>
+        <dl class="grid grid-cols-4 gap-1 sm:gap-2">
+          <% %i[active finished postponed dropped].zip(show_presenter.bookmark_stats).each do |status, count| %>
+            <div class="flex min-w-0 flex-col items-center gap-1 text-center">
+              <dt class="order-2 w-full text-[9.5px]/4 uppercase tracking-[0.02em] text-fg-muted xl:text-[10.5px]/4 xl:tracking-[0.05em]"><%= t(status, scope: 'fictions.about.shelves') %></dt>
+              <dd class="order-1 text-lg/7 font-semibold tabular-nums md:text-2xl/8 <%= status == :active ? 'bg-gradient-to-b from-amber-600 to-amber-800 bg-clip-text text-transparent dark:from-amber-200 dark:to-amber-400' : 'text-fg' %>"><%= count.to_i %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </section>
 
-    <%= render Fictions::RatingCardComponent.new(fiction:, user: current_user) %>
+      <%# Warm ranks → inline (no CLS). Cold miss → lazy frame. The slot draws its divider only once a section is inside, so an empty frame stays zero-height but still in the layout, which the lazy loader needs. %>
+      <% cached_ranks = show_presenter.ranks_if_cached %>
+      <% if cached_ranks %>
+        <div class="<%= Fictions::AboutCardStyles::HONORS_SLOT %>">
+          <%= render Fictions::HonorsCardComponent.new(ranks: cached_ranks, fiction:, user: current_user) %>
+        </div>
+      <% else %>
+        <%= turbo_frame_tag 'fiction_sidebar_stats', src: sidebar_stats_fiction_path(fiction), loading: :lazy,
+                                                     class: Fictions::AboutCardStyles::HONORS_SLOT %>
+      <% end %>
+    </div>
     <%= render Fictions::EpubCardComponent.new(fiction:, user: current_user) %>
 
     <%= render Fictions::SupportCardComponent.new(fiction:) %>
   </aside>
 
-  <section class="fiction-show__ad fiction-show__ad--main min-w-0 lg:col-start-1 lg:row-start-2">
+  <section class="fiction-show__ad fiction-show__ad--main order-3 min-w-0 lg:order-none lg:col-start-1 lg:row-start-2">
     <%= render 'shared/adsense_slot', placement: :fiction_show, navigation_key: fiction.id, measure_as: 'bottom' %>
   </section>
 </div>

@@ -14,7 +14,7 @@ module Fictions
       render_inline(SupportCardComponent.new(fiction: @fiction))
 
       assert_selector 'h2#fiction-support-title', text: 'Підтримати команду'
-      assert_selector 'img[src*="mascot"]', count: 2, visible: :all
+      assert_no_selector 'img[src*="mascot"]'
       assert_selector 'a[href="https://send.monobank.ua/jar/example"][target="_blank"]',
                       text: 'Підтримати через monobank'
     end

@@ -7,9 +7,9 @@ module Ui
     # The hero follows the theme, so on-media colors (dark glass, light text) apply in dark only.
     # Outlined with an inset ring, like the Figma inside stroke: a border would make the notice 2 px taller.
     STYLE_CLASSES = {
-      scrim: 'rounded-[10px] ring-1 ring-inset bg-card/80 p-3 backdrop-blur-lg md:rounded-lg md:px-4 ' \
+      scrim: 'rounded-none ring-1 ring-inset bg-surface/65 px-3 py-2 backdrop-blur-md md:px-3.5 ' \
              'dark:bg-overlay-scrim-45',
-      tinted: 'rounded-[10px] ring-1 ring-inset p-3 backdrop-blur-lg md:rounded-lg md:px-4',
+      tinted: 'rounded-none ring-1 ring-inset px-3 py-2 backdrop-blur-md md:px-3.5',
       light: 'px-4 py-3'
     }.freeze
 
@@ -31,12 +31,12 @@ module Ui
         light_title: 'text-status-warning-solid'
       },
       licensed: {
-        media: 'ring-status-licensed-subtle-border dark:ring-status-licensed-on-media-border',
-        media_title: 'text-status-licensed-solid dark:text-status-licensed-on-media-title',
-        media_body: 'text-fg-secondary dark:text-status-licensed-on-media-fg',
-        tinted_bg: 'bg-status-licensed-subtle-bg/80 dark:bg-status-licensed-on-media-bg',
-        light_bg: 'bg-status-licensed-subtle-bg',
-        light_title: 'text-status-licensed-solid'
+        media: 'ring-status-warning-subtle-border dark:ring-status-warning-on-media-border',
+        media_title: 'text-status-warning-solid dark:text-status-warning-on-media-title',
+        media_body: 'text-fg-secondary dark:text-status-warning-on-media-fg',
+        tinted_bg: 'bg-status-warning-subtle-bg/80 dark:bg-status-warning-on-media-bg',
+        light_bg: 'bg-status-warning-subtle-bg',
+        light_title: 'text-status-warning-solid'
       },
       info: {
         media: 'ring-status-info-subtle-border dark:ring-status-info-on-media-border',

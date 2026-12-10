@@ -15,12 +15,12 @@ module Ui
     test 'scrim style is a light glass card in light theme and on-media glass in dark' do
       render_inline(NoticeComponent.new(kind: :licensed, style: :scrim, title: 'Офіційна ліцензія', body: 'Текст'))
 
-      assert_selector 'div.bg-card\\/80.dark\\:bg-overlay-scrim-45.backdrop-blur-lg' \
-                      '.ring-inset.ring-status-licensed-subtle-border.dark\\:ring-status-licensed-on-media-border ' \
-                      'svg.md\\:size-6'
-      assert_selector 'p.text-status-licensed-solid.dark\\:text-status-licensed-on-media-title',
+      assert_selector 'div.bg-surface\\/65.dark\\:bg-overlay-scrim-45.backdrop-blur-md' \
+                      '.ring-inset.ring-status-warning-subtle-border.dark\\:ring-status-warning-on-media-border ' \
+                      'svg.size-4'
+      assert_selector 'p.text-status-warning-solid.dark\\:text-status-warning-on-media-title',
                       text: 'Офіційна ліцензія'
-      assert_selector 'div.text-fg-secondary.dark\\:text-status-licensed-on-media-fg', text: 'Текст'
+      assert_selector 'div.text-fg-secondary.dark\\:text-status-warning-on-media-fg', text: 'Текст'
     end
 
     test 'tinted style uses the family subtle background in light and on-media in dark' do
@@ -31,7 +31,7 @@ module Ui
     end
 
     test 'each kind maps to its status family' do
-      { adult: 'danger', teen: 'warning', licensed: 'licensed', dropped: 'warning', paused: 'warning',
+      { adult: 'danger', teen: 'warning', licensed: 'warning', dropped: 'warning', paused: 'warning',
         announced: 'info', finished: 'success' }.each do |kind, family|
         render_inline(NoticeComponent.new(kind:, title: 'Заголовок'))
 

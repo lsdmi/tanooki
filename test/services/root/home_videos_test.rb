@@ -9,31 +9,36 @@ module Root
       Rails.cache.delete('home_videos/v1')
     end
 
-    test 'returns four videos ordered by views when last month has enough' do
+    test 'returns four latest videos ordered by published_at descending regardless of views' do
+      youtube_videos(:one).update!(published_at: 3.days.ago, views: 1000, description: 'Old high-view video.')
+      youtube_videos(:two).update!(published_at: 1.day.ago, views: 10, description: 'Newest low-view video.')
+      youtube_videos(:three).update!(published_at: 2.days.ago, views: 50, description: 'Second newest video.')
+      youtube_videos(:four).update!(published_at: 4.days.ago, views: 500, description: 'Oldest video.')
+
       videos = HomeVideos.call
 
       assert_equal Root::VideosHelper::HOME_VIDEO_LIMIT, videos.size
-      assert_equal [400, 300, 200, 100], videos.map(&:views)
+      assert_equal %i[two three one four].map { |key| youtube_videos(key).id }, videos.map(&:id)
     end
 
-    test 'pads with newest when last month alone is short' do
+    test 'includes older videos when fewer than four exist in the last month' do
       youtube_videos(:three).update!(
         published_at: 2.months.ago,
         views: 50,
         description: 'Video three for home padding.'
       )
       youtube_videos(:four).update!(
-        published_at: 2.months.ago,
+        published_at: 3.months.ago,
         views: 40,
         description: 'Video four for home padding.'
       )
       Rails.cache.delete(HomeVideos::CACHE_KEY)
 
       videos = HomeVideos.call
-      expected = %i[one two three four].map { |key| youtube_videos(key).id }.sort
+      expected = %i[one two three four].map { |key| youtube_videos(key).id }
 
       assert_equal Root::VideosHelper::HOME_VIDEO_LIMIT, videos.size
-      assert_equal expected, videos.map(&:id).sort
+      assert_equal expected, videos.map(&:id)
     end
 
     test 'backfills when a cached video was soft-deleted' do
@@ -45,7 +50,7 @@ module Root
         thumbnail: 'https://example.com/videos/filler.jpg',
         tags: 'filler',
         views: 1,
-        published_at: 3.days.ago,
+        published_at: 2.months.ago,
         description: 'Extra video for home-section backfill.'
       )
 

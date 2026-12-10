@@ -20,13 +20,32 @@ module Bookshelves
       HubScope.relation(viewer:, filter:).most_viewed.limit(POPULAR_LIMIT).pluck(:id)
     end
 
+    def self.stats(viewer: nil, filter: nil)
+      shelves_count, curators_count = HubScope.relation(viewer:, filter:).pick(
+        Arel.sql('COUNT(*)'), Arel.sql('COUNT(DISTINCT bookshelves.user_id)')
+      )
+      { shelves_count: shelves_count.to_i, curators_count: curators_count.to_i }
+    end
+
+    def self.related_for(bookshelf, viewer: nil, filter: nil, limit: 3)
+      base = HubScope.relation(viewer:, filter:).where.not(id: bookshelf.id).includes(user: :avatar)
+      author_shelves = base.where(user_id: bookshelf.user_id).most_viewed.limit(limit).to_a
+      shelves = author_shelves.any? ? author_shelves : base.most_viewed.limit(limit).to_a
+      { entries: decorate(shelves, viewer:, filter:), from_author: author_shelves.any? }
+    end
+
+    def self.top_genres_for(fictions_relation, limit: 5)
+      Genre.joins(:fiction_genres).where(fiction_genres: { fiction_id: fictions_relation.select(:id) })
+           .group('genres.id').order(Arel.sql('COUNT(*) DESC'), :name).limit(limit)
+    end
+
     def self.decorate(shelves, include_covers: true, include_genres: true, viewer: nil, filter: nil)
       new(shelves: Array(shelves), include_covers:, include_genres:, viewer:, filter:).decorate
     end
 
     def self.recent_scope(exclude_ids: [], viewer: nil, filter: nil)
       scope = HubScope.relation(viewer:, filter:)
-                      .includes(user: { avatar: { image_attachment: :blob } })
+                      .includes(:user)
                       .order(updated_at: :desc)
       ids = Array(exclude_ids).compact
       ids.any? ? scope.where.not(id: ids) : scope
@@ -42,7 +61,7 @@ module Bookshelves
 
     def popular
       shelves = HubScope.relation(viewer: @viewer, filter: @filter)
-                        .most_viewed.includes(:user).limit(POPULAR_LIMIT).to_a
+                        .most_viewed.includes(user: :avatar).limit(POPULAR_LIMIT).to_a
       decorate_shelves(shelves, include_covers: true, include_genres: true)
     end
 

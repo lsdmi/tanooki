@@ -1,6 +1,6 @@
 <%# locals: fiction:, order:, read_filter:, team: nil (optional) %>
 <%# Figma «Read filter» 10097:5413: full width above Jump + Sort on phones, left of them from md. %>
-<div class="flex w-full gap-1 rounded-lg bg-surface p-1 ring-1 ring-inset ring-line md:w-auto" role="group" aria-label="<%= t('fictions.chapters_tab.filter.label') %>">
+<div class="flex h-10 w-full gap-1 rounded-none border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-sm md:w-auto" role="group" aria-label="<%= t('fictions.chapters_tab.filter.label') %>">
   <% [nil, 'unread', 'read'].each do |value| %>
     <% selected = read_filter.value == value %>
     <%= button_to t(value || 'all', scope: 'fictions.chapters_tab.filter'),
@@ -8,7 +8,7 @@
                   form: { class: 'flex flex-1 md:flex-none' },
                   data: { turbo_stream: '' },
                   aria: { pressed: selected },
-                  class: ['flex-1 rounded-lg px-1 py-1.5 text-sm/5 font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong md:px-4',
-                          selected ? 'bg-main text-fg shadow-sm' : 'text-fg-muted hover:bg-surface-hover hover:text-fg'] %>
+                  class: ['flex-1 rounded-none px-2 py-1 text-xs font-semibold uppercase tracking-[0.08em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:px-4',
+                          selected ? 'bg-amber-600 text-white shadow-xs' : 'text-fg-muted hover:bg-brand-subtle/35 hover:text-fg-brand'] %>
   <% end %>
 </div>

@@ -76,7 +76,7 @@ class FictionsControllerContentRatingTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select '[role="note"]', text: /#{Regexp.escape(I18n.t('fictions.notice_zone.teen.title'))}/
-    assert_select 'span[role="img"][aria-label="16+"].text-orange-400 svg'
+    assert_select 'span.token-raw', text: '16+'
   end
 
   test 'show page age notice is informational, without the reader dismiss hook' do
@@ -92,7 +92,7 @@ class FictionsControllerContentRatingTest < ActionDispatch::IntegrationTest
     get fiction_url(@fiction)
 
     assert_select '[role="note"]', text: /#{Regexp.escape(I18n.t('fictions.notice_zone.adult.title'))}/
-    assert_select 'span[role="img"][aria-label="18+"].text-red-500 svg'
+    assert_select 'span.token-raw', text: '18+'
     assert_select 'section.adult-content-disclaimer', count: 0
   end
 

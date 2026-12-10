@@ -1,6 +1,8 @@
 <% if placement == :notice %>
-  <%= render Ui::ButtonComponent.new(label: label(:action), variant: :on_media, size: :sm, as: :link, href:,
-                                     html: turbo_drive_visit_data) %>
+  <%= link_to label(:action), href,
+              turbo_drive_visit_data.merge(
+                class: 'inline-flex items-center border border-brand/50 bg-brand-subtle px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-brand transition-colors duration-200 hover:bg-brand hover:text-fg-on-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+              ) %>
 <% else %>
   <p class="text-sm/5 text-fg-muted">
     <%= t('fictions.continue_translation.prompt') %>

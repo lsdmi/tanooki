@@ -1,20 +1,23 @@
 <section class="<%= ROOT %>" aria-labelledby="fiction-title">
   <div class="<%= BACKDROP %>" aria-hidden="true">
     <%= cover_tag(classes: BACKDROP_IMAGE, alt: '') if cover? %>
-    <div class="<%= WASH %>"></div>
+    <div class="<%= AMBIENT_GLOW %>"></div>
   </div>
 
   <div class="<%= CONTAINER %>">
     <%= notice %>
 
     <div class="<%= GRID %>">
-      <div class="<%= COVER_CELL %>">
-        <% if cover? %>
-          <%= cover_tag(classes: COVER_IMAGE, alt: fiction.title, fetchpriority: 'high') %>
-        <% else %>
-          <div class="<%= COVER_PLACEHOLDER %>"></div>
-        <% end %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :lg) %>
+      <div class="<%= COVER_WRAP %>">
+        <div class="<%= COVER_GLOW %>" aria-hidden="true"></div>
+        <div class="<%= COVER_CELL %>">
+          <% if cover? %>
+            <%= cover_tag(classes: COVER_IMAGE, alt: fiction.title, fetchpriority: 'high') %>
+          <% else %>
+            <div class="<%= COVER_PLACEHOLDER %>"></div>
+          <% end %>
+          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md, variant: :ribbon) %>
+        </div>
       </div>
 
       <div class="<%= TAGS_CELL %>">
@@ -27,18 +30,18 @@
 
       <ul class="<%= STATS_CELL %>">
         <li class="<%= STAT %>">
-          <%= stroke_icon(:star, RATING_ICON) %>
-          <span class="<%= STAT_TEXT %>"><%= rating_text %></span>
+          <%= stroke_icon(:star, 'size-3.5 shrink-0 fill-amber-500 text-amber-500') %>
+          <span class="<%= STAT_VALUE %>"><%= rating_text %></span>
         </li>
-        <% stats.each do |icon_name, text| %>
+        <% stats.each do |_icon_name, text| %>
+          <li class="select-none text-brand/60" aria-hidden="true">·</li>
           <li class="<%= STAT %>">
-            <%= stroke_icon(icon_name, STAT_ICON) %>
             <span class="<%= STAT_TEXT %>"><%= text %></span>
           </li>
         <% end %>
         <% if origin_language %>
+          <li class="select-none text-brand/60" aria-hidden="true">·</li>
           <li class="<%= STAT %>" title="<%= t('fictions.hero.origin') %>">
-            <%= stroke_icon(:globe, STAT_ICON) %>
             <span class="sr-only"><%= t('fictions.hero.origin') %>:</span>
             <%= origin_language %>
           </li>
@@ -54,15 +57,18 @@
 
       <p class="author <%= CREDITS_CELL %>">
         <% if fiction.author.present? %>
-          <%= t('fictions.hero.author') %>:
-          <%= link_to fiction.author, search_index_path(search: [fiction.author]), rel: 'author', class: CREDIT_LINK %>
-        <% end %>
-        <% if fiction.author.present? && scanlators.any? %>
-          <span class="mx-2" aria-hidden="true">·</span>
+          <span class="<%= CREDIT_ITEM %>">
+            <span class="<%= CREDIT_LABEL %>"><%= t('fictions.hero.author') %>:</span>
+            <%= link_to fiction.author, search_index_path(search: [fiction.author]), rel: 'author', class: CREDIT_LINK %>
+          </span>
         <% end %>
         <% if scanlators.any? %>
-          <%= t('fictions.hero.translation') %>:
-          <%= safe_join(scanlators.map { |scanlator| link_to(scanlator.title, scanlator_path(scanlator), class: CREDIT_LINK) }, ', ') %>
+          <span class="<%= CREDIT_ITEM %>">
+            <span class="<%= CREDIT_LABEL %>"><%= t('fictions.hero.translation') %>:</span>
+            <span class="flex flex-wrap gap-x-2">
+              <%= safe_join(scanlators.map { |scanlator| link_to(scanlator.title, scanlator_path(scanlator), class: CREDIT_LINK) }, ', ') %>
+            </span>
+          </span>
         <% end %>
       </p>
 

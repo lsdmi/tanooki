@@ -1,16 +1,17 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Card shell shared by the About tab sidebar blocks (Figma «About Tab» 10185:16863: 20 px padding, 18 px titles).
-  # On mobile (spacing spec 10221:2168) shelves and rating are tighter, with 16 px titles; honors stay as on desktop.
-  # Figma strokes sit inside the frame, so cards outline with an inset ring: a border would add 2 px of height.
+  # Card shell shared by the About tab sidebar blocks.
   module AboutCardStyles
-    OUTLINE = 'ring-1 ring-inset ring-line'
-    SHELL = "relative flex flex-col overflow-visible rounded-xl bg-main #{OUTLINE}".freeze
-    HONORS_CARD = "#{SHELL} gap-4 p-5".freeze
-    SHELVES_CARD = "#{SHELL} gap-3 p-4 md:gap-4 md:p-5".freeze
-    RATING_CARD = "#{SHELL} gap-3 p-5 md:gap-4".freeze
-    TITLE = 'text-lg/7 font-medium text-fg'
-    SMALL_TITLE = 'text-base/6 font-medium text-fg md:text-lg/7'
+    OUTLINE = 'border border-line/70 border-t-2 border-t-brand/55'
+    SHELL = "relative flex flex-col overflow-visible rounded-none bg-surface/55 backdrop-blur-sm #{OUTLINE}".freeze
+    PANEL = 'flex flex-col'
+    # Dividers come from the section that owns them, so an empty lazy frame never draws a stray line.
+    RATING_CARD = 'relative flex flex-col gap-3 overflow-visible pb-6 border-b border-line-strong/70 md:gap-4'
+    SHELVES_CARD = 'relative flex flex-col gap-4 overflow-visible py-6'
+    HONORS_CARD = 'relative flex flex-col gap-4 overflow-visible'
+    HONORS_SLOT = 'block [&:has(section)]:border-t [&:has(section)]:border-line-strong/70 [&:has(section)]:pt-6'
+    TITLE = 'text-[11px]/4 font-semibold uppercase tracking-[0.18em] text-fg-brand'
+    SMALL_TITLE = 'text-[11px]/4 font-semibold uppercase tracking-[0.18em] text-fg-brand'
   end
 end

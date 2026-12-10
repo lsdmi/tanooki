@@ -14,18 +14,17 @@ class BookshelvesShowSurfaceTest < ActionDispatch::IntegrationTest
     assert_select '#fiction_details_frame', count: 0
   end
 
-  test 'show has copy-link control' do
+  test 'show has no copy-link control' do
     get bookshelf_url(@bookshelf.sqid)
 
-    assert_select '[data-controller="share-link"][data-share-link-url-value=?]', bookshelf_url(@bookshelf)
-    assert_select '[data-action="share-link#copyUrl"][aria-label=?]', 'Скопіювати'
+    assert_select '[data-controller="share-link"]', count: 0
+    assert_select '[data-action="share-link#copyUrl"]', count: 0
   end
 
-  test 'show uses eager psyduck decoration background' do
+  test 'show uses the home showcase theme' do
     get bookshelf_url(@bookshelf.sqid)
 
-    assert_select '[style*="background-image"][style*="psyduck_background"]'
-    assert_select 'link[rel=preload][as=image][href*=psyduck_background]'
+    assert_select '.home-theme .home-backdrop'
   end
 
   test 'show links author to profile' do

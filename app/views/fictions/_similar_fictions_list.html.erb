@@ -1,35 +1,20 @@
 <%# locals: show_presenter: %>
-<%# Figma «Novel Card» 6037:1518 (desktop 256 px) / 6037:1513 (mobile 148 px) in a scrolling row. %>
-<%# On mobile the row bleeds past the right gutter so the cut-off card shows it scrolls. %>
-<% stat_class = 'inline-flex h-5 min-w-0 items-center gap-1 rounded-lg bg-black/40 px-2 text-sm/4 font-medium text-white ring-1 ring-white/15 backdrop-blur-[2px]' %>
-<section class="flex flex-col gap-4 md:gap-6" aria-labelledby="fiction-similar-title">
-  <%= render Ui::SectionHeadingComponent.new(title: t('fictions.about.similar'), id: 'fiction-similar-title') %>
+<section class="flex flex-col" aria-labelledby="fiction-similar-title">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Схожі', accent: 'твори', id: 'fiction-similar-title') %>
   <%= render Ui::FilteredNoticeComponent.new(count: show_presenter.similar_hidden_count, change_path: content_filter_change_path) %>
-  <div class="-mr-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain md:mr-0 md:gap-4 md:snap-proximity"
+  <div class="-mr-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 md:mr-0 md:grid md:grid-cols-6 md:gap-5 md:overflow-visible md:pb-0"
        role="region" aria-labelledby="fiction-similar-title">
-    <% show_presenter.similar_fictions.each do |similar_fiction| %>
-      <% card = popular_fiction_card_stats(similar_fiction) %>
-      <article class="flex w-37 shrink-0 snap-start flex-col gap-2 md:w-64 md:gap-3">
-        <%= link_to fiction_path(similar_fiction), turbo_drive_visit_data.merge(class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-xl bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-strong') do %>
+    <% show_presenter.similar_fictions.first(6).each do |similar_fiction| %>
+      <article class="group flex w-36 shrink-0 snap-start flex-col md:w-auto">
+        <%= link_to fiction_path(similar_fiction),
+                    turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand') do %>
           <%= cover_card_picture_tag(similar_fiction.cover, alt: similar_fiction.title, loading: 'lazy',
                                                             class: 'absolute inset-0 size-full object-cover transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]') %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction: similar_fiction) %>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-t from-black/80 via-black/40 to-transparent p-2 pt-10 md:p-3 md:pt-10">
-            <span class="<%= stat_class %>">
-              <%= stroke_icon(:eye, 'size-3 shrink-0 text-white/90') %>
-              <span class="sr-only"><%= t('fictions.about.similar_views') %>:</span>
-              <span class="truncate"><%= card[:views] %></span>
-            </span>
-            <span class="<%= stat_class %> shrink-0">
-              <%= stroke_icon(:star, 'size-3 shrink-0 fill-amber-300 text-amber-300') %>
-              <span class="sr-only"><%= t('fictions.about.similar_rating') %>:</span>
-              <%= card[:rating] %>
-            </span>
-          </div>
+          <%= render Fictions::CoverAgeBadgeComponent.new(fiction: similar_fiction, size: :sm, variant: :ribbon) %>
         <% end %>
-        <div class="flex min-w-0 flex-col gap-1">
+        <div class="pt-2.5">
           <%= link_to similar_fiction.title, fiction_path(similar_fiction),
-                      turbo_drive_visit_data.merge(class: 'line-clamp-2 text-sm/5 font-medium text-fg hover:text-fg-brand md:text-base/6') %>
+                      turbo_drive_visit_data.merge(class: 'home-card-title line-clamp-2 text-xs font-semibold leading-snug text-fg transition-colors duration-200 hover:text-fg-brand sm:text-sm') %>
         </div>
       </article>
     <% end %>

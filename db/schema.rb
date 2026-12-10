@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -617,6 +617,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.index ["attacker_id", "created_at"], name: "index_pokemon_battles_on_attacker_id_and_created_at"
     t.index ["defender_id", "created_at"], name: "index_pokemon_battles_on_defender_id_and_created_at"
     t.index ["pokemon_season_id"], name: "index_pokemon_battles_on_pokemon_season_id"
+    t.index ["pokemon_season_id", "attacker_id"], name: "index_pokemon_battles_on_season_and_attacker"
+    t.index ["pokemon_season_id", "defender_id"], name: "index_pokemon_battles_on_season_and_defender"
     t.index ["winner_id"], name: "index_pokemon_battles_on_winner_id"
   end
 

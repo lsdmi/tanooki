@@ -66,7 +66,7 @@
                       decoding: "async",
                       width: banner_showcase_mobile_dimensions[0],
                       height: banner_showcase_mobile_dimensions[1],
-                      class: "block size-full object-cover object-center" %>
+                      class: "home-hero-art block size-full object-cover object-center" %>
               </picture>
             <% else %>
               <div
@@ -76,7 +76,7 @@
                 <% if mobile_url.present? && mobile_url != banner_url %>
                   data-lazy-bg-small-url-value="<%= mobile_url %>"
                 <% end %>
-                class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+                class="home-hero-art absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
                 id="lazy-bg-<%= fiction.id %>"
                 style="background-image: none;"></div>
             <% end %>

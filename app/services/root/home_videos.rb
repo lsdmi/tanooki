@@ -1,10 +1,9 @@
 # frozen_string_literal: true
 
 module Root
-  # Home «Популярні відео»: last-month by views, padded with newest so the block
-  # always has featured + 3 supporting when enough videos exist.
+  # Home «Блоги та відео»: latest videos so they interleave naturally with recent blogs.
   class HomeVideos
-    CACHE_KEY = 'home_videos/v2'
+    CACHE_KEY = 'home_videos/v3'
     CACHE_TTL = 12.hours
 
     def self.call
@@ -27,22 +26,15 @@ module Root
     end
 
     def select_ids
-      ids = base_scope.last_month.order(views: :desc).limit(limit).pluck(:id)
-      return ids if ids.size >= limit
-
-      ids + newest_ids_except(ids, limit - ids.size)
-    end
-
-    def newest_ids_except(ids, count)
-      base_scope.where.not(id: ids).order(published_at: :desc).limit(count).pluck(:id)
+      base_scope.order(published_at: :desc, id: :desc).limit(limit).pluck(:id)
     end
 
     def load_videos(ids)
-      videos = YoutubeVideo.where(id: ids).order(views: :desc).to_a
+      videos = YoutubeVideo.where(id: ids).order(published_at: :desc, id: :desc).to_a
       return videos if videos.size >= limit
 
       needed = limit - videos.size
-      filler = base_scope.where.not(id: videos.map(&:id)).order(published_at: :desc).limit(needed).to_a
+      filler = base_scope.where.not(id: videos.map(&:id)).order(published_at: :desc, id: :desc).limit(needed).to_a
       videos + filler
     end
   end

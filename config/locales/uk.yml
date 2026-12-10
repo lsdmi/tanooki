@@ -436,6 +436,12 @@ uk:
     empty_hint_subscriptions: Перемкніть до «Усі оновлення» або відкрийте %{catalog_link}.
     empty_catalog_link: каталог творів
     empty_day: Цього дня немає нових розділів.
+    today: Сьогодні
+    chapters_count:
+      one: "%{count} розділ"
+      few: "%{count} розділи"
+      many: "%{count} розділів"
+      other: "%{count} розділів"
   bookshelves:
     notices:
       create_success: Полицю дадано
@@ -456,12 +462,20 @@ uk:
         few: "%{count} твори"
         many: "%{count} творів"
         other: "%{count} твору"
+      shelves_count:
+        one: "%{count} полиця"
+        few: "%{count} полиці"
+        many: "%{count} полиць"
+        other: "%{count} полиці"
+      curators_count:
+        one: "%{count} куратор"
+        few: "%{count} куратори"
+        many: "%{count} кураторів"
+        other: "%{count} куратора"
     show:
       breadcrumb_nav: Навігація
+      eyebrow: Полиця читача
       works: Твори
-      share:
-        label: Скопіювати
-        copied: Скопійовано
 
   profiles:
     pokemon_stats:

@@ -1,7 +1,17 @@
 <% cache_if guest_fiction_show_fragment_cacheable?,
             guest_fiction_show_fragment_cache_key(@fiction, @show_presenter),
             expires_in: guest_fiction_show_fragment_expires_in do %>
-<div class="bg-surface min-h-screen z-10 relative">
+<div class="home-theme bg-page min-h-screen z-10 relative overflow-x-clip">
+  <%= tag.div **eager_decoration_background(
+        'annual_awards_background.webp',
+        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
+        aria: { hidden: true }
+      ) %>
+  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
+  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <% 16.times do %><span></span><% end %>
+  </div>
   <%= render Fictions::HeroBandComponent.new(fiction: @fiction, presenter: @show_presenter, user: current_user) do |hero| %>
     <% notices = Fictions::NoticeZone.for(@fiction, age: show_age_rating_notice?(@fiction)) %>
     <% if notices.any? %>
@@ -13,7 +23,7 @@
               <% if notice.kind == :dropped && continue_translation.render? %>
                 <% component.with_action { render continue_translation } %>
               <% elsif notice.kind == :licensed && @fiction.license_url.present? %>
-                <% component.with_action { render Fictions::OfficialEditionButtonComponent.new(fiction: @fiction, variant: :on_media, size: :sm) } %>
+                <% component.with_action { render Fictions::OfficialEditionButtonComponent.new(fiction: @fiction, variant: :primary, size: :sm, html: { class: Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS }) } %>
               <% end %>
             <% end %>
           <% end %>

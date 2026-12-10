@@ -12,8 +12,8 @@ module Fictions
   class CoverAgeBadgeComponent < ViewComponent::Base
     CORNER_CLASS = 'pointer-events-none absolute z-10 flex items-center justify-center rounded-full bg-black/20 ' \
                    'drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]'
-    RIBBON_CLASS = 'pointer-events-none absolute top-0 z-10 font-semibold tabular-nums text-white ' \
-                   'ring-1 ring-white/45 shadow-md'
+    RIBBON_CLASS = 'pointer-events-none absolute top-0 z-10 rounded-none font-semibold tabular-nums text-white ' \
+                   'border-x border-b border-white/25 shadow-md'
     INLINE_CLASS = 'inline-flex shrink-0 items-center justify-center'
     SIZES = {
       sm: { corner: 'top-1 right-1 p-0.5', icon: 'size-4',

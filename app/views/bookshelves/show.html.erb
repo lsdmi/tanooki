@@ -1,87 +1,82 @@
-<% share_url = bookshelf_url(@bookshelf) %>
-<% content_for :head do %>
-  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('psyduck_background.webp'),
-               type: 'image/webp' %>
-<% end %>
-<div class="bookshelves-hub relative min-h-screen overflow-x-clip bg-page">
-  <%= tag.div **eager_decoration_background(
-        'psyduck_background.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
-        aria: { hidden: true }
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/95 dark:bg-page/90" aria-hidden="true"></div>
+<div class="home-theme bookshelves-hub relative min-h-screen overflow-x-clip">
+  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <% 16.times do %><span></span><% end %>
+  </div>
 
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 pb-20 pt-6 sm:pb-24 sm:pt-8 lg:pt-10 2xl:px-0">
     <%= render 'bookshelves/breadcrumbs', bookshelf: @bookshelf %>
 
-    <header class="bookshelves-hub-reveal mb-10 flex items-start justify-between gap-4 sm:mb-12 sm:gap-8">
-
-      <div class="min-w-0 max-w-2xl flex-1">
-        <div class="inline-flex max-w-full items-start gap-2">
-          <h1 class="min-w-0 break-words text-3xl font-normal leading-none tracking-tighter text-fg sm:text-4xl lg:text-5xl">
-            <%= @bookshelf.title %>
-          </h1>
-          <%= tag.div class: 'mt-1 shrink-0 sm:mt-1.5',
-                      data: {
-                        controller: 'share-link',
-                        share_link_url_value: share_url,
-                        share_link_copied_value: t('bookshelves.show.share.copied'),
-                        share_link_idle_value: t('bookshelves.show.share.label')
-                      } do %>
-            <button type="button"
-                    class="inline-flex size-8 items-center justify-center rounded-md text-fg-muted transition-[color,transform] duration-150 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                    title="<%= t('bookshelves.show.share.label') %>"
-                    aria-label="<%= t('bookshelves.show.share.label') %>"
-                    data-action="share-link#copyUrl">
-              <%= stroke_icon(:share, 'size-4 shrink-0') %>
-              <span class="sr-only" data-share-link-target="label"><%= t('bookshelves.show.share.label') %></span>
-            </button>
+    <header class="bookshelves-hub-reveal relative mb-10 text-center sm:mb-12">
+      <span class="pointer-events-none absolute inset-x-0 -top-6 z-0 select-none text-center text-[4.5rem] font-normal leading-none text-fg/[0.06] sm:-top-8 sm:text-[11rem]" aria-hidden="true">ПОЛИЦЯ</span>
+      <div class="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
+        <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
+          <%= t('bookshelves.show.eyebrow') %>
+        </p>
+        <% title_words = @bookshelf.title.to_s.split %>
+        <h1 class="hub-hero-title min-w-0 break-words text-[2.25rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+          <% if title_words.size > 1 %>
+            <%= title_words[0...-1].join(' ') %>
           <% end %>
-        </div>
-        <p class="mt-3 text-sm text-fg-muted sm:mt-4">
+          <% if title_words.any? %>
+            <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500"><%= title_words.last %></span>
+          <% end %>
+        </h1>
+        <p class="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted sm:mt-4">
           <%= link_to @bookshelf.user_name,
                       profile_path(@bookshelf.user_sqid),
-                      class: 'rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                      class: 'rounded-sm text-fg-secondary transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+          <% if @pagy.count.positive? %>
+            <span class="text-brand/60" aria-hidden="true">·</span>
+            <span class="tabular-nums"><%= t('bookshelves.index.fictions_count', count: @pagy.count) %></span>
+          <% end %>
         </p>
         <% if @bookshelf.description.present? %>
-          <p class="mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
             <%= @bookshelf.description %>
           </p>
         <% end %>
+        <% if @top_genres.present? %>
+          <ul class="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5" aria-label="Топ жанри полиці">
+            <% @top_genres.each do |genre| %>
+              <li>
+                <%= link_to genre.name,
+                            fiction_genre_fictions_path(genre.slug),
+                            **turbo_drive_visit_data,
+                            class: 'inline-block border border-line-strong/80 bg-surface/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-secondary backdrop-blur-sm transition-colors duration-200 hover:border-brand/60 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
       </div>
-
-      <% if @header_covers.any? %>
-        <ul class="bookshelves-hub-cover-fan flex shrink-0 items-end -space-x-3 sm:-space-x-4" aria-hidden="true">
-          <% @header_covers.each_with_index do |fiction, index| %>
-            <li class="relative w-12 shrink-0 overflow-hidden rounded-md bg-surface-strong ring-2 ring-page sm:w-14"
-                style="z-index: <%= @header_covers.size - index %>;">
-              <%= cover_card_picture_tag(
-                    fiction.cover,
-                    preset: :thumb,
-                    alt: t('meta.cover_alt', title: fiction.title),
-                    class: 'aspect-[2/3] w-full object-cover',
-                    loading: (index < 2 ? 'eager' : 'lazy'),
-                    decoding: 'async',
-                    fetchpriority: (index.zero? ? 'high' : nil),
-                    srcset: true,
-                    sizes: Meta::CoverCardPresets::HUB_FAN_SIZES
-                  ) %>
-            </li>
-          <% end %>
-        </ul>
-      <% end %>
     </header>
 
     <section class="bookshelves-hub-reveal" aria-label="<%= t('bookshelves.show.works') %>">
       <%= render 'bookshelves/hub_section_heading', title: t('bookshelves.show.works') %>
-      <div class="bookshelves-hub-band rounded-2xl px-3 py-5 sm:px-5 sm:py-6">
-        <%= render 'bookshelves/fiction_list',
-                   bookshelf: @bookshelf,
-                   fictions: @fictions,
-                   pagy: @pagy,
-                   hidden_fiction_count: @hidden_fiction_count,
-                   content_filter_fingerprint: @content_filter_fingerprint %>
-      </div>
+      <%= render 'bookshelves/fiction_list',
+                 bookshelf: @bookshelf,
+                 fictions: @fictions,
+                 pagy: @pagy,
+                 hidden_fiction_count: @hidden_fiction_count,
+                 content_filter_fingerprint: @content_filter_fingerprint %>
     </section>
+
+    <% if @related_shelves && @related_shelves[:entries].any? %>
+      <section class="bookshelves-hub-reveal mt-14 sm:mt-16" aria-label="<%= @related_shelves[:from_author] ? 'Ще полиці автора' : 'Ще полиці' %>">
+        <%= render Ui::ShowcaseSectionHeaderComponent.new(
+              title: @related_shelves[:from_author] ? 'Ще від' : 'Ще',
+              accent: @related_shelves[:from_author] ? 'автора' : 'полиці'
+            ) do |header| %>
+          <% header.with_badge do %>
+            <%= render 'home/section_more_link', path: bookshelves_path %>
+          <% end %>
+        <% end %>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <% @related_shelves[:entries].each do |entry| %>
+            <%= render 'bookshelves/hub_card_popular', entry: entry %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
   </div>
 </div>

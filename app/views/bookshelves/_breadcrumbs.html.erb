@@ -1,13 +1,19 @@
 <%# locals: (bookshelf:) %>
-<nav class="bookshelves-hub-reveal mb-4 text-xs text-fg-muted sm:mb-5 sm:text-sm" aria-label="<%= t('bookshelves.show.breadcrumb_nav') %>">
-  <ol class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-    <li>
-      <%= link_to t('bookshelves.index.title'), bookshelves_path,
-                  class: 'rounded-sm transition-colors hover:text-fg-brand hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
-    </li>
-    <li class="select-none text-fg-subtle" aria-hidden="true">·</li>
-    <li class="min-w-0 truncate font-medium text-fg">
-      <span aria-current="page"><%= bookshelf.title %></span>
-    </li>
-  </ol>
-</nav>
+<div class="bookshelves-hub-reveal pb-5 sm:pb-6">
+  <nav class="min-w-0" aria-label="<%= t('bookshelves.show.breadcrumb_nav') %>">
+    <ol class="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 border border-line-strong bg-surface/65 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-fg-muted backdrop-blur-md">
+      <li>
+        <%= link_to t('bookshelves.index.title'), bookshelves_path,
+                    class: 'transition-colors duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+      </li>
+      <li class="select-none text-brand/60" aria-hidden="true">
+        <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </li>
+      <li class="min-w-0 truncate font-semibold text-fg-brand">
+        <span aria-current="page"><%= bookshelf.title %></span>
+      </li>
+    </ol>
+  </nav>
+</div>

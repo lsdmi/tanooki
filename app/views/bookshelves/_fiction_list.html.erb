@@ -17,6 +17,7 @@
         <% if fictions.any? %>
           <%= render 'fiction_lists/catalog_grid',
                      fictions: fictions,
+                     showcase_style: true,
                      mid_ad_placement: :bookshelf,
                      mid_ad_navigation_key: "#{bookshelf.sqid}-p#{pagy.page}" %>
           <%= ui_pagination(

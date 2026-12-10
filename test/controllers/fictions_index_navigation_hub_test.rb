@@ -18,7 +18,7 @@ class FictionsIndexNavigationHubTest < ActionDispatch::IntegrationTest
 
     labels = css_select('[aria-label="Писальня, сховище і календар"] a').map { |node| node.text.squish }
 
-    assert_equal ['Увійти та почати писати', 'Відкрити сховище', 'Відкрити календар'], labels
+    assert_equal ['Увійти та почати писати', 'Сховище', 'Календар'], labels
   end
 
   test 'hub omits the library card' do
@@ -42,6 +42,6 @@ class FictionsIndexNavigationHubTest < ActionDispatch::IntegrationTest
 
     assert_select '[aria-label="Писальня, сховище і календар"] a[href=?]',
                   studio_index_path(tab: 'writings'),
-                  text: /Відкрити писальню/
+                  text: /Писальня/
   end
 end

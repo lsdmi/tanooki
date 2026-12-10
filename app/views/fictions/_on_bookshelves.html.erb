@@ -1,29 +1,31 @@
-<%# locals: (shelves:) %>
+<%# locals: (shelves:, counts: {}) %>
 <% chip_class = [
-     'inline-flex max-w-full items-center truncate rounded-lg border border-line-strong',
-     'bg-main px-3 py-px text-sm/5 font-normal text-fg transition-colors',
-     'hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-brand',
-     'focus-visible:ring-offset-2 focus-visible:ring-offset-main'
+     'group inline-flex max-w-full items-center gap-2 border border-line-strong/80',
+     'border-l-2 border-l-brand/60 bg-surface/65 px-3.5 py-2 text-xs font-medium text-fg',
+     'backdrop-blur-sm transition-colors duration-200 hover:border-brand/60 hover:bg-brand-subtle/35 hover:text-fg-brand',
+     'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'
    ].join(' ') %>
 
-<section class="flex flex-col gap-3" aria-labelledby="fiction-on-bookshelves-title">
-  <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-    <h2 id="fiction-on-bookshelves-title" class="text-sm/5 font-medium text-fg-muted">
-      <%= t('fictions.about.on_bookshelves.title') %>
-    </h2>
+<section class="flex flex-col gap-3.5 border-t border-line-strong/70 pt-6" aria-labelledby="fiction-on-bookshelves-title">
+  <div class="flex items-center justify-between gap-4">
+    <h2 id="fiction-on-bookshelves-title" class="<%= Fictions::AboutCardStyles::TITLE %>"><%= t('fictions.about.on_bookshelves.title') %></h2>
     <%= link_to bookshelves_path,
-                class: [
-                  'inline-flex items-center gap-0.5 rounded-sm text-sm/5 font-medium text-fg-brand',
-                  'transition-colors hover:text-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'
-                ].join(' ') do %>
-      <%= t('fictions.about.on_bookshelves.all') %>
-      <%= stroke_icon(:chevron_right, 'size-4 shrink-0') %>
+                class: 'inline-flex items-center gap-1 text-[11px]/4 font-semibold uppercase tracking-[0.14em] text-fg-brand transition-colors hover:text-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+      <span><%= t('fictions.about.on_bookshelves.all') %></span>
+      <%= stroke_icon(:chevron_right, 'size-3.5 shrink-0') %>
     <% end %>
   </div>
-  <ul class="flex flex-wrap gap-2">
+
+  <ul class="flex flex-wrap gap-2.5">
     <% shelves.each do |bookshelf| %>
       <li class="min-w-0 max-w-full">
-        <%= link_to bookshelf.title, bookshelf_path(bookshelf), class: chip_class %>
+        <%= link_to bookshelf_path(bookshelf), class: chip_class do %>
+          <%= stroke_icon(:bookmark, 'size-3.5 shrink-0 text-brand/75 transition-colors group-hover:text-brand') %>
+          <span class="truncate"><%= bookshelf.title %></span>
+          <% if (count = counts[bookshelf.id]).to_i.positive? %>
+            <span class="shrink-0 text-[11px] text-fg-muted tabular-nums">· <%= count %></span>
+          <% end %>
+        <% end %>
       </li>
     <% end %>
   </ul>

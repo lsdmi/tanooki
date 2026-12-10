@@ -95,17 +95,20 @@ class FictionUpdatesPresenter
     {
       chapters_count: fiction_chapters.count,
       chapters_released_at: min_public_at_formatted(fiction_chapters),
-      fiction_genres: fiction.genres.sample(3).map { |g| { name: g.name, slug: g.slug } },
       fiction_slug: fiction_slug,
       fiction_title: fiction.title,
       scanlator_bank_url: scanlator&.donation_url,
       scanlator_slug: scanlator&.slug,
       scanlator_title: scanlator&.title
-    }.merge(calendar_filter_fields(fiction))
+    }.merge(calendar_fiction_fields(fiction))
   end
 
-  def calendar_filter_fields(fiction)
-    { content_rating: fiction.content_rating_before_type_cast, genre_ids: fiction.genres.map(&:id) }
+  def calendar_fiction_fields(fiction)
+    {
+      content_rating: fiction.content_rating_before_type_cast,
+      fiction_id: fiction.id,
+      genre_ids: fiction.genres.map(&:id)
+    }
   end
 
   def min_public_at_formatted(fiction_chapters)

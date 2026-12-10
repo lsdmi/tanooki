@@ -1,16 +1,13 @@
 <%# locals: (skeleton:, pagy:, fictions:, section_class: "mt-10 lg:mt-14") %>
 <section class="<%= section_class %>" aria-labelledby="genre-recommended">
-  <header class="flex gap-3 sm:gap-4 mb-5 lg:mb-6">
-    <div class="w-1.5 shrink-0 self-stretch min-h-[2.75rem] rounded-lg bg-brand" aria-hidden="true"></div>
-    <div class="min-w-0 pt-0.5">
-      <h2 id="genre-recommended" class="text-xl sm:text-2xl font-medium text-fg leading-snug">
-        <%= skeleton.recommended_title %>
-      </h2>
-      <p class="mt-1.5 text-sm sm:text-[15px] text-fg-secondary leading-relaxed max-w-3xl">
-        <%= skeleton.recommended_subtitle %>
-      </p>
-    </div>
-  </header>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(
+        title: 'Нові',
+        accent: 'релізи',
+        id: 'genre-recommended',
+        margin_class: 'mb-5 lg:mb-6'
+      ) do %>
+    <%= render 'home/section_more_link', path: alphabetical_fictions_path(genre: skeleton.genre.id) %>
+  <% end %>
 
   <%= render 'fictions/genres/genre_recent_fictions_frame',
              skeleton: skeleton,

@@ -70,7 +70,10 @@ class BookshelvesController < ApplicationController
 
   def prepare_hub
     hub = { viewer: current_user, filter: current_content_filter }
-    @popular = Bookshelves::HubPreview.popular(**hub) unless recent_hub_frame?
+    unless recent_hub_frame?
+      @popular = Bookshelves::HubPreview.popular(**hub)
+      @hub_stats = Bookshelves::HubPreview.stats(**hub)
+    end
     @pagy, recent = pagy(Bookshelves::HubPreview.recent_scope(exclude_ids: hub_exclude_ids(hub), **hub),
                          limit: Bookshelves::HubPreview::RECENT_PER_PAGE)
     @recent = Bookshelves::HubPreview.decorate(recent, **hub)
@@ -87,11 +90,15 @@ class BookshelvesController < ApplicationController
   end
 
   def prepare_bookshelf_fictions
+    hub = { viewer: current_user, filter: current_content_filter }
     relation, @hidden_fiction_count, @content_filter_fingerprint = Bookshelves::VisibleFictions.call(
-      bookshelf: @bookshelf, viewer: current_user, filter: current_content_filter
+      bookshelf: @bookshelf, **hub
     )
-    @header_covers = relation.joins(:cover_attachment).includes(:cover_attachment).limit(5)
-    @pagy, @fictions = pagy(relation.includes(:genres, :cover_attachment), limit: 24)
+    @pagy, @fictions = pagy(relation.includes(:cover_attachment), limit: 24)
+    return if turbo_frame_request_id == 'fiction-list-page'
+
+    @top_genres = Bookshelves::HubPreview.top_genres_for(relation)
+    @related_shelves = Bookshelves::HubPreview.related_for(@bookshelf, **hub)
   end
 
   def bookshelf_list_locals

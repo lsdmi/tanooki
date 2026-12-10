@@ -3,6 +3,8 @@
 require 'test_helper'
 
 class CalendarGridViewTest < ActionView::TestCase
+  helper ApplicationHelper
+
   helper do
     def calendar_adsense_renderable? = false
   end
@@ -23,6 +25,23 @@ class CalendarGridViewTest < ActionView::TestCase
     assert_select 'a', text: 'Підтримка', count: 0
   end
 
+  test 'shows a thumbnail cover when the fiction has one' do
+    fiction = fictions(:one)
+    fiction.cover.attach(valid_cover_upload)
+
+    render partial: 'chapters_calendar/calendar_grid',
+           locals: { fictions: [day_with(cover: fiction.cover)], subscriptions_filter_active: false }
+
+    assert_select "a[href='#{fiction_path(fiction.slug)}'][aria-hidden='true'][tabindex='-1'] picture"
+  end
+
+  test 'no thumbnail without a cover' do
+    render partial: 'chapters_calendar/calendar_grid',
+           locals: { fictions: [day_with(cover: nil)], subscriptions_filter_active: false }
+
+    assert_select "a[aria-hidden='true'][tabindex='-1']", count: 0
+  end
+
   private
 
   def day_with(**update)
@@ -30,7 +49,7 @@ class CalendarGridViewTest < ActionView::TestCase
     scanlator = scanlators(:one)
     {
       date: '06.10', day: 'Вівторок',
-      updates: [{ chapters_count: 1, chapters_released_at: '12:00', fiction_genres: [],
+      updates: [{ chapters_count: 1, chapters_released_at: '12:00',
                   fiction_slug: fiction.slug, fiction_title: fiction.title,
                   scanlator_slug: scanlator.slug, scanlator_title: scanlator.title, **update }]
     }

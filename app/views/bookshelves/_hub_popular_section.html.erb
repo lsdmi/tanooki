@@ -1,25 +1,30 @@
 <%# locals: (entries:) %>
 <% return if entries.blank? %>
-<section class="bookshelves-hub-reveal" aria-label="<%= t('bookshelves.index.popular') %>">
-  <%# Mobile: snap rail. From md up: always 4 equal cols (POPULAR_LIMIT) — no empty 5th slot. %>
-  <div
-    class="bookshelves-hub-snap -mr-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch] md:hidden"
-    role="region"
-    aria-label="<%= t('bookshelves.index.popular') %>">
-    <% entries.each_with_index do |entry, index| %>
-      <div class="w-[153px] shrink-0 snap-start sm:w-[180px]">
-        <%= render 'bookshelves/hub_card_popular', entry:, lcp: index.zero? %>
-      </div>
-    <% end %>
-    <div class="w-1 shrink-0 snap-end" aria-hidden="true"></div>
-  </div>
+<% featured_entry = entries.first %>
+<% secondary_entries = entries.drop(1) %>
+<section class="bookshelves-hub-reveal flex flex-col gap-5" aria-label="<%= t('bookshelves.index.popular') %>">
+  <%= render 'bookshelves/hub_card_featured', entry: featured_entry %>
 
-  <div
-    class="hidden md:grid md:grid-cols-4 md:gap-5 lg:gap-6"
-    role="region"
-    aria-label="<%= t('bookshelves.index.popular') %>">
-    <% entries.each_with_index do |entry, index| %>
-      <%= render 'bookshelves/hub_card_popular', entry:, lcp: index.zero? %>
-    <% end %>
-  </div>
+  <% if secondary_entries.any? %>
+    <div
+      class="bookshelves-hub-snap -mr-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch] md:hidden"
+      role="region"
+      aria-label="<%= t('bookshelves.index.popular') %>">
+      <% secondary_entries.each_with_index do |entry, index| %>
+        <div class="w-[260px] shrink-0 snap-start">
+          <%= render 'bookshelves/hub_card_popular', entry:, lcp: false, rank: index + 2 %>
+        </div>
+      <% end %>
+      <div class="w-1 shrink-0 snap-end" aria-hidden="true"></div>
+    </div>
+
+    <div
+      class="hidden md:grid md:grid-cols-3 md:gap-5"
+      role="region"
+      aria-label="<%= t('bookshelves.index.popular') %>">
+      <% secondary_entries.each_with_index do |entry, index| %>
+        <%= render 'bookshelves/hub_card_popular', entry:, lcp: false, rank: index + 2 %>
+      <% end %>
+    </div>
+  <% end %>
 </section>

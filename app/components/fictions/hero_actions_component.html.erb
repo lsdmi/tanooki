@@ -1,19 +1,26 @@
-<%= tag.div(id: DOM_ID, class: 'flex flex-col gap-5 md:gap-4') do %>
-  <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:pt-2">
+<% secondary_btn = '!rounded-none !text-xs !font-semibold uppercase tracking-[0.1em] !border !border-line-strong/80 !bg-surface/70 backdrop-blur-sm hover:!border-brand/60 hover:!text-fg-brand' %>
+<%= tag.div(id: DOM_ID, class: 'flex flex-col gap-4') do %>
+  <div class="flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:pt-1">
     <% if cta? %>
       <%= tag.div(class: 'contents', **guest_continue_attributes) do %>
-        <%= render Ui::ButtonComponent.new(label: cta_label, as: :link, href: cta_href, html: cta_html) do %>
+        <%= render Ui::ButtonComponent.new(
+              label: cta_label, as: :link, href: cta_href,
+              html: cta_html.merge(class: "#{cta_html[:class]} !rounded-none !px-6 !text-xs !font-bold !text-white !bg-amber-600 hover:!bg-amber-700 uppercase tracking-[0.12em] shadow-md shadow-amber-900/20".strip)
+            ) do %>
           <%= stroke_icon(:book_open) %>
           <%= tag.span cta_label, data: ({ guest_continue_target: 'label' } if guest?) %>
         <% end %>
       <% end %>
     <% end %>
 
-    <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, label: official_edition_label, variant: :licensed, icon_first: true, html: { class: 'w-full md:w-auto' }) %>
+    <%= render Fictions::OfficialEditionButtonComponent.new(
+          fiction:, label: official_edition_label, variant: :primary, icon_first: true,
+          html: { class: "w-full md:w-auto #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}" }
+        ) %>
 
     <% if guest? %>
       <%= render Ui::ButtonComponent.new(label: t('fictions.hero.library.add'), variant: :on_media, as: :link,
-                                         href: login_path, html: { class: 'w-full md:w-auto' }) do %>
+                                         href: login_path, html: { class: "w-full md:w-auto #{secondary_btn}" }) do %>
         <%= stroke_icon(:bookmark) %>
         <span><%= t('fictions.hero.library.add') %></span>
       <% end %>
@@ -21,7 +28,8 @@
       <%= render Ui::BottomSheetComponent.new(title: shelf_sheet_title, id: "#{DOM_ID}-shelves",
                                               html: { class: 'w-full md:w-auto' }) do |sheet| %>
         <% sheet.with_trigger do %>
-          <%= render Ui::ButtonComponent.new(label: shelf_label, variant: :on_media, full_width: true) do %>
+          <%= render Ui::ButtonComponent.new(label: shelf_label, variant: :on_media, full_width: true,
+                                             html: { class: secondary_btn }) do %>
             <%= stroke_icon(:bookmark) %>
             <span><%= shelf_label %></span>
             <%= stroke_icon(:chevron_down) %>
@@ -47,7 +55,6 @@
       <%= render Fictions::TeamMenuComponent.new(fiction:, user:) %>
     <% end %>
 
-    <%# Phones: label + icon; from md: icon-only square, same as team «Керування». %>
     <%= tag.div class: 'w-full md:w-auto',
                 data: {
                   controller: 'share-link',
@@ -59,7 +66,7 @@
                 } do %>
       <%= render Ui::ButtonComponent.new(label: t('fictions.hero.share.label'), variant: :on_media, full_width: true,
                                          html: {
-                                           class: 'md:size-10 md:px-0',
+                                           class: "md:size-10 md:px-0 #{secondary_btn}",
                                            title: t('fictions.hero.share.label'),
                                            data: { action: 'share-link#share' }
                                          }) do %>
@@ -70,11 +77,16 @@
   </div>
 
   <% if stopped_past_license? %>
-    <p class="text-xs/5 text-fg-secondary">
+    <p class="text-[11px]/5 font-medium uppercase tracking-[0.1em] text-fg-muted tabular-nums">
       <span class="md:hidden"><%= licensed_progress_line(short: true) %></span>
       <span class="max-md:hidden"><%= licensed_progress_line %></span>
     </p>
   <% elsif (line = reading_progress_line) %>
-    <p class="text-xs/5 text-fg-secondary"><%= line %></p>
+    <div class="flex max-w-sm flex-col gap-1.5">
+      <p class="text-[11px]/5 font-medium uppercase tracking-[0.1em] text-fg-muted tabular-nums"><%= line %></p>
+      <div class="h-0.5 w-full overflow-hidden bg-line/70" aria-hidden="true">
+        <div class="h-full bg-brand transition-all duration-300 <%= 'min-w-2' if reading_progress_percent.positive? %>" style="width: <%= reading_progress_percent %>%"></div>
+      </div>
+    </div>
   <% end %>
 <% end %>

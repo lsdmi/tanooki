@@ -1,17 +1,18 @@
 <%# locals: (fiction:, id: 'official-edition') %>
-<section class="relative flex flex-col gap-4 rounded-xl bg-main p-5 ring-1 ring-inset ring-status-licensed-subtle-border" id="<%= id %>-card" aria-labelledby="<%= id %>-title">
-  <div class="flex items-center gap-3">
-    <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-status-licensed-subtle-bg text-fg" aria-hidden="true">
+<section class="relative flex flex-col gap-4 border border-line/70 border-l-2 border-l-brand/60 bg-surface/55 p-5 backdrop-blur-sm" id="<%= id %>-card" aria-labelledby="<%= id %>-title">
+  <div class="flex items-start gap-4">
+    <span class="flex size-10 shrink-0 items-center justify-center border border-line-strong/80 bg-surface/70 text-brand" aria-hidden="true">
       <%= stroke_icon(:book_open, 'size-5') %>
     </span>
-    <div class="flex min-w-0 flex-col">
-      <h2 id="<%= id %>-title" class="text-xl/7 font-medium text-fg"><%= t('fictions.license.card.title') %></h2>
+    <div class="flex min-w-0 flex-col gap-1.5">
       <% if fiction.license_publisher %>
-        <p class="text-sm/5 text-status-licensed-solid">«<%= fiction.license_publisher %>»</p>
+        <p class="text-[11px]/4 font-semibold uppercase tracking-[0.16em] text-fg-brand">«<%= fiction.license_publisher %>»</p>
       <% end %>
+      <h2 id="<%= id %>-title" class="hub-hero-title text-xl/7 font-normal tracking-tight text-fg"><%= t('fictions.license.card.title') %></h2>
     </div>
   </div>
-  <p class="text-sm/5 text-fg-secondary"><%= t(fiction.license_readable_count.positive? ? :body_preview : :body, scope: 'fictions.license.card') %></p>
+  <p class="text-sm/6 text-fg-secondary"><%= t(fiction.license_readable_count.positive? ? :body_preview : :body, scope: 'fictions.license.card') %></p>
   <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, label: t('fictions.license.card.link'),
-                                                          variant: :licensed, full_width: true) %>
+                                                          variant: :primary, full_width: true,
+                                                          html: { class: "!rounded-none #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}" }) %>
 </section>

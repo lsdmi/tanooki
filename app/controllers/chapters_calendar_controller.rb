@@ -3,7 +3,7 @@
 # Calendar of recent chapter releases, optionally filtered to subscribed fictions.
 class ChaptersCalendarController < ApplicationController
   # Bump when calendar payload shape changes (e.g. presenter hash keys).
-  CALENDAR_CACHE_VERSION = 4
+  CALENDAR_CACHE_VERSION = 5
 
   before_action :pokemon_appearance, only: [:index]
 
@@ -36,12 +36,27 @@ class ChaptersCalendarController < ApplicationController
   end
 
   def calendar_updates
-    if subscriptions_filter?
-      @content_filter_hidden = 0
-      cached_subscription_updates
-    else
-      filter_calendar_days(cached_all_fictions)
+    days =
+      if subscriptions_filter?
+        @content_filter_hidden = 0
+        cached_subscription_updates
+      else
+        filter_calendar_days(cached_all_fictions)
+      end
+    attach_covers(days)
+  end
+
+  # Covers are looked up per request, not cached: the cached payload stays plain data.
+  def attach_covers(days)
+    covers = covers_by_fiction_id(days)
+    days.map do |day|
+      day.merge(updates: day[:updates].map { |update| update.merge(cover: covers[update[:fiction_id]]) })
     end
+  end
+
+  def covers_by_fiction_id(days)
+    ids = days.flat_map { |day| day[:updates].pluck(:fiction_id) }.compact.uniq
+    Fiction.includes(:cover_attachment).where(id: ids).to_h { |fiction| [fiction.id, fiction.cover] }
   end
 
   def cached_subscription_updates

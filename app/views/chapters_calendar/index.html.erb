@@ -1,32 +1,33 @@
-<section class="relative min-h-screen overflow-hidden bg-surface">
-  <%= tag.div **lazy_decoration_background(
-        'psyduck_background.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed'
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-surface/95 dark:bg-surface/90"></div>
+<div class="home-theme relative min-h-screen overflow-hidden">
+  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <% 16.times do %><span></span><% end %>
+  </div>
 
-  <div class="relative z-10 mx-auto max-w-5xl px-4">
-    <div class="p-4 sm:p-8">
-      <div class="flex flex-row items-center justify-center">
-        <h1 class="mr-4 text-3xl font-normal leading-none tracking-tighter text-fg sm:text-4xl lg:text-6xl">
-          Календар<br><span class="text-fg-muted">Оновлень</span>
+  <div class="relative z-10 mx-auto max-w-[1300px] px-4 pt-6 sm:pt-10 lg:pt-12">
+    <header class="relative mb-8 text-center sm:mb-10">
+      <span class="pointer-events-none absolute inset-x-0 -top-4 z-0 select-none text-[4rem] font-normal leading-none tracking-tight text-fg/[0.05] sm:-top-7 sm:text-[7.5rem] lg:text-[9.5rem]" aria-hidden="true">ОНОВЛЕННЯ</span>
+      <div class="relative z-10 flex flex-col items-center">
+        <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
+          Розділи за останні три дні
+        </p>
+        <h1 class="hub-hero-title text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+          Календар
+          <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">оновлень</span>
         </h1>
-        <div class="max-h-64">
-          <%= image_tag 'calendar.webp', alt: 'reader', class: 'max-h-64 object-cover', height: 128, width: 128 %>
-        </div>
+        <p class="mt-3 text-sm leading-relaxed text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+          <%= "#{l(Date.today - 2, format: '%d %B')} - #{l(Date.today, format: '%d %B')}, #{Date.today.year}" %>
+        </p>
       </div>
-      <p class="mt-4 text-center text-lg font-normal text-fg-secondary sm:text-xl lg:text-2xl">
-        <%= "#{l(Date.today - 2, format: '%B %d')} - #{l(Date.today, format: '%B %d')}, #{Date.today.year}" %>
-      </p>
+    </header>
+
+    <div class="relative z-10 flex w-full flex-col items-center pb-12">
+      <%= turbo_frame_tag "chapters_calendar_updates", class: "flex w-full flex-col items-center" do %>
+        <%= render "chapters_calendar/updates_frame",
+                   fictions: @fictions,
+                   subscriptions_filter_active: @subscriptions_filter_active,
+                   content_filter_hidden: @content_filter_hidden %>
+      <% end %>
     </div>
   </div>
-
-  <div class="relative z-10 flex w-full flex-col items-center px-4 pb-12">
-    <%= turbo_frame_tag "chapters_calendar_updates", class: "flex w-full flex-col items-center" do %>
-      <%= render "chapters_calendar/updates_frame",
-                 fictions: @fictions,
-                 subscriptions_filter_active: @subscriptions_filter_active,
-                 content_filter_hidden: @content_filter_hidden %>
-    <% end %>
-  </div>
-</section>
+</div>

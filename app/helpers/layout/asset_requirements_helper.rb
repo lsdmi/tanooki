@@ -12,9 +12,7 @@ module Layout
       'admin/contests' => %w[new edit create update]
     }.freeze
 
-    FLATPICKR_FORM_PAGES = {
-      'chapters' => %w[new edit create update]
-    }.freeze
+    FLATPICKR_FORM_PAGES = { 'chapters' => %w[new edit create update] }.freeze
 
     SLIMSELECT_FORM_PAGES = {
       'fictions' => %w[new edit create update],
@@ -28,6 +26,16 @@ module Layout
     SWEETALERT_PAGES = {
       'studio' => :all,
       'readings' => %w[show]
+    }.freeze
+
+    HOME_SHOWCASE_PAGES = {
+      'home' => :all, 'fictions' => %w[index show], 'fiction_lists' => %w[alphabetical],
+      'chapters_calendar' => %w[index], 'fictions/genres' => %w[show], 'bookshelves' => %w[index show]
+    }.freeze
+
+    CATALOG_STORAGE_PAGES = {
+      'fiction_lists' => %w[alphabetical], 'scanlators' => %w[show],
+      'bookshelves' => %w[show index], 'fictions/genres' => %w[show]
     }.freeze
 
     FLATPICKR_STYLESHEET_URL = 'https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css'
@@ -78,9 +86,7 @@ module Layout
     end
 
     def requires_catalog_storage_styles?
-      (controller_path == 'fiction_lists' && action_name == 'alphabetical') ||
-        (controller_path == 'scanlators' && action_name == 'show') ||
-        (controller_path == 'bookshelves' && action_name.in?(%w[show index]))
+      mapped_page?(CATALOG_STORAGE_PAGES)
     end
 
     def requires_bookshelves_hub_styles?
@@ -92,9 +98,7 @@ module Layout
     end
 
     def requires_home_showcase_styles?
-      controller_path == 'home' ||
-        (controller_path == 'fictions' && action_name == 'index') ||
-        (controller_path == 'fiction_lists' && action_name == 'alphabetical')
+      mapped_page?(HOME_SHOWCASE_PAGES)
     end
 
     def requires_sweetalert_styles?

@@ -369,6 +369,26 @@ html:not(.dark) .contests-page {
     drop-shadow(0 8px 18px rgb(244 63 94 / 0.32));
 }
 
+/* Volumetric hero title (awards-style): soft embossed edge; gradient accent span stays crisp. */
+.hub-hero-title {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.85),
+    0 2px 0 rgb(15 23 42 / 0.08),
+    0 3px 2px rgb(15 23 42 / 0.12),
+    0 6px 14px rgb(15 23 42 / 0.12);
+}
+
+.dark .hub-hero-title {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.18),
+    0 3px 2px rgb(0 0 0 / 0.4),
+    0 8px 18px rgb(0 0 0 / 0.45);
+}
+
+.hub-hero-title > span {
+  text-shadow: none;
+}
+
 .tactile-book {
   --tactile-book-pages:
     1px 0 0 0 rgb(246 242 234),
@@ -407,6 +427,18 @@ html:not(.dark) .contests-page {
     8px 1.5px 0 0 rgb(206 198 182),
     9px 2px 0 0 rgb(244 239 230),
     10px 2px 0 0 rgb(188 179 162);
+}
+
+@media (max-width: 639px) {
+  .tactile-book-slim {
+    --tactile-book-pages:
+      1px 0 0 0 rgb(246 242 234),
+      2px 0 0 0 rgb(214 206 190),
+      3px 0.5px 0 0 rgb(248 244 236),
+      4px 0.5px 0 0 rgb(212 204 188),
+      5px 1px 0 0 rgb(244 239 230),
+      6px 1px 0 0 rgb(188 179 162);
+  }
 }
 
 .tactile-book::after {

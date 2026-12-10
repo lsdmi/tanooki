@@ -1,0 +1,115 @@
+<%# locals: (entry:) %>
+<% bookshelf = entry.bookshelf %>
+<% user = bookshelf.user %>
+<% lead_cover = entry.covers.first&.cover %>
+<% has_covers = entry.covers.any? %>
+<% animate = entry.covers.size >= 2 %>
+<% cover_data = turbo_drive_visit_data[:data] || {} %>
+<% cover_data = cover_data.merge(controller: 'genre-cover-stack') if animate %>
+<% band = entry.max_content_rating.to_i %>
+<% age_rating = if band >= Fiction.content_ratings.fetch('eighteen') then 'eighteen'
+                elsif band >= Fiction.content_ratings.fetch('sixteen') then 'sixteen'
+                end %>
+<article class="group relative grid min-w-0 overflow-hidden border border-line/80 bg-surface/55 backdrop-blur-[4px] transition-all duration-300 hover:border-brand/60 hover:bg-surface/70 <%= has_covers ? 'md:grid-cols-[300px_1fr] lg:grid-cols-[380px_1fr]' : '' %>">
+  <div class="pointer-events-none absolute inset-x-0 top-0 z-30 h-[2px] bg-gradient-to-r from-brand via-brand/60 to-transparent" aria-hidden="true"></div>
+
+  <% if has_covers %>
+    <%= link_to bookshelf_path(bookshelf),
+                data: cover_data,
+                class: 'relative flex items-center justify-center overflow-hidden px-6 py-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand md:border-r md:border-line/50',
+                aria: { label: bookshelf.title } do %>
+      <% if lead_cover&.attached? %>
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <%= cover_card_picture_tag(
+                lead_cover,
+                preset: :thumb,
+                alt: '',
+                class: 'h-full w-full scale-125 object-cover opacity-30 blur-2xl saturate-150 transition-transform duration-500 group-hover:scale-135 dark:opacity-35',
+                picture_html: { class: 'block h-full w-full' },
+                loading: 'eager',
+                decoding: 'async'
+              ) %>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/85 via-surface/20 to-transparent md:bg-gradient-to-r md:from-transparent md:via-surface/15 md:to-surface/75"></div>
+        </div>
+      <% end %>
+
+      <span class="pointer-events-none absolute left-4 top-3.5 z-20 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-fg-brand tabular-nums" aria-hidden="true">
+        <span>01</span>
+        <span class="h-px w-4 bg-brand/60"></span>
+        <span class="text-[10px] tracking-[0.14em] text-fg-muted">Топ полиця</span>
+      </span>
+
+      <% if age_rating %>
+        <%= render Fictions::CoverAgeBadgeComponent.new(rating: age_rating, variant: :ribbon, size: :sm) %>
+      <% end %>
+
+      <div class="relative z-10 mt-4 h-[184px] w-[170px] sm:h-[200px] sm:w-[184px]">
+        <%= render 'fictions/genre_spotlight_covers',
+                   fictions: entry.covers,
+                   cover_preset: :thumb,
+                   eager_first: true,
+                   decorative: false,
+                   age_badge: false,
+                   srcset: true,
+                   sizes: Meta::CoverCardPresets::HUB_FOCUS_SIZES %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <div class="relative z-10 flex min-w-0 flex-col gap-3 p-5 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <%= link_to profile_path(bookshelf.user_sqid),
+                  **turbo_drive_visit_data,
+                  class: 'inline-flex min-w-0 items-center gap-2 text-xs font-medium text-fg-muted transition-colors duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm' do %>
+        <% if user&.avatar&.image&.attached? %>
+          <%= image_tag avatar_image_url(user.avatar.image),
+                        alt: '',
+                        class: 'size-6 shrink-0 rounded-full object-cover ring-1 ring-brand/40',
+                        height: 24,
+                        width: 24 %>
+        <% end %>
+        <span class="truncate"><%= bookshelf.user_name %></span>
+      <% end %>
+
+      <% if entry.fictions_count.positive? %>
+        <span class="shrink-0 border border-brand/45 bg-brand-subtle px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-brand tabular-nums">
+          <%= t('bookshelves.index.fictions_count', count: entry.fictions_count) %>
+        </span>
+      <% end %>
+    </div>
+
+    <h3 class="text-xl font-bold leading-tight tracking-tight text-fg sm:text-2xl">
+      <%= link_to bookshelf.title, bookshelf_path(bookshelf),
+                  **turbo_drive_visit_data,
+                  class: 'home-card-title line-clamp-2 rounded-sm transition-colors duration-200 hover:text-fg-brand group-hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+    </h3>
+
+    <% if bookshelf.description.present? %>
+      <p class="line-clamp-3 max-w-2xl text-sm leading-relaxed text-fg-secondary sm:text-[0.9375rem]">
+        <%= bookshelf.description %>
+      </p>
+    <% end %>
+
+    <div class="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line/50 pt-3">
+      <% if entry.top_genres.any? %>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
+          <% entry.top_genres.first(Bookshelves::HubPreview::TOP_GENRES).each_with_index do |genre, idx| %>
+            <% if idx.positive? %><span class="text-brand/60" aria-hidden="true">·</span><% end %>
+            <%= link_to genre.name, fiction_genre_fictions_path(genre.slug),
+                        **turbo_drive_visit_data,
+                        class: 'transition-colors duration-200 hover:text-fg-brand' %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= link_to bookshelf_path(bookshelf),
+                  **turbo_drive_visit_data,
+                  class: 'inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-fg-brand transition-colors duration-200 hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+        <span>Відкрити полицю</span>
+        <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      <% end %>
+    </div>
+  </div>
+</article>

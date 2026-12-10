@@ -1,68 +1,77 @@
 <% bookshelf = entry.bookshelf %>
-<% user = bookshelf.user %>
-<% has_fan = entry.covers.any? %>
-<article class="bookshelves-hub-row-hit flex min-w-0 items-start gap-3 py-5 sm:gap-3.5 sm:py-6 lg:py-7">
+<% covers = entry.covers.first(3) %>
+<% band = entry.max_content_rating.to_i %>
+<% age_label = if band >= Fiction.content_ratings.fetch('eighteen') then FictionContentRating::EIGHTEEN_LABEL
+               elsif band >= Fiction.content_ratings.fetch('sixteen') then FictionContentRating::SIXTEEN_LABEL
+               end %>
+<article class="group relative flex min-w-0 items-center gap-4 border-l-2 border-transparent px-4 py-4 transition-colors duration-200 hover:border-brand hover:bg-surface/70 sm:gap-5 sm:px-6 sm:py-5">
+  <% if covers.any? %>
+    <%= link_to bookshelf_path(bookshelf),
+                **turbo_drive_visit_data,
+                tabindex: -1,
+                aria: { hidden: true },
+                class: 'group/covers relative flex shrink-0 items-center py-0.5' do %>
+      <% covers.each_with_index do |fiction, idx| %>
+        <span class="relative block aspect-[2/3] w-10 overflow-hidden rounded-sm bg-surface-strong ring-1 ring-line/80 shadow-md transition-transform duration-300 ease-out sm:w-11 <%= idx.positive? ? '-ml-4 sm:-ml-5' : '' %> <%= idx == 0 ? 'z-30 group-hover/covers:-translate-x-0.5' : (idx == 1 ? 'z-20' : 'z-10 group-hover/covers:translate-x-0.5') %>">
+          <%= cover_card_picture_tag(
+                fiction.cover,
+                preset: :thumb,
+                alt: '',
+                class: 'absolute inset-0 h-full w-full object-cover',
+                picture_html: { class: 'absolute inset-0 block h-full w-full' },
+                loading: 'lazy',
+                decoding: 'async'
+              ) %>
+        </span>
+      <% end %>
+    <% end %>
+  <% end %>
+
   <div class="min-w-0 flex-1">
-    <div class="flex min-w-0 items-start gap-2.5">
-      <h3 class="min-w-0 flex-1 text-sm font-medium leading-snug text-fg sm:truncate sm:text-base lg:text-lg">
+    <div class="flex min-w-0 items-center gap-2">
+      <h3 class="min-w-0 text-sm font-semibold leading-snug text-fg sm:text-base lg:text-lg">
         <%= link_to bookshelf.title, bookshelf_path(bookshelf),
                     **turbo_drive_visit_data,
-                    class: 'rounded-sm transition-colors duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                    class: 'home-card-title line-clamp-1 rounded-sm transition-colors duration-200 hover:text-fg-brand group-hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
       </h3>
-      <% unless has_fan %>
-        <%= render 'bookshelves/hub_age_badge',
-                   max_content_rating: entry.max_content_rating,
-                   placement: :inline %>
-      <% end %>
-    </div>
-    <div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-fg-muted sm:text-sm">
-      <%= link_to profile_path(bookshelf.user_sqid),
-                  **turbo_drive_visit_data,
-                  class: 'inline-flex min-w-0 max-w-full items-center gap-2 rounded-sm transition-colors duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
-        <% if user&.avatar&.image&.attached? %>
-          <%= image_tag avatar_image_url(user.avatar.image),
-                        alt: '',
-                        class: 'size-6 shrink-0 rounded-full object-cover ring-1 ring-line',
-                        height: 24,
-                        width: 24 %>
-        <% end %>
-        <span class="truncate"><%= bookshelf.user_name %></span>
-      <% end %>
-      <% if entry.fictions_count.positive? %>
-        <span class="shrink-0" aria-hidden="true">·</span>
-        <span class="shrink-0 tabular-nums">
-          <%= t('bookshelves.index.fictions_count', count: entry.fictions_count) %>
+      <% if age_label %>
+        <span class="<%= age_label == FictionContentRating::EIGHTEEN_LABEL ? 'token-raw border border-rose-500/50 bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'token-raw border border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300' %> shrink-0 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] tabular-nums">
+          <%= age_label %>
         </span>
       <% end %>
     </div>
+
     <% if bookshelf.description.present? %>
-      <p class="mt-2 line-clamp-1 text-xs leading-relaxed text-fg-secondary sm:text-sm">
+      <p class="mt-1 line-clamp-1 text-xs leading-relaxed text-fg-secondary sm:text-sm">
         <%= bookshelf.description %>
       </p>
     <% end %>
-    <% if entry.top_genres.any? %>
-      <% genre_slugs = entry.top_genres.to_h { |genre| [genre.name, genre.slug] } %>
-      <%= render Ui::TagListComponent.new(
-            labels: genre_slugs.keys,
-            variant: :genre,
-            size: :sm,
-            max: Bookshelves::HubPreview::TOP_GENRES,
-            genre_slugs:,
-            href_builder: ->(name) {
-              slug = genre_slugs[name]
-              fiction_genre_fictions_path(slug) if slug.present?
-            },
-            tag_html: turbo_drive_visit_data,
-            html: { class: 'mt-2.5 gap-1.5' }
-          ) %>
-    <% end %>
-  </div>
-  <% if has_fan %>
-    <div class="relative shrink-0">
-      <%= render 'bookshelves/hub_cover_fan', covers: entry.covers %>
-      <%= render 'bookshelves/hub_age_badge',
-                 max_content_rating: entry.max_content_rating,
-                 placement: :fan %>
+
+    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-fg-muted sm:text-xs">
+      <%= link_to bookshelf.user_name, profile_path(bookshelf.user_sqid),
+                  **turbo_drive_visit_data,
+                  class: 'font-medium text-fg-secondary transition-colors duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+      <% if entry.top_genres.any? %>
+        <span class="text-brand/60" aria-hidden="true">·</span>
+        <% entry.top_genres.first(Bookshelves::HubPreview::TOP_GENRES).each_with_index do |genre, idx| %>
+          <% if idx.positive? %><span class="text-brand/60" aria-hidden="true">·</span><% end %>
+          <%= link_to genre.name, fiction_genre_fictions_path(genre.slug),
+                      **turbo_drive_visit_data,
+                      class: 'transition-colors duration-200 hover:text-fg-brand' %>
+        <% end %>
+      <% end %>
     </div>
-  <% end %>
+  </div>
+
+  <div class="flex shrink-0 items-center gap-3 sm:gap-4">
+    <% if entry.fictions_count.positive? %>
+      <span class="border border-brand/40 bg-brand-subtle px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-fg-brand tabular-nums">
+        <%= t('bookshelves.index.fictions_count', count: entry.fictions_count) %>
+      </span>
+    <% end %>
+
+    <svg class="hidden h-4 w-4 shrink-0 text-fg-muted/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-fg-brand md:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+    </svg>
+  </div>
 </article>

@@ -133,6 +133,12 @@ module Fictions
       t('fictions.hero.progress_with_time', **counts, time: time_ago_in_words(visited_at, locale: :uk))
     end
 
+    def reading_progress_percent
+      return 0 unless reading_started? && continue_reading.total.positive?
+
+      ((continue_reading.read_count.to_f / continue_reading.total) * 100).ceil.clamp(0, 100)
+    end
+
     def licensed_progress_line(short: false)
       t(short ? 'fictions.hero.progress_licensed_short' : 'fictions.hero.progress_licensed',
         number: chapter_number(reading_progress.chapter))

@@ -3,7 +3,7 @@
                                         html: { class: 'w-full md:w-auto' }) do |sheet| %>
   <% sheet.with_trigger do %>
     <%= render Ui::ButtonComponent.new(label: t('fictions.team_menu.label'), variant: :on_media, full_width: true,
-                                       html: { class: 'md:size-10 md:px-0', title: t('fictions.team_menu.label') }) do %>
+                                       html: { class: 'md:size-10 md:px-0 !rounded-none !text-xs !font-semibold uppercase tracking-[0.1em] !border !border-line-strong/80 !bg-surface/70 backdrop-blur-sm hover:!border-brand/60 hover:!text-fg-brand', title: t('fictions.team_menu.label') }) do %>
       <%= stroke_icon(:sliders) %>
       <span class="md:sr-only"><%= t('fictions.team_menu.label') %></span>
       <%= stroke_icon(:chevron_down, 'size-4 shrink-0 md:hidden') %>

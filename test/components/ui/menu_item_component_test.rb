@@ -9,14 +9,15 @@ module Ui
         item.with_icon { '<svg class="icon-book"></svg>'.html_safe }
       end
 
-      assert_selector 'button[type="button"].min-h-9.text-fg.hover\\:bg-surface-hover span[aria-hidden] svg.icon-book'
+      assert_selector 'button[type="button"].min-h-9.text-fg.hover\\:bg-brand-subtle\\/40 ' \
+                      'span[aria-hidden] svg.icon-book'
       assert_no_selector 'button[aria-current]'
     end
 
     test 'selected row is tinted, marked current and shows a check' do
       render_inline(MenuItemComponent.new(label: 'Читаю', tone: :selected))
 
-      assert_selector 'button.bg-brand-subtle.text-fg-brand[aria-current="true"] svg path[d="M20 6 9 17l-5-5"]'
+      assert_selector 'button.bg-brand-subtle\\/80.text-fg-brand[aria-current="true"] svg path[d="M20 6 9 17l-5-5"]'
     end
 
     test 'destructive row uses the danger color' do

@@ -1,21 +1,16 @@
 <%# locals: skeleton:, pagy:, fictions: %>
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+<div class="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-8 md:grid-cols-4 xl:grid-cols-6">
   <% fictions.each_with_index do |fiction, i| %>
     <% card = skeleton.genre_thumb_card_locals(fiction, accent_index: pagy.offset + i) %>
-    <article class="group rounded-lg overflow-hidden transition-shadow duration-300 hover:shadow-lg dark:hover:shadow-black/50">
-      <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: "relative block aspect-[3/4] bg-gradient-to-br #{card[:accent]} overflow-hidden rounded-t-lg transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 group-hover:brightness-105 dark:focus-visible:ring-violet-400") do %>
-        <%= cover_card_picture_tag(fiction.cover, alt: fiction.title, class: "absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]", loading: "lazy" ) %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10">
-          <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: card[:views]) %>
-          <%= render Ui::GenrePageTagComponent.new(variant: :stat_rating, label: card[:rating]) %>
-        </div>
+    <article class="group min-w-0">
+      <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: "tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand") do %>
+        <%= cover_card_picture_tag(fiction.cover, alt: fiction.title, class: "absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]", loading: "lazy" ) %>
+        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, variant: :ribbon, size: :sm) %>
       <% end %>
-      <div class="px-2.5 pb-2.5 pt-2">
-        <p class="min-h-[1.25rem] text-sm font-medium leading-tight text-fg">
-          <%= link_to card[:title], fiction_path(fiction), turbo_drive_visit_data.merge(class: "block truncate rounded-lg transition-colors hover:text-fg-brand hover:underline underline-offset-2 group-hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card") %>
+      <div class="pt-2.5">
+        <p class="min-h-[1.25rem] text-xs font-semibold leading-snug text-fg sm:text-sm">
+          <%= link_to card[:title], fiction_path(fiction), turbo_drive_visit_data.merge(class: "home-card-title line-clamp-2 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand") %>
         </p>
-        <%= render 'fictions/genres/thumb_card_pills', card: card %>
       </div>
     </article>
   <% end %>

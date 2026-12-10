@@ -4,7 +4,7 @@ module Fictions
   # Closing navigation tiles on the fictions index (writings / storage / calendar).
   module IndexNavigationHubHelper
     GUEST_WRITINGS_BUTTON_LABEL = 'Увійти та почати писати'
-    SIGNED_IN_WRITINGS_BUTTON_LABEL = 'Відкрити писальню'
+    SIGNED_IN_WRITINGS_BUTTON_LABEL = 'Писальня'
     HUB_BANNER_CLASS = 'fiction-index-hub-banner'
     HUB_CARD_KEYS = %i[writings storage calendar].freeze
 
@@ -18,14 +18,14 @@ module Fictions
       storage: {
         title: 'Сховище',
         description: 'Усі твори в єдинім сховку. Поділяйте за жанром, статусом та популярністю.',
-        button_label: 'Відкрити сховище',
+        button_label: 'Сховище',
         button_icon: 'fictions/navigation_hub/storage_button_icon',
         background_image: 'fiction-index-hub-storage.webp'
       },
       calendar: {
         title: 'Календар',
         description: 'Пильнуйте за появою нових розділів, аби не пропустити ані єдиної крихти дивного гомону.',
-        button_label: 'Відкрити календар',
+        button_label: 'Календар',
         button_icon: 'fictions/navigation_hub/calendar_button_icon',
         background_image: 'fiction-index-hub-calendar.webp'
       }

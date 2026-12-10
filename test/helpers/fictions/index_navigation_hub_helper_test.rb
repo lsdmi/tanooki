@@ -28,7 +28,7 @@ module Fictions
       writings = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Твори із Бакою' }
 
       assert_equal studio_index_path(tab: 'writings'), writings[:href]
-      assert_equal 'Відкрити писальню', writings[:button_label]
+      assert_equal 'Писальня', writings[:button_label]
     end
 
     test 'storage card points to the alphabetical catalog' do
@@ -37,7 +37,7 @@ module Fictions
       storage = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Сховище' }
 
       assert_equal alphabetical_fictions_path, storage[:href]
-      assert_equal 'Відкрити сховище', storage[:button_label]
+      assert_equal 'Сховище', storage[:button_label]
     end
 
     test 'calendar card points to the chapters calendar' do
@@ -46,7 +46,7 @@ module Fictions
       calendar = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Календар' }
 
       assert_equal calendar_fictions_path, calendar[:href]
-      assert_equal 'Відкрити календар', calendar[:button_label]
+      assert_equal 'Календар', calendar[:button_label]
     end
 
     test 'hub cards use dedicated background images' do

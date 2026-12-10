@@ -62,6 +62,11 @@ class FictionShowPresenter
     @curated_bookshelves ||= Fictions::CuratedBookshelves.call(**curated_shelf_args)
   end
 
+  def curated_bookshelf_counts
+    @curated_bookshelf_counts ||= BookshelfFiction.where(bookshelf_id: curated_bookshelves.map(&:id))
+                                                  .group(:bookshelf_id).count
+  end
+
   def order = @params[:order] || :desc
 
   def sorted_chapters_locals = { fiction: @fiction, order:, filter: @params[:filter], team: @params[:team] }

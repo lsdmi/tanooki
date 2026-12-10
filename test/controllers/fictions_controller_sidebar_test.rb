@@ -25,7 +25,7 @@ class FictionsControllerSidebarTest < ActionDispatch::IntegrationTest
 
     assert_select 'turbo-frame#fiction_sidebar_stats', 0
     assert_select '#fiction-honors-title', text: 'Відзнаки та нагороди'
-    assert_select 'a[href="/fictions/genres/comedy"] img[src*="badges/thumbs/comedy"][width="52"][height="52"]'
+    assert_select 'a[href="/fictions/genres/comedy"] img[src*="badges/thumbs/comedy"][width="40"][height="40"]'
   ensure
     clear_ranks_cache!
   end
@@ -55,16 +55,16 @@ class FictionsControllerSidebarTest < ActionDispatch::IntegrationTest
 
     assert_select 'turbo-frame#fiction_sidebar_stats #fiction-honors-title', text: 'Відзнаки та нагороди'
     assert_select '#fiction_sidebar_stats a[href="/fictions/genres/comedy"]', text: /#1/
-    assert_select '#fiction_sidebar_stats img[src*="badges/thumbs/comedy"][loading="lazy"][width="52"][height="52"]'
+    assert_select '#fiction_sidebar_stats img[src*="badges/thumbs/comedy"][loading="lazy"][width="40"][height="40"]'
   ensure
     clear_ranks_cache!
   end
 
-  test 'sidebar_stats honors chip uses high-contrast red for rank one' do
+  test 'sidebar_stats honors chip uses high-contrast tone for rank one' do
     seed_comedy_rank_one!
     get sidebar_stats_fiction_url(@fiction)
 
-    assert_select '#fiction_sidebar_stats span.bg-red-700', text: '#1'
+    assert_select '#fiction_sidebar_stats span.text-amber-700', text: '#1'
   ensure
     clear_ranks_cache!
   end

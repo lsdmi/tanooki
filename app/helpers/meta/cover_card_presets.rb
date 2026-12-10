@@ -27,8 +27,6 @@ module Meta
     CARD_GRID_SIZES = '(max-width: 639px) 45vw, (max-width: 767px) 30vw, (max-width: 1279px) 22vw, 180px'
     CARD_LIST_SIZES = '(max-width: 639px) 7rem, 8rem'
     HUB_FOCUS_SIZES = '(max-width: 767px) 153px, 25vw'
-    HUB_FAN_SIZES = '(max-width: 639px) 2rem, 2.25rem'
-
     PRESET_TRANSFORMATIONS = {
       card: [CARD_AVIF_TRANSFORMATIONS, CARD_WEBP_TRANSFORMATIONS].freeze,
       featured: [FEATURED_CARD_AVIF_TRANSFORMATIONS, FEATURED_CARD_WEBP_TRANSFORMATIONS].freeze,

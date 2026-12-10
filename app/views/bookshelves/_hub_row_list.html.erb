@@ -1,8 +1,11 @@
 <%# locals: (entries:) %>
-<ul class="bookshelves-hub-rows grid grid-cols-1 lg:grid-cols-2 lg:gap-x-8 xl:gap-x-10">
-  <% entries.each do |entry| %>
-    <li class="bookshelves-hub-row min-w-0">
-      <%= render 'bookshelves/hub_card_row', entry: entry %>
-    </li>
-  <% end %>
-</ul>
+<div class="relative overflow-hidden border border-line/70 bg-surface/45 backdrop-blur-[4px]">
+  <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] bg-gradient-to-r from-brand via-brand/40 to-transparent" aria-hidden="true"></div>
+  <ul class="divide-y divide-line/60">
+    <% entries.each do |entry| %>
+      <li class="min-w-0">
+        <%= render 'bookshelves/hub_card_row', entry: entry %>
+      </li>
+    <% end %>
+  </ul>
+</div>

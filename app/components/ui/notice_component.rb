@@ -57,7 +57,7 @@ module Ui
     end
 
     def root_classes
-      ['flex flex-wrap items-start gap-3 md:flex-nowrap', STYLE_CLASSES.fetch(style), tone_classes, html[:class]]
+      ['flex flex-wrap items-center gap-2.5 md:flex-nowrap', STYLE_CLASSES.fetch(style), tone_classes, html[:class]]
         .compact.join(' ')
     end
 
@@ -70,20 +70,20 @@ module Ui
     end
 
     def icon_classes
-      light? ? "size-4 mt-0.5 #{family[:light_title]}" : "size-5 md:size-6 #{family[:media_title]}"
+      light? ? "size-4 #{family[:light_title]}" : "size-4 #{family[:media_title]}"
     end
 
     def text_classes
-      light? ? 'flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:gap-3' : 'flex min-w-0 flex-1 flex-col gap-1'
+      'flex min-w-0 flex-1 flex-col gap-0.5 md:flex-row md:items-baseline md:gap-2.5'
     end
 
     def title_classes
-      size = light? ? 'text-sm' : 'text-xs md:text-sm'
-      "#{size} font-medium leading-5 #{light? ? family[:light_title] : family[:media_title]}"
+      size = light? ? 'text-sm' : 'text-[11px] uppercase tracking-[0.1em]'
+      "#{size} shrink-0 font-medium leading-5 #{light? ? family[:light_title] : family[:media_title]}"
     end
 
     def body_classes
-      size = light? ? 'text-sm' : 'text-xs md:text-sm'
+      size = light? ? 'text-sm' : 'text-xs'
       "#{size} leading-5 #{light? ? 'text-fg-secondary' : family[:media_body]}"
     end
 

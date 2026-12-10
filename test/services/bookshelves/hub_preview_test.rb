@@ -21,6 +21,7 @@ module Bookshelves
       end
 
       entry = HubPreview.popular.first
+      entry.bookshelf.user.avatar
 
       assert_predicate entry.bookshelf.user, :present?
       assert_operator entry.covers.size, :<=, HubPreview::COVERS

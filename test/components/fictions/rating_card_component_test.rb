@@ -25,7 +25,7 @@ module Fictions
 
       render_inline(RatingCardComponent.new(fiction: @fiction.reload, user:))
 
-      assert_selector 'button .fill-amber-400', count: 3
+      assert_selector 'button .fill-amber-500', count: 3
       assert_selector 'p', text: '4.0'
       assert_selector 'p', text: 'з 5 · 2 оцінки'
     end
@@ -36,7 +36,7 @@ module Fictions
       render_inline(RatingCardComponent.new(fiction: @fiction.reload, user: nil))
 
       assert_no_selector 'button'
-      assert_selector '.fill-amber-400', count: 4
+      assert_selector '.fill-amber-500', count: 4
       assert_selector 'a[href^="/login"]', text: 'Увійдіть,'
     end
 
@@ -44,7 +44,6 @@ module Fictions
       render_inline(RatingCardComponent.new(fiction: @fiction, user: nil))
 
       assert_selector 'h2', text: 'Оцінка твору'
-      assert_text 'Середня оцінка читачів за сам твір, від 1 до 5 зірок.'
       assert_text 'щоб оцінити твір'
     end
 

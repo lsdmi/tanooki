@@ -90,8 +90,8 @@ class FictionsShowTabsTest < ActionDispatch::IntegrationTest
     assert_select '#fiction-panel-about #fiction-description.line-clamp-6', text: @fiction.description
     ids = css_select('#fiction-panel-about h2[id]').pluck('id')
     # on-bookshelves appears only for sized shelves; presence is covered in FictionOnBookshelvesTest.
-    expected = %w[fiction-description-title fiction-notices-title fiction-shelves-title fiction-rating-title]
-    expected = expected.dup.insert(2, 'fiction-on-bookshelves-title') if ids.include?('fiction-on-bookshelves-title')
+    expected = %w[fiction-description-title fiction-notices-title fiction-rating-title fiction-shelves-title]
+    expected = expected.dup.insert(3, 'fiction-on-bookshelves-title') if ids.include?('fiction-on-bookshelves-title')
 
     assert_equal expected, ids
   end

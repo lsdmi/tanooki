@@ -11,9 +11,10 @@ module Ui
       'fixed inset-x-0 top-auto bottom-0 z-[70] m-0 size-auto max-h-[85dvh] translate-y-full overflow-y-auto text-fg',
       'rounded-t-2xl border border-b-0 border-line bg-main px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]',
       'shadow-popover transition-transform duration-200 ease-out focus:outline-none',
-      'md:absolute md:inset-x-auto md:bottom-auto md:top-full md:z-50 md:mt-2 md:max-h-none',
+      'md:absolute md:inset-x-auto md:bottom-auto md:top-full md:z-50 md:mt-1.5 md:max-h-none',
       'md:w-max md:min-w-60 md:max-w-80',
-      'md:translate-y-0 md:rounded-xl md:border-b md:p-2 md:transition-none'
+      'md:translate-y-0 md:rounded-none md:border-b md:border-line-strong/80 md:border-t-2 md:border-t-brand',
+      'md:bg-surface/95 md:p-1.5 md:shadow-xl md:backdrop-blur-md md:transition-none'
     ].join(' ').freeze
 
     renders_one :trigger

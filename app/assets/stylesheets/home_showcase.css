@@ -271,3 +271,37 @@ body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
 .dark .home-stitched-band::after {
   background-color: color-mix(in srgb, var(--color-brand) 60%, transparent);
 }
+
+/* Home-theme editorial pagination bar (shared by catalog, genre, and future showcase pages). */
+.home-theme nav.inline-flex[aria-label] {
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 1px solid color-mix(in oklab, var(--color-line-strong) 78%, var(--color-brand) 22%);
+  border-top: 2px solid color-mix(in oklab, var(--color-brand) 75%, transparent);
+  background: color-mix(in oklab, var(--color-surface) 65%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+}
+
+.home-theme nav.inline-flex[aria-label] button,
+.home-theme nav.inline-flex[aria-label] span[aria-current="page"] {
+  border-radius: 0;
+  border-color: transparent;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-theme nav.inline-flex[aria-label] button:hover {
+  background: var(--color-brand-subtle);
+  border-color: color-mix(in oklab, var(--color-brand) 50%, transparent);
+  color: var(--color-fg-brand);
+}
+
+.home-theme nav.inline-flex[aria-label] span[aria-current="page"] {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-fg-on-brand);
+  font-weight: 700;
+  box-shadow: 0 0 16px -4px color-mix(in oklab, var(--color-brand) 65%, transparent);
+}

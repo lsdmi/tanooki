@@ -6,12 +6,12 @@ module Ui
     ELEMENT_TYPES = %i[button submit link].freeze
 
     BASE_CLASSES = [
-      'flex min-h-9 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors',
+      'flex min-h-9 w-full items-center gap-3 rounded-none px-3 py-2 text-left text-[13px] transition-colors',
       'focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-strong'
     ].join(' ').freeze
     TONE_CLASSES = {
-      default: 'text-fg hover:bg-surface-hover',
-      selected: 'bg-brand-subtle text-fg-brand',
+      default: 'text-fg hover:bg-brand-subtle/40 hover:text-fg-brand',
+      selected: 'bg-brand-subtle/80 font-medium text-fg-brand',
       destructive: 'text-status-danger-solid hover:bg-status-danger-subtle-bg'
     }.freeze
 

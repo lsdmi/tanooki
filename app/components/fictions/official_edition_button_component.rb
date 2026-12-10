@@ -7,6 +7,10 @@ module Fictions
   class OfficialEditionButtonComponent < ViewComponent::Base
     include Ui::StrokeIconHelper
 
+    # Editorial amber CTA shared by the hero, the notice zone and the license banner.
+    EDITORIAL_CLASS = '!rounded-none !px-6 !text-xs !font-bold !text-white !bg-amber-600 hover:!bg-amber-700 ' \
+                      'uppercase tracking-[0.12em] shadow-md shadow-amber-900/20'
+
     def initialize(fiction:, label: nil, icon_first: false, **button)
       super()
       @fiction = fiction

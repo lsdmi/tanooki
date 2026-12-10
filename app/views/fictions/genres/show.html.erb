@@ -1,38 +1,71 @@
-<div class="relative z-10 mx-auto max-w-[1300px] px-4">
-  <div class="px-2 pt-6 pb-5 sm:pt-8 sm:pb-6 lg:pt-10 lg:pb-8 xl:px-0">
-    <%= render 'fictions/genres/breadcrumbs', skeleton: @skeleton %>
-    <%= render 'fictions/genres/genre_heading', skeleton: @skeleton %>
-    <% if @hidden_genre_page %>
-      <p role="status" class="mt-4 text-sm font-medium text-fg-muted">
-        <%= t('content_filters.genre_hidden') %>
-        ·
-        <%= link_to t('content_filters.change'), content_filter_settings_path,
-                    class: 'text-fg-brand underline-offset-2 hover:underline',
-                    data: { turbo_frame: '_top' } %>
-      </p>
-    <% end %>
-    <% if @page_filter.active? %>
-      <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
-    <% end %>
+<div class="home-theme relative min-h-screen overflow-hidden">
+  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <% 16.times do %><span></span><% end %>
   </div>
-</div>
 
-<% if @genre_showcase.any? %>
-  <%= render 'fictions/showcase_carousel',
-             showcase: @genre_showcase,
-             melt_top: true %>
-<% end %>
-
-<div class="relative z-10 mx-auto max-w-[1300px] px-4 pb-16 lg:pb-20">
-  <div class="px-2 xl:px-0">
-    <%= render 'fictions/genres/new_releases_section', skeleton: @skeleton, section_class: 'mt-4 lg:mt-6 mb-8' %>
-    <%= render 'shared/adsense_genres_show_banners', wrapper_class: 'mb-8 lg:mb-10' %>
-    <% if @pagy_genre_recent.count.positive? %>
-      <%= render 'fictions/genres/recommended_section',
-                 skeleton: @skeleton,
-                 pagy: @pagy_genre_recent,
-                 fictions: @genre_recent_fictions,
-                 section_class: '' %>
+  <% if @genre_showcase.any? %>
+    <h1 class="sr-only"><%= @skeleton.genre.name %></h1>
+    <div class="relative z-10">
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-30">
+        <div class="mx-auto max-w-[1300px] px-4 pt-4 sm:pt-6">
+          <div class="pointer-events-auto inline-block px-2 xl:px-0">
+            <%= render 'fictions/genres/breadcrumbs', skeleton: @skeleton, over_hero: true %>
+          </div>
+        </div>
+      </div>
+      <%= render 'fictions/showcase_carousel', showcase: @genre_showcase %>
+    </div>
+    <% if @hidden_genre_page || @page_filter.active? %>
+      <div class="relative z-10 mx-auto max-w-[1300px] px-4 pt-4">
+        <div class="px-2 xl:px-0">
+          <% if @hidden_genre_page %>
+            <p role="status" class="mb-3 text-sm font-medium text-fg-muted">
+              <%= t('content_filters.genre_hidden') %>
+              ·
+              <%= link_to t('content_filters.change'), content_filter_settings_path,
+                          class: 'text-fg-brand underline-offset-2 hover:underline',
+                          data: { turbo_frame: '_top' } %>
+            </p>
+          <% end %>
+          <% if @page_filter.active? %>
+            <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
+          <% end %>
+        </div>
+      </div>
     <% end %>
+  <% else %>
+    <div class="relative z-10 mx-auto max-w-[1300px] px-4">
+      <div class="px-2 pt-6 pb-5 sm:pt-8 sm:pb-6 lg:pt-10 lg:pb-8 xl:px-0">
+        <%= render 'fictions/genres/breadcrumbs', skeleton: @skeleton %>
+        <%= render 'fictions/genres/genre_heading', skeleton: @skeleton %>
+        <% if @hidden_genre_page %>
+          <p role="status" class="mt-4 text-sm font-medium text-fg-muted">
+            <%= t('content_filters.genre_hidden') %>
+            ·
+            <%= link_to t('content_filters.change'), content_filter_settings_path,
+                        class: 'text-fg-brand underline-offset-2 hover:underline',
+                        data: { turbo_frame: '_top' } %>
+          </p>
+        <% end %>
+        <% if @page_filter.active? %>
+          <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="relative z-10 mx-auto max-w-[1300px] px-4 pb-16 lg:pb-20">
+    <div class="px-2 xl:px-0">
+      <%= render 'fictions/genres/new_releases_section', skeleton: @skeleton, section_class: 'mt-4 lg:mt-6 mb-8' %>
+      <%= render 'shared/adsense_genres_show_banners', wrapper_class: 'mb-8 lg:mb-10' %>
+      <% if @pagy_genre_recent.count.positive? %>
+        <%= render 'fictions/genres/recommended_section',
+                   skeleton: @skeleton,
+                   pagy: @pagy_genre_recent,
+                   fictions: @genre_recent_fictions,
+                   section_class: '' %>
+      <% end %>
+    </div>
   </div>
 </div>

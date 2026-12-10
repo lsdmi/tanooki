@@ -7,8 +7,8 @@ module Fictions
     include AboutCardStyles
     include Ui::StrokeIconHelper
 
-    STAR_ON = 'fill-amber-400 text-amber-400'
-    STAR_OFF = 'fill-transparent text-amber-400'
+    STAR_ON = 'fill-amber-500 text-amber-500'
+    STAR_OFF = 'fill-transparent text-amber-500/45'
 
     def initialize(fiction:, user:, heading_id: 'fiction-rating-title')
       super()

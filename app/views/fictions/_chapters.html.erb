@@ -58,8 +58,8 @@
         <% if latest %>
           <form class="flex min-w-0 flex-1 flex-col gap-1 md:w-60 md:flex-none" role="search" data-action="submit->chapter-jump#jump">
             <label for="chapter-jump-input" class="sr-only"><%= t('fictions.chapters_tab.jump.label') %></label>
-            <div class="flex h-10 items-center gap-2 rounded-lg border border-line bg-main px-3 transition-colors hover:border-line-strong focus-within:border-brand has-[[aria-invalid=true]]:border-status-danger-solid">
-              <span class="flex shrink-0 text-fg-muted" aria-hidden="true"><%= stroke_icon(:hash) %></span>
+            <div class="flex h-10 items-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 px-3 backdrop-blur-sm transition-colors hover:border-brand/60 focus-within:border-brand has-[[aria-invalid=true]]:border-status-danger-solid">
+              <span class="flex shrink-0 text-brand/75" aria-hidden="true"><%= stroke_icon(:hash) %></span>
               <input id="chapter-jump-input"
                      type="text"
                      inputmode="decimal"
@@ -88,7 +88,7 @@
                       },
                       id: toggle_btn_id,
                       title: t(newest_first ? 'fictions.chapters_tab.show_oldest' : 'fictions.chapters_tab.show_newest'),
-                      class: 'fictions-order-toggle group inline-flex shrink-0 items-center gap-2 rounded-lg bg-main px-4 py-2.5 text-sm/5 font-medium text-fg ring-1 ring-inset ring-line transition-colors hover:bg-surface-hover' do %>
+                      class: 'fictions-order-toggle group inline-flex h-10 shrink-0 items-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 px-4 text-xs font-semibold uppercase tracking-[0.1em] text-fg backdrop-blur-sm transition-colors hover:border-brand/60 hover:text-fg-brand' do %>
           <span class="flex transition-transform duration-300 group-hover:rotate-180" data-fictions-order-toggle-target="icon">
             <%= stroke_icon(:arrow_down_up) %>
           </span>

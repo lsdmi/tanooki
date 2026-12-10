@@ -68,12 +68,13 @@ module Pokemons
     end
 
     # Trainers who fought in +season+ (either side): the population of titles and of the top.
+    # Two uncorrelated IN lists instead of one correlated EXISTS with OR: each side is read once through its season
+    # index (see AddSeasonFighterIndexesToPokemonBattles), where the OR forced a scan of the season per user.
     def self.recent_scope(season = PokemonSeason.current)
       return leader_scope.none unless season
 
       fought = PokemonBattle.where(pokemon_season_id: season.id)
-                            .where('pokemon_battles.attacker_id = users.id OR pokemon_battles.defender_id = users.id')
-      leader_scope.where(fought.arel.exists)
+      leader_scope.where(id: fought.select(:attacker_id)).or(leader_scope.where(id: fought.select(:defender_id)))
     end
 
     def top_cache_key

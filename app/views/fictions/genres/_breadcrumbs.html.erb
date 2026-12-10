@@ -1,14 +1,18 @@
-<%# locals: skeleton: FictionGenrePageSkeleton %>
-<div class="pb-4">
-  <nav class="text-xs sm:text-sm text-fg-muted min-w-0" aria-label="Навігація">
-    <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+<%# locals: (skeleton:, over_hero: false) %>
+<div class="<%= over_hero ? '' : 'pb-5 sm:pb-6' %>">
+  <nav class="min-w-0" aria-label="Навігація">
+    <ol class="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 border px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] backdrop-blur-md <%= over_hero ? 'token-raw border-white/20 bg-black/45 text-zinc-200' : 'border-line-strong bg-surface/65 text-fg-muted' %>">
       <% skeleton.breadcrumbs.each_with_index do |crumb, i| %>
         <% if i.positive? %>
-          <li class="token-raw text-slate-600 dark:text-slate-500 select-none" aria-hidden="true">·</li>
+          <li class="select-none <%= over_hero ? 'text-amber-300/70' : 'text-brand/60' %>" aria-hidden="true">
+            <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </li>
         <% end %>
-        <li class="<%= crumb[:path].blank? ? 'font-medium text-fg' : '' %>">
+        <li class="<%= crumb[:path].blank? ? (over_hero ? 'font-semibold text-amber-300' : 'font-semibold text-fg-brand') : '' %>">
           <% if crumb[:path].present? %>
-            <%= link_to crumb[:label], crumb[:path], class: 'rounded-lg transition-colors hover:text-fg-brand-hover hover:underline underline-offset-2' %>
+            <%= link_to crumb[:label], crumb[:path], class: "transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand #{over_hero ? 'hover:text-amber-300' : 'hover:text-fg-brand'}" %>
           <% else %>
             <span aria-current="page"><%= crumb[:label] %></span>
           <% end %>

@@ -56,12 +56,12 @@ end %>
     <% toggle = drawer_progress&.toggleable? %>
     <% mobile_title, desktop_title = chapter_list_row_titles(chapter) %>
     <%# The title link stretches over the row; team links and the toggle sit above it. %>
-    <div class="relative flex items-center gap-3 rounded-lg p-3 transition-colors <%= row_class %>">
-      <span class="flex h-11 min-w-11 shrink-0 items-center justify-center rounded-md bg-surface px-2 text-xs/5 font-medium text-fg-secondary ring-1 ring-inset ring-line transition-colors md:min-w-13 <%= 'group-hover:bg-main' unless continue_row %>">
+    <div class="relative flex items-center gap-3 rounded-none p-3 transition-colors <%= row_class %>">
+      <span class="flex h-11 min-w-11 shrink-0 items-center justify-center rounded-none border border-line-strong/70 bg-surface/70 px-2 text-xs/5 font-semibold tabular-nums text-fg-secondary transition-colors md:min-w-13 <%= 'group-hover:border-brand/50 group-hover:text-fg-brand' unless continue_row %>">
         <%= Chapters::Formatting.format_decimal(chapter.number) %>
       </span>
       <div class="flex min-w-0 flex-1 flex-col gap-1">
-        <%= link_to chapter_path(chapter), turbo_drive_visit_data.merge(class: "truncate rounded-sm text-sm/5 font-medium after:absolute after:inset-0 after:rounded-lg focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-line-strong #{title_class}") do %>
+        <%= link_to chapter_path(chapter), turbo_drive_visit_data.merge(class: "truncate text-sm/5 font-medium after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand #{title_class}") do %>
           <span class="md:hidden"><%= mobile_title %></span><span class="hidden md:inline"><%= desktop_title %></span>
           <% if toggle && status == :in_progress %>
             <span class="sr-only"><%= t('chapters.reader_chapter_drawer.progress_in_progress') %></span>
@@ -87,12 +87,12 @@ end %>
         <% end %>
       </div>
       <% if continue_row %>
-        <span class="hidden shrink-0 rounded-md bg-brand px-3 py-1 text-xs/5 font-medium text-fg-on-brand md:inline-flex" aria-hidden="true"><%= t('fictions.chapters_tab.continue') %></span>
+        <span class="hidden shrink-0 rounded-none bg-amber-600 px-2.5 py-1 text-[11px]/4 font-bold uppercase tracking-[0.1em] text-white md:inline-flex" aria-hidden="true"><%= t('fictions.chapters_tab.continue') %></span>
       <% end %>
       <% if toggle %>
         <%= render 'fictions/reader_chapter_read_toggle', chapter:, read: status == :read, marker: status, reader_drawer: false %>
         <button type="button"
-                class="relative hidden size-8 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong md:group-focus-within:flex md:group-hover:flex md:group-data-[row-menu-open]:flex"
+                class="relative hidden size-8 shrink-0 items-center justify-center rounded-none text-fg-muted transition-colors hover:bg-brand-subtle/35 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:group-focus-within:flex md:group-hover:flex md:group-data-[row-menu-open]:flex"
                 aria-label="<%= t('fictions.chapters_tab.row_menu.label') %>"
                 aria-haspopup="dialog"
                 aria-expanded="false"

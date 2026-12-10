@@ -3,13 +3,13 @@
   <% all_active = !subscriptions_filter_active %>
   <% subs_active = subscriptions_filter_active %>
   <div class="mb-8 flex flex-wrap items-center justify-center gap-3">
-    <% segmented ="inline-flex rounded-xl border border-line bg-card/70 p-1 shadow-sm backdrop-blur-sm dark:bg-card/80" %>
+    <% segmented = "inline-flex border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-[4px]" %>
     <div class="<%= segmented %>" role="group" aria-label="<%= t('chapters_calendar.all_updates') %> / <%= t('chapters_calendar.my_subscriptions') %>">
       <%= form_with url: calendar_fictions_path, method: :get, local: true,
                     data: { turbo_stream: "" },
                     html: { class: "inline m-0 align-middle" } do %>
         <button type="submit"
-                class="rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 <%= all_active ? 'token-raw bg-stone-800 text-stone-50 shadow dark:bg-zinc-700 dark:text-white' : 'text-fg-muted hover:text-fg' %>">
+                class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand <%= all_active ? 'bg-brand text-fg-on-brand' : 'text-fg-muted hover:text-fg-brand' %>">
           <%= t('chapters_calendar.all_updates') %>
         </button>
       <% end %>
@@ -18,14 +18,17 @@
                     html: { class: "inline m-0 align-middle" } do %>
         <%= hidden_field_tag :subscriptions, true %>
         <button type="submit"
-                class="rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 <%= subs_active ? 'token-raw bg-stone-800 text-stone-50 shadow dark:bg-zinc-700 dark:text-white' : 'text-fg-muted hover:text-fg' %>">
+                class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand <%= subs_active ? 'bg-brand text-fg-on-brand' : 'text-fg-muted hover:text-fg-brand' %>">
           <%= t('chapters_calendar.my_subscriptions') %>
         </button>
       <% end %>
     </div>
-    <%= ui_button(as: :link, href: library_path, variant: :outline, size: :md, html: turbo_drive_visit_data) do %>
-      <%= stroke_icon(:bell) %>
-      <span><%= t('chapters_calendar.my_library') %></span>
+    <%= link_to library_path,
+                **turbo_drive_visit_data,
+                aria: { label: t('chapters_calendar.my_library') },
+                title: t('chapters_calendar.my_library'),
+                class: 'inline-flex h-[2.625rem] w-[2.625rem] items-center justify-center border border-line-strong/80 bg-surface/65 text-fg-brand backdrop-blur-[4px] transition-colors duration-200 hover:border-brand/60 hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+      <%= stroke_icon(:bell, 'h-4 w-4 shrink-0') %>
     <% end %>
   </div>
 <% end %>

@@ -1,24 +1,22 @@
 <section class="<%= HONORS_CARD %>" aria-labelledby="fiction-honors-title">
-  <%= render 'shared/jellyfish_ornament' %>
   <h2 id="fiction-honors-title" class="relative <%= TITLE %>"><%= t('fictions.about.honors.title') %></h2>
-  <%# One centered row: a 72 px column per badge (at most four), shrinking rather than wrapping on narrow cards. %>
-  <ul class="relative grid auto-cols-[minmax(0,4.5rem)] grid-flow-col justify-center gap-3 md:gap-5 lg:gap-3 xl:gap-5">
+  <ul class="relative flex flex-col divide-y divide-line/50">
     <% badges.each do |badge| %>
       <li class="min-w-0">
         <%= link_to badge.href,
-                    turbo_drive_visit_data.merge(class: 'group flex flex-col items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong') do %>
-          <span class="relative block size-14">
+                    turbo_drive_visit_data.merge(class: 'group flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand') do %>
+          <span class="relative block size-10 shrink-0 overflow-hidden rounded-full border border-line-strong/80 bg-surface-strong transition-colors duration-200 group-hover:border-brand/70">
             <%= image_tag asset_path("badges/thumbs/#{badge.slug}.webp"), alt: '', loading: 'lazy',
-                                                              width: 52, height: 52,
-                                                              class: 'size-13 m-0.5 rounded-full border-2 border-white object-cover shadow-[0_4px_12px_rgb(15_23_41/0.18)] transition-transform group-hover:-translate-y-0.5' %>
-            <span class="<%= rank_classes(badge.rank) %>">#<%= badge.rank %></span>
+                                                              width: 40, height: 40,
+                                                              class: 'size-full scale-105 object-cover transition-transform duration-300 group-hover:scale-110' %>
           </span>
-          <span class="w-full truncate text-center text-xs/5 font-medium text-fg-secondary group-hover:text-fg"><%= badge.label %></span>
+          <span class="min-w-0 flex-1 truncate text-xs font-medium uppercase tracking-[0.1em] text-fg-secondary transition-colors group-hover:text-fg-brand"><%= badge.label %></span>
+          <span class="shrink-0 <%= rank_classes(badge.rank) %>">#<%= badge.rank %></span>
         <% end %>
       </li>
     <% end %>
   </ul>
-  <div class="relative flex justify-center">
-    <%= render Ui::InfoHintComponent.new(label: t('fictions.about.honors.how'), text: t('fictions.about.honors.how_text'), align: :center) %>
+  <div class="relative flex justify-start">
+    <%= render Ui::InfoHintComponent.new(label: t('fictions.about.honors.how'), text: t('fictions.about.honors.how_text'), align: :start) %>
   </div>
 </section>

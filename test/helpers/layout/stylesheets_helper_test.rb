@@ -38,14 +38,14 @@ module Layout
       fiction.update!(content_rating: :eighteen)
       assign_controller(:fictions, :show, fiction: fiction)
 
-      assert_equal %w[adult_content_disclaimer], page_stylesheets
+      assert_equal %w[home_showcase adult_content_disclaimer], page_stylesheets
     end
 
     test 'sixteen fiction show does not load adult disclaimer styles' do
       fiction = fictions(:two)
       assign_controller(:fictions, :show, fiction: fiction)
 
-      assert_empty page_stylesheets
+      assert_equal %w[home_showcase], page_stylesheets
     end
 
     test 'studio index loads sweetalert styles deferred' do
