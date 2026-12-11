@@ -31,7 +31,10 @@ module Layout
     HOME_SHOWCASE_PAGES = {
       'home' => :all, 'fictions' => %w[index show], 'chapters' => %w[show], 'fiction_lists' => %w[alphabetical],
       'chapters_calendar' => %w[index], 'fictions/genres' => %w[show], 'bookshelves' => %w[index show],
-      'tales' => %w[index show]
+      'tales' => %w[index show], 'youtube_videos' => %w[index show], 'scanlators' => %w[show],
+      'profiles' => %w[show], 'library' => %w[index],
+      'contests' => %w[show], 'contests/participations' => %w[new create],
+      'annual_awards' => %w[show]
     }.freeze
 
     CATALOG_STORAGE_PAGES = {
@@ -51,11 +54,6 @@ module Layout
 
     def requires_reader_google_fonts?
       chapters_show_page?
-    end
-
-    def requires_eighteen_notice_styles?
-      fiction = stylesheet_context_fiction
-      fiction.present? && age_rating_reader_gate?(fiction)
     end
 
     def requires_flatpickr_styles?
@@ -117,10 +115,6 @@ module Layout
       return false if actions.blank?
 
       actions == :all || actions.include?(action_name)
-    end
-
-    def stylesheet_context_fiction
-      stylesheet_view_assigns['fiction'] || stylesheet_view_assigns['chapter']&.fiction
     end
 
     def stylesheet_view_assigns

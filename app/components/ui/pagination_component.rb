@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # Pagy pagination nav styled like the /translate requests list.
+  # Pagy pagination nav shared by the catalog and list pages.
   class PaginationComponent < ViewComponent::Base
     include PaginationComponentStyles
     include PaginationComponentItems

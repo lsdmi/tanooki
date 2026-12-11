@@ -12,7 +12,7 @@ class TalesController < ApplicationController
     Timeout::Error,
     OpenSearch::Transport::Transport::Error
   ].freeze
-  helper Publications::CoverHeaderHelper, Publications::BodyHelper
+  helper Publications::BodyHelper
   include PublicationPublicAccess
 
   before_action :set_tale, only: :show

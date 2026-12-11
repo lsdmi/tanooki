@@ -1,6 +1,6 @@
 <%# locals: (contest:) %>
 <section id="requirements" class="scroll-mt-24">
-  <h2 class="<%= contest_section_label_class %>"><%= t('contests.show.sections.requirements') %></h2>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(**contest_section_heading(:requirements), margin_class: 'mb-4') %>
   <ul class="mt-4 space-y-2 text-sm text-fg-secondary">
     <% if contest.requires_new_work? %>
       <li><%= t('contests.show.requirements.new_work') %></li>

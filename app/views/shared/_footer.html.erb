@@ -1,50 +1,75 @@
 <% cache footer_fragment_cache_key, expires_in: 12.hours do %>
-<footer class="token-raw bg-zinc-900 border-t border-zinc-200 dark:border-zinc-700">
-  <div class="mx-auto flex w-full max-w-[1300px] flex-col gap-5 px-5 py-6 md:px-6 lg:px-4">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-      <a href="/" class="inline-flex shrink-0 items-center">
-        <%= image_tag 'logo-dark.webp',
-                      class: 'h-10 w-auto transition duration-500 hover:scale-105 sm:h-12',
-                      alt: 'logo',
-                      width: '294',
-                      height: '112',
-                      loading: 'lazy',
-                      decoding: 'async' %>
-      </a>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:justify-end">
-        <nav class="token-raw flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-200" aria-label="Про сайт">
-          <%= link_to about_path, class: 'hover:text-white hover:underline underline-offset-2', title: 'Про Баку — baka.in.ua' do %>
-            Про Бака
-          <% end %>
-          <%= link_to friends_path, class: 'hover:text-white hover:underline underline-offset-2', title: 'Друзі Баки — baka.in.ua' do %>
-            Друзі
-          <% end %>
-          <%= link_to rules_path, class: 'hover:text-white hover:underline underline-offset-2', title: 'Правила спільноти — baka.in.ua' do %>
-            Правила
-          <% end %>
-          <%= link_to api_docs_path, class: 'hover:text-white hover:underline underline-offset-2', title: 'API для команд — baka.in.ua' do %>
-            API
-          <% end %>
-          <%= link_to telegram_site_url, class: 'hover:text-white hover:underline underline-offset-2', title: 'Контакти (Telegram) — baka.in.ua', rel: 'noopener noreferrer', target: '_blank' do %>
-            Контакти
-          <% end %>
-        </nav>
-        <%= render 'shared/footer_social_links' %>
+<%
+  footer_link_class = 'text-[13px] text-fg-secondary transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+  col_heading_class = 'text-[10px] font-semibold uppercase tracking-[0.16em] text-fg-muted'
+%>
+<footer class="relative overflow-hidden border-t border-line-strong/75 bg-surface/60 backdrop-blur-xl">
+  <div class="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-amber-500/70 to-transparent" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-10 right-4 opacity-[0.05] dark:opacity-[0.07] sm:right-10" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 57 203 194" class="size-52 text-fg-brand sm:size-60">
+      <g transform="translate(0,278) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+        <path d="M960 2015 l-174 -175 9 -8 10 -9 80 -54 80 -53 229 -158 229 -159 6 3 6 3 103 106 102 107 0 13 0 14 -63 100 -62 100 -24 38 -23 38 38 -16 39 -17 84 -34 84 -34 23 0 23 0 21 30 21 29 -98 155 -98 156 -235 0 -235 0 -175 -175z" />
+        <path d="M1769 1739 l-61 -91 7 -6 7 -7 294 -3 294 -3 0 10 0 9 -37 13 -38 12 -194 79 -194 78 -8 0 -8 0 -62 -91z" />
+        <path d="M814 1698 l23 -73 213 -645 213 -645 6 -7 6 -7 86 72 86 72 184 159 184 158 3 7 2 7 -136 200 -136 199 -40 60 -41 60 -116 80 -116 80 -171 116 -171 117 -43 31 -43 31 -8 0 -7 0 22 -72z" />
+        <path d="M1692 1591 l-14 -8 32 -57 32 -57 17 5 16 5 115 26 115 25 72 17 72 16 -4 7 -5 7 -192 7 -193 7 -25 4 -25 5 -13 -9z" />
+        <path d="M341 1131 l-24 -6 44 -39 44 -39 55 -51 55 -52 245 -225 245 -226 105 -96 105 -97 8 0 8 0 -4 8 -4 7 -133 400 -132 400 -10 13 -10 12 -287 -1 -286 -1 -24 -7z" />
+        <path d="M598 509 l-143 -132 -3 -8 -4 -9 289 0 288 0 -140 140 -140 140 -2 0 -1 0 -144 -131z" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="mx-auto w-full max-w-screen-xl px-4 py-10 md:py-12 2xl:px-0">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-5">
+        <a href="/" class="inline-flex items-center text-fg transition-colors hover:text-fg-brand">
+          <%= render 'shared/logo_mark', wordmark: true, wordmark_class: 'text-fg',
+                     img_class: 'h-9 w-auto sm:h-10' %>
+        </a>
+        <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-fg-muted">
+          Українська бібліотека ранобе, вебновел та перекладів спільноти.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:gap-10 md:col-span-4">
+        <div>
+          <p class="<%= col_heading_class %>">Читати</p>
+          <nav class="mt-3 flex flex-col gap-2" aria-label="Читати">
+            <%= link_to 'Сховище', fictions_path, class: footer_link_class %>
+            <%= link_to 'Календар', calendar_fictions_path, class: footer_link_class %>
+            <%= link_to 'Каталог', alphabetical_fictions_path, class: footer_link_class %>
+            <%= link_to 'Полиці', bookshelves_path, class: footer_link_class %>
+          </nav>
+        </div>
+
+        <div>
+          <p class="<%= col_heading_class %>">Про проєкт</p>
+          <nav class="mt-3 flex flex-col gap-2" aria-label="Про сайт">
+            <%= link_to 'Про Бака', about_path, class: footer_link_class, title: 'Про Баку — baka.in.ua' %>
+            <%= link_to 'Друзі', friends_path, class: footer_link_class, title: 'Друзі Баки — baka.in.ua' %>
+            <%= link_to 'Правила', rules_path, class: footer_link_class, title: 'Правила спільноти — baka.in.ua' %>
+            <%= link_to 'API', api_docs_path, class: footer_link_class, title: 'API для команд — baka.in.ua' %>
+            <%= link_to 'Контакти', telegram_site_url, class: footer_link_class, title: 'Контакти (Telegram) — baka.in.ua', rel: 'noopener noreferrer', target: '_blank' %>
+          </nav>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 md:flex md:flex-col md:items-end">
+        <p class="<%= col_heading_class %>">Спільнота</p>
+        <div class="mt-3">
+          <%= render 'shared/footer_social_links' %>
+        </div>
       </div>
     </div>
-    <div class="token-raw flex flex-col gap-2 border-t border-zinc-800 pt-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-line/70 pt-5 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <p>
-        © 2023-<%= Time.zone.now.year %>
-        <a href="/" class="token-raw text-zinc-300 hover:text-white hover:underline">baka.in.ua™</a>.
+        © 2023–<%= Time.zone.now.year %>
+        <a href="/" class="text-fg-secondary transition-colors hover:text-fg-brand">baka.in.ua™</a>.
         Всі права захищені.
       </p>
-      <nav class="token-raw flex flex-wrap gap-x-4 gap-y-1 text-zinc-300" aria-label="Юридична інформація">
-        <%= link_to privacy_path, class: 'token-raw hover:text-white hover:underline underline-offset-2', title: 'Політика конфіденційності — baka.in.ua' do %>
-          Конфіденційність
-        <% end %>
-        <%= link_to privacy_path(anchor: 'cookies'), class: 'token-raw hover:text-white hover:underline underline-offset-2', title: 'Політика cookies — baka.in.ua' do %>
-          Cookies
-        <% end %>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Юридична інформація">
+        <%= link_to 'Конфіденційність', privacy_path, class: 'transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', title: 'Політика конфіденційності — baka.in.ua' %>
+        <%= link_to 'Cookies', privacy_path(anchor: 'cookies'), class: 'transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', title: 'Політика cookies — baka.in.ua' %>
       </nav>
     </div>
   </div>

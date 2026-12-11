@@ -81,28 +81,6 @@ class AuthorizationRegressionTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
   end
 
-  test 'non-owner cannot update translation request' do
-    sign_in users(:user_two)
-    request = translation_requests(:one)
-
-    patch translation_request_url(request), params: {
-      translation_request: { title: 'Hijacked title' }
-    }
-
-    assert_response :forbidden
-  end
-
-  test 'third party cannot unassign translation request' do
-    sign_in users(:user_two)
-    request = translation_requests(:one)
-    request.update!(scanlator: scanlators(:one))
-
-    delete unassign_translation_request_path(request)
-
-    assert_response :forbidden
-    assert_equal scanlators(:one).id, request.reload.scanlator_id
-  end
-
   test 'rejects comment with non-whitelisted commentable_type' do
     sign_in users(:user_one)
     publication = publications(:tale_approved_one)

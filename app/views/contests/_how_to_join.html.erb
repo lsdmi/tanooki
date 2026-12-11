@@ -1,6 +1,6 @@
 <%# locals: (contest:, presenter:) %>
 <section id="how-to-join" class="scroll-mt-24">
-  <h2 class="<%= contest_section_label_class %>"><%= t('contests.show.sections.how_to_join') %></h2>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(**contest_section_heading(:how_to_join), margin_class: 'mb-4') %>
   <ol class="mt-4 grid gap-x-10 md:grid-cols-3">
     <% [
          %i[step1_title step1_body],

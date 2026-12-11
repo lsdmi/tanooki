@@ -1,5 +1,5 @@
 <% if current_user.present? %>
   <%= render 'shared/user_dropdown' %>
 <% else %>
-  <%= link_to 'Увійти', new_user_session_path, class: 'inline-flex items-center rounded-lg justify-center pl-1 hover:underline text-xs font-medium leading-none text-fg', area: { current: 'page' } %>
+  <%= link_to 'Увійти', new_user_session_path, class: 'inline-flex h-9 items-center justify-center bg-brand px-4 text-[12px] font-bold uppercase tracking-[0.12em] text-fg-on-brand transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
 <% end %>

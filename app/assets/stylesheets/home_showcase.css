@@ -203,27 +203,6 @@
   }
 }
 
-/* Navbar link hover follows the home palette only while the home page is open (the navbar sits outside .home-theme). */
-body:has(.home-theme) #site-navbar nav a::after {
-  background-color: var(--color-amber-400);
-}
-
-body:has(.home-theme) #site-navbar nav a:hover,
-body:has(.home-theme) #site-navbar nav a:focus-visible,
-body:has(.home-theme) #site-navbar nav a[aria-current="page"] {
-  color: var(--color-amber-700);
-}
-
-.dark body:has(.home-theme) #site-navbar nav a::after {
-  background-color: var(--color-amber-300);
-}
-
-.dark body:has(.home-theme) #site-navbar nav a:hover,
-.dark body:has(.home-theme) #site-navbar nav a:focus-visible,
-.dark body:has(.home-theme) #site-navbar nav a[aria-current="page"] {
-  color: var(--color-amber-300);
-}
-
 /* Chat FAB follows the home amber palette only on the home page. */
 body:has(.home-theme) [data-chat-widget-target='toggle'] {
   background-color: var(--color-amber-600);
@@ -304,4 +283,59 @@ body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
   color: var(--color-fg-on-brand);
   font-weight: 700;
   box-shadow: 0 0 16px -4px color-mix(in oklab, var(--color-brand) 65%, transparent);
+}
+
+/* Tactile medallion depth for circular avatars: soft dome sheen, rim bevel, and hover lift. */
+.home-medallion {
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.35),
+    inset 0 -3px 6px rgb(0 0 0 / 0.25),
+    0 0 0 2px rgb(255 255 255 / 0.5),
+    0 10px 20px -6px rgb(0 0 0 / 0.35);
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, filter 200ms ease;
+}
+
+.dark .home-medallion {
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.22),
+    inset 0 -3px 6px rgb(0 0 0 / 0.45),
+    0 0 0 2px rgb(255 255 255 / 0.14),
+    0 12px 24px -6px rgb(0 0 0 / 0.55);
+}
+
+.home-medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 22%,
+    rgb(255 255 255 / 0.32) 0%,
+    rgb(255 255 255 / 0.08) 38%,
+    transparent 62%,
+    rgb(0 0 0 / 0.22) 100%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-medallion:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      inset 0 2px 4px rgb(255 255 255 / 0.4),
+      inset 0 -3px 6px rgb(0 0 0 / 0.25),
+      0 0 0 2px rgb(251 191 36 / 0.65),
+      0 16px 28px -8px rgb(0 0 0 / 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-medallion {
+    transition: none;
+  }
+
+  .home-medallion:hover {
+    transform: none;
+  }
 }

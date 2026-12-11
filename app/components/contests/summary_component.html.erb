@@ -1,12 +1,12 @@
-<section id="summary">
-  <div class="mx-auto max-w-screen-xl px-4 py-6 2xl:px-0">
-    <ul class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-      <% presenter.summary_facts.each do |fact| %>
-        <li class="border-b border-line py-3">
-          <p class="text-xs text-fg-muted"><%= fact[:label] %></p>
-          <p class="mt-1 text-sm font-medium text-fg"><%= fact[:value] %></p>
-        </li>
-      <% end %>
-    </ul>
-  </div>
+<section id="summary" class="mx-auto max-w-screen-xl px-4 pb-8 2xl:px-0">
+  <dl class="grid grid-cols-2 border-t-2 border-t-amber-500/40 bg-surface/50 backdrop-blur-sm sm:grid-cols-3 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr lg:divide-x lg:divide-amber-500/15">
+    <% presenter.summary_facts.each do |fact| %>
+      <div class="flex flex-col-reverse p-4 text-center md:p-5">
+        <dt class="mt-1 text-xs text-fg-muted sm:text-sm"><%= fact[:label] %></dt>
+        <dd class="inline-block bg-gradient-to-b from-amber-600 to-amber-800 bg-clip-text pb-[0.06em] text-xl font-semibold tabular-nums text-transparent dark:from-amber-200 dark:to-amber-400 sm:text-2xl">
+          <%= fact[:value] %>
+        </dd>
+      </div>
+    <% end %>
+  </dl>
 </section>

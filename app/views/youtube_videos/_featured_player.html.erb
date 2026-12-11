@@ -1,0 +1,31 @@
+<%# locals: (video:) %>
+<%= tag.div class: 'token-raw relative aspect-video w-full overflow-hidden bg-zinc-900',
+            data: {
+              controller: 'youtube-facade',
+              youtube_facade_video_id_value: video.video_id,
+              youtube_facade_title_value: video.title,
+              youtube_facade_fallback_poster_value: home_featured_video_fallback_poster_url(video)
+            } do %>
+  <button type="button"
+          class="group absolute inset-0 h-full w-full overflow-hidden"
+          data-action="click->youtube-facade#play"
+          data-youtube-facade-target="facade"
+          aria-label="<%= t('videos.play', title: video.title) %>">
+    <%= image_tag home_featured_video_poster_url(video),
+                  alt: '',
+                  width: 1280,
+                  height: 720,
+                  class: 'absolute inset-0 h-full w-full object-cover object-center',
+                  loading: 'eager',
+                  decoding: 'async',
+                  data: { youtube_facade_target: 'poster' } %>
+    <span class="token-raw pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/45 via-zinc-950/10 to-transparent transition-opacity duration-300 group-hover:from-zinc-950/55" aria-hidden="true"></span>
+    <span class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <span class="token-raw flex h-14 w-14 items-center justify-center rounded-full bg-amber-400 text-zinc-950 shadow-lg shadow-amber-950/20 transition duration-300 group-hover:scale-105 group-hover:bg-amber-300 group-focus-visible:scale-105 group-focus-visible:bg-amber-300 sm:h-16 sm:w-16">
+        <svg class="ml-1 h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+      </span>
+    </span>
+  </button>
+<% end %>

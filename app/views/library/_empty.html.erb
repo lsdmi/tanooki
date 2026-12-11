@@ -1,4 +1,11 @@
-<div class="rounded-xl border border-line bg-main p-6 text-center">
+<div class="relative overflow-hidden border border-line-strong/80 bg-surface/75 px-6 py-14 text-center backdrop-blur-sm">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" aria-hidden="true"></div>
   <p class="text-base font-medium text-fg">У читальні поки порожньо</p>
-  <p class="mt-1 text-sm text-fg-muted">Оберіть твір у сховищі або перегляньте календар оновлень.</p>
+  <p class="mt-1.5 text-sm text-fg-muted">Оберіть твір у сховищі або перегляньте календар оновлень.</p>
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    <%= link_to 'Відкрити Сховище', alphabetical_fictions_path,
+                class: 'inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+    <%= link_to 'Календар оновлень', calendar_fictions_path,
+                class: 'inline-flex items-center gap-2 border border-line-strong bg-surface/85 px-5 py-2.5 text-xs font-medium text-fg shadow-xs transition-colors hover:border-brand hover:bg-surface hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+  </div>
 </div>

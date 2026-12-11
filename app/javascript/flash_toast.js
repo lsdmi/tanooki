@@ -4,10 +4,10 @@ const pendingToasts = []
 
 const TOAST_POPUP_BASE = [
   '!m-3 !box-border !flex !w-auto !max-w-sm !items-center !gap-3 max-sm:!max-w-[calc(100vw-1.5rem)]',
-  '!rounded-lg !border !border-l-[3px] !py-2.5 !pl-3.5 !pr-2 !font-sans',
-  '!bg-main/95 !text-fg !shadow-md !shadow-slate-900/10 !backdrop-blur-md',
+  '!rounded-none !border !border-l-[3px] !py-2.5 !pl-3.5 !pr-2 !font-sans',
+  '!bg-main/96 !text-fg !shadow-lg !shadow-slate-900/10 !backdrop-blur-xl',
   'dark:!shadow-black/40',
-  '!border-line'
+  '!border-line-strong/75'
 ].join(' ')
 
 const TOAST_TITLE_CLASSES = [
@@ -16,9 +16,9 @@ const TOAST_TITLE_CLASSES = [
 ].join(' ')
 
 const TOAST_CLOSE_CLASSES = [
-  '!order-last !ml-auto !mr-0 !mt-0 !mb-0 !flex !h-7 !w-7 !shrink-0 !items-center !justify-center !rounded-md !border-0',
+  '!order-last !ml-auto !mr-0 !mt-0 !mb-0 !flex !h-7 !w-7 !shrink-0 !items-center !justify-center !rounded-none !border-0',
   '!bg-transparent !text-lg !font-normal !text-fg-subtle',
-  'hover:!bg-surface hover:!text-fg-secondary'
+  'hover:!bg-surface hover:!text-fg-brand'
 ].join(' ')
 
 // Lucide paths (viewBox 24, stroke 2).
@@ -131,12 +131,12 @@ const UNDO_TOAST_HOST_CLASSES = [
 ].join(' ')
 
 const UNDO_TOAST_CLASSES = [
-  'pointer-events-auto flex items-center gap-4 rounded-xl bg-invert py-3 pl-4 pr-3 text-fg-on-invert shadow-toast',
+  'pointer-events-auto flex items-center gap-4 rounded-none border-t-2 border-t-brand bg-invert py-3 pl-4 pr-3 text-fg-on-invert shadow-toast',
   'translate-y-2 opacity-0 transition duration-200 ease-out'
 ].join(' ')
 
 const UNDO_BUTTON_CLASSES = [
-  'shrink-0 rounded-md px-2 py-1 text-sm font-medium text-fg-on-invert-action hover:underline',
+  'shrink-0 rounded-none px-2 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-fg-on-invert-action hover:underline underline-offset-4',
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-on-invert-action'
 ].join(' ')
 

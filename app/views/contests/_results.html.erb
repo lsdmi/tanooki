@@ -1,16 +1,19 @@
 <%# locals: (contest:) %>
-<section id="results" class="scroll-mt-24">
-  <h2 class="<%= contest_section_label_class %>"><%= t('contests.show.sections.results') %></h2>
+<section id="results" class="scroll-mt-24 pt-6">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(**contest_section_heading(:results), id: 'contest-results-heading') %>
   <% awards = contest.awards.includes(:contest_prize, contest_entry: { fiction: { cover_attachment: :blob } })
                      .references(:contest_prize)
                      .order(Arel.sql('contest_prizes.place IS NULL, contest_prizes.place ASC, contest_awards.id ASC'))
                      .to_a %>
   <% if awards.any? %>
-    <ul class="<%= contest_gallery_grid_class(awards.size) %>"
+    <%# Same six-cover shelf sizing as «Фанфіки», centered when fewer than 6 winners. A podium (≤ 3) gets bigger covers and wider gaps. %>
+    <% podium = awards.size <= 3 %>
+    <ul class="mt-6 flex list-none flex-wrap justify-center gap-x-5 gap-y-6 <%= podium ? 'sm:gap-x-8 lg:gap-x-10' : 'sm:gap-5 lg:gap-6' %>"
         aria-label="<%= t('contests.show.sections.results') %>">
       <% awards.each_with_index do |award, index| %>
         <% rank = award.contest_prize.place || (index + 1) %>
-        <li class="min-w-0">
+        <% width_class = podium ? 'w-[calc((100%-2.5rem)/3)] max-w-[170px] sm:w-[calc((100%-4rem)/3)] sm:max-w-[230px] lg:max-w-[250px]' : 'w-[calc((100%-2.5rem)/3)] max-w-[170px] sm:w-[calc((100%-6.25rem)/6)] sm:max-w-[196px] lg:w-[calc((100%-7.5rem)/6)] lg:max-w-[210px]' %>
+        <li class="<%= width_class %>">
           <%= render 'contests/result_card', award:, contest:, rank: %>
         </li>
       <% end %>

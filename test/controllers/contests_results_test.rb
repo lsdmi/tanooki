@@ -14,6 +14,5 @@ class ContestsResultsTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select '#results article', text: /Старий переможець/
-    assert_select '#results article', text: /Автор 2024/
   end
 end

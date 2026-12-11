@@ -10,13 +10,10 @@ class YoutubeVideosControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'should get show' do
-    Search::TagCounts.stub(:call, { 'one' => 5 }) do
-      get youtube_video_path(@youtube_video)
-    end
+    get youtube_video_path(@youtube_video)
 
     assert_response :success
     assert_equal ['one'], assigns(:video_tags)
-    assert_equal({ 'one' => 5 }, assigns(:video_tag_counts))
   end
 
   test 'show renders sidebar ad slot' do
@@ -38,7 +35,7 @@ class YoutubeVideosControllerTest < ActionDispatch::IntegrationTest
     assert_select '.youtube-show__related-item', count: 3
   end
 
-  test 'show renders related videos before ad slot' do
+  test 'show renders ad slot before related videos' do
     Search::TagCounts.stub(:call, {}) do
       get youtube_video_path(@youtube_video)
     end
@@ -49,7 +46,7 @@ class YoutubeVideosControllerTest < ActionDispatch::IntegrationTest
 
     assert related_pos, 'expected related section'
     assert ad_pos, 'expected ad slot wrapper'
-    assert_operator related_pos, :<, ad_pos, 'related videos should appear before the ad slot'
+    assert_operator ad_pos, :<, related_pos, 'ad slot should appear before related videos'
   end
 
   test 'show loads three related videos in development preview' do

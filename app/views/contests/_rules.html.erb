@@ -1,10 +1,10 @@
 <%# locals: (contest:) %>
-<% summary_class = 'flex cursor-pointer list-none items-center justify-between gap-2.5 py-1.5 text-xs font-medium text-fg sm:gap-3 sm:py-2 sm:text-sm md:py-2.5 md:text-sm lg:text-base xl:py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden' %>
+<% summary_class = 'flex cursor-pointer list-none items-center justify-between gap-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:text-fg-brand outline-none focus-visible:text-fg-brand focus-visible:underline focus-visible:underline-offset-4 sm:gap-3 sm:py-2 sm:text-sm md:py-2.5 md:text-sm lg:text-base xl:py-2.5 [&::-webkit-details-marker]:hidden' %>
 <% chevron = capture do %>
   <svg class="size-4 shrink-0 text-fg-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 <% end %>
 <div class="mt-2.5 border-b border-line sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4">
-  <details class="group border-t border-line">
+  <details class="group border-t border-line/50">
     <summary class="<%= summary_class %>">
       <%= t('contests.show.rules.general') %>
       <%= chevron %>
@@ -19,7 +19,7 @@
     </div>
   </details>
 
-  <details class="group border-t border-line">
+  <details class="group border-t border-line/50">
     <summary class="<%= summary_class %>">
       <%= t('contests.show.rules.criteria') %>
       <%= chevron %>
@@ -34,7 +34,7 @@
     </ul>
   </details>
 
-  <details class="group border-t border-line">
+  <details class="group border-t border-line/50">
     <summary class="<%= summary_class %>">
       <%= t('contests.show.rules.scoring') %>
       <%= chevron %>
@@ -45,7 +45,7 @@
   </details>
 
   <% if contest.rules.present? %>
-    <details class="group border-t border-line">
+    <details class="group border-t border-line/50">
       <summary class="<%= summary_class %>">
         <%= t('contests.show.rules.extra') %>
         <%= chevron %>
@@ -58,7 +58,7 @@
 
   <% changes = Array(contest.rule_changes) %>
   <% if changes.any? %>
-    <details class="group border-t border-line">
+    <details class="group border-t border-line/50">
       <summary class="<%= summary_class %>">
         <%= t('contests.show.rules.changes') %>
         <%= chevron %>

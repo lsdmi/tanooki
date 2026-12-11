@@ -1,85 +1,64 @@
 <%# The covers carry the unread new chapters, which the row button reads in the background; Back must not reuse a snapshot. %>
 <% content_for :head do %>
   <meta name="turbo-cache-control" content="no-cache">
-  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('psyduck_background.webp'), type: 'image/webp' %>
+  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('annual_awards_background.webp'), type: 'image/webp' %>
 <% end %>
-<div class="relative min-h-screen overflow-x-clip bg-page">
+
+<main class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
   <%= tag.div **eager_decoration_background(
-        'psyduck_background.webp',
+        'annual_awards_background.webp',
         html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
         aria: { hidden: true }
       ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/95 dark:bg-page/90" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
+  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <% 16.times do %><span></span><% end %>
+  </div>
 
-<div class="mt-4 lg:mt-8 max-w-6xl mx-auto px-2 sm:px-4 pb-4 lg:pb-8 z-10 relative">
-  <% if @history.any? %>
+  <div class="relative z-10 mx-auto max-w-screen-xl px-4 pt-8 pb-16 md:pt-12 2xl:px-0">
     <%= render 'header' %>
 
-    <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
-      <!-- Main Content -->
-      <div class="w-full lg:w-3/4">
-        <div class="mb-6 lg:mb-8">
+    <% if @history.any? %>
+      <div class="space-y-14">
+        <section aria-label="Список творів">
           <%= turbo_frame_tag 'library-list' do %>
-            <%= render "list", paginated_readings: @paginated_readings, pagy: @pagy, section: @section, follow_state: @follow_state %>
+            <%= render 'list',
+                       paginated_readings: @paginated_readings,
+                       pagy: @pagy,
+                       section: @section,
+                       follow_state: @follow_state,
+                       section_counts: @section_counts %>
           <% end %>
-        </div>
-      </div>
+        </section>
 
-      <!-- Sidebar -->
-      <div class="w-full space-y-6 lg:w-1/4">
         <% if @related_fictions.any? %>
-          <section class="space-y-3">
-            <h2 class="text-base font-medium text-fg">Також може сподобатися</h2>
-            <ul class="flex flex-col gap-2">
+          <section class="flex flex-col" aria-labelledby="library-related-heading">
+            <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Також може', accent: 'сподобатися', id: 'library-related-heading') %>
+            <div class="-mr-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 md:mr-0 md:grid md:grid-cols-6 md:gap-5 md:overflow-visible md:pb-0"
+                 role="region" aria-labelledby="library-related-heading">
               <% @related_fictions.each do |fiction| %>
-                <li class="flex items-center gap-3 rounded-xl border border-line bg-main p-2 transition-colors hover:border-line-strong">
-                  <%= link_to fiction_path(fiction), class: 'relative block shrink-0' do %>
+                <article class="group flex w-36 shrink-0 snap-start flex-col md:w-auto">
+                  <%= link_to fiction_path(fiction),
+                              turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand') do %>
                     <%= cover_card_picture_tag(fiction.cover,
-                      alt: fiction.title,
-                      class: "aspect-[74/105] w-12 rounded-md object-cover shadow-sm",
-                      loading: "lazy",
-                      data: {
-                        controller: "lazy-image",
-                        lazy_image_target: "image",
-                        lazy_image_url_value: cover_card_url(fiction.cover)
-                      } ) %>
+                                               alt: fiction.title,
+                                               loading: 'lazy',
+                                               class: 'absolute inset-0 size-full object-cover transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]') %>
+                    <%= render Fictions::CoverAgeBadgeComponent.new(fiction: fiction, size: :sm, variant: :ribbon) %>
                   <% end %>
-                  <div class="min-w-0 flex-1">
-                    <%= link_to fiction.title, fiction_path(fiction), class: 'line-clamp-2 text-sm/5 font-medium text-fg transition-colors hover:text-brand' %>
-                    <div class="mt-0.5 line-clamp-1 text-xs text-fg-muted"><%= fiction.author %></div>
+                  <div class="pt-2.5">
+                    <%= link_to fiction.title, fiction_path(fiction),
+                                turbo_drive_visit_data.merge(class: 'home-card-title line-clamp-2 text-xs font-semibold leading-snug text-fg transition-colors duration-200 hover:text-fg-brand sm:text-sm') %>
                   </div>
-                </li>
+                </article>
               <% end %>
-            </ul>
+            </div>
           </section>
         <% end %>
-
-        <section class="space-y-3">
-          <h2 class="text-base font-medium text-fg">Улюблені перекладачі</h2>
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <% @favourite_translators.each do |translator| %>
-              <div class="flex flex-col items-center rounded-xl border border-line bg-main p-3 text-center transition-colors hover:border-line-strong">
-                <%= link_to scanlator_path(translator) do %>
-                  <%= image_tag scanlator_avatar_url(translator.avatar),
-                    alt: 'translator avatar',
-                    class: "mb-2 size-10 rounded-full object-cover shadow-sm lg:size-12",
-                    loading: "lazy" %>
-                <% end %>
-                <%= link_to translator.title, scanlator_path(translator), class: 'line-clamp-2 text-xs/4 font-medium text-fg transition-colors hover:text-brand lg:text-sm' %>
-                <% if translator.telegram_id? %>
-                  <%= link_to "@#{translator.telegram_id}", telegram_profile_url(translator.telegram_id), target: '_blank', rel: 'noopener noreferrer', class: 'mt-1 line-clamp-1 text-xs text-fg-muted transition-colors hover:text-brand' %>
-                <% else %>
-                  <div class="mt-1 line-clamp-1 text-xs text-fg-muted"><%= translator.description %></div>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-        </section>
       </div>
-    </div>
-  <% else %>
-    <%= render 'header' %>
-    <%= render 'empty' %>
-  <% end %>
-</div>
-</div>
+    <% else %>
+      <%= render 'empty' %>
+    <% end %>
+  </div>
+</main>

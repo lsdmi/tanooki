@@ -79,6 +79,16 @@ module Library
       { read: progress.read_count, total: progress.total }
     end
 
+    def progress_percent
+      return 0 unless progress.total.positive?
+
+      ((progress.read_count.to_f / progress.total) * 100).round.clamp(0, 100)
+    end
+
+    def row_class
+      unread ? ROW_UNREAD : ROW
+    end
+
     # A licensed work reads on in the official edition once the preview is done or out of reach.
     def action
       return :official if official_edition?

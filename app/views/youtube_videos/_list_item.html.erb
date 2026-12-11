@@ -1,0 +1,51 @@
+<%# locals: (video:) %>
+<% visible_tags = video.tags? ? home_video_tag_labels(video).first(2) : [] %>
+<article class="flex items-center gap-4 py-4 -ml-3 border-l-2 border-l-transparent pl-3 transition-colors hover:border-l-amber-500/70">
+  <%= link_to youtube_video_path(video),
+              turbo_drive_visit_data.merge(class: 'relative block aspect-video w-40 shrink-0 overflow-hidden bg-surface-strong') do %>
+    <div data-controller="lazy-image" data-lazy-image-image-id="<%= video.id %>" class="relative h-full w-full">
+      <div id="spinner-<%= video.id %>" class="absolute inset-0 flex items-center justify-center bg-surface-strong" aria-hidden="true"></div>
+      <%= image_tag video_thumbnail_url(video.thumbnail),
+                    alt: video.title,
+                    id: "image-#{video.id}",
+                    width: 256,
+                    height: 144,
+                    class: 'h-full w-full object-cover object-center opacity-0',
+                    loading: 'lazy',
+                    data: { url: video_thumbnail_url(video.thumbnail) } %>
+    </div>
+  <% end %>
+
+  <div class="flex min-w-0 flex-1 flex-col justify-center">
+    <div class="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-normal">
+      <% if video.youtube_channel.present? %>
+        <%= link_to video.youtube_channel.title,
+                    search_index_path(search: [video.youtube_channel.title]),
+                    turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
+        <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+      <% end %>
+      <time datetime="<%= video.published_at.iso8601 %>" class="tabular-nums text-fg-subtle">
+        <%= l(video.published_at, format: :short).downcase %>
+      </time>
+    </div>
+
+    <h3 class="text-sm/snug font-medium text-fg line-clamp-2 sm:text-base">
+      <%= link_to video.title,
+                  youtube_video_path(video),
+                  turbo_drive_visit_data.merge(class: 'text-fg transition-colors hover:text-fg-brand') %>
+    </h3>
+
+    <% if visible_tags.any? %>
+      <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]/4 uppercase tracking-normal text-fg-muted">
+        <% visible_tags.each_with_index do |tag_name, idx| %>
+          <% if idx.positive? %>
+            <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+          <% end %>
+          <%= link_to tag_name,
+                      search_index_path(search: [tag_name]),
+                      turbo_drive_visit_data.merge(class: 'transition-colors hover:text-fg-brand') %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</article>

@@ -1,30 +1,45 @@
 # frozen_string_literal: true
 
 module Library
-  # Tailwind class strings for Library::EntryComponent (Figma «Library entry» 10167:15051).
+  # Tailwind class strings for Library::EntryComponent: cover-first book shelf card (2x4 on desktop).
   module EntryComponentStyles
-    # Mobile: cover beside the text, ⋮ top-right, the button under the text. From md: one line, button and ⋮ last.
-    ROW = [
-      'group relative grid grid-cols-[3rem_minmax(0,1fr)_auto] gap-x-3 gap-y-3',
-      'rounded-xl border border-line bg-main p-3',
-      'transition-colors hover:border-line-strong',
-      'md:grid-cols-[3rem_minmax(0,1fr)_auto_auto] md:items-center md:gap-x-4'
-    ].join(' ').freeze
-    COVER_CELL = 'relative col-start-1 row-span-2 row-start-1 self-start md:row-span-1 md:self-center'
-    COVER = 'aspect-[74/105] w-12 rounded-md object-cover shadow-sm'
-    # New chapters since the reader last opened the fiction; the dot goes (group-data-[read=true]) as soon as the
-    # button is clicked, before the next page loads.
-    UNREAD_DOT = 'absolute -top-1 -left-1 z-10 size-2.5 rounded-full bg-brand ring-2 ring-main ' \
+    ROW = 'library-entry group relative flex flex-col'
+    ROW_UNREAD = ROW
+
+    COVER_CELL = 'relative w-full'
+    COVER_LINK = 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] w-full overflow-hidden ' \
+                 'rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out ' \
+                 'hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ' \
+                 'focus-visible:ring-brand'
+    COVER = 'absolute inset-0 size-full object-cover transition-transform duration-300 ease-out ' \
+            'group-hover/cover:scale-[1.03]'
+
+    UNREAD_DOT = 'absolute left-2 top-2 z-10 size-3 rounded-full bg-brand ring-2 ring-surface ' \
                  'group-data-[read=true]:hidden'
-    INFO_CELL = 'col-start-2 row-start-1 flex min-w-0 flex-col gap-1'
-    # Only the cover and the title open the fiction page; the rest of the row is not a link.
-    COVER_LINK = 'block rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'
-    TITLE_LINK = 'line-clamp-2 text-sm/5 font-medium text-fg hover:text-brand focus:outline-none ' \
-                 'focus-visible:ring-2 focus-visible:ring-brand rounded-sm md:line-clamp-1 md:text-base/6'
-    META = 'text-xs/5 text-fg-secondary md:text-sm/5'
-    UNREAD_META = 'text-xs/5 text-fg-brand group-data-[read=true]:text-fg-secondary md:text-sm/5'
-    ACTION_CELL = 'relative col-start-2 row-start-2 md:col-start-3 md:row-start-1'
-    MENU_CELL = 'relative col-start-3 row-start-1 -mt-1 -mr-1 flex items-center self-start md:col-start-4 md:m-0 ' \
-                'md:self-center'
+
+    MENU_CELL = 'shrink-0'
+
+    PROGRESS_TRACK = 'mt-2.5 h-[2px] w-full overflow-hidden bg-line-strong/60'
+    PROGRESS_FILL = 'h-full bg-amber-500 dark:bg-amber-400'
+
+    INFO_CELL = 'mt-2 flex min-w-0 flex-col gap-0.5'
+    TITLE_LINK = 'home-card-title line-clamp-2 text-xs font-semibold leading-snug text-fg transition-colors ' \
+                 'duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ' \
+                 'sm:text-sm'
+    META = 'line-clamp-1 text-xs/5 text-fg-muted'
+    UNREAD_META = 'line-clamp-1 text-xs/5 font-medium text-fg-brand group-data-[read=true]:font-normal ' \
+                  'group-data-[read=true]:text-fg-muted'
+
+    # The arrow is a CSS pseudo-element. The content value needs real quotes around '→', so this one string is
+    # double-quoted; escaped single quotes compile to an invalid content value and the arrow disappears.
+    ACTION_CELL = 'mt-auto flex items-center justify-between gap-2 pt-1.5'
+    LINK_CTA_BASE = 'inline-flex items-center gap-1 text-xs font-semibold transition-colors ' \
+                    'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ' \
+                    "after:inline-block after:transition-transform after:content-['→'] " \
+                    'group-hover:after:translate-x-1 sm:text-sm'
+    PRIMARY_CTA = "#{LINK_CTA_BASE} text-fg-brand hover:text-fg-brand-hover".freeze
+    SECONDARY_CTA = "#{LINK_CTA_BASE} text-fg-muted hover:text-fg-brand".freeze
+    OFFICIAL_CTA = 'inline-flex items-center gap-1.5 text-xs font-semibold text-fg-muted transition-colors ' \
+                   'hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm'
   end
 end

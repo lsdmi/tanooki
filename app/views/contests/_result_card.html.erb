@@ -3,51 +3,40 @@
 <% fiction = entry.fiction %>
 <% href = fiction ? fiction_path(fiction) : (entry.legacy_url.presence || contest_path(contest)) %>
 <% external = href.start_with?('http') %>
-<% crown = { 1 => ['token-raw text-amber-300', :one], 2 => ['token-raw text-slate-300', :two], 3 => ['token-raw text-amber-700', :three] }[rank] %>
-<% cover_link = 'group/cover relative block aspect-[2/3] overflow-hidden rounded-xl bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400' %>
-<% rating = fiction&.average_rating.to_f %>
-<% rating_label = rating.positive? ? number_with_precision(rating, precision: 1, separator: ',') : '—' %>
-<article class="group min-w-0">
-  <%= link_to href, (external ? { target: '_blank', rel: 'noopener noreferrer' } : turbo_drive_visit_data).merge(class: cover_link) do %>
-    <%= render Ui::GenrePageTagComponent.new(variant: :rank, label: rank, rank_size: :strip) %>
-    <% if crown %>
-      <span class="pointer-events-none absolute left-2 top-2 z-20 flex h-7 min-w-[1.75rem] justify-center"
-            aria-hidden="true">
-        <svg class="absolute -top-1.5 size-3 drop-shadow-sm <%= crown[0] %>" viewBox="0 0 24 24" fill="currentColor">
-          <title><%= t("contests.show.results.place_crown.#{crown[1]}") %></title>
-          <path d="M5 16 3 7l5.5 4L12 4l3.5 7L21 7l-2 9H5Zm0 2h14v2H5v-2Z" />
-        </svg>
-      </span>
-    <% end %>
+<% link_data = external ? { target: '_blank', rel: 'noopener noreferrer' } : turbo_drive_visit_data %>
+<% podium = {
+     1 => ['🏆', 'bg-gradient-to-b from-amber-500 to-amber-700 text-white ring-1 ring-black/15'],
+     2 => ['🥈', 'token-raw bg-gradient-to-b from-zinc-400 to-zinc-600 text-white ring-1 ring-black/15'],
+     3 => ['🥉', 'bg-gradient-to-b from-[#c98a4b] to-[#8f5a2c] text-white ring-1 ring-black/15']
+   }[rank] %>
+<% accent_border = { 1 => 'border-amber-500', 2 => 'border-amber-500/35', 3 => 'border-amber-500/35' }[rank] %>
+<% accent_title = rank == 1 ? 'font-semibold text-amber-700 dark:text-amber-300' : nil %>
+
+<article class="group">
+  <%= link_to href, link_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand hover:brightness-105') do %>
     <% if fiction&.cover&.attached? %>
-      <%= cover_card_picture_tag(
-            fiction.cover,
-            alt: fiction.title,
-            class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
-            loading: 'lazy'
-          ) %>
+      <%= cover_card_picture_tag(fiction.cover,
+                    preset: :thumb,
+                    alt: fiction.title,
+                    class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                    loading: 'lazy') %>
     <% else %>
       <div class="absolute inset-0 flex items-end bg-surface-strong p-3">
         <span class="text-sm font-medium text-fg"><%= entry.display_title %></span>
       </div>
     <% end %>
+    <% if podium %>
+      <span class="pointer-events-none absolute left-3 top-0 z-10 px-2.5 py-1 text-xs font-semibold tabular-nums shadow-md <%= podium[1] %>" aria-hidden="true">
+        <span class="mr-1 inline-block align-middle leading-none drop-shadow-sm"><%= podium[0] %></span>#<%= rank %>
+      </span>
+    <% end %>
     <% if fiction %>
-      <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10 md:px-3 md:pb-3">
-        <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: format_view_count(fiction.views)) %>
-        <%= render Ui::GenrePageTagComponent.new(variant: :stat_rating, label: rating_label) %>
-      </div>
+      <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
     <% end %>
   <% end %>
-  <div class="pb-1 pl-0.5 pt-1.5 sm:pb-1.5 sm:pl-1 sm:pt-2 md:pt-2.5 lg:pt-2.5 xl:pb-2 xl:pt-3">
-    <h3 class="font-medium leading-tight text-fg text-[10px] sm:text-[11px] md:text-xs lg:text-xs xl:text-sm 2xl:text-sm">
-      <%= link_to entry.display_title, href,
-                  (external ? { target: '_blank', rel: 'noopener noreferrer' } : turbo_drive_visit_data).merge(
-                    class: 'token-raw line-clamp-2 rounded-lg transition-colors hover:text-fg-brand hover:underline underline-offset-2 group-hover/cover:text-cyan-700 dark:group-hover/cover:text-rose-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-main'
-                  ) %>
-    </h3>
-    <% if entry.display_author.present? %>
-      <p class="mt-0.5 truncate leading-snug text-fg-muted text-[9px] sm:mt-1 sm:text-[10px] md:text-[11px] lg:text-[11px] xl:text-xs 2xl:text-xs"><%= entry.display_author %></p>
-    <% end %>
-  </div>
+
+  <p class="mt-4 text-[15px] font-medium leading-5 text-fg<%= " border-l-2 pl-2 #{accent_border}" if accent_border %>">
+    <%= link_to entry.display_title, href,
+                link_data.merge(class: ['line-clamp-1 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand', accent_title].compact.join(' ')) %>
+  </p>
 </article>

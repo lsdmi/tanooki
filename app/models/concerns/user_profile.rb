@@ -27,7 +27,7 @@ module UserProfile
   end
 
   def profile_featured_bookshelves
-    bookshelves.includes(fictions: { cover_attachment: :blob }).most_viewed.limit(1)
+    bookshelves.most_viewed.limit(1)
   end
 
   def profile_pokemon_stats

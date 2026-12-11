@@ -46,8 +46,6 @@ class User < ApplicationRecord
   has_many :chapters, through: :scanlators
   has_many :fictions, through: :scanlators
   has_many :bookshelves, dependent: :destroy
-  has_many :translation_requests, dependent: :destroy
-  has_many :translation_request_votes, dependent: :destroy
   has_many :chapter_thanks, dependent: :destroy
   has_many :paragraph_reports, dependent: :destroy
   has_many :resolved_paragraph_reports, class_name: 'ParagraphReport', foreign_key: :resolved_by_id,

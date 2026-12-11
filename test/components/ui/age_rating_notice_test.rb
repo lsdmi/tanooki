@@ -8,7 +8,7 @@ module Ui
       render_inline(AgeRatingNotice.new(rating: :sixteen))
 
       assert_text I18n.t('fictions.age_rating_notice.sixteen.title')
-      assert_selector 'section.bg-amber-100.border-amber-800'
+      assert_selector 'section.bg-surface\/70.border-line-strong\/75'
       assert_selector '[data-age-rating-notice-rating-value="sixteen"]'
     end
 

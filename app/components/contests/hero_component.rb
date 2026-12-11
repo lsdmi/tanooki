@@ -17,16 +17,16 @@ module Contests
       t("contests.phases.#{presenter.phase}")
     end
 
-    def archive_stamp?
-      presenter.phase.in?(%i[results cancelled])
+    def title_parts
+      @title_parts ||= begin
+        words = contest.title.to_s.split
+        words.size > 1 ? [words[0..-2].join(' '), words.last] : [nil, contest.title]
+      end
     end
 
-    def archive_stamp
-      year = contest.results_published_at&.year || contest.submissions_close_at&.year
-      return t('contests.show.hero.archive_stamp') if year.blank?
+    def title_prefix = title_parts[0]
 
-      t('contests.show.hero.archive_stamp_year', year:)
-    end
+    def title_accent = title_parts[1]
 
     def deadline_line
       if presenter.phase == :submissions
@@ -56,19 +56,6 @@ module Contests
 
     def action_label(action)
       t(action[:label_key], **action.fetch(:label_args, {}))
-    end
-
-    def cover?
-      contest.cover.attached?
-    end
-
-    def cover_html_dimensions
-      return {} unless cover?
-
-      width, height = contest.cover.blob.metadata.values_at('width', 'height')
-      return {} if width.blank? || height.blank?
-
-      { width: width.to_i, height: height.to_i }
     end
   end
 end

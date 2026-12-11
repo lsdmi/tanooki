@@ -2,7 +2,7 @@
 
 # Handles authenticated creation, editing, and deletion of blog-style publications.
 class PublicationsController < ApplicationController
-  helper Publications::CoverHeaderHelper, Publications::FormHelper
+  helper Publications::FormHelper
 
   before_action :authenticate_user!
   before_action :set_publication, only: %i[edit update destroy]

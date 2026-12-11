@@ -74,7 +74,8 @@
 
   </head>
 
-  <body class="min-w-[375px] relative flex flex-col min-h-screen" data-load-google-scripts="<%= Rails.env.production? %>" data-load-adsense="<%= adsense_allowed? %>" data-adblock-check="<%= adsense_adblock_check? %>">
+  <body class="min-w-[375px] relative flex flex-col min-h-screen<%= ' max-md:pb-16' if !immersive_reader_layout? && !content_for?(:mobile_tabs_hidden) %>" data-load-google-scripts="<%= Rails.env.production? %>" data-load-adsense="<%= adsense_allowed? %>" data-adblock-check="<%= adsense_adblock_check? %>">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:bg-brand focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-fg-on-brand">Перейти до змісту</a>
     <%= render "shared/adblock_early_check" %>
     <div id="page-background" class="fixed inset-0 -z-10 overflow-hidden">
       <div class="absolute inset-0 bg-cover bg-center bg-no-repeat <%= content_for?(:page_background_motion) ? yield(:page_background_motion) : '' %>"
@@ -82,9 +83,10 @@
       <div class="token-raw absolute inset-0 bg-gradient-to-br from-white to-slate-50 dark:from-zinc-800 dark:to-zinc-900 <%= content_for?(:page_background_veil) ? yield(:page_background_veil) : 'opacity-95' %>"></div>
     </div>
     <% unless immersive_reader_layout? %>
-      <div id="site-navbar" class="relative z-50">
+      <div id="site-navbar" class="sticky top-0 z-50">
         <%= render "shared/navbar" %>
       </div>
+      <%= render "shared/navbar_mobile_tabs" unless content_for?(:mobile_tabs_hidden) %>
     <% end %>
     <%= turbo_frame_tag 'application-notice', class: 'hidden' do %>
       <%= render "shared/notice" if notice %>
@@ -93,7 +95,7 @@
       <%= render "shared/alert" if alert %>
       <%= render "shared/error", error: flash[:error] if flash[:error] %>
     <% end %>
-    <main>
+    <main id="main-content">
       <%= yield %>
       <%= turbo_frame_tag 'catch-pokemon', src: wild_encounter_path(ticket: @wild_encounter_ticket) if @wild_encounter_ticket %>
     </main>

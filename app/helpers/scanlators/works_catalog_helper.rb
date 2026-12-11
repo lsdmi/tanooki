@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Scanlators
-  # Toolbar / Turbo-frame helpers for the public scanlator works catalog (search, sort, view).
+  # Toolbar / Turbo-frame helpers for the public scanlator works catalog (search, sort).
   module WorksCatalogHelper
     WORKS_FRAME_ID = 'scanlator-works'
     DEFAULT_SORT = 'popular_desc'
@@ -25,7 +25,6 @@ module Scanlators
       {}.tap do |extra|
         query = params[:q].to_s.strip
         extra[:q] = query if query.present?
-        extra[:view] = 'list' if params[:view] == 'list'
         sort = scanlator_works_sort_key
         extra[:sort] = sort unless sort == DEFAULT_SORT
       end

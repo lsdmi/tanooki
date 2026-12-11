@@ -9,7 +9,7 @@ Bullet.add_safelist type: :n_plus_one_query, class_name: 'Comment', association:
 # Navbar reads current_user.avatar once; Bullet still flags it when the same request also loads other User rows.
 Bullet.add_safelist type: :n_plus_one_query, class_name: 'User', association: :avatar
 
-# Chapter form and translation-request cards read current_user.scanlators; other User rows in the same request
+# Chapter form reads current_user.scanlators; other User rows in the same request
 # (authors, assignees) make Bullet treat that as an N+1 even after .load on current_user.
 Bullet.add_safelist type: :n_plus_one_query, class_name: 'User', association: :scanlators
 
@@ -64,6 +64,4 @@ Bullet.add_safelist type: :unused_eager_loading, class_name: 'ReadingProgress', 
 Bullet.add_safelist type: :unused_eager_loading, class_name: 'PokemonBattle', association: :winner
 Bullet.add_safelist type: :unused_eager_loading, class_name: 'PokemonBattle', association: :attacker
 Bullet.add_safelist type: :unused_eager_loading, class_name: 'PokemonBattle', association: :defender
-Bullet.add_safelist type: :unused_eager_loading, class_name: 'TranslationRequest', association: :user
-Bullet.add_safelist type: :unused_eager_loading, class_name: 'TranslationRequest', association: :scanlator
 Bullet.add_safelist type: :unused_eager_loading, class_name: 'Bookshelf', association: :bookshelf_fictions

@@ -8,8 +8,6 @@ import {
   setFontId,
   setFontSize
 } from "reader_preferences"
-import { safeLogoSrc } from "safe_logo_src"
-
 // Selected font: amber outline with a soft tint. Tailwind sees these via the @source line in application.css.
 const FONT_ACTIVE_CLASSES = ["!border-amber-600", "!bg-amber-400/15", "!text-fg-brand"]
 
@@ -126,7 +124,6 @@ export default class extends Controller {
     document.documentElement.classList.toggle("dark", isDark)
     localStorage.setItem("color-theme", isDark ? "dark" : "light")
     document.cookie = `color_theme=${isDark ? "dark" : "light"}; path=/; max-age=31536000`
-    this.updateSiteLogo(isDark)
     this.syncThemeUi()
   }
 
@@ -181,14 +178,6 @@ export default class extends Controller {
     if (this.hasThemeLabelTarget) {
       this.themeLabelTarget.textContent = isDark ? "Увімкнено" : "Вимкнено"
     }
-  }
-
-  updateSiteLogo(isDark) {
-    const siteLogo = document.getElementById("site-logo")
-    if (!siteLogo) return
-    const defaultLogo = safeLogoSrc(siteLogo.getAttribute("data-default-logo"))
-    const darkLogo = safeLogoSrc(siteLogo.getAttribute("data-dark-logo"))
-    if (defaultLogo && darkLogo) siteLogo.src = isDark ? darkLogo : defaultLogo
   }
 
   _onEscape(event) {

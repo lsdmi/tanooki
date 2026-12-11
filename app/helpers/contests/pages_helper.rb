@@ -23,14 +23,12 @@ module Contests
       public_archive_contests.where.not(id: contest.id)
     end
 
-    # Spacing/type: xl+ is the ideal; smaller breakpoints step down from it.
-    def contest_section_label_class
-      'border-b border-brand/45 pb-1 text-sm font-medium text-fg ' \
-        'sm:pb-1.5 sm:text-base md:pb-2 md:text-base lg:text-lg xl:pb-2 xl:text-lg 2xl:text-lg'
-    end
+    # Section titles split into dark lead + brand accent (last word), like «Схожі твори» on fictions pages.
+    def contest_section_heading(key)
+      words = t("contests.show.sections.#{key}").split
+      return { title: words.join(' ') } if words.size < 2
 
-    def contest_section_label_plain_class
-      'text-sm font-medium text-fg sm:text-base md:text-base lg:text-lg xl:text-lg 2xl:text-lg'
+      { title: words[0..-2].join(' '), accent: words.last }
     end
 
     def contest_section_y_class
@@ -39,10 +37,6 @@ module Contests
 
     def contest_content_pt_class
       'pt-6 sm:pt-7 md:pt-8 lg:pt-10 xl:pt-14 2xl:pt-14'
-    end
-
-    def contest_band_pad_class
-      'pt-5 pb-6 sm:pt-6 sm:pb-8 md:pt-8 md:pb-10 lg:pt-10 lg:pb-12 xl:pt-12 xl:pb-16 2xl:pt-12 2xl:pb-16'
     end
 
     def contest_split_gap_class

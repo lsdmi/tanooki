@@ -4,6 +4,7 @@
 @source '../../helpers/**/*.rb';
 @source '../../views/**/*.{erb,html}';
 @source '../../javascript/controllers/reader_settings_controller.js';
+@source '../../javascript/flash_toast.js';
 
 @theme {
   /* @font-face rules live in stylesheets/application.css (Propshaft digests the font URLs there). */
@@ -12,10 +13,10 @@
     "Montserrat Fallback Arial", "Montserrat Fallback Noto Sans", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* Light values from Figma «03. Scheme». Dark values live in the `.dark` block below. */
-  --color-brand: var(--color-cyan-700);
-  --color-brand-hover: var(--color-cyan-800);
-  --color-brand-subtle: var(--color-cyan-50);
+  /* Global brand palette: amber across the site (matches .home-theme and /awards). Dark values live in `.dark` below. */
+  --color-brand: var(--color-amber-400);
+  --color-brand-hover: var(--color-amber-500);
+  --color-brand-subtle: var(--color-amber-50);
   --color-main: var(--color-white);
   --color-page: var(--color-slate-50);
   --color-reader-bg: var(--color-slate-100);
@@ -30,9 +31,9 @@
   --color-fg-secondary: var(--color-slate-600);
   --color-fg-muted: var(--color-slate-500);
   --color-fg-subtle: var(--color-slate-400);
-  --color-fg-brand: var(--color-cyan-700);
-  --color-fg-brand-hover: var(--color-cyan-800);
-  --color-fg-on-brand: var(--color-white);
+  --color-fg-brand: var(--color-amber-600);
+  --color-fg-brand-hover: var(--color-amber-700);
+  --color-fg-on-brand: var(--color-zinc-950);
 
   --color-btn-licensed: var(--color-purple-600);
   --color-btn-licensed-hover: var(--color-purple-700);
@@ -42,7 +43,7 @@
   /* Figma `bg-invert`: the undo toast. */
   --color-invert: var(--color-slate-900);
   --color-fg-on-invert: var(--color-white);
-  --color-fg-on-invert-action: var(--color-cyan-50);
+  --color-fg-on-invert-action: var(--color-amber-300);
 
   --shadow-popover: 0 8px 24px 0 --alpha(var(--color-slate-900) / 12%);
   --shadow-toast: 0 8px 24px 0 --alpha(var(--color-slate-900) / 20%);
@@ -225,8 +226,6 @@ html:not(.dark) .contests-page {
   --color-line: var(--color-slate-300);
   --color-line-muted: var(--color-slate-200);
   --color-line-strong: var(--color-slate-400);
-  --color-fg-brand: var(--color-cyan-800);
-  --color-brand: var(--color-cyan-800);
 }
 
 /* Letter-spacing (VISUAL_GRACE R1.1b): site default is tight. Use tracking-normal on uppercase, tracking-tighter on display. */
@@ -236,12 +235,12 @@ html:not(.dark) .contests-page {
   }
 }
 
-/* Figma has no dark screens: brand and neutrals follow the site's existing dark palette (rose accent, near-black zinc neutrals). */
+/* Dark palette: amber brand on near-black zinc neutrals (matches .dark .home-theme). */
 @layer base {
   .dark {
-    --color-brand: var(--color-rose-600);
-    --color-brand-hover: var(--color-rose-700);
-    --color-brand-subtle: --alpha(var(--color-rose-900) / 20%);
+    --color-brand: var(--color-amber-300);
+    --color-brand-hover: var(--color-yellow-400);
+    --color-brand-subtle: --alpha(var(--color-amber-400) / 15%);
     --color-main: var(--color-zinc-900);
     --color-page: var(--color-zinc-900);
     --color-reader-bg: var(--color-zinc-950);
@@ -256,15 +255,16 @@ html:not(.dark) .contests-page {
     --color-fg-secondary: var(--color-zinc-300);
     --color-fg-muted: var(--color-zinc-400);
     --color-fg-subtle: var(--color-zinc-500);
-    --color-fg-brand: var(--color-rose-400);
-    --color-fg-brand-hover: var(--color-rose-300);
+    --color-fg-brand: var(--color-amber-300);
+    --color-fg-brand-hover: var(--color-amber-200);
+    --color-fg-on-brand: var(--color-zinc-950);
 
     --color-btn-licensed: var(--color-purple-500);
     --color-btn-licensed-hover: var(--color-purple-600);
 
     --color-invert: var(--color-zinc-100);
     --color-fg-on-invert: var(--color-zinc-900);
-    --color-fg-on-invert-action: var(--color-rose-600);
+    --color-fg-on-invert-action: var(--color-amber-700);
     --shadow-popover: 0 8px 24px 0 --alpha(var(--color-black) / 40%);
     --shadow-toast: 0 8px 24px 0 --alpha(var(--color-black) / 50%);
 
@@ -308,19 +308,6 @@ html:not(.dark) .contests-page {
     --color-fg-secondary: var(--color-stone-600);
     --color-fg-muted: var(--color-stone-500);
     --color-fg-subtle: var(--color-stone-400);
-  }
-}
-
-@layer components {
-  .youtube-show__related-item:nth-child(3) {
-    @apply hidden;
-  }
-
-  @media (width >= 1024px) {
-    .youtube-show__sidebar:has(.reader-ad-slot--collapsed) .youtube-show__related-item:nth-child(3),
-    .youtube-show__sidebar:not(:has(.reader-ad-slot)) .youtube-show__related-item:nth-child(3) {
-      @apply block;
-    }
   }
 }
 
@@ -388,6 +375,22 @@ html:not(.dark) .contests-page {
 
 .hub-hero-title > span {
   text-shadow: none;
+}
+
+/* Contest section titles: same embossed volume as the hero title (scoped so other pages keep their headings). */
+.contests-page .volumetric-heading {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.85),
+    0 2px 0 rgb(15 23 42 / 0.08),
+    0 3px 2px rgb(15 23 42 / 0.12),
+    0 6px 14px rgb(15 23 42 / 0.12);
+}
+
+.dark .contests-page .volumetric-heading {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.18),
+    0 3px 2px rgb(0 0 0 / 0.4),
+    0 8px 18px rgb(0 0 0 / 0.45);
 }
 
 .tactile-book {

@@ -48,7 +48,7 @@ module AnnualAwards
       base = 'group/cover relative block overflow-hidden bg-surface-strong ' \
              'transition-[filter,transform] duration-200 ease-out hover:brightness-[1.03] ' \
              'focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand'
-      shape = avatar? ? 'annual-awards-medallion size-full rounded-full' : COVER_SHAPE
+      shape = avatar? ? 'home-medallion size-full rounded-full' : COVER_SHAPE
       "#{base} #{shape}"
     end
 

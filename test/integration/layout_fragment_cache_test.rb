@@ -44,41 +44,41 @@ class LayoutFragmentCacheTest < ActionDispatch::IntegrationTest
     assert_select 'nav #user-dropdown'
   end
 
-  test 'navbar ranobe link has icon and text variants' do
+  test 'navbar primary links show text labels on desktop' do
     get fictions_path
 
-    assert_select 'nav[aria-label="Основна навігація"] a[href=?][aria-label=?]', fictions_path, 'Ранобе' do
-      assert_select 'span.sm\\:hidden svg', count: 1
-      assert_select 'span.hidden.sm\\:inline', text: 'Ранобе'
-    end
-  end
-
-  test 'navbar calendar link has icon and text variants' do
-    get fictions_path
-
+    assert_select 'nav[aria-label="Основна навігація"] a[href=?][aria-label=?]', fictions_path, 'Ранобе', text: 'Ранобе'
     assert_select 'nav[aria-label="Основна навігація"] a[href=?][aria-label=?]',
-                  calendar_fictions_path, 'Календар' do
-      assert_select 'span.sm\\:hidden svg', count: 1
-      assert_select 'span.hidden.sm\\:inline', text: 'Календар'
-    end
-  end
-
-  test 'navbar storage link has icon and text variants' do
-    get fictions_path
-
+                  calendar_fictions_path, 'Календар', text: 'Календар'
     assert_select 'nav[aria-label="Основна навігація"] a[href=?][aria-label=?]',
-                  alphabetical_fictions_path, 'Сховище' do
-      assert_select 'span.sm\\:hidden svg', count: 1
-      assert_select 'span.hidden.sm\\:inline', text: 'Сховище'
-    end
+                  alphabetical_fictions_path, 'Сховище', text: 'Сховище'
   end
 
-  test 'navbar tooltips name the primary destinations' do
+  test 'mobile tab bar carries the primary sections with icons' do
     get fictions_path
 
-    assert_select 'nav[aria-label="Основна навігація"] [role=tooltip]', text: 'Ранобе'
-    assert_select 'nav[aria-label="Основна навігація"] [role=tooltip]', text: 'Календар'
-    assert_select 'nav[aria-label="Основна навігація"] [role=tooltip]', text: 'Сховище'
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?] svg', fictions_path, count: 1
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?] span', fictions_path, text: 'Ранобе'
+  end
+
+  test 'mobile tab bar lists calendar and storage sections' do
+    get fictions_path
+
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', calendar_fictions_path
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', alphabetical_fictions_path
+  end
+
+  test 'mobile tab bar is absent on contest pages that already own a bottom nav' do
+    get contest_path(contests(:announced))
+
+    assert_select 'nav[aria-label="Швидка навігація"]', count: 0
+  end
+
+  test 'page exposes a skip link to main content' do
+    get fictions_path
+
+    assert_select 'a[href="#main-content"]', text: 'Перейти до змісту'
+    assert_select 'main#main-content'
   end
 
   test 'navbar has no ranobe dropdown or contests link' do

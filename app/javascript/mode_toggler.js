@@ -1,5 +1,3 @@
-import { safeLogoSrc } from "safe_logo_src"
-
 const THEME_ICON_PAIRS = [
   ['theme-toggle-dark-icon', 'theme-toggle-light-icon'],
   ['reader-theme-toggle-dark-icon', 'reader-theme-toggle-light-icon'],
@@ -9,14 +7,6 @@ const initializeModeToggler = () => {
   const themeToggleBtn = document.getElementById('theme-toggle');
   const readerThemeToggleBtn = document.getElementById('reader-theme-toggle');
   if (!themeToggleBtn && !readerThemeToggleBtn) return;
-
-  const siteLogo = document.getElementById('site-logo');
-  const defaultLogo = siteLogo ? safeLogoSrc(siteLogo.getAttribute('data-default-logo')) : null;
-  const darkLogo = siteLogo ? safeLogoSrc(siteLogo.getAttribute('data-dark-logo')) : null;
-
-  const setLogo = (isDark) => {
-    if (siteLogo && defaultLogo && darkLogo) siteLogo.src = isDark ? darkLogo : defaultLogo;
-  };
 
   const setIconVisibility = (isDark) => {
     THEME_ICON_PAIRS.forEach(([darkId, lightId]) => {
@@ -40,7 +30,6 @@ const initializeModeToggler = () => {
     document.documentElement.classList.toggle('dark');
     const newIsDark = document.documentElement.classList.contains('dark');
     localStorage.setItem('color-theme', newIsDark ? 'dark' : 'light');
-    setLogo(newIsDark);
     setIconVisibility(newIsDark);
     document.cookie = `color_theme=${newIsDark ? 'dark' : 'light'}; path=/; max-age=31536000`;
 
@@ -518,7 +507,6 @@ const initializeModeToggler = () => {
     (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   document.documentElement.classList.toggle('dark', isDark);
-  setLogo(isDark);
   setIconVisibility(isDark);
   
   // Apply initial TinyMCE styles if editor exists

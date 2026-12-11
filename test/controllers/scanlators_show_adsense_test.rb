@@ -53,11 +53,11 @@ class ScanlatorsShowAdsenseTest < ActionDispatch::IntegrationTest
                   "#{empty_team.id}-empty.reader-ad-slot--preview", count: 1
   end
 
-  test 'show inserts scanlator adsense in list view mid-list' do
+  test 'show inserts scanlator adsense mid-list' do
     @scanlator.update!(description: 'Team about text', notice: nil)
 
     Rails.stub(:env, ActiveSupport::StringInquirer.new('development')) do
-      get scanlator_url(@scanlator, view: 'list')
+      get scanlator_url(@scanlator)
     end
 
     assert_response :success

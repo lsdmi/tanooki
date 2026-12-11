@@ -25,20 +25,20 @@ module Layout
       assert_empty global_stylesheets
     end
 
-    test 'chapter show loads reader actiontext and adult disclaimer sheets' do
+    test 'chapter show loads reader actiontext and chapters reader sheets' do
       chapter = chapters(:one)
       chapter.fiction.update!(content_rating: :eighteen)
       assign_controller(:chapters, :show, chapter: chapter, fiction: chapter.fiction)
 
-      assert_equal %w[actiontext chapters_reader home_showcase adult_content_disclaimer], page_stylesheets
+      assert_equal %w[actiontext chapters_reader home_showcase], page_stylesheets
     end
 
-    test 'fiction show loads adult disclaimer only when gate is active' do
+    test 'fiction show does not load an 18+ stylesheet' do
       fiction = fictions(:one)
       fiction.update!(content_rating: :eighteen)
       assign_controller(:fictions, :show, fiction: fiction)
 
-      assert_equal %w[home_showcase adult_content_disclaimer], page_stylesheets
+      assert_equal %w[home_showcase], page_stylesheets
     end
 
     test 'sixteen fiction show does not load adult disclaimer styles' do
@@ -63,10 +63,10 @@ module Layout
       assert_not_includes page_stylesheets, 'chapters_reader'
     end
 
-    test 'library index has no optional feature stylesheets' do
+    test 'library index loads only the home showcase stylesheet' do
       assign_controller(:library, :index)
 
-      assert_empty page_stylesheets
+      assert_equal %w[home_showcase], page_stylesheets
     end
 
     test 'chapter form loads slimselect and flatpickr overrides' do
@@ -89,7 +89,6 @@ module Layout
 
       assert_equal %w[home_showcase adsense_slots], page_stylesheets
       assert deferred_page_stylesheet?('adsense_slots')
-      assert_not deferred_page_stylesheet?('adult_content_disclaimer')
     end
 
     test 'global page stylesheets load deferred' do
@@ -111,13 +110,10 @@ module Layout
     end
 
     test 'blocking page stylesheet keeps default media' do
-      fiction = fictions(:one)
-      fiction.update!(content_rating: :eighteen)
-      assign_controller(:fictions, :show, fiction: fiction)
-      html = page_stylesheet_link_tag('adult_content_disclaimer')
+      html = page_stylesheet_link_tag('chapters_reader')
 
       assert_not_includes html, 'media="print"'
-      assert_includes html, 'adult_content_disclaimer'
+      assert_includes html, 'chapters_reader'
     end
 
     private

@@ -1,17 +1,5 @@
-      <div class="shrink-0">
-        <% theme = cookies[:color_theme] || 'light' %>
-        <a href="/" class="flex items-center">
-          <%= image_tag(
-                theme == 'dark' ? 'logo-dark-nav.webp' : 'logo-default-nav.webp',
-                id: 'site-logo',
-                class: 'mr-3 h-9 md:h-12 w-auto',
-                alt: 'logo',
-                width: '105',
-                height: '36',
-                data: {
-                  "default-logo": asset_path('logo-default-nav.webp'),
-                  "dark-logo": asset_path('logo-dark-nav.webp')
-                }
-              ) %>
+      <div class="flex shrink-0 items-center pr-3.5 sm:pr-5">
+        <a href="/" class="flex items-center transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <%= render 'shared/logo_mark', img_class: 'navbar-logo h-8 w-auto md:h-9' %>
         </a>
       </div>

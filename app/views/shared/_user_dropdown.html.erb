@@ -1,112 +1,84 @@
+<%
+  studio_items = [
+    { path: studio_index_path(tab: 'blogs'), label: 'Блог' },
+    { path: studio_index_path(tab: 'teams'), label: 'Команди' },
+    { path: studio_index_path(tab: 'writings'), label: 'Писальня' },
+    { path: studio_index_path(tab: 'epub_exports'), label: 'EPUB' },
+    { path: studio_index_path(tab: 'bookshelves'), label: 'Полиці' },
+    { path: studio_index_path(tab: 'pokemons'), label: 'Покемони' },
+    { path: studio_index_path(tab: 'profile'), label: 'Профіль' },
+    { path: notifications_path, label: 'Сповіщення', badge: true }
+  ]
+
+  admin_items = if current_user.admin?
+                  [
+                    { path: admin_contests_path, label: t('admin.contests.nav') },
+                    { path: admin_fiction_duplicates_path, label: 'Дублікати' },
+                    { path: admin_fiction_tags_path, label: t('admin.fiction_tags.nav') },
+                    { path: admin_api_limits_path, label: t('admin.api_limits.nav') },
+                    { path: admin_api_rollbacks_path, label: t('admin.api_rollbacks.nav') }
+                  ]
+                else
+                  []
+                end
+
+  grid_link_class = 'flex items-center justify-between gap-2 px-4 py-1.5 text-[13px] text-fg-secondary transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand'
+%>
+
 <div id="user-dropdown" class="relative shrink-0">
-  <button id="accountDropdownButton2" data-dropdown-toggle="accountDropdown2" type="button" class="inline-flex items-center rounded-lg justify-center p-2 hover:bg-surface-strong text-sm font-medium leading-none text-fg">
-    <%= image_tag avatar_image_url(current_user.avatar.image), alt: current_user.name, class: 'w-6 h-6 rounded-full rounded-full' %>
+  <button id="accountDropdownButton2" data-dropdown-toggle="accountDropdown2" type="button" class="inline-flex h-9 items-center gap-1.5 border border-line-strong/70 bg-surface/60 px-1.5 text-fg-secondary transition-colors hover:border-brand/60 hover:bg-brand-subtle/60 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+    <%= image_tag avatar_image_url(current_user.avatar.image), alt: current_user.name, class: 'size-6 rounded-full object-cover ring-1 ring-brand/60' %>
+    <svg class="hidden size-3 text-fg-muted sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+    </svg>
   </button>
+  <%= turbo_frame_tag 'nav-avatar-dot', src: notification_badge_path(variant: 'dot'), loading: :lazy, class: 'pointer-events-none absolute right-1 top-1' %>
 
-  <div id="accountDropdown2" class="z-10 hidden w-52 divide-y divide-line-strong overflow-hidden overflow-y-auto rounded-lg bg-card antialiased shadow dark:bg-surface-strong">
-    <ul class="p-2 text-start text-sm font-medium text-fg">
-      <li>
-        <%= link_to profile_path(current_user.sqid), class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-          <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-          </svg>
-          Моя Сторінка
-        <% end %>
-      </li>
-      <li>
-        <%= link_to library_path, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-          <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" viewBox="0 0 512 512" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>library</title> <g id="Page-1" stroke="none" stroke-width="1" fill="currentColor" fill-rule="evenodd"> <g id="Combined-Shape" fill="currentColor" transform="translate(42.666667, 85.333333)">
-            <path d="M3.55271368e-14,298.666667 L426.666667,298.666667 L426.666667,341.333333 L3.55271368e-14,341.333333 L3.55271368e-14,298.666667 Z M42.6666667,1.42108547e-14 L106.666667,1.42108547e-14 L106.666667,277.333333 L42.6666667,277.333333 L42.6666667,1.42108547e-14 Z M128,21.3333333 L192,21.3333333 L192,277.333333 L128,277.333333 L128,21.3333333 Z M288.933802,36.9522088 L351.961498,25.8387255 L399.909944,277.333333 L330.641827,277.70319 L288.933802,36.9522088 Z M213.333333,21.3333333 L277.333333,21.3333333 L277.333333,277.333333 L213.333333,277.333333 L213.333333,21.3333333 Z"> </path> </g> </g> </g>
-          </svg>
-          Читальня
-        <% end %>
-      </li>
-    </ul>
+  <div id="accountDropdown2" class="z-10 hidden w-72 overflow-y-auto border border-line-strong/70 border-t-2 border-t-brand bg-main text-fg antialiased shadow-lg">
+    <div class="flex items-center justify-between gap-3 border-b border-line/60 px-4 py-3">
+      <p class="truncate text-sm font-medium text-fg"><%= current_user.name %></p>
+      <%= link_to 'Вийти', destroy_user_session_path, class: 'shrink-0 text-[11px] font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-status-danger-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+    </div>
 
-    <ul class="p-2 text-start text-sm font-medium text-fg">
-      <% menu_items = [
-        { path: studio_index_path(tab: 'blogs'), action: %w[blogs show], controller: 'blogs', icon: "M3 5h18M3 12h18M3 19h18", label: 'Блог' },
-        { path: studio_index_path(tab: 'teams'), action: [], controller: 'scanlators', icon: "M4.5 17H4a1 1 0 0 1-1-1 3 3 0 0 1 3-3h1m0-3.05A2.5 2.5 0 1 1 9 5.5M19.5 17h.5a1 1 0 0 0 1-1 3 3 0 0 0-3-3h-1m0-3.05a2.5 2.5 0 1 0-2-4.45m.5 13.5h-7a1 1 0 0 1-1-1 3 3 0 0 1 3-3h3a3 3 0 0 1 3 3 1 1 0 0 1-1 1Zm-1-9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z", label: 'Команди' },
-        { path: studio_index_path(tab: 'writings'), action: %w[readings], controller: 'fictions', icon: "M12 20h9M16.5 3.5L20 7l-8.5 8.5-4 1 1-4L16.5 3.5z", label: 'Писальня' },
-        { path: studio_index_path(tab: 'epub_exports'), action: %w[epub_exports], controller: 'studio', icon: "M12 16V4m0 12-4-4m4 4 4-4M5 20h14", label: 'EPUB' },
-        { path: studio_index_path(tab: 'bookshelves'), action: %w[bookshelves], controller: 'studio', icon: "M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4", label: 'Полиці' },
-        { path: studio_index_path(tab: 'pokemons'), action: %w[pokemons], controller: '', icon: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 12h4m12 0h4", label: 'Покемони' },
-        { path: studio_index_path(tab: 'profile'), action: %w[avatars], controller: '', icon: "M12 14c3.31 0 6-2.69 6-6S15.31 2 12 2 6 4.69 6 8s2.69 6 6 6zm0 2c-4.42 0-8 3.58-8 8h16c0-4.42-3.58-8-8-8z", label: 'Профіль' },
-        { path: notifications_path, action: %w[notifications], controller: '', icon: "M12 5.4V3m0 2.4a5.3 5.3 0 0 1 5.1 5.3v1.8c0 2.4 1.9 3 1.9 4.2 0 .6 0 1.3-.5 1.3h-13c-.5 0-.5-.7-.5-1.3 0-1.2 1.9-1.8 1.9-4.2v-1.8A5.3 5.3 0 0 1 12 5.4ZM8.7 18c.1.9.3 1.5 1 2.1a3.5 3.5 0 0 0 4.6 0c.7-.6 1.3-1.2 1.4-2.1h-7Z", label: 'Сповіщення', badge: true }
-      ] %>
+    <div class="grid grid-cols-2 divide-x divide-line/60 border-b border-line/60">
+      <%= link_to 'Моя Сторінка', profile_path(current_user.sqid), class: 'px-4 py-2.5 text-[13px] font-medium text-fg transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand' %>
+      <%= link_to 'Читальня', library_path, class: 'px-4 py-2.5 text-[13px] font-medium text-fg transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand' %>
+    </div>
 
-      <% menu_items.each do |item| %>
-        <%= tag.li do %>
-          <%= link_to item[:path], remote: true, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-            <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= item[:icon] %>" />
-            </svg>
-            <%= item[:label] %>
-
-            <% if item[:badge] %>
-              <%= turbo_frame_tag 'nav-notification-badge',
-                                 src: notification_badge_path,
-                                 loading: :lazy %>
+    <div class="pb-2.5">
+      <p class="px-4 pb-1.5 pt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">Студія</p>
+      <ul class="grid grid-cols-2">
+        <% studio_items.each do |item| %>
+          <li>
+            <%= link_to item[:path], remote: true, class: grid_link_class do %>
+              <span class="truncate"><%= item[:label] %></span>
+              <% if item[:badge] %>
+                <%= turbo_frame_tag 'nav-notification-badge', src: notification_badge_path, loading: :lazy %>
+              <% end %>
             <% end %>
-          <% end %>
+          </li>
         <% end %>
-      <% end %>
-    </ul>
-
-    <% if current_user.admin? %>
-      <ul class="p-2 text-start text-sm font-medium text-fg">
-        <li>
-          <%= link_to admin_contests_path, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-            <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-            </svg>
-            <%= t('admin.contests.nav') %>
-          <% end %>
-        </li>
-        <li>
-          <%= link_to admin_fiction_duplicates_path, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-            <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01" />
-            </svg>
-            Дублікати
-          <% end %>
-        </li>
-        <li>
-          <%= link_to admin_fiction_tags_path, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-            <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-            </svg>
-            <%= t('admin.fiction_tags.nav') %>
-          <% end %>
-        </li>
-        <li>
-          <%= link_to admin_api_limits_path, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-            <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            <%= t('admin.api_limits.nav') %>
-          <% end %>
-        </li>
-        <li>
-          <%= link_to admin_api_rollbacks_path, class: 'group flex items-center gap-2 rounded-md px-3 py-2 text-fg hover:bg-surface-hover' do %>
-            <svg class="h-4 w-4 text-fg-muted group-hover:text-fg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
-            </svg>
-            <%= t('admin.api_rollbacks.nav') %>
-          <% end %>
-        </li>
       </ul>
-    <% end %>
+    </div>
 
-    <ul class="p-2 text-start text-sm font-medium text-fg">
-      <li>
-        <%= link_to destroy_user_session_path, class: "group flex items-center gap-2 rounded-md px-3 py-2 text-sm text-status-danger-solid hover:bg-status-danger-subtle-bg dark:hover:bg-surface-hover" do %>
-          <svg class="h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H8m12 0-4 4m4-4-4-4M9 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h2" />
+    <% if admin_items.any? %>
+      <details class="group border-t border-line/60">
+        <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-fg-brand [&::-webkit-details-marker]:hidden">
+          <span>Адмін</span>
+          <svg class="size-3.5 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
           </svg>
-          Вийти
-        <% end %>
-      </li>
-    </ul>
+        </summary>
+        <ul class="grid grid-cols-2 pb-2.5">
+          <% admin_items.each do |item| %>
+            <li>
+              <%= link_to item[:path], class: grid_link_class do %>
+                <span class="truncate"><%= item[:label] %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
   </div>
 </div>

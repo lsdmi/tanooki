@@ -1,73 +1,68 @@
 <div id="ecommerce-search-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full antialiased">
   <div class="relative p-4 w-full max-w-2xl max-h-full">
-      <!-- Modal content -->
-      <div class="relative bg-surface-strong rounded-lg shadow p-3 md:p-5">
+    <div class="relative border border-line-strong/80 border-t-2 border-t-brand bg-main/95 p-4 shadow-2xl backdrop-blur-xl dark:bg-surface-strong md:p-6">
 
       <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-lg font-medium text-fg">Пошук</h3>
-        <button type="button" class="ms-auto inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-fg-subtle hover:bg-surface-hover hover:text-fg" data-modal-toggle="ecommerce-search-modal">
-          <svg class="h-3 w-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+        <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-fg-brand">Пошук по сайту</h3>
+        <button type="button" class="ms-auto inline-flex size-8 items-center justify-center border border-line/70 text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle hover:text-fg-brand" data-modal-toggle="ecommerce-search-modal">
+          <svg class="size-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
           </svg>
           <span class="sr-only">Close modal</span>
         </button>
       </div>
 
-      <%= simple_form_for :search, url: search_index_path, method: :get, html: { class: "w-full mx-auto pb-4 mb-4 border-b border-line" } do |form| %>
+      <%= simple_form_for :search, url: search_index_path, method: :get, html: { class: "w-full mx-auto pb-5 mb-5 border-b border-line/70" } do |form| %>
         <label for="search-bar" class="mb-2 text-sm font-medium text-fg sr-only">Search</label>
         <div class="relative">
-          <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-              <svg class="w-4 h-4 text-fg-muted" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
-              </svg>
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+            <svg class="size-4 text-fg-muted" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+            </svg>
           </div>
           <%= form.input nil,
                         type: 'search',
                         input_html: {
                           id: 'search-bar',
-                          class: 'block w-full p-4 ps-10 text-sm text-fg border border-line-strong rounded-lg bg-surface-strong focus:ring-line-strong focus:border-line-strong placeholder-fg-subtle'
+                          class: 'block w-full border border-line-strong bg-surface p-3.5 ps-10 pe-24 text-sm text-fg placeholder-fg-subtle focus:border-brand focus:ring-1 focus:ring-brand'
                         },
                         placeholder: 'Пошук серед усіх категорій...',
                         required: true %>
-          <button type="submit" class="token-raw text-white absolute end-2.5 bottom-2.5 bg-slate-700 hover:bg-slate-900 focus:ring-4 focus:outline-none focus:ring-slate-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-zinc-600 dark:hover:bg-zinc-500 dark:focus:ring-zinc-800">Пошук</button>
+          <button type="submit" class="absolute end-2 bottom-2 bg-brand px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand">Пошук</button>
         </div>
       <% end %>
 
-      <div class="mb-4">
-        <h3 class="text-sm font-medium text-fg mb-2">Щойно переглянуті ранобе</h3>
-        <ul class="text-sm font-normal text-fg-muted space-y-2">
+      <div class="mb-5">
+        <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">Щойно переглянуті ранобе</h3>
+        <ul class="space-y-1.5 text-sm text-fg-secondary">
           <% recent_ranobe.each do |fiction| %>
-            <li class="flex items-center">
-              <svg class="w-4 h-4 text-fg-muted me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
-              </svg>
-              <%= link_to fiction.title, fiction_path(fiction), class: 'hover:underline' %>
+            <li class="flex items-center gap-2">
+              <span class="size-1 shrink-0 bg-brand" aria-hidden="true"></span>
+              <%= link_to fiction.title, fiction_path(fiction), class: 'transition-colors hover:text-fg-brand' %>
             </li>
           <% end %>
         </ul>
       </div>
 
-      <div class="mb-4">
-        <h3 class="text-sm font-medium text-fg mb-2">Варті уваги новини</h3>
-        <ul class="text-sm font-normal text-fg-muted space-y-2">
+      <div class="mb-5">
+        <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">Варті уваги новини</h3>
+        <ul class="space-y-1.5 text-sm text-fg-secondary">
           <% popular_blogs.each do |blog| %>
-            <li class="flex items-center">
-              <svg class="w-4 h-4 text-fg-muted me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-              </svg>
-              <%= link_to blog.title, tale_path(blog), class: 'hover:underline' %>
+            <li class="flex items-center gap-2">
+              <span class="size-1 shrink-0 bg-brand" aria-hidden="true"></span>
+              <%= link_to blog.title, tale_path(blog), class: 'transition-colors hover:text-fg-brand' %>
             </li>
           <% end %>
         </ul>
       </div>
 
-      <div class="mb-4">
-        <h3 class="text-sm font-medium text-fg mb-2">Обрані відео</h3>
-        <div class="grid grid-cols-2 gap-4">
+      <div>
+        <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">Обрані відео</h3>
+        <div class="grid grid-cols-2 gap-3">
           <% popular_videos.each do |video| %>
-            <%= link_to youtube_video_path(video), class: 'block rounded-lg p-4 bg-surface-strong border border-line-strong group space-y-2' do %>
-              <%= image_tag video_thumbnail_url(video.thumbnail), alt: video.title, class: "h-40 w-full rounded-md", loading: 'lazy', decoding: 'async' %>
-              <%= tag.h2 video.title, class: 'group-hover:underline text-sm font-medium text-fg' %>
+            <%= link_to youtube_video_path(video), class: 'group block border border-line-strong/70 bg-surface/60 p-2.5 transition-colors hover:border-brand/60' do %>
+              <%= image_tag video_thumbnail_url(video.thumbnail), alt: video.title, class: "mb-2 h-32 w-full object-cover", loading: 'lazy', decoding: 'async' %>
+              <%= tag.h2 video.title, class: 'line-clamp-2 text-xs font-medium text-fg transition-colors group-hover:text-fg-brand' %>
             <% end %>
           <% end %>
         </div>

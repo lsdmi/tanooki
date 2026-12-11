@@ -1,67 +1,45 @@
-<section id="hero" class="relative isolate overflow-hidden">
-  <% if cover? %>
-    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <%# Same veil and melt as the fictions index showcase: art dissolves, type stays ink on light and white on dark. %>
-      <div class="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,#000_55%,transparent)]">
-        <%= image_tag contest.cover,
-                       class: 'absolute inset-0 size-full scale-105 object-cover object-center motion-safe:animate-contest-hero-drift',
-                       alt: '',
-                       loading: 'eager',
-                       fetchpriority: 'high',
-                       **cover_html_dimensions %>
-        <div class="absolute inset-0 z-[1] bg-black/22 dark:hidden"></div>
-        <div class="absolute inset-0 z-[1] bg-linear-to-b from-main/72 via-main/84 to-main/96 dark:from-main/55 dark:via-main/75 dark:to-main/95"></div>
-      </div>
-    </div>
-  <% end %>
-  <%# xl padding/height is the ideal; step down below xl. %>
-  <div class="relative mx-auto flex max-w-screen-xl flex-col items-center justify-center px-4 text-center
-              min-h-[18rem] pt-6 pb-10
-              sm:min-h-[20rem] sm:pt-8 sm:pb-12
-              md:min-h-[24rem] md:pt-10 md:pb-16
-              lg:min-h-[26rem] lg:pt-12 lg:pb-20
-              xl:min-h-[30rem] xl:pt-16 xl:pb-28
-              2xl:min-h-[30rem] 2xl:px-0 2xl:pb-28">
-    <div class="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-center text-center
-                gap-2 sm:gap-2.5 md:gap-3 lg:gap-4 xl:gap-5 2xl:gap-5">
-      <p class="inline-flex items-center gap-1 rounded-md bg-fg/3 px-2 py-0.5 text-xs/4 font-medium text-fg ring-1 ring-inset ring-fg/70
-                sm:px-2.5 sm:py-1 sm:text-sm/4
-                dark:bg-white/10 dark:text-white dark:ring-white/70">
-        <svg class="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        <%= phase_label %>
+<header id="hero" class="relative mx-auto max-w-screen-xl px-4 pt-10 pb-14 text-center sm:pt-14 sm:pb-20 2xl:px-0">
+  <span class="pointer-events-none absolute inset-x-0 top-2 z-0 select-none text-center text-[4.5rem] font-normal leading-none text-fg/[0.04] dark:text-fg/[0.06] sm:top-4 sm:text-[10rem]" aria-hidden="true">КОНКУРС</span>
+
+  <div class="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
+    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
+      <%= phase_label %>
+    </p>
+
+    <h1 class="hub-hero-title min-w-0 text-balance break-words text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+      <% if title_prefix.present? %>
+        <%= title_prefix %>
+      <% end %>
+      <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.1em] pr-[0.14em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500"><%= title_accent %></span>
+    </h1>
+
+    <% if contest.tagline.present? %>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-balance text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+        <%= contest.tagline %>
       </p>
-      <% if archive_stamp? %>
-        <p class="text-[11px] font-medium text-fg-muted sm:text-xs md:text-sm dark:text-white/70"><%= archive_stamp %></p>
-      <% end %>
-      <h1 class="min-w-0 text-balance break-words font-medium leading-tight tracking-tighter text-fg dark:text-white
-                 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-5xl 2xl:text-5xl
-                 <%= ' -mt-0.5 sm:-mt-1 md:-mt-1.5 lg:-mt-2 xl:-mt-2.5' if archive_stamp? %>">
-        <%= contest.title %>
-      </h1>
-      <% if contest.tagline.present? %>
-        <p class="max-w-2xl text-pretty text-fg-secondary dark:text-white/80
-                  text-sm/5 sm:text-sm/5 md:text-base/6 lg:text-base/6 xl:text-lg/7 2xl:text-lg/7"><%= contest.tagline %></p>
-      <% end %>
-      <% if deadline_line.present? %>
-        <p class="font-medium text-fg-secondary dark:text-white/90
-                  text-xs/5 sm:text-sm/5 md:text-sm/5 lg:text-base/6"
-           data-controller="<%= 'contests--deadline' if presenter.phase == :submissions %>"
-           <% if presenter.phase == :submissions %>
-             data-contests--deadline-ends-at-value="<%= contest.submissions_close_at.iso8601 %>"
-           <% end %>>
-          <span data-contests--deadline-target="label"><%= deadline_line %></span>
-        </p>
-      <% end %>
-      <div class="mt-1 flex flex-wrap justify-center gap-2 sm:mt-1.5 sm:gap-2.5 md:mt-2 md:gap-3 xl:gap-3">
+    <% end %>
+
+    <% if deadline_line.present? %>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-fg-brand sm:text-sm"
+         data-controller="<%= 'contests--deadline' if presenter.phase == :submissions %>"
+         <% if presenter.phase == :submissions %>
+           data-contests--deadline-ends-at-value="<%= contest.submissions_close_at.iso8601 %>"
+         <% end %>>
+        <span data-contests--deadline-target="label"><%= deadline_line %></span>
+      </p>
+    <% end %>
+
+    <% if primary || secondary %>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
         <% if primary %>
-          <%= render Ui::ButtonComponent.new(label: action_label(primary), href: primary[:href], variant: :primary, size: :lg, as: :link) %>
+          <%= link_to action_label(primary), primary[:href],
+                      class: 'inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg-on-brand shadow-sm transition-colors duration-200 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' %>
         <% end %>
         <% if secondary %>
-          <%= render Ui::ButtonComponent.new(label: action_label(secondary), href: secondary[:href], variant: :outline, size: :lg, as: :link) %>
+          <%= link_to action_label(secondary), secondary[:href],
+                      class: 'inline-flex items-center gap-2 border border-fg/25 bg-surface/60 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg backdrop-blur-sm transition-colors duration-200 hover:border-brand hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' %>
         <% end %>
       </div>
-    </div>
+    <% end %>
   </div>
-</section>
+</header>

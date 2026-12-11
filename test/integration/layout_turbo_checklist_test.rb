@@ -33,12 +33,12 @@ class LayoutTurboChecklistTest < ActionDispatch::IntegrationTest
     assert_select '#page-background img', count: 0
   end
 
-  test 'static page layout loads compressed theme logos' do
+  test 'static page layout renders the inline duck mark in navbar and footer' do
     get privacy_path
 
-    assert_select '#site-logo[src*="logo-default-nav"][src*=".webp"]'
-    assert_select '#site-logo[src*="logo-dark"]', count: 0
-    assert_select 'footer img[src*="logo-dark"][src*=".webp"]:not([src*="logo-dark-nav"])'
+    assert_select '#site-navbar svg[aria-label="Бака"]'
+    assert_select 'footer svg[aria-label="Бака"]'
+    assert_select '#site-logo', count: 0
   end
 
   test 'static page layout omits svg logos' do

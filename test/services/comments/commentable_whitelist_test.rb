@@ -11,7 +11,7 @@ module Comments
     end
 
     test 'rejects unknown commentable types' do
-      %w[User TranslationRequest Scanlator].each do |type|
+      %w[User Scanlator].each do |type|
         assert_not CommentableWhitelist.allowed?(type)
       end
     end

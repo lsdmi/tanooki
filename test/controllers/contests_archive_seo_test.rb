@@ -15,7 +15,7 @@ class ContestsArchiveSeoTest < ActionDispatch::IntegrationTest
     get contest_path(contests(:results))
 
     assert_response :success
-    assert_select '#other-archives a[href=?] span.font-medium', contest_path(other), text: other.title
+    assert_select '#other-archives a[href=?]', contest_path(other), text: other.title
     assert_select '#other-archives a[href=?]', rules_path(anchor: 'contest-rules')
   end
 
@@ -27,18 +27,10 @@ class ContestsArchiveSeoTest < ActionDispatch::IntegrationTest
                   text: I18n.t('contests.show.rules.site_rules_link')
   end
 
-  test 'guest archive show preloads hero cover in head' do
-    contest = contests(:results)
-    contest.cover.attach(
-      io: Rails.root.join('test/fixtures/files/cover_valid.webp').open,
-      filename: 'cover.webp',
-      content_type: 'image/webp'
-    )
-
-    get contest_path(contest)
+  test 'guest archive show preloads page background in head' do
+    get contest_path(contests(:results))
 
     assert_response :success
-    assert_select 'head link[rel="preload"][as="image"][href*="rails/active_storage"]', minimum: 1
-    assert_select '#hero img[alt=""][fetchpriority="high"]', count: 1
+    assert_select 'head link[rel="preload"][as="image"][href*="annual_awards_background"]', count: 1
   end
 end

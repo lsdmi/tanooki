@@ -40,12 +40,16 @@ module Fictions
 
     # Ranked ids stay in one shared cache. The filter runs when those ids are loaded.
     def fictions
-      ids = Rails.cache.fetch("similar-to/v5/#{@fiction.id}", expires_in: CACHE_TTL) { ranked_ids }
+      ids = cached_ids
       visible = @filter.apply(Fiction.where(id: ids))
       records = visible.includes(:fiction_ratings, cover_attachment: :blob).index_by(&:id)
       ordered = ids.filter_map { |id| records[id] }
       @hidden_count = @filter.dropped_from(ids, ordered.map(&:id))
       ordered.first(LIMIT)
+    end
+
+    def cached_ids
+      Rails.cache.fetch("similar-to/v5/#{@fiction.id}", expires_in: CACHE_TTL) { ranked_ids }
     end
 
     def ranked_ids

@@ -41,11 +41,6 @@ uk:
         title: "Назва"
         description: "Опис"
         fiction_ids: ""
-      translation_request:
-        title: "Назва проекту"
-        author: "Автор оригіналу"
-        source_url: "Посилання на оригінал"
-        notes: "Опис проекту та деталі"
       scanlator:
         description: "Опис"
         notice: "Оголошення"
@@ -174,18 +169,6 @@ uk:
             extra_url:
               unsafe: Вкажіть посилання https:// на сайт (не email, IP-адресу чи скорочене посилання)
               russian_domain: Посилання на російські сайти заборонені
-        translation_request:
-          attributes:
-            title:
-              blank: "не може бути пустою"
-            notes:
-              blank: "не можуть бути пустими"
-            source_url:
-              invalid: повинно бути дійсним URL
-        translation_request_vote:
-          attributes:
-            user:
-              taken: можна голосувати за запит лише один раз
         chapter_thank:
           attributes:
             user_id:
@@ -301,8 +284,6 @@ uk:
         index: Останні публікації та новини про аніме, манґу та культуру Сходу. Захоплюючі статті, огляди та аналізи українською мовою на Бака!
       youtube_videos:
         index: Захоплюючі відео від талановитих українських ютуберів про аніме, манґу та культуру Сходу.
-      translation_requests:
-        index: Знайдіть досвідчених перекладачів для перекладу улюбленого твору! Додавайте запити на переклад та голосуйте за цікаві проекти в спільноті українських перекладачів.
       genres:
         show: 'Твори в жанрі «%{name}»: ранобе, веб-новели та фанфіки українською на Бака. У добірці %{count} творів.'
       pokemon_battles:
@@ -326,8 +307,6 @@ uk:
         index: Останні Публікації та Новини - Бака
       youtube_videos:
         index: Відео про Аніме, Манґу та культуру Сходу - Бака
-      translation_requests:
-        index: Запити на Переклад - Бака
       genres:
         show: '%{name} — Ранобе та Фанфіки | Бака'
       pokemon_battles:
@@ -1287,8 +1266,6 @@ uk:
       hero:
         deadline_timer: "До дедлайну · %{date}"
         next_date: "Наступна дата · %{date}"
-        archive_stamp: Архів
-        archive_stamp_year: "Архів · %{year}"
       nav:
         aria: Секції конкурсу
         about: Про конкурс
@@ -2016,23 +1993,6 @@ uk:
       create_success_chapter: Команду додано. Тепер можна додати розділ.
       update_success: Команду оновлено.
       destroy_success: Команду видалено.
-  translation_requests:
-    alerts:
-      already_assigned: Цей запит вже призначено іншій команді перекладачів
-      assign_error: Не вдалося призначити запит
-      destroy_error: Помилка при видаленні запиту.
-      destroy_json_error: Не вдалося видалити запит
-      unassign_error: Не вдалося відкликати запит
-      update_error: Помилка при оновленні запиту.
-    messages:
-      assign_success: Запит успішно призначено команді
-      destroy_success: Запит успішно видалено!
-      unassign_success: Запит успішно відкликано від команди
-      update_success: Запит успішно оновлено!
-    notices:
-      create_success: Запит на переклад успішно надіслано!
-      destroy_success: Запит на переклад успішно видалено!
-      update_success: Запит на переклад успішно оновлено!
   api:
     errors:
       unauthorized: Ключ відсутній, прострочений або відкликаний.

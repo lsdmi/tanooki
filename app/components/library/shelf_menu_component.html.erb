@@ -1,8 +1,10 @@
 <%= render Ui::BottomSheetComponent.new(title: t('library.shelf_menu.title'), id: "library-shelf-menu-#{reading.id}", align: :end) do |sheet| %>
   <% sheet.with_trigger do %>
-    <%= render Ui::ButtonComponent.new(label: t('library.shelf_menu.open', title: reading.fiction.title), variant: :ghost, size: :sm, icon_only: true) do %>
-      <%= stroke_icon(:ellipsis_vertical) %>
-    <% end %>
+    <button type="button"
+            aria-label="<%= t('library.shelf_menu.open', title: reading.fiction.title) %>"
+            class="inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-brand/15 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+      <%= stroke_icon(:ellipsis_vertical, 'size-4') %>
+    </button>
   <% end %>
   <p class="px-3 pt-1 pb-1 text-xs/5 text-fg-muted max-md:hidden" aria-hidden="true"><%= t('library.shelf_menu.title') %></p>
   <% status_filters.each do |label, status| %>

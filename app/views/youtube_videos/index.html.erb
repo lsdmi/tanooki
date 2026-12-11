@@ -1,101 +1,87 @@
-<% page_gutter = 'mx-5 md:mx-6 lg:mx-4' %>
+<% top_tags = (@video_tag_counts || {}).sort_by { |_, count| -count.to_i }.first(6).map(&:first) %>
 
-<div class="relative z-10">
-  <section class="mx-auto xl:w-[1300px]">
-    <div class="<%= page_gutter %> pb-8 pt-4">
-      <section class="my-10">
-      <p class="drop-shadow uppercase tracking-normal leading-5 text-fg text-lg sm:text-xl lg:text-2xl font-medium mb-4 ">
-        Останні <span class="text-brand-hover">оновлення</span>
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 gap-y-8 py-2">
-        <% @latest.each_with_index do |video, idx| %>
-          <div class="<%= idx >= 2 ? 'hidden md:block' : '' %> overflow-hidden">
-            <%= link_to youtube_video_path(video), class: 'block w-full aspect-[16/9] mb-2 overflow-hidden rounded-lg shadow-sm' do %>
-              <div data-controller="lazy-image" data-lazy-image-image-id="<%= video.id %>" class="relative">
-                <div id="spinner-<%= video.id %>" class="absolute inset-0 flex items-center justify-center bg-surface-strong rounded-md">
-                  <!-- Spinner SVG or content here -->
-                </div>
-                <%= image_tag video_thumbnail_url(video.thumbnail),
-                  alt: video.title,
-                  id: "image-#{video.id}",
-                  width: 374,
-                  height: 210,
-                  class: "w-full h-full object-cover rounded-md shadow-sm transition duration-300 transform hover:scale-105 opacity-0",
-                  loading: "lazy",
-                  data: { url: video_thumbnail_url(video.thumbnail) } %>
-              </div>
+<div class="home-theme min-h-screen">
+  <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <% 28.times do %><span></span><% end %>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[1300px] px-4 py-6 lg:py-10">
+    <div class="px-2 xl:px-0">
+      <header class="relative mb-8 text-center sm:mb-10">
+        <span class="pointer-events-none absolute inset-x-0 -top-4 z-0 select-none text-center text-[4rem] font-normal leading-none tracking-tight text-fg/[0.05] sm:-top-7 sm:text-[7.5rem] lg:text-[9.5rem]" aria-hidden="true">ВІДЕО</span>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="min-w-0 max-w-2xl">
+            <p class="mb-2 text-xs font-medium uppercase tracking-normal text-fg-brand">
+              Добірки з каналів спільноти
+            </p>
+            <h1 class="min-w-0 break-words text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+              Відео з
+              <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">YouTube</span>
+            </h1>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+              Огляди, розбори й свіжі відео з YouTube-каналів спільноти.
+            </p>
+
+            <% if top_tags.any? %>
+              <nav class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Популярні теми">
+                <% top_tags.each do |tag_name| %>
+                  <%= link_to tag_name,
+                              search_index_path(search: [tag_name]),
+                              turbo_drive_visit_data.merge(
+                                class: 'border border-line/70 bg-surface/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-normal text-fg-muted backdrop-blur-sm transition-colors hover:border-amber-500/50 hover:text-fg-brand'
+                              ) %>
+                <% end %>
+              </nav>
             <% end %>
-            <div class="py-2 px-2">
-              <%= link_to video.title, youtube_video_path(video), class: 'drop-shadow lg:leading-tight text-sm sm:text-xs lg:text-lg font-medium text-fg line-clamp-2 hover:text-brand transition-colors duration-300 mb-1' %>
-              <p class="drop-shadow text-fg-secondary text-xs lg:text-sm my-2 line-clamp-1">
-                <%= link_to video.youtube_channel.title, search_index_path(search: [video.youtube_channel.title]), class: 'inline text-fg line-clamp-1 hover:text-brand transition-colors duration-300' %> •
-                <%= tag.span l(video.published_at, format: :short).downcase, class: 'inline' %>
-              </p>
-              <% if video.tags? %>
-                <%= render Ui::TagListComponent.new(
-                      labels: Search::TagCounts.labels_from_youtube_video(
-                        video,
-                        limit: Search::TagCounts::INDEX_LATEST_YOUTUBE_TAG_LIMIT
-                      ),
-                      variant: :keyword,
-                      size: :sm,
-                      max: 3,
-                      href_builder: ->(video_tag) { search_index_path(search: [video_tag]) },
-                      counts: @video_tag_counts
-                    ) %>
-              <% end %>
+          </div>
+        </div>
+      </header>
+
+      <% if @highlight %>
+        <section class="youtube-index__hero mb-10" aria-labelledby="youtube-featured">
+          <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'У', accent: 'фокусі', id: 'youtube-featured', margin_class: 'mb-5 lg:mb-6') %>
+
+          <div class="flex flex-col gap-5 lg:hidden">
+            <article class="flex flex-col border border-line/70 border-t-2 border-t-amber-500/50 bg-surface/60 backdrop-blur-md">
+              <%= render 'youtube_videos/featured_player', video: @highlight %>
+              <div class="p-4 sm:p-5">
+                <%= render 'youtube_videos/featured_meta', video: @highlight %>
+              </div>
+            </article>
+
+            <%= render 'video_list_mobile',
+                       other_youtube_videos: @other_youtube_videos,
+                       pagy: @pagy %>
+          </div>
+
+          <div class="hidden lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-5"
+               role="group"
+               aria-label="Обране відео">
+            <article class="flex flex-col border border-line/70 border-t-2 border-t-amber-500/50 bg-surface/60 backdrop-blur-md lg:col-span-7">
+              <%= render 'youtube_videos/featured_player', video: @highlight %>
+              <div class="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                <%= render 'youtube_videos/featured_meta', video: @highlight %>
+              </div>
+            </article>
+
+            <div class="flex min-w-0 flex-col lg:col-span-5">
+              <%= render 'video_list',
+                         other_youtube_videos: @other_youtube_videos,
+                         pagy: @pagy %>
             </div>
           </div>
-        <% end %>
-      </div>
-      </section>
-
-      <section class="youtube-index__hero mb-10">
-      <div class="flex flex-col gap-3 lg:hidden">
-        <%= render 'root/videos_featured_player', video: @highlight %>
-        <%= render 'root/videos_featured_meta', video: @highlight, video_tag_counts: @video_tag_counts %>
-
-        <%= render 'video_list_mobile',
-                   other_youtube_videos: @other_youtube_videos,
-                   pagy: @pagy,
-                   video_tag_counts: @video_tag_counts %>
-      </div>
-
-      <div class="hidden lg:grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto] lg:items-stretch lg:gap-x-4 lg:gap-y-3"
-           role="group"
-           aria-label="Обране відео">
-        <%= render 'root/videos_featured_player', video: @highlight %>
-
-        <div class="min-w-0 lg:col-start-1 lg:row-start-2">
-          <%= render 'root/videos_featured_meta', video: @highlight, video_tag_counts: @video_tag_counts %>
-        </div>
-
-        <%= render 'video_list',
-                   other_youtube_videos: @other_youtube_videos,
-                   pagy: @pagy,
-                   video_tag_counts: @video_tag_counts %>
-      </div>
-      </section>
-
-      <% if adsense_slot_renderable?(:youtube_index) %>
-        <section class="youtube-index__ad mx-auto m-0 w-full max-w-3xl empty:hidden has-[.reader-ad-slot--adsense-filled]:mb-10 has-[.reader-ad-slot--preview]:mb-10 has-[.reader-ad-slot--collapsed]:hidden [&:not(:has(.reader-ad-slot--preview))]:not(:has(.reader-ad-slot--adsense-filled))]:not(:has(.reader-ad-slot--measuring))]:not(:has(.reader-ad-slot--pending))]:hidden [&_.reader-ad-slot--measuring:not(.reader-ad-slot--adsense-filled)_.reader-ad-slot__frame]:min-h-0 [&_.reader-ad-slot--measuring:not(.reader-ad-slot--adsense-filled)_.reader-ad-slot__frame]:max-h-none">
-        <%= render 'shared/adsense_slot',
-                   placement: :youtube_index,
-                   navigation_key: 'index',
-                   measure_as: 'bottom' %>
         </section>
       <% end %>
 
-      <section>
-      <p class="drop-shadow uppercase tracking-normal leading-5 text-fg text-lg sm:text-xl lg:text-2xl font-medium mb-4">
-        Популярні <span class="text-brand">відео</span>
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 gap-y-4 lg:gap-y-8">
-        <% @popular.each do |video| %>
-          <%= render 'single_video', video: %>
-        <% end %>
-      </div>
-      </section>
+      <% if adsense_slot_renderable?(:youtube_index) %>
+        <section class="youtube-index__ad mx-auto m-0 w-full max-w-3xl empty:hidden has-[.reader-ad-slot--adsense-filled]:mb-10 has-[.reader-ad-slot--preview]:mb-10 has-[.reader-ad-slot--collapsed]:hidden [&:not(:has(.reader-ad-slot--preview))]:not(:has(.reader-ad-slot--adsense-filled))]:not(:has(.reader-ad-slot--measuring))]:not(:has(.reader-ad-slot--pending))]:hidden [&_.reader-ad-slot--measuring:not(.reader-ad-slot--adsense-filled)_.reader-ad-slot__frame]:min-h-0 [&_.reader-ad-slot--measuring:not(.reader-ad-slot--adsense-filled)_.reader-ad-slot__frame]:max-h-none">
+          <%= render 'shared/adsense_slot',
+                     placement: :youtube_index,
+                     navigation_key: 'index',
+                     measure_as: 'bottom' %>
+        </section>
+      <% end %>
     </div>
-  </section>
+  </div>
 </div>

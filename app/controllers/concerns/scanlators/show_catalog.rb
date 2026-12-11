@@ -13,11 +13,9 @@ module Scanlators
       @scanlator_stats = Scanlators::ShowPresenter.new(@scanlator)
       @pagy, @fictions = paginated_scanlator_works
 
-      if turbo_frame_request_id == WorksCatalogHelper::WORKS_FRAME_ID
-        render_scanlator_works_frame
-      else
-        @members = @scanlator.users.includes(avatar: :image_attachment).order(:name)
-      end
+      return unless turbo_frame_request_id == WorksCatalogHelper::WORKS_FRAME_ID
+
+      render_scanlator_works_frame
     end
 
     def render_scanlator_works_frame
@@ -31,7 +29,7 @@ module Scanlators
           @scanlator.fictions_with_published_chapters,
           q: params[:q].is_a?(String) ? params[:q] : nil,
           sort: WorksCatalogHelper.normalize_sort(params[:sort])
-        ).call,
+        ).call(includes: [:cover_attachment]),
         limit: WORKS_PAGE_SIZE
       )
     end

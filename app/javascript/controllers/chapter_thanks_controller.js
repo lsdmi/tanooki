@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import { fetchJson } from "translation_requests/http"
+import { fetchJson } from "fetch_json"
 import { showErrorMessage } from "flash_toast"
 
 // End-of-chapter thanks pill: optimistic toggle, server owns the plural label and the final count.

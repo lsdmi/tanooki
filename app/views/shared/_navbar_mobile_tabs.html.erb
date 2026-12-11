@@ -1,0 +1,31 @@
+<%# Mobile bottom tab bar: primary sections + chat toggle under md, where the top nav links and floating chat FAB are hidden. %>
+<% show_chat_tab = !(chapters_show_page? || requires_tinymce?) %>
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-t-brand/70 border-line-strong/80 bg-main/95 pb-[env(safe-area-inset-bottom)] antialiased backdrop-blur-xl dark:bg-surface/95 md:hidden"
+     aria-label="Швидка навігація">
+  <ul class="grid <%= show_chat_tab ? 'grid-cols-4' : 'grid-cols-3' %>">
+    <% navbar_primary_items.each do |item| %>
+      <% active = current_page?(item[:path]) %>
+      <li class="flex">
+        <%= link_to item[:path],
+                    class: 'flex w-full flex-col items-center gap-1 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-secondary transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand aria-[current=page]:bg-brand-subtle/60 aria-[current=page]:text-fg-brand',
+                    aria: { label: item[:label], current: (active ? 'page' : nil) } do %>
+          <%= origami_nav_icon(item[:icon], 'size-5 shrink-0') %>
+          <span aria-hidden="true"><%= item[:label] %></span>
+        <% end %>
+      </li>
+    <% end %>
+    <% if show_chat_tab %>
+      <li class="flex">
+        <button type="button"
+                data-controller="chat-trigger"
+                data-action="click->chat-trigger#toggle"
+                class="flex w-full flex-col items-center gap-1 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-secondary transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand aria-[expanded=true]:bg-brand-subtle/60 aria-[expanded=true]:text-fg-brand"
+                aria-expanded="false"
+                aria-label="Чат">
+          <%= origami_nav_icon(:message_circle, 'size-5 shrink-0') %>
+          <span aria-hidden="true">Чат</span>
+        </button>
+      </li>
+    <% end %>
+  </ul>
+</nav>

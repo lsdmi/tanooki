@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import { fetchJson } from "translation_requests/http"
+import { fetchJson } from "fetch_json"
 import { showErrorMessage, showSuccessMessage } from "flash_toast"
 import { markParagraphReportQuote } from "paragraph_report_marks"
 

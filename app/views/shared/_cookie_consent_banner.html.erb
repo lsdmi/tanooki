@@ -1,23 +1,32 @@
 <div id="cookie-consent-banner"
      data-turbo-permanent
-     class="hidden fixed bottom-0 inset-x-0 z-[100] p-4 sm:p-5 border-t border-line-strong bg-main/95 backdrop-blur-md shadow-[0_-4px_24px_rgba(0,0,0,0.08)]"
+     class="hidden fixed inset-x-0 bottom-0 z-[100] max-md:bottom-16 border-t-2 border-line-strong/75 border-t-brand bg-main/96 px-4 py-4 shadow-[0_-8px_28px_-12px_rgb(0_0_0/0.18)] backdrop-blur-xl sm:px-6 sm:py-5"
      role="dialog"
      aria-modal="false"
      aria-labelledby="cookie-consent-title">
-  <div class="max-w-4xl mx-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div class="text-sm text-fg-secondary sm:pr-4">
-      <p id="cookie-consent-title" class="font-medium text-fg mb-1">Файли cookie на baka.in.ua</p>
-      <p>
+  <div class="mx-auto flex max-w-screen-xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+    <div class="min-w-0">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-fg-muted">Приватність</p>
+      <p id="cookie-consent-title" class="mt-1 text-sm font-medium text-fg">Файли cookie на baka.in.ua</p>
+      <p class="mt-1 max-w-2xl text-[13px] leading-relaxed text-fg-secondary">
         Реклама Google AdSense на сайті показується незалежно від цього вибору. Це повідомлення стосується лише необов’язкової аналітики відвідувань (Google Analytics).
         Деталі — у
-        <%= link_to 'політиці конфіденційності', privacy_path, class: 'text-fg-brand hover:underline' %>
+        <%= link_to 'політиці конфіденційності', privacy_path, class: 'text-fg-brand underline-offset-2 hover:underline' %>
         та
-        <%= link_to 'розділі про cookies', privacy_path(anchor: 'cookies'), class: 'text-fg-brand hover:underline' %>.
+        <%= link_to 'розділі про cookies', privacy_path(anchor: 'cookies'), class: 'text-fg-brand underline-offset-2 hover:underline' %>.
       </p>
     </div>
-    <div class="flex flex-shrink-0 flex-wrap gap-2 sm:justify-end">
-      <%= ui_button(as: :button, variant: :outline, size: :lg, label: 'Без аналітики', html: { onclick: 'window.bakaDeclineCookies()' }) %>
-      <%= ui_button(as: :button, size: :lg, label: 'Дозволити аналітику', html: { onclick: 'window.bakaAcceptCookies()' }) %>
+    <div class="flex shrink-0 flex-wrap gap-2 sm:justify-end">
+      <button type="button"
+              onclick="window.bakaDeclineCookies()"
+              class="h-9 border border-line-strong/70 bg-main px-4 text-xs font-semibold uppercase tracking-[0.1em] text-fg-secondary transition-colors hover:border-brand/60 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+        Без аналітики
+      </button>
+      <button type="button"
+              onclick="window.bakaAcceptCookies()"
+              class="h-9 border border-brand bg-brand px-4 text-xs font-semibold uppercase tracking-[0.1em] text-fg-on-brand transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+        Дозволити аналітику
+      </button>
     </div>
   </div>
 </div>

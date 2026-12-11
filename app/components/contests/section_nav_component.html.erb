@@ -1,7 +1,7 @@
 <% return if items.blank? && primary.blank? %>
 
 <nav id="sections"
-     class="sticky top-0 z-30 border-b border-line bg-main/95 backdrop-blur transition-[box-shadow,background-color] duration-[160ms] ease-in-out motion-reduce:transition-none"
+     class="sticky top-0 z-30 border-b border-line-strong/70 bg-page/90 backdrop-blur-md transition-[box-shadow,background-color] duration-[160ms] ease-in-out motion-reduce:transition-none"
      data-controller="contests--sticky-nav"
      aria-label="<%= t('contests.show.nav.aria') %>">
   <div class="mx-auto flex max-w-screen-xl items-center gap-3 px-4 py-2 2xl:px-0">
@@ -9,7 +9,7 @@
       <% items.each do |item| %>
         <li class="shrink-0">
           <%= link_to t(item[:label_key]), "##{item[:anchor]}",
-                      class: 'inline-flex rounded-lg px-3 py-2 text-sm text-fg-secondary hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                      class: 'inline-flex px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-fg-muted transition-colors hover:bg-amber-400/15 hover:text-fg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
         </li>
       <% end %>
     </ul>

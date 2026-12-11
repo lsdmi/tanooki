@@ -5,7 +5,7 @@
 <% stats = review && (review_stats || FictionReviews::ReaderStats.new(fiction: commentable, user_ids: [comment.user_id])) %>
 <article class="<%= quiet ? 'flex flex-col gap-3 border-b border-line/60 py-3' : "flex flex-col gap-4 border bg-surface/55 p-4 backdrop-blur-sm #{review ? 'border-amber-500/50 border-l-2 border-l-brand' : 'border-line/70'}" %>">
   <header class="flex flex-wrap items-center gap-2">
-    <%= image_tag avatar_image_url(comment.user.avatar.image), alt: '', class: 'size-8 shrink-0 rounded-full object-cover', height: '32', width: '32' %>
+    <span class="home-medallion relative block size-8 shrink-0 overflow-hidden rounded-full bg-surface-strong"><%= image_tag avatar_image_url(comment.user.avatar.image), alt: '', class: 'size-full object-cover', height: '32', width: '32' %></span>
     <div class="min-w-0 flex-1">
       <p class="truncate text-sm/5 font-semibold text-fg">
         <%= link_to comment.username, profile_path(comment.user.sqid), turbo_drive_visit_data.merge(class: 'hover:text-fg-brand hover:underline') %>

@@ -15,8 +15,6 @@ module Adsense
     home_banner_right: '6392208016',
     youtube_video: '2144220675',
     youtube_index: '4709643993',
-    translation_requests_sidebar: '6536785460',
-    translation_requests_top: '8125199307',
     tales_index: '4488020825',
     tales_show: '2108203838',
     search_index: '9203079892',

@@ -13,5 +13,6 @@ module Layout
     include LayoutFragmentKeysHelper
     include TurboDriveHelper
     include LazyBackgroundHelper
+    include NavbarItemsHelper
   end
 end

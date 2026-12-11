@@ -128,48 +128,6 @@
   min-height: 0;
 }
 
-.reader-bottom-card__visual {
-  flex-shrink: 0;
-  align-self: stretch;
-  width: 3rem;
-}
-
-@media (min-width: 640px) {
-  .reader-bottom-card__visual {
-    width: 3.75rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .reader-bottom-card__visual {
-    width: 4.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .reader-bottom-card__visual {
-    width: 5.25rem;
-  }
-
-  .reader-support-card__visual {
-    align-self: flex-start;
-    aspect-ratio: 2 / 3;
-  }
-}
-
-.reader-anchor-card__cover {
-  align-self: flex-start;
-  aspect-ratio: 2 / 3;
-}
-
-.reader-support-card__visual {
-  display: flex;
-}
-
-.reader-bottom-card__action--full .reader-outlined-btn {
-  width: 100%;
-}
-
 /* Reader toolbar: slide off on scroll down; reappear instantly on scroll up (see reader_toolbar_controller.js) */
 @media (prefers-reduced-motion: reduce) {
   .immersive-reader .reader-toolbar {

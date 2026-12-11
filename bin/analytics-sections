@@ -35,7 +35,6 @@ SECTION_RULES = [
   ['library', ->(p) { p == '/library' || p.start_with?('/library/') }],
   ['video', ->(p) { p.start_with?('/watch') }],
   ['tales', ->(p) { p.start_with?('/tales') }],
-  ['translate', ->(p) { p.start_with?('/translate') }],
   ['bookshelves', ->(p) { p.start_with?('/bookshelves') }],
   ['studio', ->(p) { p.start_with?('/studio') || %w[/blogs /pokemons /avatars /readings /notifications /epub_exports].include?(p) }],
   ['pokemon', ->(p) { p.start_with?('/pokemon') }],
@@ -48,7 +47,7 @@ SECTION_RULES = [
 
 DISPLAY_ORDER = %w[
   site_total home reader fictions_index fiction_show storage search library
-  video tales translate calendar genres bookshelves studio pokemon chat friends about scanlators other
+  video tales calendar genres bookshelves studio pokemon chat friends about scanlators other
 ].freeze
 
 def date_range(days)
@@ -171,7 +170,6 @@ def markdown_decision_rows(buckets_28, buckets_90)
     'home' => ['—', 'Home'],
     'video' => ['S-video', 'Відео `/watch`'],
     'tales' => ['S-tales', 'Tales `/tales`'],
-    'translate' => ['S-translate', 'Translate'],
     'calendar' => ['S-calendar', 'Calendar'],
     'genres' => ['S-genres', 'Genres'],
     'bookshelves' => ['S-bookshelves', 'Bookshelves'],

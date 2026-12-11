@@ -16,7 +16,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     get notification_badge_path
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge svg.text-status-danger-solid'
+    assert_select 'turbo-frame#nav-notification-badge span.bg-brand'
   end
 
   test 'visiting notifications clears the paragraph-report badge' do
@@ -29,7 +29,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     get notification_badge_path
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge svg', count: 0
+    assert_select 'turbo-frame#nav-notification-badge span.bg-brand', count: 0
   end
 
   test 'a newer open report brings the badge back after Studio' do
@@ -43,7 +43,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     get notification_badge_path
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge svg.text-status-danger-solid'
+    assert_select 'turbo-frame#nav-notification-badge span.bg-brand'
   end
 
   test 'notification badge stays empty for readers without paragraph-report access' do
@@ -55,7 +55,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     get notification_badge_path
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge svg', count: 0
+    assert_select 'turbo-frame#nav-notification-badge span.bg-brand', count: 0
   end
 
   test 'unread new-chapter rows do not light the badge' do
@@ -67,7 +67,7 @@ class ParagraphReportNavBadgeTest < ActionDispatch::IntegrationTest
     get notification_badge_path
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge svg', count: 0
+    assert_select 'turbo-frame#nav-notification-badge span.bg-brand', count: 0
   end
 
   test 'guests cannot load the badge' do

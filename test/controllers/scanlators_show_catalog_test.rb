@@ -12,18 +12,18 @@ class ScanlatorsShowCatalogTest < ActionDispatch::IntegrationTest
     assert_select "##{Scanlators::WorksCatalogHelper::WORKS_FRAME_ID}"
   end
 
-  test 'show uses fading team banner strip and avatar alt' do
+  test 'show renders avatar alt without banner strip' do
     scanlator = scanlators(:one)
     get scanlator_path(scanlator)
 
-    assert_select '.scanlator-show__banner img', count: 1
+    assert_select '.scanlator-show__banner', count: 0
     assert_select 'img[alt=?]', scanlator.title
   end
 
-  test 'show lists member avatars without a links heading' do
+  test 'show does not render member avatars in the header' do
     get scanlator_path(scanlators(:one))
 
-    assert_select 'ul[aria-label="Учасники"] a[href=?]', profile_path(users(:user_one).sqid)
+    assert_select 'ul[aria-label="Учасники"]', count: 0
     assert_select 'p', text: 'Посилання', count: 0
   end
 
@@ -52,10 +52,10 @@ class ScanlatorsShowCatalogTest < ActionDispatch::IntegrationTest
     assert_empty assigns(:fictions)
   end
 
-  test 'show switches to list view' do
-    get scanlator_path(scanlators(:one), view: 'list')
+  test 'show has no list view toggle' do
+    get scanlator_path(scanlators(:one))
 
-    assert_select 'article.flex.gap-4', minimum: 1
+    assert_select 'a[aria-label=?]', I18n.t('fiction_lists.view_list'), count: 0
   end
 
   test 'show works turbo frame returns catalog partial' do

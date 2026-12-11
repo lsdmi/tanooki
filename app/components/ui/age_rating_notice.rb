@@ -39,11 +39,11 @@ module Ui
     end
 
     def icon_classes
-      eighteen? ? EIGHTEEN_ICON : SIXTEEN_ICON
+      ICON
     end
 
     def description_classes
-      eighteen? ? EIGHTEEN_DESCRIPTION : SIXTEEN_DESCRIPTION
+      DESCRIPTION
     end
 
     def dismiss_classes

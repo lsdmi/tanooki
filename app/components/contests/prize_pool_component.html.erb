@@ -6,31 +6,24 @@
   <div class="<%= embedded? ? 'mt-2.5 sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4' : 'mt-4 sm:mt-5 md:mt-5 lg:mt-6 xl:mt-6' %>">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p class="text-[11px] text-fg-muted sm:text-xs"><%= t('contests.show.prizes.pool') %></p>
-        <p class="text-xl font-medium text-fg sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl"><%= money(total) %></p>
+        <p class="bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text text-xl font-bold tabular-nums text-transparent dark:from-amber-300 dark:to-amber-500 sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl"><%= money(total) %></p>
         <p class="mt-1 text-xs text-fg-muted sm:text-sm md:text-sm">
           <%= pool_breakdown %>
         </p>
       </div>
       <% if contest.donation_url.present? %>
-        <%= render Ui::ButtonComponent.new(
-              label: t('contests.show.prizes.support'),
-              href: contest.donation_url,
-              variant: :outline,
-              size: :md,
-              as: :link,
-              html: { target: '_blank', rel: 'noopener noreferrer' }
-            ) do %>
-          <%= stroke_icon(:coffee) %>
+        <%= link_to contest.donation_url, target: '_blank', rel: 'noopener noreferrer',
+                    class: 'inline-flex items-center gap-2 border border-amber-500/35 bg-surface/60 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-fg backdrop-blur-sm transition-colors duration-200 hover:border-brand hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' do %>
+          <%= stroke_icon(:coffee, 'size-4') %>
           <span><%= t('contests.show.prizes.support') %></span>
         <% end %>
       <% end %>
     </div>
 
-    <div class="mt-2.5 h-1 overflow-hidden rounded-full bg-line sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4" role="progressbar"
+    <div class="mt-2.5 h-[2px] overflow-hidden bg-line sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4" role="progressbar"
          aria-valuenow="<%= progress_percent %>" aria-valuemin="0" aria-valuemax="100"
          aria-label="<%= t('contests.show.prizes.pool') %>">
-      <div class="h-full rounded-full bg-brand" style="width: <%= progress_percent %>%"></div>
+      <div class="h-full bg-brand" style="width: <%= progress_percent %>%"></div>
     </div>
 
     <% if goals.any? %>
@@ -46,19 +39,19 @@
 
   <% if prizes.any? %>
     <details class="group mt-2.5 border-b border-line sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-2.5 py-1.5 text-sm font-medium text-fg sm:gap-3 sm:py-2 xl:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-2.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-fg-brand outline-none focus-visible:text-fg-brand focus-visible:underline focus-visible:underline-offset-4 sm:gap-3 sm:py-2 xl:py-2 [&::-webkit-details-marker]:hidden">
         <span><%= t('contests.show.prizes.places') %></span>
         <span class="inline-flex items-center gap-2 text-fg-muted">
           <span class="text-xs font-normal"><%= prizes.size %></span>
           <svg class="size-4 shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </span>
       </summary>
-      <ul class="pb-1.5 sm:pb-2">
+      <ul class="space-y-4 pb-1.5 pt-1 sm:pb-2">
         <% paid_prizes.each do |prize| %>
-          <li class="border-t border-line py-2 sm:py-2.5 xl:py-2.5">
+          <li class="py-1 sm:py-1.5">
             <div class="flex items-baseline justify-between gap-3">
               <p class="text-sm font-medium text-fg"><%= prize.title %></p>
-              <p class="shrink-0 text-sm text-fg-secondary"><%= money(prize.cash_uah) %></p>
+              <p class="shrink-0 text-sm font-semibold text-fg-brand"><%= money(prize.cash_uah) %></p>
             </div>
             <% if prize.perks.present? %>
               <p class="mt-0.5 text-xs leading-5 text-fg-muted"><%= prize.perks %></p>
@@ -66,7 +59,7 @@
           </li>
         <% end %>
         <% honorary_groups.each do |group| %>
-          <li class="border-t border-line py-2 sm:py-2.5 xl:py-2.5">
+          <li class="py-1 sm:py-1.5">
             <p class="text-sm font-medium text-fg"><%= honorary_label(group) %></p>
             <% if group.first.perks.present? %>
               <p class="mt-0.5 text-xs leading-5 text-fg-muted"><%= group.first.perks %></p>

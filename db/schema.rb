@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -1035,32 +1035,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
     t.index ["user_id"], name: "index_trainer_profiles_on_user_id", unique: true
   end
 
-  create_table "translation_request_votes", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "translation_request_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["translation_request_id"], name: "index_translation_request_votes_on_translation_request_id"
-    t.index ["user_id", "translation_request_id"], name: "index_tr_votes_on_user_and_request", unique: true
-    t.index ["user_id"], name: "index_translation_request_votes_on_user_id"
-  end
-
-  create_table "translation_requests", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "scanlator_id"
-    t.string "title", null: false
-    t.string "author"
-    t.string "source_url"
-    t.text "notes"
-    t.integer "votes_count", default: 0, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["created_at"], name: "index_translation_requests_on_created_at"
-    t.index ["scanlator_id"], name: "index_translation_requests_on_scanlator_id"
-    t.index ["user_id"], name: "index_translation_requests_on_user_id"
-    t.index ["votes_count"], name: "index_translation_requests_on_votes_count"
-  end
-
   create_table "user_content_filters", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.integer "max_content_rating"
@@ -1248,10 +1222,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
   add_foreign_key "trainer_daily_quests", "users", on_delete: :cascade
   add_foreign_key "trainer_items", "users", on_delete: :cascade
   add_foreign_key "trainer_profiles", "users", on_delete: :cascade
-  add_foreign_key "translation_request_votes", "translation_requests", on_delete: :cascade
-  add_foreign_key "translation_request_votes", "users", on_delete: :cascade
-  add_foreign_key "translation_requests", "scanlators"
-  add_foreign_key "translation_requests", "users", on_delete: :cascade
   add_foreign_key "user_content_filters", "users", on_delete: :cascade
   add_foreign_key "user_hidden_packages", "users", on_delete: :cascade
   add_foreign_key "user_pokemons", "pokemons"

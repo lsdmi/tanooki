@@ -1,0 +1,33 @@
+<%# Origami duck mark, traced from the approved seal concept (frame removed). Inline SVG, follows theme brand color. %>
+<%# locals: (wordmark: false, img_class: 'h-7 w-auto sm:h-8', wordmark_class: 'text-fg') %>
+<span class="inline-flex items-center gap-3">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 57 203 194" role="img" aria-label="Бака" class="<%= img_class %> text-fg-brand">
+    <g transform="translate(0,278) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+      <path d="M960 2015 l-174 -175 9 -8 10 -9 80 -54 80 -53 229 -158 229 -159 6 3 6 3 103 106 102 107 0 13 0 14 -63 100 -62 100 -24 38 -23 38 38 -16 39 -17 84 -34 84 -34 23 0 23 0 21 30 21 29 -98 155 -98 156 -235 0 -235 0 -175 -175z" />
+      <path d="M1769 1739 l-61 -91 7 -6 7 -7 294 -3 294 -3 0 10 0 9 -37 13 -38 12 -194 79 -194 78 -8 0 -8 0 -62 -91z" />
+      <path d="M814 1698 l23 -73 213 -645 213 -645 6 -7 6 -7 86 72 86 72 184 159 184 158 3 7 2 7 -136 200 -136 199 -40 60 -41 60 -116 80 -116 80 -171 116 -171 117 -43 31 -43 31 -8 0 -7 0 22 -72z" />
+      <path d="M1692 1591 l-14 -8 32 -57 32 -57 17 5 16 5 115 26 115 25 72 17 72 16 -4 7 -5 7 -192 7 -193 7 -25 4 -25 5 -13 -9z" />
+      <path d="M341 1131 l-24 -6 44 -39 44 -39 55 -51 55 -52 245 -225 245 -226 105 -96 105 -97 8 0 8 0 -4 8 -4 7 -133 400 -132 400 -10 13 -10 12 -287 -1 -286 -1 -24 -7z" />
+      <path d="M598 509 l-143 -132 -3 -8 -4 -9 289 0 288 0 -140 140 -140 140 -2 0 -1 0 -144 -131z" />
+    </g>
+  </svg>
+  <% if wordmark %>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 48" fill="currentColor" aria-hidden="true" class="<%= wordmark_class %> h-6 w-auto sm:h-7">
+      <polygon points="0,0 38,0 30,9 10,9 10,48 0,48" />
+      <polygon points="14,19 36,19 42,25 42,42 36,48 14,48 14,39 32,39 32,28 14,28" />
+      <g transform="translate(58,0)">
+        <polygon points="20,0 0,48 10,48 25,10" />
+        <polygon points="27,13 33,28 21,28 17,37 36,37 40,48 50,48 32,5" />
+      </g>
+      <g transform="translate(122,0)">
+        <polygon points="0,0 10,0 10,48 0,48" />
+        <polygon points="15,21 36,0 48,0 24,24" />
+        <polygon points="24,28 32,21 48,48 36,48" />
+      </g>
+      <g transform="translate(184,0)">
+        <polygon points="20,0 0,48 10,48 25,10" />
+        <polygon points="27,13 33,28 21,28 17,37 36,37 40,48 50,48 32,5" />
+      </g>
+    </svg>
+  <% end %>
+</span>

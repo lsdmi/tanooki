@@ -17,8 +17,7 @@ module Adsense
       define_singleton_method(:adsense_allowed?) { true }
 
       %i[
-        bookshelf youtube_video youtube_index translation_requests_sidebar
-        translation_requests_top tales_index tales_show search_index
+        bookshelf youtube_video youtube_index tales_index tales_show search_index
         fictions_index_top fictions_index_mid genres_show_top genres_show_mid
         contests_show_top contests_show_mid fiction_show scanlator_show profile
       ].each do |placement|

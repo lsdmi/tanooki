@@ -8,7 +8,6 @@ module Layout
     GLOBAL_STYLESHEETS = [].freeze
 
     # Below-fold / late UI: load without blocking first paint (print→all onload trick).
-    # Keep sheets that style above-the-fold gates (e.g. adult_content_disclaimer) blocking.
     # pagy: pagination usually below fold; sweetal2: modals after gesture (studio/readings).
     # catalog_storage / bookshelves_hub: above-fold is mostly Tailwind; sheet is chrome/motion.
     DEFERRED_PAGE_STYLESHEETS = %w[
@@ -38,7 +37,6 @@ module Layout
 
     def optional_stylesheets
       feature_stylesheets + [
-        ['adult_content_disclaimer', requires_eighteen_notice_styles?],
         ['flatpickr_overrides', requires_flatpickr_styles?]
       ]
     end

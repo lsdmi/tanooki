@@ -1,11 +1,16 @@
-<%# One shelf filter of the Читальня list. %>
-<%= link_to label, path,
-      data: { turbo_stream: "" },
+<%# One shelf tab of the Читальня list. %>
+<%= link_to path,
+      data: { turbo_stream: '' },
       class: [
-        "rounded-lg border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+        'inline-flex items-center gap-1.5 border-b-2 px-2.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors sm:px-3 sm:text-sm',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
         selected ?
-          "border-brand bg-brand text-fg-on-brand" :
-          "border-line bg-main text-fg-secondary hover:border-line-strong hover:text-fg"
+          'border-amber-500 text-fg dark:border-amber-400' :
+          'border-transparent text-fg-muted hover:border-line-strong hover:text-fg'
       ].join(' '),
-      "aria-pressed": selected %>
+      'aria-pressed': selected do %>
+  <span><%= label %></span>
+  <% if local_assigns[:count] %>
+    <span class="<%= selected ? 'rounded-sm bg-amber-500/15 px-1.5 py-0.5 text-fg-brand' : 'text-fg-subtle' %> text-[11px] tabular-nums"><%= count %></span>
+  <% end %>
+<% end %>

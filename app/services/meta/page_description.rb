@@ -18,7 +18,6 @@ module Meta
       rules_path
       friends_path
       privacy_path
-      translation_requests_path
     ].freeze
     SENTENCE_BOUNDARY = /(?<=[.?!])\s+/
 

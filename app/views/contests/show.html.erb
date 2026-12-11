@@ -1,19 +1,23 @@
-<% if (bg = cover_background_url(@contest.cover)) %>
-  <% content_for :page_background_url, bg %>
-  <% content_for :page_background_veil, 'opacity-95' %>
-  <% content_for :page_background_motion, 'scale-105 motion-safe:animate-contest-hero-drift' %>
-<% end %>
-<%# Outside fragment cache so guest cache hits still emit LCP preload in <head>. %>
-<% if @contest.cover.attached? && !@contest.draft? %>
-  <% content_for :head do %>
-    <%= tag.link rel: 'preload', as: 'image', href: url_for(@contest.cover), fetchpriority: 'high' %>
-  <% end %>
+<% content_for :mobile_tabs_hidden, true %>
+<% content_for :head do %>
+  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('annual_awards_background.webp'), type: 'image/webp' %>
 <% end %>
 
 <% cache_if current_user.blank?,
             [@contest, @contest.updated_at, @contest.entries.maximum(:updated_at), Date.current],
             expires_in: 10.minutes do %>
-  <div class="contests-page min-h-screen pb-12 sm:pb-14 md:pb-16 lg:pb-20 xl:pb-24 2xl:pb-24">
+  <div class="contests-page home-theme relative min-h-screen overflow-x-clip bg-page pb-16 sm:pb-20 lg:pb-24">
+    <%= tag.div **eager_decoration_background(
+          'annual_awards_background.webp',
+          html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
+          aria: { hidden: true }
+        ) %>
+    <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
+    <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+    <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <% 16.times do %><span></span><% end %>
+    </div>
+    <div class="relative z-10">
     <% @presenter.visible_sections.each do |section| %>
       <% case section[:id] %>
       <% when :hero %>
@@ -27,8 +31,7 @@
       <% when :works %>
         <%= render 'contests/works', contest: @contest, presenter: @presenter %>
       <% when :results %>
-        <%# Pull results closer under the hero without shrinking hero padding. %>
-        <div class="mx-auto max-w-screen-xl px-4 -mt-4 sm:-mt-6 md:-mt-8 lg:-mt-10 xl:-mt-12 2xl:px-0 2xl:-mt-12">
+        <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
           <%= render 'contests/results', contest: @contest %>
         </div>
       <% when :cancellation %>
@@ -49,5 +52,6 @@
       <% end %>
     <% end %>
     <%= render 'contests/other_archives', contest: @contest %>
+    </div>
   </div>
 <% end %>

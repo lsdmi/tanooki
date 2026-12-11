@@ -1,20 +1,32 @@
 <%# locals: (contest:, presenter:) %>
+<% show_timeline = presenter.phase != :results %>
 <section id="about" class="relative z-10 w-full scroll-mt-24 <%= contest_section_y_class %>">
   <div class="mx-auto w-full max-w-screen-xl px-4 2xl:px-0">
-    <h2 class="<%= contest_section_label_class %>"><%= t('contests.show.sections.theme') %></h2>
-    <div class="prose prose-sm mt-2.5 max-w-none text-fg prose-headings:text-fg prose-p:text-fg prose-li:text-fg
-                sm:mt-3 sm:prose-sm md:mt-3.5 md:prose-base lg:mt-4 lg:prose-base xl:mt-4 xl:prose-lg dark:prose-invert">
-      <% if contest.description.present? %>
-        <%= contest.description %>
-      <% else %>
-        <p><%= contest.tagline %></p>
+    <div class="grid lg:grid-cols-12 lg:items-start <%= contest_split_gap_class %>">
+      <div class="lg:col-span-7">
+        <%= render Ui::ShowcaseSectionHeaderComponent.new(**contest_section_heading(:theme), id: 'contest-theme-heading', margin_class: 'mb-4') %>
+        <div class="mt-2.5 text-base/7 text-fg-secondary sm:mt-3 md:mt-3.5 md:text-[17px]/8 lg:mt-4 [&_a]:text-fg-brand [&_a]:underline [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-3 [&_p:empty]:hidden [&_p:last-child]:mb-0 [&_p:has(br:only-child)]:hidden [&_ul]:list-disc [&_ul]:pl-5">
+          <% if contest.description.present? %>
+            <%= contest.description %>
+          <% else %>
+            <p><%= contest.tagline %></p>
+          <% end %>
+        </div>
+        <% if presenter.phase == :results && (dates_line = contest_archive_dates_line(contest)) %>
+          <p class="mt-5 border-l-2 border-amber-500/40 pl-3 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted sm:text-sm"><%= dates_line %></p>
+        <% end %>
+      </div>
+
+      <div class="lg:col-span-5 <%= contest_split_rail_class %>">
+        <%= render 'contests/board', contest:, presenter: %>
+      </div>
+
+      <% if show_timeline %>
+        <div id="timeline" class="scroll-mt-24 lg:col-span-12">
+          <%= render Ui::ShowcaseSectionHeaderComponent.new(**contest_section_heading(:timeline), margin_class: 'mb-4') %>
+          <%= render Contests::TimelineComponent.new(presenter:, embedded: true) %>
+        </div>
       <% end %>
-    </div>
-    <% if presenter.phase == :results && (dates_line = contest_archive_dates_line(contest)) %>
-      <p class="mt-2 text-xs text-fg-muted sm:mt-2.5 sm:text-sm md:mt-3 lg:text-base xl:mt-3"><%= dates_line %></p>
-    <% end %>
-    <div class="<%= contest_section_y_class %>">
-      <%= render 'contests/board', contest:, presenter: %>
     </div>
   </div>
 </section>

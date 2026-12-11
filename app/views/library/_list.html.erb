@@ -1,19 +1,27 @@
-<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-  <div class="flex flex-wrap gap-1.5">
+<% counts = local_assigns[:section_counts] || {} %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-amber-500/40 via-line-strong to-transparent bg-[length:100%_1px] bg-bottom bg-no-repeat">
+  <nav class="-mb-px flex flex-wrap items-center gap-x-1 sm:gap-x-2" aria-label="Полиці читальні">
     <% status_filters.each do |label, status| %>
-      <%= render 'library/section_pill', label: label, path: library_path(section: status), selected: status == section %>
+      <%= render 'library/section_pill',
+                 label: label,
+                 count: counts[status],
+                 path: library_path(section: status),
+                 selected: status == section %>
     <% end %>
-  </div>
-  <%= form_with url: read_all_notifications_path, method: :post, class: 'm-0', data: { turbo_frame: '_top' } do %>
-    <%= ui_button(as: :submit, variant: :outline, size: :sm) do %>
-      <%= stroke_icon(:check_check) %>
+  </nav>
+
+  <%= form_with url: read_all_notifications_path, method: :post, class: 'm-0 pb-2 sm:pb-0', data: { turbo_frame: '_top' } do %>
+    <button type="submit"
+            class="inline-flex cursor-pointer items-center gap-1.5 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+      <%= stroke_icon(:check_check, 'size-3.5') %>
       <span><%= t('notifications.inbox.read_all') %></span>
-    <% end %>
+    </button>
   <% end %>
 </div>
 
 <% if paginated_readings.any? %>
-  <ul class="flex flex-col gap-3">
+  <ul class="grid grid-cols-3 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 md:grid-cols-4 xl:grid-cols-6">
     <% paginated_readings.each_with_index do |reading, index| %>
       <%= render Library::EntryComponent.new(reading:, section:, viewer: current_user, preload: index.zero?, follow_state:) %>
     <% end %>
@@ -23,11 +31,16 @@
         frame_id: 'library-list',
         form_path: library_path,
         custom_params: { section: section },
-        html: { class: 'pt-6' }
+        html: { class: 'pt-8' }
       ) %>
 <% else %>
-  <div class="rounded-xl border border-line bg-main p-6 text-center text-sm text-fg-muted">
-    <p>Тут так порожньо.</p>
-    <p>Спробуйте змінити фільтри.</p>
+  <div class="relative overflow-hidden border border-line-strong/80 bg-surface/75 px-6 py-12 text-center backdrop-blur-sm">
+    <p class="text-sm font-medium text-fg">Тут так порожньо.</p>
+    <p class="mt-1 text-xs text-fg-muted">Спробуйте іншу вкладку або оберіть новий твір у сховищі.</p>
+    <div class="mt-5">
+      <%= link_to 'Відкрити Сховище', alphabetical_fictions_path,
+                  data: { turbo_frame: '_top' },
+                  class: 'inline-flex items-center gap-2 bg-brand px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+    </div>
   </div>
 <% end %>

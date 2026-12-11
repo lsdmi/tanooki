@@ -1,13 +1,37 @@
-<header class="mb-4 flex flex-wrap items-center justify-between gap-2">
-  <h1 class="text-lg font-medium text-fg sm:text-xl">Читальня</h1>
-  <div class="flex flex-wrap gap-2">
-    <%= ui_button(as: :link, href: calendar_fictions_path, variant: :outline, size: :sm) do %>
-      <%= stroke_icon(:calendar) %>
-      <span>Календар</span>
+<header class="relative mb-10 text-center sm:mb-12">
+  <span class="pointer-events-none absolute inset-x-0 -top-6 z-0 select-none text-center text-[4.5rem] font-normal leading-none text-fg/[0.06] sm:-top-8 sm:text-[11rem]" aria-hidden="true">ЧИТАЛЬНЯ</span>
+
+  <div class="relative z-10 flex flex-col items-center">
+    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
+      Особиста бібліотека
+    </p>
+
+    <h1 class="hub-hero-title min-w-0 text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+      Моя
+      <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">читальня</span>
+    </h1>
+
+    <% if @history.any? %>
+      <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted tabular-nums">
+        <span><%= t('bookshelves.index.fictions_count', count: @history.size) %></span>
+        <span class="text-amber-500 dark:text-amber-400" aria-hidden="true">·</span>
+        <span><%= @section_counts[:active].to_i %> читаю</span>
+        <span class="text-amber-500 dark:text-amber-400" aria-hidden="true">·</span>
+        <span><%= @section_counts[:finished].to_i %> прочитано</span>
+      </p>
     <% end %>
-    <%= ui_button(as: :link, href: alphabetical_fictions_path, variant: :outline, size: :sm) do %>
-      <%= stroke_icon(:library) %>
-      <span>Сховище</span>
-    <% end %>
+
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+      <%= link_to calendar_fictions_path,
+                  class: 'inline-flex items-center gap-2 border border-fg/25 bg-surface/60 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg backdrop-blur-sm transition-colors duration-200 hover:border-brand hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' do %>
+        <%= stroke_icon(:calendar, 'size-3.5') %>
+        <span>Календар</span>
+      <% end %>
+      <%= link_to alphabetical_fictions_path,
+                  class: 'inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg-on-brand shadow-sm transition-colors duration-200 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' do %>
+        <%= stroke_icon(:library, 'size-3.5') %>
+        <span>Сховище</span>
+      <% end %>
+    </div>
   </div>
 </header>

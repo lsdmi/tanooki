@@ -1,6 +1,6 @@
 <article class="group min-w-0">
   <%= link_to href,
-        class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-md bg-surface-strong transition-[filter,transform] duration-200 ease-out hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+        class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
         data: { turbo_frame: '_top' } do %>
     <% if fiction.cover.attached? %>
       <%= cover_card_picture_tag(
@@ -14,7 +14,7 @@
             decoding: 'async'
           ) %>
     <% end %>
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
+    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
     <% unless plain? %>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10">
         <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: helpers.format_view_count(fiction.views)) %>
@@ -22,15 +22,12 @@
       </div>
     <% end %>
   <% end %>
-  <div class="pt-1 sm:pt-1.5 md:pt-2 xl:pt-2">
-    <h3 class="font-medium leading-tight text-fg text-[10px] sm:text-[11px] md:text-xs lg:text-xs xl:text-sm 2xl:text-sm">
+  <div class="mt-4">
+    <h3 class="font-medium leading-5 text-fg text-[15px]">
       <%= link_to fiction.title, href,
-            class: 'line-clamp-2 rounded-md transition-colors hover:text-fg-brand hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+            class: 'line-clamp-1 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
             data: { turbo_frame: '_top' } %>
     </h3>
-    <% if entry.display_author.present? %>
-      <p class="mt-0.5 truncate leading-snug text-fg-muted text-[9px] sm:mt-1 sm:text-[10px] md:text-[11px] lg:text-[11px] xl:text-xs 2xl:text-xs"><%= entry.display_author %></p>
-    <% end %>
     <% if !plain? && genre_labels.any? %>
       <%= render Ui::TagListComponent.new(
             labels: genre_labels,

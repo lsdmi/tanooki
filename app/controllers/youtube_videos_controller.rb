@@ -7,8 +7,6 @@ class YoutubeVideosController < ApplicationController
 
   def index
     @highlight = highlight
-    @popular = popular
-    @latest = latest
     @pagy, @other_youtube_videos = pagy(other, limit: Root::VideosHelper::SUPPORTING_VIDEO_COUNT)
     @video_tag_counts = search_tag_counts(index_video_search_tags)
 
@@ -23,7 +21,6 @@ class YoutubeVideosController < ApplicationController
   def show
     @more_videos = more_videos
     @video_tags = video_tags_for_sidebar
-    @video_tag_counts = Search::TagCounts.call(@video_tags, scope: :all)
   end
 
   private
@@ -32,21 +29,13 @@ class YoutubeVideosController < ApplicationController
     YoutubeVideo.one_per_video.order(published_at: :desc).first
   end
 
-  def popular
-    YoutubeVideo.one_per_video.excluding_video(@highlight).last_month.order(views: :desc).first(4)
-  end
-
-  def latest
-    YoutubeVideo.one_per_video.includes(:youtube_channel)
-                .excluding_video(@highlight, @popular).order(published_at: :desc).first(3)
-  end
-
   def other
-    YoutubeVideo.one_per_video.excluding_video(@highlight, @popular, @latest).order(published_at: :desc)
+    YoutubeVideo.one_per_video.includes(:youtube_channel)
+                .excluding_video(@highlight).order(published_at: :desc)
   end
 
   def more_videos
-    YoutubeVideo.one_per_video
+    YoutubeVideo.one_per_video.includes(:youtube_channel)
                 .where(youtube_channel_id: @youtube_video.youtube_channel_id)
                 .excluding_video(@youtube_video).order(published_at: :desc).first(3)
   end
@@ -70,8 +59,7 @@ class YoutubeVideosController < ApplicationController
   def video_list_turbo_response
     locals = {
       other_youtube_videos: @other_youtube_videos,
-      pagy: @pagy,
-      video_tag_counts: @video_tag_counts
+      pagy: @pagy
     }
 
     case turbo_frame_request_id
@@ -82,7 +70,6 @@ class YoutubeVideosController < ApplicationController
 
   def index_video_search_tags
     [
-      tag_labels_for_videos(@latest, limit: Search::TagCounts::INDEX_LATEST_YOUTUBE_TAG_LIMIT),
       tag_labels_for_video(@highlight, limit: Search::TagCounts::INDEX_HIGHLIGHT_YOUTUBE_TAG_LIMIT),
       tag_labels_for_videos(@other_youtube_videos, limit: Search::TagCounts::HOME_YOUTUBE_TAG_LIMIT)
     ].flatten.uniq

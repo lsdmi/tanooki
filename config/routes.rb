@@ -217,13 +217,6 @@ Rails.application.routes.draw do
   resource :telegram_link, only: %i[create destroy]
   post 'telegram/webhook', to: 'telegram_webhooks#create', as: :telegram_webhook
   resources :tales, only: %i[index show]
-  resources :translation_requests, only: %i[index create update destroy], path: 'translate' do
-    member do
-      patch :assign
-      delete :unassign
-    end
-    resources :translation_request_votes, only: [:create], path: 'votes'
-  end
   resources :users, only: :update
   resource :content_filter, only: :update, controller: 'users/content_filters'
 

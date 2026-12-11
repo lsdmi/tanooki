@@ -1,4 +1,4 @@
-<%= tag.li id: "reading-progress-#{reading.id}", class: ROW, data: row_data do %>
+<%= tag.li id: "reading-progress-#{reading.id}", class: row_class, data: row_data do %>
   <div class="<%= COVER_CELL %>">
     <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: COVER_LINK, tabindex: -1, aria: { hidden: true }) do %>
       <%= helpers.cover_card_picture_tag(fiction.cover, alt: '', class: COVER, loading: 'lazy', data: cover_data) %>
@@ -8,6 +8,12 @@
     <% end %>
   </div>
 
+  <% if progress.total.positive? %>
+    <div class="<%= PROGRESS_TRACK %>" aria-hidden="true">
+      <div class="<%= PROGRESS_FILL %>" style="width: <%= progress_percent %>%"></div>
+    </div>
+  <% end %>
+
   <div class="<%= INFO_CELL %>">
     <%= link_to fiction.title, fiction_path(fiction), turbo_drive_visit_data.merge(class: TITLE_LINK) %>
     <p class="<%= unread ? UNREAD_META : META %>"><%= meta %><%= render Library::MutedMarkComponent.new(fiction:, muted: mute.present?) %></p>
@@ -15,19 +21,21 @@
 
   <div class="<%= ACTION_CELL %>">
     <% case action %>
-    <% when :official %>
-      <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, variant: :licensed, size: :sm) %>
+      <% when :official %>
+        <%= link_to fiction.license_url, target: '_blank', rel: 'noopener noreferrer', class: OFFICIAL_CTA do %>
+          <span><%= t('fictions.license.official_edition') %></span>
+          <%= helpers.stroke_icon(:external_link, 'size-3.5') %>
+        <% end %>
     <% when :continue %>
-      <%= render Ui::ButtonComponent.new(label: t('library.entry.continue'), variant: :outline, size: :sm, as: :link, href: continue_href, html: continue_html) %>
+      <%= link_to t('library.entry.continue'), continue_href, continue_html.merge(class: PRIMARY_CTA) %>
     <% when :start %>
-      <%= render Ui::ButtonComponent.new(label: t('library.entry.start'), variant: :outline, size: :sm, as: :link, href: continue_href, html: continue_html) %>
+      <%= link_to t('library.entry.start'), continue_href, continue_html.merge(class: PRIMARY_CTA) %>
     <% else %>
-      <%= render Ui::ButtonComponent.new(label: t('library.entry.chapters'), variant: :outline, size: :sm, as: :link,
-                                         href: fiction_path(fiction, anchor: 'chapters'), html: turbo_drive_visit_data) %>
+      <%= link_to t('library.entry.chapters'), fiction_path(fiction, anchor: 'chapters'), turbo_drive_visit_data.merge(class: SECONDARY_CTA) %>
     <% end %>
-  </div>
 
-  <div class="<%= MENU_CELL %>">
-    <%= render Library::ShelfMenuComponent.new(reading:, section:, mute:) %>
+    <div class="<%= MENU_CELL %>">
+      <%= render Library::ShelfMenuComponent.new(reading:, section:, mute:) %>
+    </div>
   </div>
 <% end %>

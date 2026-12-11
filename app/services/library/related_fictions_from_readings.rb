@@ -6,41 +6,39 @@ module Library
     def initialize(readings, limit = 5, exclude_ids: Set.new)
       @readings = readings
       @limit = limit
-      @related_fictions = []
-      @fiction_ids = Set.new
       @exclude_ids = exclude_ids
     end
 
     def call
+      ids = call_ids
+      return [] if ids.empty?
+
+      Fiction.where(id: ids).index_by(&:id).values_at(*ids).compact
+    end
+
+    def call_ids
+      result = []
+      seen = Set.new
       @readings.each do |reading|
-        process_reading(reading)
-        break if reached_limit?
+        collect_ids(reading, result, seen)
+        break if result.size >= @limit
       end
-      @related_fictions
+      result
     end
 
     private
 
-    def process_reading(reading)
+    def collect_ids(reading, result, seen)
       fiction = reading.fiction
       return unless fiction
 
-      fiction.similar_fictions.each do |related|
-        add_related_fiction(related)
-        break if reached_limit?
+      Fictions::SimilarFictions.new(fiction).cached_ids.each do |id|
+        next if seen.include?(id) || @exclude_ids.include?(id)
+
+        result << id
+        seen << id
+        break if result.size >= @limit
       end
-    end
-
-    def add_related_fiction(related)
-      return if @fiction_ids.include?(related.id)
-      return if @exclude_ids.include?(related.id)
-
-      @related_fictions << related
-      @fiction_ids << related.id
-    end
-
-    def reached_limit?
-      @related_fictions.size >= @limit
     end
   end
 end

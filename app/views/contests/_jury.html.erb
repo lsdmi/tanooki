@@ -1,18 +1,20 @@
 <%# locals: (contest:) %>
-<ul class="mt-2.5 sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4">
+<ul class="mt-2.5 space-y-3 sm:mt-3 md:mt-3.5 lg:mt-4 xl:mt-4">
   <% contest.jurors.includes(user: { avatar: :image_attachment }).order(:id).each do |juror| %>
-    <li class="flex gap-2 border-b border-line py-1.5 last:border-b-0 sm:gap-2.5 sm:py-2 md:py-2.5 xl:gap-3 xl:py-2.5">
-      <%= image_tag avatar_image_url(juror.user.avatar.image),
-                    alt: '',
-                    class: 'mt-0.5 size-7 shrink-0 rounded-full object-cover sm:size-8',
-                    height: '32',
-                    width: '32',
-                    loading: 'lazy' %>
+    <li class="flex gap-2 sm:gap-2.5 xl:gap-3">
+      <span class="home-medallion relative mt-0.5 size-7 shrink-0 overflow-hidden rounded-full bg-surface-strong sm:size-8">
+        <%= image_tag avatar_image_url(juror.user.avatar.image),
+                      alt: '',
+                      class: 'size-full object-cover',
+                      height: '32',
+                      width: '32',
+                      loading: 'lazy' %>
+      </span>
       <div class="min-w-0">
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <p class="text-sm font-medium text-fg md:text-sm lg:text-base"><%= juror.user.name %></p>
           <% if juror.role.present? %>
-            <p class="text-[11px] text-fg-muted sm:text-xs"><%= t("contests.juror_roles.#{juror.role}") %></p>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-brand sm:text-[11px]"><%= t("contests.juror_roles.#{juror.role}") %></p>
           <% end %>
         </div>
         <% if juror.public_bio.present? %>

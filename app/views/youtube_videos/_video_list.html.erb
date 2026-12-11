@@ -1,12 +1,21 @@
-<%# locals: (other_youtube_videos:, pagy:, video_tag_counts:) %>
+<%# locals: (other_youtube_videos:, pagy:) %>
 <%= turbo_frame_tag 'video-list', class: 'contents' do %>
-  <div class="flex min-h-0 flex-col gap-4 lg:col-start-2 lg:row-start-1">
-    <% other_youtube_videos.each do |video| %>
-      <%= render 'root/videos_card', video:, video_tag_counts:, variant: :compact %>
-    <% end %>
-  </div>
+  <div class="flex min-h-0 flex-1 flex-col border border-line/70 bg-surface/60 backdrop-blur-md">
+    <div class="flex items-center justify-between gap-3 border-b border-line/60 px-4 py-3 sm:px-5">
+      <p class="text-[10px]/4 font-medium uppercase tracking-normal text-fg-brand">Ще відео</p>
+      <p class="text-[10px]/4 font-medium tabular-nums uppercase tracking-normal text-fg-subtle">
+        <%= pagy.page %> / <%= pagy.pages %>
+      </p>
+    </div>
 
-  <div class="youtube-index__pagination mt-4 lg:col-start-2 lg:row-start-2 lg:mt-0">
-    <%= ui_pagination(pagy, frame_id: 'video-list', html: { class: 'mt-0' }) %>
+    <div class="flex min-h-0 flex-1 flex-col justify-center divide-y divide-line/60 px-4 sm:px-5">
+      <% other_youtube_videos.each do |video| %>
+        <%= render 'youtube_videos/list_item', video: %>
+      <% end %>
+    </div>
+
+    <div class="youtube-index__pagination flex justify-center border-t border-line/60 px-4 py-3 sm:px-5 [&_nav]:!border-0 [&_nav]:!bg-transparent [&_nav]:!p-0 [&_nav]:!shadow-none [&_nav]:!backdrop-blur-none [&_button]:!min-h-8 [&_button]:!min-w-8 [&_button]:!px-2 [&_button]:!py-0 [&_button]:!text-xs [&_span]:inline-flex [&_span]:items-center [&_span]:justify-center [&_span]:!min-h-8 [&_span]:!min-w-8 [&_span]:!px-2 [&_span]:!py-0 [&_span]:!text-xs">
+      <%= ui_pagination(pagy, frame_id: 'video-list', html: { class: 'mt-0' }) %>
+    </div>
   </div>
 <% end %>

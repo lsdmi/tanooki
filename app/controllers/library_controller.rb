@@ -15,11 +15,11 @@ class LibraryController < ApplicationController
     @section = data[:section]
     @history = data[:history]
     @history_presenter = data[:history_presenter]
+    @section_counts = section_counts(@history_presenter)
     paginate_readings(data[:section_data])
     # Covers carry the unread new chapters, which the button reads in the background; Back must refetch.
     response.headers['Cache-Control'] = 'no-store'
     @related_fictions = related_fictions
-    @favourite_translators = favourite_translators
   end
 
   # A move or a removal drops the row from the tab with a toast, so the reader stays on their page. The whole list is
@@ -28,18 +28,17 @@ class LibraryController < ApplicationController
     reading_progress = current_user.readings.find(params.expect(:id))
     section = current_section_param
     @status_update_result = update_reading_status(reading_progress)
-    readings = section_readings(section)
+    data = Library::SectionDataBuilder.new(current_user, section).call
     notice = moved_notice(reading_progress, section)
-    return render_row_removal(reading_progress, notice) if notice && readings.any?
+    return render_row_removal(reading_progress, notice) if notice && data[:section_data].any?
 
-    paginate_readings(readings)
-    render_library_list(section, notice)
+    refresh_library_list(data, section, notice)
   end
 
   private
 
   def paginate_readings(readings)
-    @pagy, @paginated_readings = pagy_array(Library::UpdateOrder.call(readings), limit: 8)
+    @pagy, @paginated_readings = pagy_array(Library::UpdateOrder.call(readings), limit: 12)
     Library::EntryPreload.call(@paginated_readings, viewer: current_user)
     @follow_state = Library::FollowState.new(current_user, @paginated_readings)
   end
@@ -48,8 +47,8 @@ class LibraryController < ApplicationController
     Reading::UpdateStatus.new(reading_progress, params[:status], current_user).call
   end
 
-  def section_readings(section)
-    Library::SectionDataBuilder.new(current_user, section).call[:section_data]
+  def section_counts(history_presenter)
+    Library::ReadingState.status_filters.to_h { |_, status| [status, history_presenter.section(status).size] }
   end
 
   def current_section_param
@@ -72,21 +71,14 @@ class LibraryController < ApplicationController
   # The sidebar caches ids, not records: a cached record comes back without the preload it was saved with, and
   # the cover and avatar then query one by one.
   def related_fictions
-    ids = Rails.cache.fetch("user:#{current_user.id}:related_fictions:#{@section}", expires_in: 5.minutes) do
+    ids = Rails.cache.fetch("user:#{current_user.id}:related_fictions_v2:#{@section}", expires_in: 5.minutes) do
       Library::RelatedFictionsFromReadings.new(
         @history_presenter.section(:active),
-        5,
+        6,
         exclude_ids: @history.to_set(&:fiction_id)
-      ).call.map(&:id)
+      ).call_ids
     end
     ordered_records(Fiction.includes(cover_attachment: :blob), ids)
-  end
-
-  def favourite_translators
-    ids = Rails.cache.fetch("user:#{current_user.id}:favourite_translators:#{@section}", expires_in: 5.minutes) do
-      Library::TopScanlatorsFromReadings.new(@history_presenter.section(:active)).call.map(&:id)
-    end
-    ordered_records(Scanlator.includes(avatar_attachment: :blob), ids)
   end
 
   def ordered_records(scope, ids)
@@ -97,6 +89,12 @@ class LibraryController < ApplicationController
     params.fetch(:section, :active).to_sym
   end
 
+  def refresh_library_list(data, section, notice)
+    @section_counts = section_counts(data[:history_presenter])
+    paginate_readings(data[:section_data])
+    render_library_list(section, notice)
+  end
+
   def render_library_list(section, notice)
     streams = turbo_stream_list_refresh(library_list_stream(section))
     streams.concat(turbo_stream_notice(notice)) if notice
@@ -105,11 +103,14 @@ class LibraryController < ApplicationController
   end
 
   def library_list_stream(section)
-    turbo_stream.update(
-      'library-list',
-      partial: 'library/list',
-      locals: { paginated_readings: @paginated_readings, pagy: @pagy, section: section, follow_state: @follow_state }
-    )
+    turbo_stream.update('library-list', partial: 'library/list', locals: library_list_locals(section))
+  end
+
+  def library_list_locals(section)
+    {
+      paginated_readings: @paginated_readings, pagy: @pagy, section: section,
+      follow_state: @follow_state, section_counts: @section_counts
+    }
   end
 
   def invalid_reading_status_notice
