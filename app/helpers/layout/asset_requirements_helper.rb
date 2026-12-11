@@ -29,8 +29,9 @@ module Layout
     }.freeze
 
     HOME_SHOWCASE_PAGES = {
-      'home' => :all, 'fictions' => %w[index show], 'fiction_lists' => %w[alphabetical],
-      'chapters_calendar' => %w[index], 'fictions/genres' => %w[show], 'bookshelves' => %w[index show]
+      'home' => :all, 'fictions' => %w[index show], 'chapters' => %w[show], 'fiction_lists' => %w[alphabetical],
+      'chapters_calendar' => %w[index], 'fictions/genres' => %w[show], 'bookshelves' => %w[index show],
+      'tales' => %w[index show]
     }.freeze
 
     CATALOG_STORAGE_PAGES = {
@@ -40,16 +41,8 @@ module Layout
 
     FLATPICKR_STYLESHEET_URL = 'https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css'
 
-    FONT_TOGGLER_PAGES = {
-      'tales' => %w[show]
-    }.freeze
-
     def requires_tinymce?
       form_page?(TINYMCE_FORM_PAGES)
-    end
-
-    def requires_legacy_font_toggler?
-      form_page?(FONT_TOGGLER_PAGES)
     end
 
     def requires_mode_toggler?

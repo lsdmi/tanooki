@@ -1,32 +1,50 @@
 <%= tag.section id: 'chapter-thanks', class: ROOT, aria: { labelledby: 'chapter-thanks-title' },
                 data: (stimulus_data if can_thank?) do %>
-  <h2 id="chapter-thanks-title" class="<%= TITLE %>"><%= title %></h2>
+  <h2 id="chapter-thanks-title" class="<%= owner? ? OWNER_KICKER : 'sr-only' %>"><%= title %></h2>
+  <span class="mb-1 h-px w-8 bg-amber-500/50" aria-hidden="true"></span>
 
   <% if can_thank? %>
     <%= tag.button type: 'button', class: pill_class,
                    aria: { pressed: thanked?, label: "#{button_label}, #{count_label}" },
                    data: { chapter_thanks_target: 'button', action: 'chapter-thanks#toggle' } do %>
       <span data-chapter-thanks-target="idleIcon" class="<%= 'hidden' if thanked? %>">
-        <%= stroke_icon(:heart, HEART) %>
+        <svg class="<%= HEART %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 13.5S2.25 9.8 2.25 5.75A3.25 3.25 0 018 3.65a3.25 3.25 0 015.75 2.1C13.75 9.8 8 13.5 8 13.5z" />
+        </svg>
       </span>
       <span data-chapter-thanks-target="thankedIcon" class="<%= thanked? ? '' : 'hidden' %>">
-        <%= stroke_icon(:heart, HEART_THANKED) %>
+        <svg class="<%= HEART_THANKED %>" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 13.5S2.25 9.8 2.25 5.75A3.25 3.25 0 018 3.65a3.25 3.25 0 015.75 2.1C13.75 9.8 8 13.5 8 13.5z" />
+        </svg>
       </span>
       <span data-chapter-thanks-target="label"><%= button_label %></span>
-      <span class="<%= DIVIDER %>" aria-hidden="true">|</span>
-      <span data-chapter-thanks-target="count" aria-live="polite"><%= thanks_count %></span>
+      <span class="<%= DIVIDER %>" aria-hidden="true">·</span>
+      <span data-chapter-thanks-target="count" class="tabular-nums" aria-live="polite"><%= thanks_count %></span>
     <% end %>
   <% elsif owner? %>
-    <p class="<%= OWNER_COUNT %>" aria-live="polite"><%= count_label %></p>
-    <p class="<%= CREDIT %>"><%= t('chapters.thanks.owner_description') %></p>
+    <p class="<%= OWNER_LINE %>" aria-live="polite">
+      <svg class="<%= HEART %> text-fg-muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 13.5S2.25 9.8 2.25 5.75A3.25 3.25 0 018 3.65a3.25 3.25 0 015.75 2.1C13.75 9.8 8 13.5 8 13.5z" />
+      </svg>
+      <span class="tabular-nums"><%= thanks_count.zero? ? t('chapters.thanks.owner_empty') : count_label %></span>
+      <% if credit %>
+        <span class="<%= DIVIDER %>" aria-hidden="true">·</span>
+        <span class="<%= CREDIT %>"><%= credit %></span>
+      <% end %>
+    </p>
   <% else %>
-    <p class="<%= OWNER_COUNT %>" aria-live="polite"><%= count_label %></p>
+    <p class="<%= OWNER_COUNT %>" aria-live="polite">
+      <svg class="<%= HEART %> text-fg-muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 13.5S2.25 9.8 2.25 5.75A3.25 3.25 0 018 3.65a3.25 3.25 0 015.75 2.1C13.75 9.8 8 13.5 8 13.5z" />
+      </svg>
+      <span class="tabular-nums"><%= count_label %></span>
+    </p>
     <p class="<%= GUEST %>">
       <%= link_to t('chapters.thanks.guest_cta'), login_path, class: GUEST_LINK %>
     </p>
   <% end %>
 
-  <% if credit %>
+  <% if credit && !owner? %>
     <p class="<%= CREDIT %>"><%= credit %></p>
   <% end %>
 

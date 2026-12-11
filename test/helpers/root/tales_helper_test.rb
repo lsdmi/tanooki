@@ -25,5 +25,15 @@ module Root
       assert_equal 1, home_mixed_media_feed(tale, [tale], nil).size
       assert_empty home_mixed_media_feed(nil, nil, nil)
     end
+
+    test 'home_mixed_media_feed fills all nine slots with newer tales instead of older videos' do
+      tales = (1..9).map { |i| Item.new(id: i, published_at: i.hours.ago, created_at: i.hours.ago) }
+      old_videos = (1..4).map { |i| Item.new(id: 100 + i, published_at: i.days.ago, created_at: i.days.ago) }
+
+      feed = home_mixed_media_feed(tales.first, tales.drop(1), old_videos)
+
+      assert_equal 9, feed.size
+      assert_equal [:tale], feed.pluck(:kind).uniq
+    end
   end
 end

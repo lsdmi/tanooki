@@ -9,7 +9,8 @@ module Fictions
     include Layout::TurboDriveHelper
 
     PLACEMENTS = %i[notice chapters].freeze
-    LINK_CLASS = 'font-medium text-fg-brand underline underline-offset-2 hover:text-brand-hover'
+    LINK_CLASS = 'font-semibold text-fg-brand underline decoration-brand/50 underline-offset-4 ' \
+                 'hover:text-brand-hover hover:decoration-brand'
 
     def initialize(fiction:, user:, placement:)
       super()

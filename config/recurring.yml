@@ -80,7 +80,7 @@ production:
   telegram_digest_fictions:
     class: TelegramDigests::PostJob
     args: [fictions]
-    schedule: "0 14 * * 4 Europe/Kyiv"
+    schedule: "0 14 * * 2,4 Europe/Kyiv"
 
   telegram_digest_publications:
     class: TelegramDigests::PostJob

@@ -1,31 +1,8 @@
 <%# locals: chapter:, fiction: %>
-<% anchor_button_markup = capture do %>
-  <%= reader_outlined_button(href: root_path, title: t('chapters.reader_anchor_card.home')) do %>
-    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-    </svg>
-    <span class="truncate"><%= t('chapters.reader_anchor_card.home') %></span>
-  <% end %>
-<% end %>
-
-<section class="reader-bottom-card reader-anchor-card grid h-full w-full min-w-0 grid-cols-[auto_1fr] items-stretch gap-x-2.5 rounded-lg border border-line/90 bg-main/95 p-3 shadow-sm sm:gap-x-3 sm:rounded-xl sm:p-4 md:p-5 lg:flex lg:gap-4"
+<section class="reader-bottom-card reader-anchor-card flex h-full w-full min-w-0 flex-col"
          aria-labelledby="reader-anchor-card-title">
-  <% if fiction.cover.attached? %>
-    <div class="reader-bottom-card__visual reader-anchor-card__cover relative col-start-1 row-start-1 overflow-hidden rounded-md ring-1 ring-line/80 sm:rounded-lg">
-      <%= image_tag cover_thumbnail_url(fiction.cover),
-                    alt: fiction.title,
-                    class: 'h-full w-full object-cover',
-                    loading: 'lazy' %>
-      <%= render Fictions::CoverAgeBadgeComponent.new(fiction: fiction, size: :md) %>
-    </div>
-  <% end %>
-
-  <div class="reader-bottom-card__body flex min-h-0 min-w-0 flex-col<%= fiction.cover.attached? ? ' col-start-2 row-start-1' : ' col-span-2 row-start-1' %> lg:flex-1">
-    <h2 id="reader-anchor-card-title" class="text-base font-medium leading-snug text-fg sm:text-lg md:text-xl">
-      <%= link_to fiction.title, fiction_path(fiction), turbo_drive_visit_data.merge(class: 'line-clamp-2 hover:text-fg-brand-hover transition-colors lg:line-clamp-1') %>
-    </h2>
-
-    <p class="mt-0.5 text-xs text-fg-secondary sm:mt-1 sm:text-sm">
+  <div class="reader-bottom-card__body flex min-h-0 min-w-0 flex-1 flex-col">
+    <p class="mb-1 min-h-4 text-[10px]/4 font-medium uppercase tracking-[0.14em] text-fg-muted">
       <% if title_includes_rozdil?(chapter.title) %>
         <%= chapter.title.presence || chapter.display_title %>
       <% else %>
@@ -33,12 +10,16 @@
       <% end %>
     </p>
 
-    <div class="reader-bottom-card__action reader-bottom-card__action--inline mt-auto hidden pt-3 sm:pt-4 lg:block">
-      <%= anchor_button_markup %>
-    </div>
-  </div>
+    <h2 id="reader-anchor-card-title" class="text-base font-medium leading-snug tracking-tight text-fg">
+      <%= link_to fiction.title, fiction_path(fiction), turbo_drive_visit_data.merge(class: 'line-clamp-2 transition-colors hover:text-fg-brand lg:line-clamp-1') %>
+    </h2>
 
-  <div class="reader-bottom-card__action reader-bottom-card__action--full col-span-2 row-start-2 pt-3 sm:pt-4 lg:hidden">
-    <%= anchor_button_markup %>
+    <div class="mt-auto pt-3">
+      <%= link_to root_path,
+                  class: 'inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg-brand hover:decoration-amber-500/60' do %>
+        <span aria-hidden="true">←</span>
+        <span><%= t('chapters.reader_anchor_card.home') %></span>
+      <% end %>
+    </div>
   </div>
 </section>

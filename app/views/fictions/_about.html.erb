@@ -28,7 +28,7 @@
               <% adult = Genre.adult_tag?(name, slug: genre.slug) %>
               <li>
                 <%= link_to fiction_genre_fictions_path(genre),
-                            class: adult ? 'token-raw inline-flex items-center gap-1 border border-rose-500/45 bg-rose-500/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-rose-700 transition-colors duration-200 hover:border-rose-500/75 hover:bg-rose-500/20 dark:text-rose-300' : 'inline-flex items-center border border-line-strong/80 bg-surface/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-secondary backdrop-blur-sm transition-colors duration-200 hover:border-brand/60 hover:text-fg-brand' do %>
+                            class: adult ? 'token-raw inline-flex items-center gap-1 border border-rose-500/45 bg-rose-500/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-rose-700 transition-colors duration-200 hover:border-rose-500/75 hover:bg-rose-500/20 dark:text-rose-300' : 'inline-flex items-center border border-line-strong/80 bg-surface/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-secondary backdrop-blur-sm transition-colors duration-200 hover:border-amber-500/60 hover:text-fg-brand' do %>
                   <%= name %>
                 <% end %>
               </li>
@@ -42,7 +42,7 @@
             <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('fictions.about.tags.title') %></span>
             <% ordered_tags.each_with_index do |tag, idx| %>
               <% if idx.positive? %>
-                <span class="select-none text-brand/50" aria-hidden="true">·</span>
+                <span class="select-none text-amber-600 dark:text-amber-300" aria-hidden="true">·</span>
               <% end %>
               <% if tag.explicit? %>
                 <span class="inline-flex items-center gap-1 font-medium text-status-danger-solid">

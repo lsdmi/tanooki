@@ -1,75 +1,135 @@
-<main class="bg-gradient-to-r from-card to-pink-50 dark:to-main">
-  <header class="w-full <%= cover_header_height_class(publication.title.size) %> xl:h-96 bg-no-repeat bg-cover bg-center relative" style="background-image: url(<%= publication_cover_header_url(publication.cover) %>);">
-    <div class="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
-    <div class="absolute top-20 left-1/2 w-full max-w-screen-xl -translate-x-1/2 xl:top-1/2 xl:-translate-y-1/2 z-20 px-4 mx-auto xl:px-0">
-      <%= tag.h1 publication.title, class: 'mb-4 text-4xl font-medium leading-none text-white sm:text-5xl lg:text-6xl  lg:-skew-x-12 ml-4 xl:ml-2' %>
-    </div>
-  </header>
-  <div class="flex relative z-20 justify-between p-6 bg-gradient-to-r xl:p-9">
-    <article class="w-full xl:w-2/3 max-w-none format format-sm sm:format-base lg:format-lg format-blue dark:format-invert xl:mr-8">
-      <div class="flex flex-row justify-between items-center mb-4">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-base mb-2 lg:mb-0">
-          <%= render 'shared/author_byline',
-                     name: publication.username,
-                     url: profile_path(publication.user.sqid),
-                     wrapper_class: 'mb-0',
-                     link_class: 'text-fg font-medium hover:text-brand hover:underline transition-all duration-200' %>
-          <span class="bg-fg-subtle w-2 h-2 rounded-full hidden sm:inline-block" aria-hidden="true"></span>
-          <%= tag.span l(publication.public_at, format: :short).downcase.downcase, class: 'text-fg-muted ' %>
+<% ordered_tags = publication.tags.order(:name) %>
+
+<main class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
+  <%= tag.div **eager_decoration_background(
+        'annual_awards_background.webp',
+        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
+        aria: { hidden: true }
+      ) %>
+  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
+  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <% 16.times do %><span></span><% end %>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-screen-xl px-4 pt-6 pb-14 md:pt-10 2xl:px-0">
+    <article class="max-w-none">
+      <header class="relative pb-8 text-center sm:pb-10">
+        <span class="pointer-events-none absolute inset-x-0 -top-4 z-0 select-none text-center text-[4rem] font-normal leading-none tracking-tight text-fg/[0.05] sm:-top-7 sm:text-[7.5rem] lg:text-[9.5rem]" aria-hidden="true">БЛОГ</span>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="min-w-0 max-w-4xl">
+            <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
+              <%= link_to 'Новини та блоги', tales_path, turbo_drive_visit_data.merge(class: 'hover:underline') %>
+            </p>
+            <h1 class="hub-hero-title min-w-0 break-words text-[2rem] font-normal leading-tight tracking-tighter text-balance text-fg sm:text-5xl lg:text-[3.25rem]">
+              <%= publication.title %>
+            </h1>
+            <p class="mx-auto mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm leading-relaxed text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+              <span>
+                Автор:
+                <%= link_to publication.username,
+                            profile_path(publication.user.sqid),
+                            class: 'font-medium text-fg transition-colors hover:text-fg-brand' %>
+              </span>
+              <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+              <time datetime="<%= publication.public_at.iso8601 %>" class="tabular-nums">
+                <%= l(publication.public_at, format: :short).downcase %>
+              </time>
+            </p>
+          </div>
         </div>
-        <aside aria-label="content controls">
-          <div class="flex gap-2">
-            <button id="font-toggle" type="button" class="inline-flex items-center p-2 text-sm font-medium text-center text-fg-muted rounded-lg hover:bg-pink-200 focus:ring-4 focus:outline-none dark:text-fg focus:ring-surface dark:hover:bg-surface-strong dark:focus:ring-surface-hover">
-              <svg class="w-5 h-5 text-fg-muted" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 18 14">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 2V1h10v1M6 1v12m-2 0h4m3-6V6h6v1m-3-1v7m-1 0h2" />
-              </svg>
-            </button>
-            <button id="font-size-toggle" type="button" class="inline-flex items-center p-2 text-sm font-medium text-center text-fg-muted rounded-lg hover:bg-pink-200 focus:ring-4 focus:outline-none dark:text-fg focus:ring-surface dark:hover:bg-surface-strong dark:focus:ring-surface-hover">
-              <svg class="w-5 h-5 text-fg-muted" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier">
-                <path stroke="currentColor" stroke-linecap="round" d="m22 6-3-4-3 4h2v4h-2l3 4 3-4h-2V6zM9.307 4l-6 16h2.137l1.875-5h6.363l1.875 5h2.137l-6-16H9.307zm-1.239 9L10.5 6.515 12.932 13H8.068z"></path></g>
-              </svg>
-            </button>
-            </div>
-          </aside>
+      </header>
+
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent dark:via-amber-400/40" aria-hidden="true"></div>
+      <div class="bg-surface/50 p-6 backdrop-blur-[2px] sm:p-10 lg:p-12 dark:bg-surface/35">
+        <div class="mx-auto max-w-3xl">
+          <div id="user-content" class="relative w-full text-base/7 text-fg md:text-[17px]/8 [&_p]:mb-5 [&_p:empty]:hidden [&_p:has(>br:only-child)]:hidden [&>*:last-child]:mb-0 [&_p:last-child]:mb-0 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-fg [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-fg [&_a]:text-fg-brand [&_a]:underline [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-1.5 [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-amber-500/60 [&_blockquote]:pl-4 [&_blockquote]:italic [&_img]:my-6 [&_img]:max-w-full" data-controller="note-reference" data-action="click->note-reference#toggle">
+            <%= publication_body_html(publication) %>
+          </div>
+
+          <% if ordered_tags.any? %>
+            <footer class="not-format mt-8 border-t border-line-strong pt-6">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm">
+                <span class="mr-1 text-[11px]/4 font-semibold uppercase tracking-[0.18em] text-fg-brand">Теги:</span>
+                <% ordered_tags.each_with_index do |tag, idx| %>
+                  <% if idx.positive? %>
+                    <span class="text-brand/60" aria-hidden="true">·</span>
+                  <% end %>
+                  <%= link_to tag.name,
+                              search_index_path(search: [tag.name]),
+                              class: 'font-medium text-fg-muted transition-colors hover:text-fg-brand' %>
+                <% end %>
+              </div>
+            </footer>
+          <% end %>
+        </div>
       </div>
-      <div id="user-content" class="leading-6 w-full relative pr-2 md:pr-0 lead text-fg dark:text-fg-muted leading-7 font-georgia text-lg" data-controller="note-reference" data-action="click->note-reference#toggle">
-        <%= UserContent::ExplanationNotes.html_for(publication.description) %>
-      </div>
-      <div class="mt-4">
-        <%= render Ui::TagListComponent.new(
-              labels: publication.tags.order(:name).map(&:name),
-              variant: :keyword,
-              size: :md,
-              href_builder: ->(name) { search_index_path(search: [name]) },
-              counts: publication_tag_counts
-            ) %>
-      </div>
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent dark:via-amber-400/40" aria-hidden="true"></div>
+
       <%= render "shared/adsense_collapse_safe",
                  placement: :tales_show,
                  navigation_key: "inline",
                  measure_as: "bottom",
-                 wrapper_class: "my-4 w-[95%]" %>
-      <section class="not-format mt-8">
-        <%= render 'comments/index', comments: comments, comment: comment, commentable: commentable %>
+                 wrapper_class: "my-8 w-full" %>
+
+      <section class="not-format mt-12">
+        <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Коментарі', id: 'comments-heading') do |header| %>
+          <% header.with_badge do %>
+            <span class="text-xs font-medium text-fg-muted tabular-nums"><%= comments.size %></span>
+          <% end %>
+        <% end %>
+        <%= render 'comments/index', comments: comments, comment: comment, commentable: commentable, show_heading: false, quiet: true %>
       </section>
     </article>
-    <aside class="hidden xl:block xl:w-1/3" aria-labelledby="sidebar-label">
-      <div class="w-full sticky top-6">
-        <div class="mb-12">
-          <h4 class="mb-4 text-xl font-medium text-fg uppercase tracking-normal ">Інші новини</h4>
-          <% more_tales.each do |tale| %>
-            <div class="mb-6 flex items-center">
-              <%= link_to tale_path(tale), class: 'shrink-0' do %>
-                <%= cover_card_picture_tag(tale.cover, alt: tale.title, class: "mr-4 max-w-full w-40 xl:w-48 2xl:w-56 h-20 xl:h-24 2xl:h-28 rounded-lg object-cover" ) %>
-              <% end %>
-              <div>
-                <%= link_to tale.title, tale_path(tale), class: 'text-base xl:text-lg xl:leading-tight font-medium text-fg hover:underline line-clamp-2' %>
-                <%= tag.p tale.excerpt, class: 'mt-2 text-sm 2xl:text-base font-normal leading-tight text-fg dark:text-fg-muted  line-clamp-3' %>
-              </div>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    </aside>
   </div>
+
+  <% if more_tales.any? %>
+    <section class="relative z-10 mx-auto max-w-screen-xl px-4 pt-6 pb-20 2xl:px-0" aria-labelledby="more-tales-heading">
+      <div class="mb-6 flex items-center gap-4 lg:mb-8">
+        <div class="min-w-0 flex-1">
+          <%= render Ui::ShowcaseSectionHeaderComponent.new(
+                title: 'Інші',
+                accent: 'новини',
+                id: 'more-tales-heading',
+                margin_class: 'mb-0'
+              ) %>
+        </div>
+        <%= link_to 'Усі публікації →',
+                    tales_path,
+                    turbo_drive_visit_data.merge(
+                      class: 'shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-fg-brand'
+                    ) %>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <% more_tales.first(3).each do |tale| %>
+          <% tale_tag = tale.tags.min_by(&:name) %>
+          <li>
+            <%= link_to tale_path(tale), class: 'group block' do %>
+              <div class="mb-3.5 overflow-hidden border border-line/60 bg-surface">
+                <%= cover_card_picture_tag(tale.cover,
+                      alt: tale.title,
+                      class: 'aspect-[16/10] w-full object-cover',
+                      loading: 'lazy',
+                      width: 480,
+                      height: 300) %>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-fg-muted">
+                <% if tale_tag %>
+                  <span class="text-fg-brand"><%= tale_tag.name %></span>
+                  <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+                <% end %>
+                <time datetime="<%= tale.public_at.iso8601 %>" class="tabular-nums">
+                  <%= l(tale.public_at, format: :short).downcase %>
+                </time>
+              </div>
+              <h3 class="mt-1.5 text-base font-medium leading-snug text-fg line-clamp-2 transition-colors group-hover:text-fg-brand">
+                <%= tale.title %>
+              </h3>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
 </main>

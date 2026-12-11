@@ -8,7 +8,7 @@
 <% icon_status = read ? :read : (marker.in?(%i[in_progress current]) ? marker : :unread) %>
 <% toggle_params = reader_drawer ? { current_chapter_id: current_chapter&.id }.compact : { fiction_list: 1 } %>
 <% form_class = reader_drawer ? 'flex shrink-0 self-stretch' : 'relative flex shrink-0' %>
-<% surface_class = reader_drawer ? 'px-4 hover:bg-surface' : 'size-8 justify-center rounded-full hover:bg-surface-hover' %>
+<% surface_class = reader_drawer ? 'px-4 hover:bg-surface/60' : 'size-8 justify-center rounded-none border border-transparent hover:border-amber-500/50 hover:bg-amber-400/15' %>
 <%# The drawer is a scroll box, so its tip opens to the left instead of above the first row. %>
 <% tip_class = reader_drawer ? 'top-1/2 right-full -translate-y-1/2' : 'right-0 bottom-full mb-1.5' %>
 <%= button_to chapter_read_path(chapter),
@@ -25,7 +25,7 @@
               },
               class: "group/toggle relative flex items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-strong #{surface_class}",
               aria: { label: } do %>
-  <span class="flex" data-read-toggle-target="icon"><%= chapter_progress_icon(icon_status, size: reader_drawer ? :md : :lg) %></span>
+  <span class="flex <%= 'reader-drawer__read-icon' if reader_drawer %>" data-read-toggle-target="icon"><%= chapter_progress_icon(icon_status, size: reader_drawer ? :sm : :lg) %></span>
   <span class="pointer-events-none absolute z-30 hidden rounded-md bg-invert px-2 py-1 text-xs/5 whitespace-nowrap text-fg-on-invert group-hover/toggle:block group-focus-visible/toggle:block <%= tip_class %>"
         aria-hidden="true"
         data-read-toggle-target="tip"><%= tip %></span>

@@ -1,75 +1,83 @@
 <%# locals: chapter:, fiction: %>
-<% action_icon = 'p-1.5 rounded-md text-fg-secondary transition-colors hover:bg-surface-strong/90 hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-subtle/80 focus-visible:ring-offset-2 focus-visible:ring-offset-page dark:hover:bg-surface/80 dark:focus-visible:ring-fg-brand/80 dark:focus-visible:ring-offset-reader-bg' %>
-<header class="reader-toolbar sticky top-0 z-50 border-b border-line/70 bg-page/90 py-4 dark:bg-reader-bg backdrop-blur-sm transition-transform duration-200 ease-out will-change-transform"
+<%# Editorial text bar: hairline icons, kicker-style labels, and a bottom hairline. Hides on scroll down (reader-toolbar). %>
+<% link_base = 'h-7 items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-subtle/80' %>
+<% link_text = "inline-flex #{link_base}" %>
+<% icon_class = 'size-3.5 shrink-0 opacity-75' %>
+<header class="reader-toolbar sticky top-0 z-50 border-b border-line/60 bg-page/90 backdrop-blur-md transition-transform duration-200 ease-out will-change-transform dark:bg-reader-bg/90"
         data-controller="reader-toolbar"
         data-reader-toolbar-hidden-class="-translate-y-full pointer-events-none">
-  <div class="container mx-auto px-4">
-    <div class="flex min-h-10 items-center justify-between gap-2 md:min-h-14">
-    <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
-      <%= link_to root_path, class: action_icon, title: 'Головна', aria: { label: 'На головну' } do %>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+  <div class="mx-auto flex h-10 max-w-5xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
+    <nav class="flex min-w-0 items-center gap-2.5" aria-label="Навігація">
+      <%= link_to fiction_path(fiction, anchor: 'chapters'), class: "#{link_text} min-w-0", title: fiction.title, aria: { label: 'Назад до ранобе' } do %>
+        <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3.5L5.5 8l4.5 4.5" />
         </svg>
+        <span class="truncate">До твору</span>
       <% end %>
-      <%= link_to fiction_path(fiction, anchor: 'chapters'), class: action_icon, title: 'До сторінки ранобе', aria: { label: 'Назад до ранобе' } do %>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
+      <span class="hidden text-xs text-fg-subtle/50 sm:inline" aria-hidden="true">·</span>
+      <%= link_to root_path, class: "hidden sm:inline-flex #{link_base}", aria: { label: 'На головну' } do %>
+        Головна
       <% end %>
-    </div>
+    </nav>
 
-    <div class="flex min-w-0 flex-wrap items-center justify-end gap-0.5 sm:gap-1">
+    <div class="flex shrink-0 items-center gap-4 sm:gap-5">
       <% if fiction_has_listable_chapters?(fiction, current_user) %>
         <button type="button"
-                class="<%= action_icon %> inline-flex items-center gap-1.5 sm:px-2.5"
+                class="<%= link_text %>"
                 data-action="click->chapter-drawer#open"
+                aria-label="<%= t('chapters.reader_chapter_drawer.toc') %>"
                 aria-expanded="false"
                 aria-controls="reader-chapter-list-panel"
                 data-chapter-drawer-target="trigger">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h10M4 18h10" />
+          <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M2.5 4h11M2.5 8h11M2.5 12h7.5" />
           </svg>
-          <span class="sr-only text-sm font-medium sm:not-sr-only"><%= t('chapters.reader_chapter_drawer.toc') %></span>
+          <span class="hidden sm:inline"><%= t('chapters.reader_chapter_drawer.toc') %></span>
         </button>
       <% end %>
       <% if epub_download_available?(chapter) %>
         <div data-controller="epub-download" data-epub-download-url-value="<%= epub_download_path(chapter.content) %>">
-          <button type="button" data-epub-download-target="button" data-action="click->epub-download#download" class="<%= action_icon %>" title="Завантажити EPUB" aria-label="Завантажити EPUB">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          <button type="button"
+                  data-epub-download-target="button"
+                  data-action="click->epub-download#download"
+                  class="<%= link_text %>"
+                  aria-label="Завантажити EPUB">
+            <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.5v7.5m0 0L5.25 7.25M8 10l2.75-2.75M3 13h10" />
             </svg>
+            <span class="hidden sm:inline">EPUB</span>
           </button>
         </div>
       <% end %>
       <button type="button"
               data-action="click->comments-drawer#open"
-              class="<%= action_icon %> relative"
-              title="<%= t('chapters.reader_comments_drawer.title') %>"
+              class="<%= link_text %>"
               aria-label="<%= t('chapters.reader_comments_drawer.title') %>"
               aria-expanded="false"
               aria-controls="reader-comments-panel"
               data-comments-drawer-target="trigger">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4.5A1.5 1.5 0 014.5 3h7A1.5 1.5 0 0113 4.5v5a1.5 1.5 0 01-1.5 1.5H6.5L3 13.5v-9z" />
         </svg>
+        <span class="hidden sm:inline"><%= t('chapters.reader_comments_drawer.title') %></span>
         <span id="reader-comments-badge">
           <%= render 'chapters/reader_comments_badge', chapter: chapter %>
         </span>
       </button>
       <button type="button"
-              class="<%= action_icon %>"
+              class="<%= link_text %>"
               data-action="click->reader-settings#open"
-              title="<%= t('chapters.reader_settings.title') %>"
               aria-label="<%= t('chapters.reader_settings.title') %>"
               aria-expanded="false"
               aria-controls="reader-settings-panel"
               data-reader-settings-target="trigger">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 5h11M2.5 11h11" />
+          <circle cx="5.5" cy="5" r="1.5" fill="currentColor" />
+          <circle cx="10.5" cy="11" r="1.5" fill="currentColor" />
         </svg>
+        <span class="hidden sm:inline">Вигляд</span>
       </button>
-    </div>
     </div>
   </div>
 </header>

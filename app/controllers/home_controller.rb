@@ -23,7 +23,7 @@ class HomeController < ApplicationController
                        .includes(cover_attachment: :blob)
                        .recent
     scope = scope.where.not(id: @top_tale.id) if @top_tale
-    scope.limit(Root::TalesHelper::EDITORIAL_TALE_LIMIT)
+    scope.limit(Root::TalesHelper::MIXED_FEED_LIMIT)
   end
 
   def top_fictions

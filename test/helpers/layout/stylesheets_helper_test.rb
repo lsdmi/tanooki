@@ -30,7 +30,7 @@ module Layout
       chapter.fiction.update!(content_rating: :eighteen)
       assign_controller(:chapters, :show, chapter: chapter, fiction: chapter.fiction)
 
-      assert_equal %w[actiontext chapters_reader adult_content_disclaimer], page_stylesheets
+      assert_equal %w[actiontext chapters_reader home_showcase adult_content_disclaimer], page_stylesheets
     end
 
     test 'fiction show loads adult disclaimer only when gate is active' do

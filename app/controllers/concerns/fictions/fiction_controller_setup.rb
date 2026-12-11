@@ -14,9 +14,12 @@ module Fictions
     end
 
     def find_live_fiction
-      Fiction.includes(
-        :genres, :scanlators, :fiction_ratings, cover_attachment: :blob
-      ).find(params.expect(:id))
+      scope = if action_name.to_sym.in?(self.class::CHAPTER_LIST_ACTIONS)
+                Fiction
+              else
+                Fiction.includes(:genres, :scanlators, :fiction_ratings, cover_attachment: :blob)
+              end
+      scope.find(params.expect(:id))
     end
 
     def redirect_merged_fiction

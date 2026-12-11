@@ -54,55 +54,23 @@ class FictionListingScopesTest < ActiveSupport::TestCase
     assert_not_includes Fiction.finished, @fiction
   end
 
-  test 'thursday digest window includes last Thursday through Wednesday night' do
-    membership = {
-      '2026-09-09 23:59:59' => false,
-      '2026-09-10 00:00:00' => true,
-      '2026-09-10 18:20:00' => true,
-      '2026-09-16 23:59:59' => true,
-      '2026-09-17 00:00:00' => false,
-      '2026-09-17 10:00:00' => false
-    }
+  test 'digest_window includes the start and excludes the end of the range' do
+    range = Time.zone.parse('2026-09-15 14:00')...Time.zone.parse('2026-09-17 14:00')
 
-    ['2026-09-17 14:00', '2026-09-17 18:29', '2026-09-18 01:00'].each do |run_at|
-      travel_to Time.zone.parse(run_at) do
-        membership.each do |created_at, included|
-          @fiction.update!(created_at: Time.zone.parse(created_at))
+    @fiction.update!(created_at: Time.zone.parse('2026-09-15 14:00'))
+    @other.update!(created_at: Time.zone.parse('2026-09-17 14:00'))
 
-          if included
-            assert_includes Fiction.for_thursday_digest, @fiction, "#{created_at} should be listed at #{run_at}"
-          else
-            assert_not_includes Fiction.for_thursday_digest, @fiction,
-                                "#{created_at} should wait until next week at #{run_at}"
-          end
-        end
-      end
-    end
+    assert_includes Fiction.digest_window(range), @fiction
+    assert_not_includes Fiction.digest_window(range), @other
   end
 
-  test 'thursday digest windows tile without overlap' do
-    @fiction.update!(created_at: Time.zone.parse('2026-09-10 10:00'))
+  test 'digest_window lists newest first' do
+    range = Time.zone.parse('2026-09-14 00:00')...Time.zone.parse('2026-09-17 00:00')
 
-    travel_to Time.zone.parse('2026-09-10 18:29') do
-      assert_not_includes Fiction.for_thursday_digest, @fiction
-    end
+    @fiction.update!(created_at: Time.zone.parse('2026-09-14 12:00'))
+    @other.update!(created_at: Time.zone.parse('2026-09-16 12:00'))
 
-    travel_to Time.zone.parse('2026-09-17 18:29') do
-      assert_includes Fiction.for_thursday_digest, @fiction
-    end
-
-    travel_to Time.zone.parse('2026-09-24 14:00') do
-      assert_not_includes Fiction.for_thursday_digest, @fiction
-    end
-  end
-
-  test 'thursday digest lists newest first' do
-    travel_to Time.zone.parse('2026-09-17 18:29') do
-      @fiction.update!(created_at: Time.zone.parse('2026-09-14 12:00'))
-      @other.update!(created_at: Time.zone.parse('2026-09-16 12:00'))
-
-      assert_equal [@other.id, @fiction.id],
-                   Fiction.for_thursday_digest.where(id: [@fiction.id, @other.id]).map(&:id)
-    end
+    assert_equal [@other.id, @fiction.id],
+                 Fiction.digest_window(range).where(id: [@fiction.id, @other.id]).map(&:id)
   end
 end

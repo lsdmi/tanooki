@@ -6,15 +6,15 @@
 <% else %>
   <%= turbo_frame_tag 'fiction_comments' do %>
     <div class="flex items-center justify-between gap-3">
-      <h2 class="text-base/6 font-medium text-fg"><%= t('fictions.comments.count', count: @fiction.comments_count) %></h2>
+      <h2 class="text-[11px]/4 font-semibold uppercase tracking-[0.18em] text-fg-brand"><%= t('fictions.comments.count', count: @fiction.comments_count) %></h2>
       <% if presenter.comments.size > 1 || presenter.more_comments? %>
         <% newest_first = presenter.comments_order == :desc %>
         <%= ui_button(as: :link, variant: :outline, size: :lg,
                       href: comments_fiction_path(@fiction, order: (newest_first ? :asc : :desc),
                                                   filter: presenter.reviews_only? ? 'reviews' : nil),
                       html: { title: t(newest_first ? 'fictions.comments.show_oldest' : 'fictions.comments.show_newest'),
-                              class: 'shrink-0' }) do %>
-          <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              class: 'shrink-0 !rounded-none !h-10 !px-4 !text-xs !font-semibold uppercase tracking-[0.1em] !border !border-line-strong/80 !bg-surface/65 backdrop-blur-sm hover:!border-amber-500/60 hover:!text-fg-brand' }) do %>
+          <svg class="size-4 shrink-0 text-amber-600 dark:text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" />
           </svg>
           <%= t(newest_first ? 'fictions.chapters_tab.newest' : 'fictions.chapters_tab.oldest') %>
@@ -37,14 +37,14 @@
         <% end %>
       </div>
     <% else %>
-      <div class="flex flex-col gap-3 rounded-xl bg-main p-4 ring-1 ring-inset ring-line md:flex-row md:items-center md:gap-4">
+      <div class="flex flex-col gap-3 border border-line/70 border-l-2 border-l-brand bg-surface/55 p-4 backdrop-blur-sm md:flex-row md:items-center md:gap-4">
         <div class="flex min-w-0 flex-1 flex-col gap-1">
-          <p class="text-sm/5 font-medium text-fg"><%= t('fictions.comments.guest_title') %></p>
+          <p class="text-xs/5 font-semibold uppercase tracking-[0.1em] text-fg"><%= t('fictions.comments.guest_title') %></p>
           <p class="text-sm/5 text-fg-secondary"><%= t('fictions.comments.guest_body') %></p>
         </div>
         <%= ui_button(as: :link, size: :sm, label: t('fictions.comments.guest_action'),
                       href: comment_login_path(@fiction),
-                      html: turbo_drive_visit_data.merge(class: 'w-full shrink-0 md:w-auto')) %>
+                      html: turbo_drive_visit_data.merge(class: "w-full shrink-0 md:w-auto #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}")) %>
       </div>
     <% end %>
 
@@ -53,14 +53,14 @@
       <%= render 'fictions/comments_page', fiction: @fiction, presenter: %>
     <% end %>
 
-    <div class="flex flex-col items-center gap-3 rounded-xl bg-surface px-6 py-8 text-center ring-1 ring-inset ring-brand peer-has-[article]:hidden md:py-12">
-      <span class="flex size-12 items-center justify-center rounded-full bg-brand-subtle text-fg-brand">
+    <div class="flex flex-col items-center gap-3 border border-line/70 border-t-2 border-t-brand bg-surface/55 px-6 py-8 text-center backdrop-blur-sm peer-has-[article]:hidden md:py-12">
+      <span class="flex size-12 items-center justify-center border border-amber-500/30 bg-amber-400/15 text-fg-brand">
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
         </svg>
       </span>
-      <p class="text-2xl/8 font-medium text-fg"><%= t('fictions.comments.empty_title') %></p>
-      <p class="text-sm/5 text-fg-secondary"><%= t('fictions.comments.empty_body') %></p>
+      <p class="hub-hero-title text-2xl/8 font-semibold text-fg"><%= t('fictions.comments.empty_title') %></p>
+      <p class="text-sm/6 text-fg-secondary"><%= t('fictions.comments.empty_body') %></p>
     </div>
   <% end %>
 <% end %>

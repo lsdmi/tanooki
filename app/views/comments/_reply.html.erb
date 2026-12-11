@@ -1,6 +1,6 @@
 <% if local_assigns[:drawer] %>
   <%= turbo_frame_tag "reply-#{reply.id}" do %>
-    <div data-controller="flowbite" class="ml-4 border-l-2 border-line pl-3 sm:ml-6 sm:pl-4">
+    <div data-controller="flowbite" class="ml-4 border-l border-amber-500/40 pl-3 sm:ml-5 sm:pl-3.5">
       <%= render 'comments/comment_drawer_body', comment: reply, commentable: commentable %>
     </div>
   <% end %>

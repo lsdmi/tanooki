@@ -1,32 +1,37 @@
 <%# locals: (publication:, publication_tag_counts: nil) %>
-<article class="group flex gap-3 py-3.5">
-  <%= link_to tale_path(publication), turbo_drive_visit_data.merge(class: 'relative h-24 w-24 shrink-0 overflow-hidden rounded bg-surface') do %>
+<% visible_tags = publication.tags.first(2) %>
+<article class="flex gap-4 py-4">
+  <%= link_to tale_path(publication), turbo_drive_visit_data.merge(class: 'relative block h-20 w-28 shrink-0 overflow-hidden bg-surface sm:h-24 sm:w-32') do %>
     <%= cover_card_picture_tag(publication.cover,
           alt: publication.title,
           class: 'h-full w-full object-cover',
           loading: 'lazy',
-          width: 192,
-          height: 192 ) %>
+          width: 256,
+          height: 192) %>
   <% end %>
 
-  <div class="flex min-h-24 min-w-0 flex-1 flex-col justify-center">
-    <div class="mb-0.5 min-w-0 shrink-0">
-      <%= render Ui::TagListComponent.new(
-            labels: publication.tags.map(&:name),
-            variant: :genre,
-            size: :sm,
-            max: 3,
-            href_builder: ->(name) { search_index_path(search: [name]) },
-            counts: publication_tag_counts || {},
-            tag_html: turbo_drive_visit_data
-          ) %>
+  <div class="flex min-h-20 min-w-0 flex-1 flex-col justify-center sm:min-h-24">
+    <div class="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-[0.12em]">
+      <% visible_tags.each_with_index do |tag, idx| %>
+        <% if idx.positive? %>
+          <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+        <% end %>
+        <%= link_to tag.name, search_index_path(search: [tag.name]),
+                    turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
+      <% end %>
+      <% if visible_tags.any? %>
+        <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+      <% end %>
+      <time datetime="<%= publication.created_at.iso8601 %>" class="tabular-nums text-fg-subtle">
+        <%= l(publication.created_at, format: :shortest) %>
+      </time>
     </div>
 
-    <h2 class="overflow-hidden text-sm font-medium leading-tight text-fg line-clamp-2 sm:text-[15px]">
-      <%= link_to publication.title, tale_path(publication), turbo_drive_visit_data.merge(class: 'hover:text-brand transition-colors') %>
+    <h2 class="overflow-hidden font-serif text-base/tight font-medium text-fg line-clamp-2 sm:text-lg">
+      <%= link_to publication.title, tale_path(publication), turbo_drive_visit_data.merge(class: 'text-fg transition-colors hover:text-fg-brand') %>
     </h2>
 
     <%= tag.p publication.excerpt,
-              class: 'mt-0.5 overflow-hidden text-xs leading-tight text-fg-muted line-clamp-3' %>
+              class: 'mt-1 overflow-hidden text-xs leading-relaxed text-fg-muted line-clamp-2' %>
   </div>
 </article>

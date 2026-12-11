@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 import {
   bindContentObserver,
+  getFontOptions,
   getFontSizeBounds,
   getSavedFontId,
   getSavedFontSize,
@@ -9,9 +10,11 @@ import {
 } from "reader_preferences"
 import { safeLogoSrc } from "safe_logo_src"
 
-const FONT_ACTIVE_CLASSES = ["!border-brand", "!bg-brand", "!text-fg-on-brand"]
+// Selected font: amber outline with a soft tint. Tailwind sees these via the @source line in application.css.
+const FONT_ACTIVE_CLASSES = ["!border-amber-600", "!bg-amber-400/15", "!text-fg-brand"]
 
-const FONT_INACTIVE_CLASSES = ["border-line-strong", "bg-main", "text-fg"]
+// Inactive chips keep the template outline; the active overrides are simply removed.
+const FONT_INACTIVE_CLASSES = []
 
 /** Reading settings side panel (font, size, theme) on the chapter reader. */
 export default class extends Controller {
@@ -21,6 +24,8 @@ export default class extends Controller {
     "trigger",
     "fontOption",
     "fontSizeValue",
+    "preview",
+    "themeOption",
     "themeToggle",
     "themeLabel"
   ]
@@ -107,13 +112,30 @@ export default class extends Controller {
     this.syncFontSizeUi()
   }
 
+  selectTheme(event) {
+    const theme = event.currentTarget.dataset.theme
+    if (!theme) return
+    this.setDark(theme === "dark")
+  }
+
   toggleTheme() {
-    document.documentElement.classList.toggle("dark")
-    const isDark = document.documentElement.classList.contains("dark")
+    this.setDark(!document.documentElement.classList.contains("dark"))
+  }
+
+  setDark(isDark) {
+    document.documentElement.classList.toggle("dark", isDark)
     localStorage.setItem("color-theme", isDark ? "dark" : "light")
     document.cookie = `color_theme=${isDark ? "dark" : "light"}; path=/; max-age=31536000`
     this.updateSiteLogo(isDark)
     this.syncThemeUi()
+  }
+
+  reset() {
+    const defaultFont = getFontOptions()[0]
+    if (defaultFont) setFontId(defaultFont.id)
+    setFontSize(getFontSizeBounds().default)
+    this.syncFontUi()
+    this.syncFontSizeUi()
   }
 
   syncFontUi() {
@@ -124,6 +146,7 @@ export default class extends Controller {
       FONT_ACTIVE_CLASSES.forEach((cls) => button.classList.toggle(cls, selected))
       FONT_INACTIVE_CLASSES.forEach((cls) => button.classList.toggle(cls, !selected))
     })
+    this.syncPreview()
   }
 
   syncFontSizeUi() {
@@ -136,11 +159,25 @@ export default class extends Controller {
     const inc = this.element.querySelector("[data-reader-settings-font-step='increase']")
     if (dec) dec.disabled = size <= min
     if (inc) inc.disabled = size >= max
+    this.syncPreview()
+  }
+
+  syncPreview() {
+    if (!this.hasPreviewTarget) return
+    const activeId = getSavedFontId()
+    const font = getFontOptions().find((f) => f.id === activeId) || getFontOptions()[0]
+    this.previewTarget.style.fontFamily = font.family
+    this.previewTarget.style.fontSize = `${getSavedFontSize()}px`
   }
 
   syncThemeUi() {
     const isDark = document.documentElement.classList.contains("dark")
     if (this.hasThemeToggleTarget) this.themeToggleTarget.checked = isDark
+    this.themeOptionTargets.forEach((button) => {
+      const selected = (button.dataset.theme === "dark") === isDark
+      button.setAttribute("aria-pressed", selected ? "true" : "false")
+      FONT_ACTIVE_CLASSES.forEach((cls) => button.classList.toggle(cls, selected))
+    })
     if (this.hasThemeLabelTarget) {
       this.themeLabelTarget.textContent = isDark ? "Увімкнено" : "Вимкнено"
     }

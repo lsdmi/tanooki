@@ -20,7 +20,8 @@
                 end
               ].join(' ')
             } do %>
-  <div class="relative min-h-0 flex-1">
+  <%# Featured frame: inset the covers so the desktop hover scale-105 stays inside the border. %>
+  <div class="relative min-h-0 flex-1 <%= 'px-6 py-4' if featured %>">
     <% if featured %>
       <div class="pointer-events-none absolute inset-4 rounded-full bg-amber-400/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
     <% end %>

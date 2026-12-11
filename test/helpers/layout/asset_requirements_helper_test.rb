@@ -37,16 +37,6 @@ module Layout
       assert_not_predicate self, :requires_tinymce?
     end
 
-    test 'font toggler loads on tale show only' do
-      assign_controller(:tales, :show)
-
-      assert_predicate self, :requires_legacy_font_toggler?
-
-      assign_controller(:tales, :index)
-
-      assert_not_predicate self, :requires_legacy_font_toggler?
-    end
-
     test 'mode toggler skips immersive chapter reader only' do
       assign_controller(:chapters, :show)
 

@@ -1,21 +1,149 @@
-<div class="mx-auto w-full max-w-screen-xl px-4 py-6 2xl:px-0">
-  <header class="mb-6">
-    <h1 class="text-xl font-normal uppercase tracking-normal text-fg sm:text-2xl">
-      Новини та <span class="text-brand">блоги</span>
-    </h1>
-  </header>
+<% featured_tales = @highlights.first(4) %>
+<% lead_tale = featured_tales.first %>
+<% side_tales = featured_tales.drop(1) %>
+<% rest_highlights = @highlights.drop(4) %>
+<% top_tags = (@publication_tag_counts || {}).sort_by { |_, count| -count.to_i }.first(6).map(&:first) %>
 
-  <%= render 'publication_tiles',
-             publications: @highlights,
-             publication_tag_counts: @publication_tag_counts,
-             ad_placement: :tales_index %>
+<div class="home-theme min-h-screen">
+  <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+  <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <% 28.times do %><span></span><% end %>
+  </div>
 
-  <section class="<%= 'border-t border-line/70 dark:border-line/50 pt-1' if @highlights.any? %>">
-    <%= render 'publication_tiles',
-               publications: @publications,
-               publication_tag_counts: @publication_tag_counts,
-               tile_offset: @highlights.size,
-               ad_placement: :tales_index %>
-    <%= render 'home/next_page', pagy: @pagy %>
-  </section>
+  <div class="relative z-10 mx-auto max-w-[1300px] px-4 py-6 lg:py-10">
+    <div class="px-2 xl:px-0">
+      <header class="relative mb-8 text-center sm:mb-10">
+        <span class="pointer-events-none absolute inset-x-0 -top-4 z-0 select-none text-center text-[4rem] font-normal leading-none tracking-tight text-fg/[0.05] sm:-top-7 sm:text-[7.5rem] lg:text-[9.5rem]" aria-hidden="true">БЛОГИ</span>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="min-w-0 max-w-2xl">
+            <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
+              Публікації та огляди спільноти
+            </p>
+            <h1 class="min-w-0 break-words text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
+              Новини та
+              <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">блоги</span>
+            </h1>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+              Огляди ранобе, добірки, новини перекладів і авторські колонки.
+            </p>
+
+            <% if top_tags.any? %>
+              <nav class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Популярні теми">
+                <% top_tags.each do |tag_name| %>
+                  <%= link_to tag_name,
+                              search_index_path(search: [tag_name]),
+                              turbo_drive_visit_data.merge(
+                                class: 'border border-line/70 bg-surface/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-muted backdrop-blur-sm transition-colors hover:border-amber-500/50 hover:text-fg-brand'
+                              ) %>
+                <% end %>
+              </nav>
+            <% end %>
+          </div>
+        </div>
+      </header>
+
+      <% if lead_tale %>
+        <section class="mb-10" aria-labelledby="tales-featured">
+          <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'У', accent: 'фокусі', id: 'tales-featured', margin_class: 'mb-5 lg:mb-6') %>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <% lead_tag = lead_tale.tags.first %>
+            <article class="flex flex-col border border-line/70 bg-surface/60 backdrop-blur-md lg:col-span-7">
+              <%= link_to tale_path(lead_tale), turbo_drive_visit_data.merge(class: 'relative block aspect-[16/10] w-full overflow-hidden bg-surface') do %>
+                <%= cover_card_picture_tag(lead_tale.cover,
+                      alt: lead_tale.title,
+                      class: 'h-full w-full object-cover',
+                      loading: 'eager',
+                      width: 720,
+                      height: 450) %>
+              <% end %>
+
+              <div class="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                <div class="mb-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-[0.12em]">
+                  <% if lead_tag %>
+                    <%= link_to lead_tag.name, search_index_path(search: [lead_tag.name]),
+                                turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
+                    <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+                  <% end %>
+                  <time datetime="<%= lead_tale.created_at.iso8601 %>" class="tabular-nums text-fg-subtle">
+                    <%= l(lead_tale.created_at, format: :shortest) %>
+                  </time>
+                </div>
+
+                <h3 class="font-serif text-xl/snug font-medium text-fg sm:text-2xl">
+                  <%= link_to lead_tale.title, tale_path(lead_tale),
+                              turbo_drive_visit_data.merge(class: 'text-fg transition-colors hover:text-fg-brand') %>
+                </h3>
+
+                <%= tag.p lead_tale.excerpt,
+                          class: 'mt-2 text-sm leading-relaxed text-fg-muted line-clamp-3' %>
+              </div>
+            </article>
+
+            <% if side_tales.any? %>
+              <div class="flex flex-col divide-y divide-line/60 border border-line/70 bg-surface/60 px-4 backdrop-blur-md lg:col-span-5 sm:px-5">
+                <% side_tales.each do |publication| %>
+                  <% primary_tag = publication.tags.first %>
+                  <article class="flex flex-1 items-center gap-3.5 py-4">
+                    <%= link_to tale_path(publication), turbo_drive_visit_data.merge(class: 'relative block h-20 w-28 shrink-0 overflow-hidden bg-surface') do %>
+                      <%= cover_card_picture_tag(publication.cover,
+                            alt: publication.title,
+                            class: 'h-full w-full object-cover',
+                            loading: 'eager',
+                            width: 256,
+                            height: 192) %>
+                    <% end %>
+
+                    <div class="flex min-w-0 flex-1 flex-col justify-center">
+                      <div class="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-[0.12em]">
+                        <% if primary_tag %>
+                          <%= link_to primary_tag.name, search_index_path(search: [primary_tag.name]),
+                                      turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
+                          <span class="text-fg-subtle/60" aria-hidden="true">·</span>
+                        <% end %>
+                        <time datetime="<%= publication.created_at.iso8601 %>" class="tabular-nums text-fg-subtle">
+                          <%= l(publication.created_at, format: :shortest) %>
+                        </time>
+                      </div>
+
+                      <h3 class="font-serif text-base/snug font-medium text-fg line-clamp-2">
+                        <%= link_to publication.title, tale_path(publication),
+                                    turbo_drive_visit_data.merge(class: 'text-fg transition-colors hover:text-fg-brand') %>
+                      </h3>
+
+                      <%= tag.p publication.excerpt,
+                                class: 'mt-1 text-xs leading-relaxed text-fg-muted line-clamp-2' %>
+                    </div>
+                  </article>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+
+      <section aria-labelledby="tales-all">
+        <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Усі', accent: 'публікації', id: 'tales-all', margin_class: 'mb-5 lg:mb-6') %>
+
+        <div class="border border-line/70 bg-surface/60 px-4 py-2 backdrop-blur-md sm:px-6">
+          <% if rest_highlights.any? %>
+            <%= render 'publication_tiles',
+                       publications: rest_highlights,
+                       publication_tag_counts: @publication_tag_counts,
+                       tile_offset: featured_tales.size,
+                       ad_placement: :tales_index %>
+          <% end %>
+
+          <div class="<%= 'mt-2 border-t border-line/60 pt-2' if rest_highlights.any? %>">
+            <%= render 'publication_tiles',
+                       publications: @publications,
+                       publication_tag_counts: @publication_tag_counts,
+                       tile_offset: @highlights.size,
+                       ad_placement: :tales_index %>
+            <%= render 'home/next_page', pagy: @pagy %>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 </div>

@@ -2,10 +2,10 @@
 <% text = comment.content.to_s.strip %>
 <% if comment.spoiler %>
   <details class="group">
-    <summary class="cursor-pointer list-none text-xs/5 font-medium text-fg-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong [&::-webkit-details-marker]:hidden">
+    <summary class="inline-flex cursor-pointer list-none items-center gap-2 border border-line-strong/70 border-l-2 border-l-brand bg-surface/65 px-3 py-1.5 text-[11px]/4 font-semibold uppercase tracking-[0.12em] text-fg-secondary transition-colors hover:border-amber-500/60 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong [&::-webkit-details-marker]:hidden">
       <%= t('fictions.reviews.spoiler.summary') %>
     </summary>
-    <%= tag.p text, class: "#{css} mt-2" %>
+    <%= tag.p text, class: "#{css} mt-3" %>
   </details>
 <% else %>
   <%= tag.p text, class: css %>

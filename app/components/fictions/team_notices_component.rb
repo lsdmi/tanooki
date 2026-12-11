@@ -7,7 +7,8 @@ module Fictions
     include ExternalUrls::UrlsHelper
     include Meta::CoverUrlsHelper
 
-    LINK_CLASS = 'font-medium text-fg-brand underline underline-offset-2 hover:text-brand-hover break-words'
+    LINK_CLASS = 'font-semibold text-fg-brand underline decoration-brand/40 underline-offset-2 ' \
+                 'hover:text-brand-hover hover:decoration-brand break-words'
 
     def initialize(fiction:)
       super()

@@ -89,7 +89,7 @@ export default class extends Controller {
     if (status === "current") {
       const current = document.createElement("div")
       current.className =
-        "flex items-center gap-3 border-l-2 border-brand bg-brand-subtle px-4 py-3"
+        "flex items-center gap-3 bg-surface/80 px-4 py-3"
       current.setAttribute("aria-current", "page")
       current.appendChild(this.buildTitle(chapter.title, status))
       current.appendChild(this.buildStatusIcon(status))

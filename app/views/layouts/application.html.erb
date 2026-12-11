@@ -72,9 +72,6 @@
       <%= javascript_include_tag 'tinymce_initializer' %>
     <% end %>
 
-    <% if requires_legacy_font_toggler? %>
-      <%= javascript_import_module_tag 'font_toggler' %>
-    <% end %>
   </head>
 
   <body class="min-w-[375px] relative flex flex-col min-h-screen" data-load-google-scripts="<%= Rails.env.production? %>" data-load-adsense="<%= adsense_allowed? %>" data-adblock-check="<%= adsense_adblock_check? %>">

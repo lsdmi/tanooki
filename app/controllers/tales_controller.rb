@@ -12,7 +12,7 @@ class TalesController < ApplicationController
     Timeout::Error,
     OpenSearch::Transport::Transport::Error
   ].freeze
-  helper Publications::CoverHeaderHelper
+  helper Publications::CoverHeaderHelper, Publications::BodyHelper
   include PublicationPublicAccess
 
   before_action :set_tale, only: :show
@@ -31,6 +31,7 @@ class TalesController < ApplicationController
 
   def show
     @more_tales = more_tails
+    ActiveRecord::Associations::Preloader.new(records: @more_tales, associations: :tags).call
     @comments = @publication.comments.parents
                             .includes(
                               user: { avatar: :image_attachment },

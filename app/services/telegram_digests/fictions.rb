@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module TelegramDigests
-  # Thursday CI digest: fictions created since last Thursday → @bakaInUa.
+  # Tuesday and Thursday digest: fictions created since the previous post → @bakaInUa.
   class Fictions
     # Telegram caps messages at 4096 characters; cap how many fictions we list.
     DIGEST_LIMIT = 5
+    POST_HOUR = 14
+    POST_WDAYS = [2, 4].freeze # Tuesday, Thursday (Date#wday: Sunday is 0)
 
     def self.call
       new.call
@@ -12,7 +14,7 @@ module TelegramDigests
 
     def call
       return unless Rails.env.production?
-      return unless Fiction.for_thursday_digest.any?
+      return unless fictions.any?
 
       Sender.call(text_message)
     end
@@ -35,8 +37,27 @@ module TelegramDigests
       Rails.application.routes.url_helpers.fictions_url(host: ApplicationHelper::PRODUCTION_URL)
     end
 
+    # [previous post, this post): consecutive windows tile, so nothing is skipped or posted twice.
+    def window
+      current_slot = latest_slot_at_or_before(Time.current)
+      previous_slot = latest_slot_at_or_before(current_slot - 1.second)
+      previous_slot...current_slot
+    end
+
+    def latest_slot_at_or_before(time)
+      (0..7).filter_map do |days_back|
+        day = time.to_date - days_back
+        slot = day.in_time_zone.change(hour: POST_HOUR)
+        slot if POST_WDAYS.include?(day.wday) && slot <= time
+      end.max
+    end
+
+    def fictions
+      Fiction.digest_window(window)
+    end
+
     def digest_fictions
-      Fiction.for_thursday_digest.limit(DIGEST_LIMIT).map do |fiction|
+      fictions.limit(DIGEST_LIMIT).map do |fiction|
         fiction_details = "📖 <b><a href=\"#{route(fiction)}\">#{fiction.title}</a></b>"
         tags = digest_hashtags(fiction)
         tags.present? ? "#{fiction_details} #{tags}" : fiction_details

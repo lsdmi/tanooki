@@ -34,7 +34,7 @@ class CommentsControllerDrawerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes response.body, 'reader-comments-count'
-    assert_includes response.body, '1 коментар до цього розділу'
+    assert_includes response.body, '(1)'
   end
 
   test 'creating chapter comment increments comments count' do
@@ -63,8 +63,8 @@ class CommentsControllerDrawerTest < ActionDispatch::IntegrationTest
            headers: { 'Referer' => chapter_url(chapter) }
 
     assert_response :success
-    assert_includes response.body, 'reader-comments-count'
-    assert_includes response.body, '0 коментарів до цього розділу'
+    assert_includes response.body, 'target="reader-comments-count"><template>'
+    assert_not_includes response.body, '(1)'
   end
 
   test 'destroying chapter comment decrements comments count' do

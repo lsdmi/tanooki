@@ -7,32 +7,30 @@
 
 <aside id="reader-comments-panel"
        data-comments-drawer-target="panel"
-       class="reader-comments-drawer fixed inset-y-0 right-0 z-[52] flex h-dvh max-h-dvh w-full max-w-md translate-x-full flex-col overflow-hidden border-l border-line bg-main shadow-xl shadow-stone-900/10 transition-transform duration-200 ease-out dark:shadow-black/40"
+       class="reader-comments-drawer reader-comments-drawer__panel fixed inset-y-0 right-0 z-[52] flex h-dvh max-h-dvh w-full max-w-md translate-x-full flex-col overflow-hidden border-l border-line/70 bg-page/97 shadow-xl shadow-stone-900/10 backdrop-blur-xl transition-transform duration-200 ease-out dark:bg-reader-bg/97 dark:shadow-black/50"
        role="dialog"
        aria-modal="true"
        aria-labelledby="reader-comments-title">
-  <div class="flex shrink-0 flex-col gap-0.5 border-b border-line px-4 py-4 sm:px-5">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0 pr-2">
-        <h2 id="reader-comments-title" class="text-base font-medium text-fg">
-          <%= t('chapters.reader_comments_drawer.title') %>
-        </h2>
-        <p id="reader-comments-count" class="mt-0.5 text-sm text-fg-muted">
-          <%= render 'chapters/comments_drawer_count', chapter: chapter %>
-        </p>
-      </div>
-      <button type="button"
-              class="shrink-0 rounded-md p-1.5 text-fg-muted transition-colors hover:bg-surface hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
-              data-action="click->comments-drawer#close"
-              aria-label="<%= t('chapters.reader_comments_drawer.close') %>">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+  <div class="flex shrink-0 items-center justify-between gap-3 border-b border-line/60 px-4 py-3.5 sm:px-5">
+    <div class="flex min-w-0 items-baseline gap-1.5">
+      <h2 id="reader-comments-title" class="text-base font-medium tracking-tight text-fg">
+        <%= t('chapters.reader_comments_drawer.title') %>
+      </h2>
+      <span id="reader-comments-count" class="text-xs tabular-nums text-fg-muted">
+        <%= render 'chapters/comments_drawer_count', chapter: chapter %>
+      </span>
     </div>
+    <button type="button"
+            class="shrink-0 rounded-none p-1.5 text-fg-muted transition-colors hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
+            data-action="click->comments-drawer#close"
+            aria-label="<%= t('chapters.reader_comments_drawer.close') %>">
+      <svg class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
   </div>
 
-  <div class="reader-comments-drawer__scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
+  <div class="reader-comments-drawer__scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 sm:px-5">
     <%= turbo_frame_tag 'reader-comments-list',
                         data: {
                           comments_drawer_target: 'frame',
@@ -43,7 +41,7 @@
   </div>
 
   <% if current_user %>
-    <div class="reader-comments-drawer__composer shrink-0 border-t border-line bg-main px-4 py-4 sm:px-5">
+    <div class="reader-comments-drawer__composer shrink-0 border-t border-line/60 bg-page/95 px-4 py-3.5 dark:bg-reader-bg/95 sm:px-5">
       <%= turbo_frame_tag 'new_comment' do %>
         <%= simple_form_for Comment.new, url: comments_path, method: :post do |f| %>
           <%= render 'comments/new', comment: Comment.new, commentable: chapter, f: f, drawer: true %>

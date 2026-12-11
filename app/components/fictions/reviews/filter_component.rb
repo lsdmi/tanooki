@@ -5,10 +5,12 @@ module Fictions
     # «Усі / Відгуки (N)» above the comments of a fiction. Shown only when the fiction has reviews, so a fiction
     # without any keeps the plain comments tab. Links stay inside the comments frame and keep the order.
     class FilterComponent < ViewComponent::Base
-      CHIP_CLASS = 'inline-flex items-center rounded-full px-3 py-1 text-xs/5 font-medium ring-1 ring-inset ' \
-                   'transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong'
-      ACTIVE_CLASS = 'bg-brand-subtle text-fg-brand ring-brand'
-      IDLE_CLASS = 'text-fg-secondary ring-line hover:text-fg'
+      CHIP_CLASS = 'inline-flex items-center rounded-none border px-3 py-1.5 text-xs/5 font-semibold uppercase ' \
+                   'tracking-[0.1em] transition-colors focus:outline-none focus-visible:ring-2 ' \
+                   'focus-visible:ring-line-strong'
+      ACTIVE_CLASS = 'border-amber-600 bg-amber-600 text-white'
+      IDLE_CLASS = 'border-line-strong/70 bg-surface/55 text-fg-secondary backdrop-blur-sm ' \
+                   'hover:border-amber-500/60 hover:text-fg-brand'
 
       def initialize(fiction:, order:, reviews_only:)
         super()

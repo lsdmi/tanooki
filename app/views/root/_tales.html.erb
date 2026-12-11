@@ -1,5 +1,5 @@
 <%# locals: (tales:, top_tale:, videos: nil) %>
-<% feed_items = home_mixed_media_feed(top_tale, tales, videos, limit: 9) %>
+<% feed_items = home_mixed_media_feed(top_tale, tales, videos) %>
 <% return if feed_items.empty? %>
 
 <section class="home-stitched-band relative z-10 mt-8 w-full border-y border-line/60 bg-surface/45 py-8 backdrop-blur-[2px] lg:mt-14 lg:py-12" aria-labelledby="home-tales">

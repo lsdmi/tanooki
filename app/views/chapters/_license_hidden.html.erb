@@ -1,16 +1,16 @@
 <%# locals: chapter: %>
 <% fiction = chapter.fiction %>
-<section id="license-hidden" class="flex flex-col items-center gap-4 rounded-lg bg-page/95 px-4 py-10 text-center ring-1 ring-line/80 sm:px-8 sm:py-14">
-  <span class="flex size-12 items-center justify-center rounded-full bg-status-licensed-subtle-bg text-status-licensed-solid ring-1 ring-inset ring-status-licensed-subtle-border">
+<section id="license-hidden" class="flex flex-col items-center gap-4 rounded-none border border-status-warning-subtle-border border-t-2 border-t-brand bg-page/95 px-4 py-10 text-center sm:px-8 sm:py-14">
+  <span class="flex size-12 items-center justify-center border border-amber-500/30 bg-amber-400/15 text-fg-brand">
     <%= stroke_icon(:lock, 'size-6') %>
   </span>
-  <h2 class="max-w-xl text-lg font-medium text-fg sm:text-xl"><%= t('chapters.license_hidden.title') %></h2>
-  <p class="max-w-xl text-sm text-fg-secondary sm:text-base">
+  <h2 class="hub-hero-title max-w-xl text-xl font-semibold text-fg sm:text-2xl"><%= t('chapters.license_hidden.title') %></h2>
+  <p class="max-w-xl text-sm/6 text-fg-secondary sm:text-base/7">
     <%= t("chapters.license_hidden.#{fiction.license_publisher ? :body_with_publisher : :body}", publisher: fiction.license_publisher) %>
   </p>
   <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-    <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, variant: :licensed, html: { class: 'w-full sm:w-auto' }) %>
+    <%= render Fictions::OfficialEditionButtonComponent.new(fiction:, variant: :primary, html: { class: "w-full sm:w-auto #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}" }) %>
     <%= render Ui::ButtonComponent.new(label: t('chapters.license_hidden.back'), variant: :outline, as: :link,
-                                       href: fiction_path(fiction), html: { class: 'w-full sm:w-auto' }) %>
+                                       href: fiction_path(fiction), html: { class: 'w-full sm:w-auto !rounded-none !text-xs !font-semibold uppercase tracking-[0.1em] !border-line-strong/80 hover:!border-amber-500/60 hover:!text-fg-brand' }) %>
   </div>
 </section>

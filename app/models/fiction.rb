@@ -84,9 +84,8 @@ class Fiction < ApplicationRecord
       .joins(readings_join_sql)
       .order(Arel.sql('recent_readings_count DESC, fictions.id ASC'))
   }
-  scope :for_thursday_digest, lambda {
-    period_end = Time.current.beginning_of_week(:thursday)
-    where(created_at: (period_end - 7.days)...period_end).order(created_at: :desc)
+  scope :digest_window, lambda { |range|
+    where(created_at: range).order(created_at: :desc)
   }
 
   def slug_candidates

@@ -1,6 +1,6 @@
 <%# locals: chapter: %>
 <%# Hidden until `reading-progress` reports this chapter newly completed. Fixed, like the resume banner. %>
-<section class="fixed bottom-18 left-4 right-4 z-40 mx-auto rounded-xl border border-line/90 bg-main/95 p-4 shadow-lg shadow-stone-900/10 backdrop-blur-sm dark:shadow-black/40 sm:bottom-6 sm:left-1/2 sm:right-auto sm:w-max sm:max-w-lg sm:-translate-x-1/2"
+<section class="fixed bottom-18 left-4 right-4 z-40 mx-auto rounded-none border border-line/80 bg-page/95 p-4 shadow-lg shadow-stone-900/10 backdrop-blur-md dark:bg-reader-bg/95 dark:shadow-black/40 sm:bottom-6 sm:left-1/2 sm:right-auto sm:w-max sm:max-w-lg sm:-translate-x-1/2"
          data-controller="reader-finish-prompt"
          data-reader-finish-prompt-chapter-url-value="<%= record_progress_chapter_path(chapter) %>"
          data-reader-finish-prompt-done-text-value="<%= t('reading_progress.finish_prompt.done') %>"
@@ -17,11 +17,11 @@
                   class: 'flex',
                   data: { action: 'turbo:submit-end->reader-finish-prompt#finished' } do %>
       <%= hidden_field_tag :status, 'finished', id: nil %>
-      <%= ui_button(as: :submit, size: :lg, html: { class: 'w-full whitespace-nowrap max-sm:px-3' }) do %>
+      <%= ui_button(as: :submit, size: :lg, html: { class: "w-full whitespace-nowrap max-sm:px-3 #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}" }) do %>
         <%= t('reading_progress.finish_prompt.confirm') %>
       <% end %>
     <% end %>
-    <%= ui_button(variant: :outline, size: :lg, html: { class: 'w-full whitespace-nowrap max-sm:px-3', data: { action: 'reader-finish-prompt#hide' } }) do %>
+    <%= ui_button(variant: :outline, size: :lg, html: { class: 'w-full whitespace-nowrap max-sm:px-3 !rounded-none !text-xs !font-semibold uppercase tracking-[0.1em] !border-line-strong/80 hover:!border-amber-500/60 hover:!text-fg-brand', data: { action: 'reader-finish-prompt#hide' } }) do %>
       <%= t('reading_progress.finish_prompt.dismiss') %>
     <% end %>
   </div>

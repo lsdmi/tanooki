@@ -8,7 +8,7 @@
   reader_controllers = "#{reader_controllers} paragraph-report-marks" if paragraph_report_marks.any?
   flash.now[:notice] = t('chapters.paragraph_reports.stale_anchor') if !license_hidden && reader_report_anchor_stale?(@chapter)
 %>
-<div class="immersive-reader bg-reader-bg min-h-screen relative"
+<div class="home-theme immersive-reader bg-page dark:bg-reader-bg min-h-screen relative"
      data-controller="<%= reader_controllers %>"
      <% if paragraph_report_marks.any? %>
        data-paragraph-report-marks-items-value="<%= paragraph_report_marks.to_json %>"
@@ -17,9 +17,6 @@
      <% end %>
      <%= tag.attributes(data: reader_progress_data(@chapter, @next_chapter)) unless license_hidden %>
      <%= tag.attributes(data: reader_resume_data(resume_locator)) if resume_locator %>>
-  <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style="background-image: url('<%= cover_background_url(@chapter.fiction.cover) %>');"></div>
-  <div class="absolute inset-0 z-[1] bg-reader-bg/90"></div>
-
   <%= render 'reader_settings_drawer', chapter: @chapter %>
   <%= render 'comments_drawer', chapter: @chapter %>
 
@@ -28,7 +25,7 @@
     <%= render 'hero', chapter: @chapter, fiction: @chapter.fiction %>
 
     <% if epub_download_requires_login?(@chapter) %>
-      <div class="container mx-auto px-4 py-4">
+      <div class="mx-auto max-w-5xl px-4 pb-2 sm:px-6">
         <%= render 'reader_epub_login_banner', fiction: @chapter.fiction %>
       </div>
     <% end %>
@@ -36,11 +33,11 @@
     <!-- Main Content -->
     <% show_rating_notice = show_age_rating_notice?(@chapter.fiction) %>
     <% lock_reader = age_rating_reader_gate?(@chapter.fiction) %>
-    <div class="container mx-auto px-4 py-2">
+    <div class="mx-auto max-w-5xl px-4 pb-12 sm:px-6 sm:pb-16">
       <%= render 'license_banner', fiction: @chapter.fiction if @chapter.fiction.licensed? && !license_hidden %>
       <%= render Ui::AgeRatingNotice.new(rating: age_rating_notice_rating(@chapter.fiction), reader_gate: lock_reader) if show_rating_notice %>
 
-      <div class="w-full py-2 sm:py-4<%= ' adult-content-gate--locked' if lock_reader %>"
+      <div class="w-full<%= ' adult-content-gate--locked' if lock_reader %>"
            <%= 'data-adult-content-gate-content' if lock_reader %>>
         <% if license_hidden %>
           <%= render 'license_hidden', chapter: @chapter %>
@@ -58,7 +55,7 @@
 
   <button type="button"
           id="jump-to-top"
-          class="fixed z-40 bottom-4 right-4 hidden rounded-full border border-line/90 bg-page/95 p-2.5 text-fg shadow-md shadow-slate-900/10 transition-opacity dark:shadow-black/40 sm:bottom-6 sm:right-6"
+          class="fixed z-40 bottom-4 right-4 hidden rounded-none border border-line/70 bg-page/90 p-2.5 text-fg-muted shadow-sm backdrop-blur-md transition-colors hover:border-line-strong hover:text-fg dark:bg-reader-bg/90 sm:bottom-6 sm:right-6"
           title="Догори"
           aria-label="Прокрутити догори">
     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

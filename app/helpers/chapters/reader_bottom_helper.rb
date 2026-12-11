@@ -33,7 +33,11 @@ module Chapters
     end
 
     def reader_outlined_css_class(extra_class = nil)
-      ['reader-outlined-btn', 'lg:w-auto', 'lg:max-w-full', extra_class].compact.join(' ')
+      [
+        'reader-outlined-btn', '!rounded-none', '!h-9', '!px-4', '!text-[11px]', '!font-medium', 'uppercase',
+        'tracking-[0.12em]', '!border-line-strong/70', '!bg-transparent', '!text-fg', 'hover:!border-amber-500/60',
+        'hover:!text-fg-brand', 'lg:w-auto', 'lg:max-w-full', extra_class
+      ].compact.join(' ')
     end
   end
 end

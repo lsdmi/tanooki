@@ -29,21 +29,21 @@
   <% continue_chapter = local_assigns[:continue_chapter] %>
   <% continue_chapter = nil unless continue_chapter && read_filter.match?(continue_chapter) && team_filter.match?(continue_chapter) %>
   <% license_partial = fiction.license_chapters_state == :partial %>
-  <section class="flex flex-col gap-6 md:gap-5"
+  <section class="flex flex-col gap-4 md:gap-5"
            data-controller="chapter-jump"
            data-chapter-jump-url-value="<%= chapter_jump_fiction_path(fiction, order:, filter: read_filter.value, team: team_filter.value) %>"
            data-chapter-jump-failed-value="<%= t('fictions.chapters_tab.jump.failed') %>">
     <% if team_filter.show? %>
       <%= render 'fictions/chapter_team_filter', fiction:, order:, read_filter:, team_filter: %>
     <% end %>
-    <div class="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-start md:gap-3">
-      <div class="flex min-w-0 flex-col gap-1 md:mr-auto">
+    <div class="flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-start md:gap-3">
+      <div class="flex min-w-0 flex-col gap-1.5 md:mr-auto">
         <% if license_partial %>
           <p class="text-base/6 font-medium text-fg"><%= license_preview_list_title(fiction) %></p>
         <% end %>
         <%= render 'fictions/chapter_list_progress', fiction:, listed: scoped, total:, list_progress: %>
         <% if latest && !license_partial %>
-          <p class="text-sm/5 text-fg-muted">
+          <p class="text-[11px]/4 font-semibold uppercase tracking-[0.14em] text-fg-muted tabular-nums">
             <%= t('fictions.chapters_tab.latest', number: Chapters::Formatting.chapter_ref(latest), date: l(latest.public_at, format: :shortest)) %>
           </p>
         <% end %>
@@ -108,15 +108,15 @@
     <% end %>
 
     <% if list_progress %>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs/5 text-fg-muted">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-line-strong/70 pt-5 text-[11px]/4 font-semibold uppercase tracking-[0.12em] text-fg-muted">
         <% %i[unread in_progress read].each do |state| %>
-          <span class="inline-flex items-center gap-1">
+          <span class="inline-flex items-center gap-1.5">
             <%= render Ui::ProgressIconComponent.new(state:, size: :sm) %>
             <%= t(state, scope: 'fictions.chapters_tab.legend') %>
           </span>
         <% end %>
         <% if list_progress.toggleable? %>
-          <span><%= t('fictions.chapters_tab.legend.hint') %></span>
+          <span class="normal-case font-normal tracking-normal text-xs/5 text-fg-muted/80"><%= t('fictions.chapters_tab.legend.hint') %></span>
         <% end %>
       </div>
     <% end %>

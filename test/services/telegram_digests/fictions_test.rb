@@ -6,7 +6,7 @@ module TelegramDigests
   class FictionsTest < ActiveSupport::TestCase
     setup do
       @run_at = Time.zone.parse('2026-09-17 14:00')
-      @created_at = Time.zone.parse('2026-09-12 12:00')
+      @created_at = Time.zone.parse('2026-09-16 12:00')
       @everyone = fictions(:one)
       @sixteen = fictions(:two)
       @eighteen = fictions(:eighteen)
@@ -48,6 +48,36 @@ module TelegramDigests
 
         assert_includes text, '#16+'
         assert_includes text, '#18+'
+      end
+    end
+
+    test 'thursday post covers from the previous tuesday post up to this one' do
+      Fiction.update_all(created_at: 1.month.ago)
+      @everyone.update!(title: 'Поза вікном', created_at: Time.zone.parse('2026-09-15 13:59:59'))
+      @sixteen.update!(created_at: Time.zone.parse('2026-09-15 14:00:00'))
+      @eighteen.update!(created_at: Time.zone.parse('2026-09-17 13:59:59'))
+
+      travel_to Time.zone.parse('2026-09-17 14:00:09') do
+        text = Fictions.new.text_message
+
+        assert_not_includes text, @everyone.title
+        assert_includes text, @sixteen.title
+        assert_includes text, @eighteen.title
+      end
+    end
+
+    test 'tuesday post covers from the previous thursday post up to this one' do
+      Fiction.update_all(created_at: 1.month.ago)
+      @everyone.update!(title: 'Поза вікном', created_at: Time.zone.parse('2026-09-10 13:59:59'))
+      @sixteen.update!(created_at: Time.zone.parse('2026-09-10 14:00:00'))
+      @eighteen.update!(created_at: Time.zone.parse('2026-09-15 13:59:59'))
+
+      travel_to Time.zone.parse('2026-09-15 14:00:05') do
+        text = Fictions.new.text_message
+
+        assert_not_includes text, @everyone.title
+        assert_includes text, @sixteen.title
+        assert_includes text, @eighteen.title
       end
     end
 

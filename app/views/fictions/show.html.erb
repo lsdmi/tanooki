@@ -61,7 +61,7 @@
           <%= turbo_frame_tag 'fiction_comments', src: comments_fiction_path(@fiction), loading: :lazy, class: 'flex min-w-0 flex-col gap-6' do %>
             <p class="py-6 text-center text-sm text-fg-muted"><%= t('fictions.comments.loading') %></p>
           <% end %>
-          <aside class="hidden min-w-0 flex-col gap-6 lg:flex">
+          <aside class="hidden min-w-0 flex-col gap-6 lg:flex lg:border-l lg:border-line-strong/70 lg:pl-10">
             <%= render 'official_edition_card', fiction: @fiction, id: 'fiction-comments-official-edition' if @fiction.licensed? %>
             <%= render Fictions::RatingCardComponent.new(fiction: @fiction, user: current_user, heading_id: 'fiction-comments-rating-title') %>
             <%= render Fictions::SupportCardComponent.new(fiction: @fiction, heading_id: 'fiction-comments-support-title') %>

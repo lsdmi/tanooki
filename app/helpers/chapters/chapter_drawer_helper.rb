@@ -5,7 +5,7 @@ module Chapters
   module ChapterDrawerHelper
     # Only :read rows are washed and muted. The resume chapter stands out by weight and its marker, never the wash.
     DRAWER_TITLE_CLASSES = {
-      current: 'text-sm font-medium text-fg-brand-hover',
+      current: 'text-sm font-semibold text-fg-brand',
       in_progress: 'text-sm font-medium text-fg',
       read: 'text-sm text-fg-muted',
       unread: 'text-sm text-fg'
@@ -16,13 +16,13 @@ module Chapters
       other: 'text-fg'
     }.freeze
     DRAWER_ROW_CLASSES = {
-      read: 'bg-surface hover:bg-surface-strong dark:bg-surface/40 dark:hover:bg-surface/70',
-      other: 'hover:bg-surface dark:hover:bg-surface/60'
+      read: 'hover:bg-surface/60',
+      other: 'hover:bg-surface/60'
     }.freeze
     # The fiction page tints only the continue row; read rows are told apart by the muted title and the check.
     LIST_ROW_CLASSES = {
-      continue: 'bg-brand-subtle ring-1 ring-inset ring-brand',
-      other: 'hover:bg-surface-hover'
+      continue: 'border-l-2 border-l-brand bg-amber-400/15',
+      other: 'hover:bg-amber-400/15'
     }.freeze
     READ_TOGGLE_COPY_KEYS = %w[mark_read mark_unread mark_read_tip mark_unread_tip toggle_failed].freeze
 

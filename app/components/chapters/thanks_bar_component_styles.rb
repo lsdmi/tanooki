@@ -1,42 +1,48 @@
 # frozen_string_literal: true
 
 module Chapters
-  # Tailwind for the chapter-end thanks block (Figma 10167:15082).
+  # Editorial styling for the chapter-end thanks block: short book divider, flat typography, sharp pill.
+  # The pill classes are also swapped client-side by chapter_thanks_controller.js, so they stay here.
   module ThanksBarComponentStyles
     ROOT = [
-      'chapter-thanks-bar mx-auto flex w-full max-w-[1216px] flex-col items-center gap-3',
-      'px-4 py-8 text-center'
+      'chapter-thanks-bar mx-auto flex w-full max-w-[1216px] flex-col items-center gap-2.5',
+      'px-4 pt-6 pb-2 text-center'
     ].join(' ').freeze
 
-    TITLE = 'text-lg/7 font-medium text-fg md:text-xl/7'
-    CREDIT = 'text-sm/5 text-fg-muted'
-    STATUS = 'text-sm/5 text-fg-secondary'
-    SUPPORT = 'text-sm/5 text-fg-muted'
-    SUPPORT_LINK = 'font-medium text-fg-brand hover:text-brand-hover'
-    GUEST = 'text-sm/5 text-fg-secondary'
-    GUEST_LINK = 'font-medium text-fg-brand hover:text-brand-hover'
-    OWNER_COUNT = 'text-base/6 font-medium text-fg'
+    TITLE = 'sr-only'
+    CREDIT = 'text-xs/5 text-fg-muted'
+    STATUS = 'text-xs/5 text-fg-secondary'
+    SUPPORT = 'text-xs/5 text-fg-muted'
+    LINK = 'font-medium text-fg-brand underline decoration-amber-500/60 underline-offset-4 ' \
+           'hover:text-fg-brand-hover'
+    SUPPORT_LINK = LINK
+    GUEST = 'text-xs/5 text-fg-secondary'
+    GUEST_LINK = LINK
+    OWNER_COUNT = 'inline-flex items-center gap-1.5 text-sm font-medium text-fg'
+    OWNER_KICKER = 'text-[10px] font-medium uppercase tracking-[0.14em] text-fg-muted'
+    OWNER_LINE = 'inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-fg'
 
     PILL = [
-      'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm/5 font-medium',
+      'inline-flex h-9 items-center gap-2 rounded-none border px-4 text-[11px] font-medium uppercase tracking-[0.12em]',
       'transition-colors duration-200 focus:outline-none',
-      'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-main',
+      'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-page',
       'disabled:pointer-events-none disabled:opacity-50'
     ].join(' ').freeze
 
     PILL_IDLE = [
       PILL,
-      'border-line bg-main text-fg hover:bg-surface focus-visible:ring-line-strong'
+      'border-line/80 bg-transparent text-fg',
+      'hover:border-amber-500/60 hover:text-fg-brand focus-visible:ring-fg-subtle/80'
     ].join(' ').freeze
 
     PILL_THANKED = [
       PILL,
-      'border-status-danger-subtle-border bg-status-danger-subtle-bg text-status-danger-subtle-fg',
-      'hover:bg-status-danger-subtle-bg focus-visible:ring-status-danger-solid'
+      'border-amber-600 bg-amber-400/15 text-fg-brand',
+      'hover:bg-amber-400/20 focus-visible:ring-amber-500'
     ].join(' ').freeze
 
-    HEART = 'size-4 shrink-0'
-    HEART_THANKED = 'size-4 shrink-0 fill-current'
-    DIVIDER = 'text-fg-muted'
+    HEART = 'size-3.5 shrink-0'
+    HEART_THANKED = 'size-3.5 shrink-0'
+    DIVIDER = 'text-fg-subtle/60'
   end
 end

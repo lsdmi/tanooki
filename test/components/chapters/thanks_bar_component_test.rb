@@ -50,7 +50,13 @@ module Chapters
       render_inline(ThanksBarComponent.new(chapter: @chapter.reload, user: users(:user_one)))
 
       assert_text 'Подяки читачів'
-      assert_text I18n.t('chapters.thanks.count', count: @chapter.thanks_count)
+      expected = if @chapter.thanks_count.zero?
+                   I18n.t('chapters.thanks.owner_empty')
+                 else
+                   I18n.t('chapters.thanks.count', count: @chapter.thanks_count)
+                 end
+
+      assert_text expected
       assert_no_selector 'button[data-chapter-thanks-target=button]'
     end
   end

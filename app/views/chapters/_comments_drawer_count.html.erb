@@ -1,2 +1,2 @@
 <%# locals: chapter: %>
-<%= chapter_comments_drawer_subtitle(chapter.comments_count) %>
+<% if chapter.comments_count.positive? %>(<%= chapter.comments_count %>)<% end %>

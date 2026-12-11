@@ -23,7 +23,7 @@ class ChapterListStatusTest < ActionDispatch::IntegrationTest
     get chapter_list_chapter_url(unread)
     in_progress = drawer_row(chapters(:two), :in_progress)
 
-    assert_select "#{drawer_row(chapters(:one), :read)} > div#{WASH}"
+    assert_select "#{drawer_row(chapters(:one), :read)} > div#{WASH}", count: 0
     assert_select "#{in_progress} span.sr-only", text: I18n.t('chapters.reader_chapter_drawer.progress_in_progress')
     assert_select "#{in_progress} #{WASH}, #{drawer_row(unread, :current)} #{WASH}", count: 0
   end
@@ -35,7 +35,7 @@ class ChapterListStatusTest < ActionDispatch::IntegrationTest
     assert_select 'li[data-chapter-status=read] span[role=img][aria-label=?]',
                   I18n.t('chapters.reader_chapter_drawer.progress_read')
     assert_select "li[data-chapter-status=read] > div#{WASH}", count: 0
-    assert_select 'li[data-chapter-status=in_progress] > div.bg-brand-subtle', text: /Продовжити/
+    assert_select 'li[data-chapter-status=in_progress] > div.bg-amber-400\\/15', text: /Продовжити/
   end
 
   test 'once the resume chapter is read to the end the next chapter is the continue row and stays unread' do
@@ -47,7 +47,7 @@ class ChapterListStatusTest < ActionDispatch::IntegrationTest
     get fiction_url(@fiction)
 
     assert_select "li#chapter_list_chapter_#{following.id}[data-chapter-status=unread][data-chapter-continue] " \
-                  '> div.bg-brand-subtle', text: /Продовжити/
+                  '> div.bg-amber-400\\/15', text: /Продовжити/
     assert_select 'li[data-chapter-continue]', count: 1
   end
 

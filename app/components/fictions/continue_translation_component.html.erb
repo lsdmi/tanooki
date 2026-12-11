@@ -4,7 +4,7 @@
                 class: 'inline-flex items-center border border-brand/50 bg-brand-subtle px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-brand transition-colors duration-200 hover:bg-brand hover:text-fg-on-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'
               ) %>
 <% else %>
-  <p class="text-sm/5 text-fg-muted">
+  <p class="flex flex-wrap items-center gap-x-2 gap-y-1 border border-line/70 border-l-2 border-l-brand/60 bg-surface/55 px-4 py-3 text-[11px]/5 font-semibold uppercase tracking-[0.12em] text-fg-muted backdrop-blur-sm">
     <%= t('fictions.continue_translation.prompt') %>
     <%= link_to label(:add_chapter), href, turbo_drive_visit_data.merge(class: LINK_CLASS) %>
   </p>

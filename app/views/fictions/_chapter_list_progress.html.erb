@@ -2,14 +2,24 @@
 <% started = list_progress&.started? %>
 <% read = chapter_list_read_count(listed, list_progress) if started %>
 <% license_partial = fiction.license_chapters_state == :partial %>
-<%= tag.p id: 'chapter_list_progress', class: license_partial ? 'text-sm/5 text-fg-muted' : 'text-base/6 font-medium text-fg',
-          data: ({ read_progress: true, read:, total: } if started) do %>
-  <% if started %>
-    <span data-read-progress-text="<%= t('fictions.chapters_tab.progress', read: '{read}', total:) %>"><%= t('fictions.chapters_tab.progress', read:, total:) %></span>
-  <% else %>
-    <%= t('fictions.chapters_tab.count', count: total) %>
-  <% end %>
-  <% if license_partial %>
-    · <%= t('fictions.chapters_tab.license_preview.rest_hidden') %>
+<% percent = started && total.positive? ? ((read.to_f / total) * 100).ceil.clamp(0, 100) : 0 %>
+<%= tag.div id: 'chapter_list_progress', class: 'flex flex-col gap-1.5',
+            data: ({ read_progress: true, read:, total: } if started) do %>
+  <p class="<%= license_partial ? 'text-sm/5 text-fg-muted' : 'hub-hero-title text-xl/7 font-semibold tracking-tight text-fg tabular-nums md:text-2xl/8' %>">
+    <% if started %>
+      <span data-read-progress-text="<%= t('fictions.chapters_tab.progress', read: '{read}', total:) %>"><%= t('fictions.chapters_tab.progress', read:, total:) %></span>
+    <% else %>
+      <%= t('fictions.chapters_tab.count', count: total) %>
+    <% end %>
+    <% if license_partial %>
+      · <%= t('fictions.chapters_tab.license_preview.rest_hidden') %>
+    <% end %>
+  </p>
+  <% if started && total.positive? %>
+    <div class="w-full max-w-xs" role="progressbar" aria-valuenow="<%= read %>" aria-valuemin="0" aria-valuemax="<%= total %>">
+      <div class="h-0.5 w-full overflow-hidden bg-line/70">
+        <div class="h-full bg-brand transition-all duration-300 <%= 'min-w-2' if percent.positive? %>" style="width: <%= percent %>%"></div>
+      </div>
+    </div>
   <% end %>
 <% end %>

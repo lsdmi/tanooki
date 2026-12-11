@@ -3,12 +3,12 @@
 module Root
   # Card assembly for the home page «Новини та відео» mixed media feed.
   module TalesHelper
-    EDITORIAL_TALE_LIMIT = 4
+    MIXED_FEED_LIMIT = 9
 
     COVER_IMAGE_CLASS =
       'h-full w-full object-cover object-center transition-transform duration-300 group-hover/cover:scale-[1.03]'
 
-    def home_mixed_media_feed(top_tale, tales, videos, limit: 8)
+    def home_mixed_media_feed(top_tale, tales, videos, limit: MIXED_FEED_LIMIT)
       items = mixed_media_items([top_tale, *Array(tales)], :tale) + mixed_media_items(Array(videos), :video)
       items.sort_by { |item| -item[:timestamp].to_i }.first(limit)
     end

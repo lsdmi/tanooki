@@ -124,7 +124,8 @@ export default class extends Controller {
     if (!container) return
 
     event.preventDefault()
-    const pinned = event.currentTarget.hasAttribute("data-pinned")
+    const header = event.currentTarget
+    const pinned = header.hasAttribute("data-pinned")
 
     const icon = container.querySelector(".accordion-icon")
     const content = container.querySelector(".accordion-content")
@@ -133,24 +134,14 @@ export default class extends Controller {
     const wasHidden = content.classList.contains("hidden")
     content.classList.toggle("hidden")
     icon.classList.toggle("rotate-180")
-    event.currentTarget.setAttribute("aria-expanded", wasHidden ? "true" : "false")
+    header.setAttribute("aria-expanded", wasHidden ? "true" : "false")
 
     if (wasHidden) {
       this.loadLazyChapterSection(content)
     } else if (pinned) {
-      event.currentTarget.removeAttribute("data-pinned")
-      window.scrollBy({ top: event.currentTarget.getBoundingClientRect().top - (this.tabsHeight + TOP_GAP), behavior: "instant" })
+      header.removeAttribute("data-pinned")
+      window.scrollBy({ top: header.getBoundingClientRect().top - (this.tabsHeight + TOP_GAP), behavior: "instant" })
     }
-
-    this.element.querySelectorAll(".accordion").forEach((otherContainer) => {
-      if (otherContainer === container) return
-
-      const otherContent = otherContainer.querySelector(".accordion-content")
-      const otherIcon = otherContainer.querySelector(".accordion-icon")
-      otherContent?.classList.add("hidden")
-      otherIcon?.classList.remove("rotate-180")
-      otherContainer.querySelector(".accordion-header")?.setAttribute("aria-expanded", "false")
-    })
   }
 
   async loadLazyChapterSection(content) {

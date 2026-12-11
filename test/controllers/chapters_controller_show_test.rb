@@ -111,14 +111,13 @@ class ChaptersControllerShowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, I18n.t('chapters.reader_support_card.title')
   end
 
-  test 'show support card includes support link and mascot assets' do
+  test 'show support card includes support link without mascot' do
     @chapter.fiction.scanlators.first.update!(bank_url: 'https://send.monobank.ua/jar/example')
 
     get chapter_url(@chapter)
 
     assert_includes response.body, I18n.t('chapters.reader_support_card.support', service: 'monobank')
-    assert_select 'img.reader-support-card__mascot.dark\\:hidden[src*="mascot"]', count: 1
-    assert_select 'img.reader-support-card__mascot.hidden[src*="mascot-dark"]', count: 1
+    assert_select 'img.reader-support-card__mascot', count: 0
   end
 
   test 'team member who did not author chapter sees edit link in reader settings' do

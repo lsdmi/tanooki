@@ -21,20 +21,20 @@ end %>
   <% if reader_drawer %>
     <% toggle = drawer_progress.toggleable? %>
     <% if status == :current %>
-      <div class="flex items-center gap-3 border-l-2 border-brand bg-brand-subtle <%= toggle ? 'pl-4' : 'px-4 py-3' %>" aria-current="page">
-        <span class="min-w-0 flex-1 truncate <%= title_class %><%= ' py-3' if toggle %>">
+      <div class="flex items-center gap-3 border-l-2 border-amber-500 bg-amber-400/10 <%= toggle ? 'pl-3.5' : 'py-2 pr-4 pl-3.5' %>" aria-current="page">
+        <span class="min-w-0 flex-1 truncate <%= title_class %><%= ' py-2' if toggle %>">
           <%= chapter.display_title_no_volume %>
         </span>
         <% if toggle %>
           <span class="sr-only"><%= t('chapters.reader_chapter_drawer.progress_current') %></span>
           <%= render 'fictions/reader_chapter_read_toggle', chapter:, read: drawer_progress.read?(chapter), marker: :current, current_chapter: local_assigns[:current_chapter] %>
         <% else %>
-          <%= chapter_progress_icon(status) %>
+          <%= chapter_progress_icon(status, size: :sm) %>
         <% end %>
       </div>
     <% elsif toggle %>
       <div class="flex items-center transition-colors <%= row_class %>">
-        <%= link_to chapter_path(chapter), turbo_drive_visit_data.merge(class: 'min-w-0 flex-1 py-3 pl-4') do %>
+        <%= link_to chapter_path(chapter), turbo_drive_visit_data.merge(class: 'min-w-0 flex-1 py-2 pl-4') do %>
           <span class="block truncate <%= title_class %>">
             <%= chapter.display_title_no_volume %>
           </span>
@@ -45,19 +45,19 @@ end %>
         <%= render 'fictions/reader_chapter_read_toggle', chapter:, read: status == :read, marker: status, current_chapter: local_assigns[:current_chapter] %>
       </div>
     <% else %>
-      <%= link_to chapter_path(chapter), turbo_drive_visit_data.merge(class: "flex items-center gap-3 px-4 py-3 transition-colors #{row_class}") do %>
+      <%= link_to chapter_path(chapter), turbo_drive_visit_data.merge(class: "flex items-center gap-3 px-4 py-2 transition-colors #{row_class}") do %>
         <span class="min-w-0 flex-1 truncate <%= title_class %>">
           <%= chapter.display_title_no_volume %>
         </span>
-        <%= chapter_progress_icon(status) %>
+        <%= chapter_progress_icon(status, size: :sm) %>
       <% end %>
     <% end %>
   <% else %>
     <% toggle = drawer_progress&.toggleable? %>
     <% mobile_title, desktop_title = chapter_list_row_titles(chapter) %>
     <%# The title link stretches over the row; team links and the toggle sit above it. %>
-    <div class="relative flex items-center gap-3 rounded-none p-3 transition-colors <%= row_class %>">
-      <span class="flex h-11 min-w-11 shrink-0 items-center justify-center rounded-none border border-line-strong/70 bg-surface/70 px-2 text-xs/5 font-semibold tabular-nums text-fg-secondary transition-colors md:min-w-13 <%= 'group-hover:border-brand/50 group-hover:text-fg-brand' unless continue_row %>">
+    <div class="relative flex items-center gap-3.5 border-b border-line/40 px-3 py-2.5 transition-colors md:px-3.5 <%= row_class %>">
+      <span class="hub-hero-title flex w-9 shrink-0 justify-center text-lg/none font-normal tabular-nums transition-colors md:w-11 md:text-xl/none <%= continue_row ? 'text-amber-600' : 'text-fg-secondary group-hover:text-fg-brand' %>">
         <%= Chapters::Formatting.format_decimal(chapter.number) %>
       </span>
       <div class="flex min-w-0 flex-1 flex-col gap-1">
@@ -67,7 +67,7 @@ end %>
             <span class="sr-only"><%= t('chapters.reader_chapter_drawer.progress_in_progress') %></span>
           <% end %>
         <% end %>
-        <p class="truncate text-xs/5 text-fg-muted<%= ' hidden md:block' if continue_row %>">
+        <p class="truncate text-[11px]/4 tracking-[0.03em] text-fg-muted<%= ' hidden md:block' if continue_row %>">
           <% if chapter.scanlators.any? %>
             <%= safe_join(chapter.scanlators.map { |scanlator| link_to(scanlator.title, scanlator_path(scanlator), turbo_drive_visit_data.merge(class: 'relative rounded-sm underline-offset-2 hover:text-fg-secondary hover:underline')) }, ', ') %>
             ·
@@ -92,7 +92,7 @@ end %>
       <% if toggle %>
         <%= render 'fictions/reader_chapter_read_toggle', chapter:, read: status == :read, marker: status, reader_drawer: false %>
         <button type="button"
-                class="relative hidden size-8 shrink-0 items-center justify-center rounded-none text-fg-muted transition-colors hover:bg-brand-subtle/35 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:group-focus-within:flex md:group-hover:flex md:group-data-[row-menu-open]:flex"
+                class="relative hidden size-8 shrink-0 items-center justify-center rounded-none border border-transparent text-fg-muted transition-colors hover:border-amber-500/50 hover:bg-amber-400/15 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:group-focus-within:flex md:group-hover:flex md:group-data-[row-menu-open]:flex"
                 aria-label="<%= t('fictions.chapters_tab.row_menu.label') %>"
                 aria-haspopup="dialog"
                 aria-expanded="false"

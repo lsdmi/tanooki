@@ -8,6 +8,6 @@
     <%= ui_button(as: :link, variant: :outline, size: :lg, label: t('fictions.comments.more'),
                   href: comments_fiction_path(fiction, order: presenter.comments_order, page: next_page,
                                               filter: presenter.reviews_only? ? 'reviews' : nil),
-                  html: { class: 'w-full md:w-auto md:self-start' }) %>
+                  html: { class: 'w-full md:w-auto md:self-start !rounded-none !h-10 !px-5 !text-xs !font-semibold uppercase tracking-[0.1em] !border !border-line-strong/80 !bg-surface/65 backdrop-blur-sm hover:!border-amber-500/60 hover:!text-fg-brand' }) %>
   <% end %>
 <% end %>

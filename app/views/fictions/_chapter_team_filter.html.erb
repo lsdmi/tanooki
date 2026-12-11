@@ -1,6 +1,6 @@
 <%# locals: fiction:, order:, read_filter:, team_filter: %>
 <% thanks = Fictions::TeamThanks.call(fiction) %>
-<div class="flex w-full flex-wrap gap-1 rounded-lg bg-surface p-1 ring-1 ring-inset ring-line" role="group" aria-label="<%= t('fictions.chapters_tab.team.label') %>">
+<div class="flex w-full flex-wrap gap-1 rounded-none border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-sm" role="group" aria-label="<%= t('fictions.chapters_tab.team.label') %>">
   <% choices = [[nil, t('fictions.chapters_tab.filter.all')]] + team_filter.teams.map { |team| [team.id, team.title] } %>
   <% choices.each do |value, label| %>
     <% selected = team_filter.value == value %>
@@ -9,13 +9,13 @@
                   form: { class: 'flex flex-none' },
                   data: { turbo_stream: '' },
                   aria: { pressed: selected },
-                  class: ['inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs/5 font-medium transition-colors sm:px-4 sm:py-1.5 sm:text-sm/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
-                          selected ? 'bg-main text-fg shadow-sm' : 'text-fg-muted hover:bg-surface-hover hover:text-fg'] do %>
+                  class: ['inline-flex items-center gap-1.5 rounded-none px-3 py-1.5 text-xs/5 font-semibold uppercase tracking-[0.08em] transition-colors sm:px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
+                          selected ? 'bg-amber-600 text-white' : 'text-fg-muted hover:bg-amber-400/15 hover:text-fg-brand'] do %>
       <%= label %>
       <% if team_thanks&.positive? %>
-        <span class="inline-flex items-center gap-0.5 text-xs/5 font-medium text-fg-muted">
+        <span class="inline-flex items-center gap-0.5 text-[11px]/4 font-semibold tabular-nums <%= selected ? 'text-white/90' : 'text-fg-muted' %>">
           <span class="sr-only"><%= t('chapters.thanks.list_aria') %></span>
-          <%= stroke_icon(:heart, 'size-3 shrink-0 fill-current text-status-danger-solid') %>
+          <%= stroke_icon(:heart, "size-3 shrink-0 fill-current #{selected ? 'text-white' : 'text-status-danger-solid'}") %>
           <%= team_thanks %>
         </span>
       <% end %>

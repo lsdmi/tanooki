@@ -1,40 +1,49 @@
-<% chapter_meta_link_class = 'inline-block max-w-full truncate sm:max-w-md font-medium text-fg-secondary hover:text-fg transition-colors duration-300 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong/50' %>
-<section class="relative mt-8 border-b border-line">
-  <div class="container mx-auto px-4 pb-4 pt-0 sm:pb-5">
-    <nav class="mb-3 text-[11px] sm:text-xs text-fg-muted" aria-label="Навігація">
-      <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
-        <li><%= link_to 'Головна', root_path, class: 'rounded-sm hover:text-fg transition-colors duration-300' %></li>
-        <li class="text-fg-subtle select-none" aria-hidden="true">·</li>
-        <li><%= link_to 'Ранобе', fictions_path, class: 'rounded-sm hover:text-fg transition-colors duration-300' %></li>
-        <li class="text-fg-subtle select-none" aria-hidden="true">·</li>
-        <li class="min-w-0 font-medium">
-          <%= link_to fiction.title, fiction_path(fiction), class: 'text-fg-secondary hover:text-fg transition-colors duration-300 line-clamp-2 sm:line-clamp-1' %>
-        </li>
-      </ol>
-    </nav>
+<% chapter_meta_link_class = 'inline-block max-w-full truncate sm:max-w-md text-fg-secondary transition-colors duration-200 hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-subtle/80' %>
+<% custom_title = chapter.title.presence || chapter.display_title.presence %>
+<% has_separate_title = !title_includes_rozdil?(chapter.title) && custom_title.present? %>
+<% kicker_parts = [] %>
+<% kicker_parts << "Том #{format_decimal(chapter.volume_number)}" if chapter.volume_number&.nonzero? %>
+<% kicker_parts << "Розділ #{format_decimal(chapter.number)}" if has_separate_title %>
+<section class="relative">
+  <div class="mx-auto max-w-5xl px-4 pt-10 pb-8 text-center sm:px-6 sm:pt-14 sm:pb-10">
+    <p class="mx-auto max-w-2xl">
+      <%= link_to fiction.title,
+                  fiction_path(fiction),
+                  class: 'inline-block max-w-full truncate text-xs font-medium text-fg-muted transition-colors duration-200 hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-subtle/80' %>
+    </p>
 
-    <div class="min-w-0">
-      <h1 class="text-2xl sm:text-3xl md:text-[2rem] font-normal text-fg leading-snug">
-        <% if title_includes_rozdil?(chapter.title) %>
-          <%= chapter.title.presence || chapter.display_title %>
-        <% else %>
-          Розділ <%= format_decimal(chapter.number) %><% if chapter.title? || chapter.display_title.present? %> — <%= chapter.title.presence || chapter.display_title %><% end %>
-        <% end %>
-      </h1>
+    <% if kicker_parts.any? %>
+      <p class="mt-3 text-[11px]/4 font-semibold uppercase tracking-[0.2em] text-fg-brand">
+        <%= kicker_parts.join(' · ') %>
+      </p>
+    <% end %>
 
-      <div class="mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-        <%= render 'shared/author_byline',
-                   name: fiction.author,
-                   url: search_index_path(search: [fiction.author]),
-                   link_class: chapter_meta_link_class %>
-        <% if chapter.scanlators.any? %>
-          <span class="text-fg-subtle select-none" aria-hidden="true">·</span>
+    <h1 class="mx-auto mt-2.5 max-w-3xl font-serif text-2xl font-medium tracking-tight text-fg leading-tight sm:text-3xl md:text-4xl">
+      <% if title_includes_rozdil?(chapter.title) %>
+        <%= custom_title %>
+      <% elsif has_separate_title %>
+        <%= custom_title %>
+      <% else %>
+        Розділ <%= format_decimal(chapter.number) %>
+      <% end %>
+    </h1>
+
+    <div class="mx-auto mt-5 h-px w-8 bg-amber-500/50" aria-hidden="true"></div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-fg-muted">
+      <p class="author flex min-w-0 flex-wrap items-center justify-center gap-x-1">
+        <span>Автор:</span>
+        <%= link_to fiction.author, search_index_path(search: [fiction.author]), rel: 'author', class: chapter_meta_link_class %>
+      </p>
+      <% if chapter.scanlators.any? %>
+        <span class="text-fg-subtle select-none" aria-hidden="true">·</span>
+        <p class="flex min-w-0 flex-wrap items-center justify-center gap-x-1">
           <% chapter.scanlators.each_with_index do |scanlator, i| %>
-            <%= tag.span ', ', class: 'text-fg-subtle select-none' if i.positive? %>
+            <%= tag.span ', ', class: 'text-fg-muted' if i.positive? %>
             <%= link_to scanlator.title, scanlator_path(scanlator), class: chapter_meta_link_class %>
           <% end %>
-        <% end %>
-      </div>
+        </p>
+      <% end %>
     </div>
   </div>
 </section>

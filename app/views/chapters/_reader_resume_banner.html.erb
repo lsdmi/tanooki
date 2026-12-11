@@ -1,19 +1,19 @@
 <%# locals: locator: (nil for guests: `guest-resume` fills in the percent from this device's record) %>
 <%# Fixed, so showing or hiding it never shifts the text. On phones it sits above the Зміст / jump-to-top row. %>
-<section class="fixed bottom-18 left-4 right-4 z-40 mx-auto rounded-xl border border-line/90 bg-main/95 p-2 shadow-lg shadow-stone-900/10 backdrop-blur-sm dark:shadow-black/40 sm:bottom-6 sm:left-1/2 sm:right-auto sm:w-max sm:-translate-x-1/2"
+<section class="fixed bottom-18 left-4 right-4 z-40 mx-auto rounded-none border border-line/80 bg-page/95 p-2 shadow-lg shadow-stone-900/10 backdrop-blur-md dark:bg-reader-bg/95 dark:shadow-black/40 sm:bottom-6 sm:left-1/2 sm:right-auto sm:w-max sm:-translate-x-1/2"
          data-reading-resume-target="banner"
          aria-label="<%= t('chapters.reader_resume_banner.label') %>"
          hidden>
   <%# Both buttons grow from their text width; on the narrowest phones they wrap to two full-width rows. %>
   <div class="flex flex-wrap items-center gap-2">
-    <%= ui_button(size: :lg, html: { class: 'flex-1 whitespace-nowrap max-sm:px-3', data: { action: 'reading-resume#resume' } }) do %>
+    <%= ui_button(size: :lg, html: { class: "flex-1 whitespace-nowrap max-sm:px-3 #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}", data: { action: 'reading-resume#resume' } }) do %>
       <% if locator %>
         <%= t('chapters.reader_resume_banner.resume', percent: locator.percent.round) %>
       <% else %>
         <span data-guest-resume-target="label"></span>
       <% end %>
     <% end %>
-    <%= ui_button(variant: :outline, size: :lg, html: { class: 'flex-1 whitespace-nowrap max-sm:px-3', data: { action: 'reading-resume#dismiss' } }) do %>
+    <%= ui_button(variant: :outline, size: :lg, html: { class: 'flex-1 whitespace-nowrap max-sm:px-3 !rounded-none !text-xs !font-semibold uppercase tracking-[0.1em] !border-line-strong/80 hover:!border-amber-500/60 hover:!text-fg-brand', data: { action: 'reading-resume#dismiss' } }) do %>
       <%= t('chapters.reader_resume_banner.from_start') %>
     <% end %>
   </div>

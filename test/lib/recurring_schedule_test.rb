@@ -28,13 +28,20 @@ class RecurringScheduleTest < ActiveSupport::TestCase
   end
 
   test 'telegram digests post on their weekday and hour in Kyiv' do
-    { 'weekly_stats' => 'Wed 15:00',
-      'fictions' => 'Thu 14:00', 'publications' => 'Fri 15:00' }.each do |digest, kyiv_slot|
+    { 'weekly_stats' => 'Wed 15:00', 'publications' => 'Fri 15:00' }.each do |digest, kyiv_slot|
       task = @tasks.fetch("telegram_digest_#{digest}")
 
       assert_equal [digest], task.arguments
       assert_equal kyiv_slot, kyiv(task.next_time).strftime('%a %H:%M'), digest
     end
+  end
+
+  test 'the fictions digest posts on Tuesday and Thursday at 14:00 in Kyiv' do
+    task = @tasks.fetch('telegram_digest_fictions')
+
+    assert_equal ['fictions'], task.arguments
+    assert_includes %w[Tue Thu], kyiv(task.next_time).strftime('%a')
+    assert_equal '14:00', kyiv(task.next_time).strftime('%H:%M')
   end
 
   test 'the Telegram notification digest goes out at eight in the evening in Kyiv' do

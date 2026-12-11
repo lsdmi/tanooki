@@ -9,7 +9,7 @@ module Root
       Rails.cache.delete('home_videos/v1')
     end
 
-    test 'returns four latest videos ordered by published_at descending regardless of views' do
+    test 'returns latest videos ordered by published_at descending regardless of views' do
       youtube_videos(:one).update!(published_at: 3.days.ago, views: 1000, description: 'Old high-view video.')
       youtube_videos(:two).update!(published_at: 1.day.ago, views: 10, description: 'Newest low-view video.')
       youtube_videos(:three).update!(published_at: 2.days.ago, views: 50, description: 'Second newest video.')
@@ -17,11 +17,10 @@ module Root
 
       videos = HomeVideos.call
 
-      assert_equal Root::VideosHelper::HOME_VIDEO_LIMIT, videos.size
       assert_equal %i[two three one four].map { |key| youtube_videos(key).id }, videos.map(&:id)
     end
 
-    test 'includes older videos when fewer than four exist in the last month' do
+    test 'includes older videos when fewer than limit exist in the last month' do
       youtube_videos(:three).update!(
         published_at: 2.months.ago,
         views: 50,
@@ -37,28 +36,20 @@ module Root
       videos = HomeVideos.call
       expected = %i[one two three four].map { |key| youtube_videos(key).id }
 
-      assert_equal Root::VideosHelper::HOME_VIDEO_LIMIT, videos.size
       assert_equal expected, videos.map(&:id)
     end
 
     test 'backfills when a cached video was soft-deleted' do
-      filler = YoutubeVideo.create!(
-        slug: 'home-videos-filler',
-        youtube_channel: youtube_channels(:one),
-        video_id: 'home-videos-filler',
-        title: 'Filler Video',
-        thumbnail: 'https://example.com/videos/filler.jpg',
-        tags: 'filler',
-        views: 1,
-        published_at: 2.months.ago,
-        description: 'Extra video for home-section backfill.'
-      )
+      (Root::TalesHelper::MIXED_FEED_LIMIT - YoutubeVideo.count).times do |i|
+        create_video(slug: "home-videos-extra-#{i}", published_at: (i + 1).days.ago)
+      end
+      filler = create_video(slug: 'home-videos-filler', published_at: 2.months.ago)
 
       HomeVideos.call
       cached = Rails.cache.read(HomeVideos::CACHE_KEY)
 
       assert_equal(
-        [Root::VideosHelper::HOME_VIDEO_LIMIT, false],
+        [Root::TalesHelper::MIXED_FEED_LIMIT, false],
         [cached.size, cached.include?(filler.id)]
       )
 
@@ -66,8 +57,19 @@ module Root
       videos = HomeVideos.call
 
       assert_equal(
-        [Root::VideosHelper::HOME_VIDEO_LIMIT, true, true],
+        [Root::TalesHelper::MIXED_FEED_LIMIT, true, true],
         [videos.size, videos.map(&:id).include?(filler.id), videos.none?(&:deleted?)]
+      )
+    end
+
+    private
+
+    def create_video(slug:, published_at:)
+      YoutubeVideo.create!(
+        slug:, video_id: slug, title: slug, tags: 'filler', views: 1,
+        youtube_channel: youtube_channels(:one), published_at:,
+        thumbnail: "https://example.com/videos/#{slug}.jpg",
+        description: 'Extra video for home-section backfill.'
       )
     end
   end

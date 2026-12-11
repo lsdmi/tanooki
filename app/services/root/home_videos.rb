@@ -3,7 +3,7 @@
 module Root
   # Home «Блоги та відео»: latest videos so they interleave naturally with recent blogs.
   class HomeVideos
-    CACHE_KEY = 'home_videos/v3'
+    CACHE_KEY = 'home_videos/v4'
     CACHE_TTL = 12.hours
 
     def self.call
@@ -18,7 +18,7 @@ module Root
     private
 
     def limit
-      VideosHelper::HOME_VIDEO_LIMIT
+      TalesHelper::MIXED_FEED_LIMIT
     end
 
     def base_scope
