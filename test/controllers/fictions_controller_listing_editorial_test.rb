@@ -28,8 +28,8 @@ class FictionsControllerListingEditorialTest < ActionDispatch::IntegrationTest
   test 'edit form shows the pause and finished hints' do
     get edit_fiction_url(@fiction)
 
-    assert_select 'p', text: I18n.t('fictions.form.release.paused.hint')
-    assert_select 'p', text: I18n.t('fictions.form.release.finished.hint')
+    assert_select 'span', text: I18n.t('fictions.form.release.paused.hint')
+    assert_select 'span', text: I18n.t('fictions.form.release.finished.hint')
   end
 
   test 'edit form selects the release that matches the stored facts' do

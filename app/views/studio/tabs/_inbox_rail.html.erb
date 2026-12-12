@@ -1,0 +1,10 @@
+<%# Day rail for one timeline row. Renders the date only on the first entry of a day (`day` is nil otherwise). %>
+<% day = local_assigns[:day] %>
+<div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
+  <% if day %>
+    <time datetime="<%= day.iso8601 %>" class="block text-xl font-medium leading-none tabular-nums <%= day == Date.current ? 'text-fg-brand' : 'text-fg' %>">
+      <%= day.day %>
+    </time>
+    <span class="block text-[11px] leading-tight text-fg-muted sm:mt-1"><%= inbox_rail_month(day) %></span>
+  <% end %>
+</div>

@@ -20,6 +20,7 @@ module Layout
       'publications' => %w[new edit create update],
       'scanlators' => %w[new edit create update],
       'bookshelves' => %w[new edit create update],
+      'studio' => %w[index],
       'admin/contests' => %w[new edit create update]
     }.freeze
 
@@ -34,7 +35,7 @@ module Layout
       'tales' => %w[index show], 'youtube_videos' => %w[index show], 'scanlators' => %w[show],
       'profiles' => %w[show], 'library' => %w[index],
       'contests' => %w[show], 'contests/participations' => %w[new create],
-      'annual_awards' => %w[show]
+      'annual_awards' => %w[show], 'studio' => %w[index]
     }.freeze
 
     CATALOG_STORAGE_PAGES = {

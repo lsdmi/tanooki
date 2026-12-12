@@ -62,7 +62,7 @@ class BookshelvesController < ApplicationController
 
   def destroy
     @bookshelf.destroy
-    @bookshelves = current_user.bookshelves.ordered
+    @pagy, @bookshelves = pagy_studio_bookshelves
     render turbo_stream: turbo_stream_destroy_success(refresh_list, t('bookshelves.notices.destroy_success'))
   end
 
@@ -112,7 +112,7 @@ class BookshelvesController < ApplicationController
   end
 
   def set_bookshelf
-    @bookshelf = if action_name == 'show'
+    @bookshelf = if action_name == 'show' || current_user&.admin?
                    Bookshelf.by_sqid(params[:sqid]).first!
                  else
                    current_user.bookshelves.by_sqid(params[:sqid]).first!

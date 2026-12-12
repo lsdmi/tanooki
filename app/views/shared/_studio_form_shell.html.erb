@@ -1,0 +1,37 @@
+<%# Shared editorial wrapper for Studio create/edit forms (fictions, chapters, bookshelves, scanlators, publications). %>
+<%# locals: (kicker:, title:, subtitle: nil, back_path: nil, back_label: nil, badge: nil, action: nil, before_form: nil, wrapper_data: {}) %>
+<section class="relative z-10 min-h-screen bg-page py-5 lg:py-7">
+  <%= tag.div class: 'mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8', data: wrapper_data do %>
+    <header class="mb-4 sm:mb-5">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <% if back_path.present? %>
+          <%= link_to back_path,
+                      turbo_drive_visit_data.merge(class: 'inline-flex items-center gap-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand') do %>
+            <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span><%= back_label %></span>
+          <% end %>
+          <span aria-hidden="true" class="text-xs text-line-strong">/</span>
+        <% end %>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= kicker %></p>
+        <% if action.present? %>
+          <div class="ml-auto"><%= action %></div>
+        <% end %>
+      </div>
+
+      <%= render Ui::ShowcaseSectionHeaderComponent.new(title: title, tag: :h1, margin_class: 'mt-1.5 mb-0') do |header| %>
+        <% header.with_badge { badge } if badge.present? %>
+      <% end %>
+      <% if subtitle.present? %>
+        <p class="mt-1 max-w-2xl text-xs text-fg-muted"><%= subtitle %></p>
+      <% end %>
+    </header>
+
+    <%= before_form if before_form.present? %>
+
+    <div class="border border-line-strong/70 border-t-2 border-t-brand bg-surface/65 p-4 backdrop-blur-sm sm:p-6">
+      <%= yield %>
+    </div>
+  <% end %>
+</section>

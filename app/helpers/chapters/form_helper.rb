@@ -3,8 +3,6 @@
 module Chapters
   # Chapter form fields and display labels.
   module FormHelper
-    HALF_HOUR_MINUTES = [0, 30].freeze
-
     delegate :format_decimal, to: :'Chapters::Formatting'
 
     def title_includes_rozdil?(title)
@@ -37,11 +35,10 @@ module Chapters
       { date: moment.strftime('%Y-%m-%d'), time: moment.strftime('%H:%M'), label: l(moment, format: :long) }
     end
 
-    # Half-hour slots 00:00–23:30 (24h labels). Includes +selected+ if it is not on the grid (legacy data).
+    # Every minute of the day (00:00–23:59, 24h labels). Includes +selected+ if it is off the list (legacy or
+    # suggested times), so the select can still show it.
     def chapter_publish_time_select_options(selected = nil)
-      slots = (0..23).flat_map do |h|
-        HALF_HOUR_MINUTES.map { |m| format('%<hour>02d:%<minute>02d', hour: h, minute: m) }
-      end
+      slots = (0...(24 * 60)).map { |minute| format('%<hour>02d:%<minute>02d', hour: minute / 60, minute: minute % 60) }
       options = slots.map { |t| [t, t] }
       options.unshift([selected, selected]) if selected.present? && slots.exclude?(selected)
       options

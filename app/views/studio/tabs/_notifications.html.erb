@@ -1,95 +1,106 @@
-<% groups = local_assigns.fetch(:paragraph_report_groups, []) %>
+<%# Studio «Вхідні»: comments on your work and open paragraph-error reports in one newest-first list. %>
+<% entries = local_assigns.fetch(:inbox_entries, []) %>
+<% filter = local_assigns.fetch(:inbox_filter, 'all') %>
+<% counts = local_assigns.fetch(:inbox_counts, {}) %>
 <% digests = local_assigns.fetch(:paragraph_report_digests, {}) %>
-<% reports_pagy = local_assigns[:reports_pagy] %>
-<%# Author notifications only: reports about your paragraphs (left) and comments on your work (right). %>
-<% if groups.any? || comments.any? %>
-  <div class="<%= groups.any? && comments.any? ? 'grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-6' : 'mx-auto w-full max-w-3xl' %>">
-    <% if groups.any? %>
-      <section class="min-w-0 space-y-3" aria-labelledby="studio-paragraph-reports-heading">
-        <h2 id="studio-paragraph-reports-heading" class="text-base font-medium text-fg">
-          <%= t('studio.paragraph_reports.section_title') %>
-        </h2>
-        <%= render 'studio/tabs/paragraph_report_groups',
-                   paragraph_report_groups: groups,
-                   paragraph_report_digests: digests %>
-        <% if reports_pagy %>
-          <%= ui_pagination(
-                reports_pagy,
-                pagy_id: 'reports-pagy',
-                page_param: :reports_page,
-                frame_id: 'tab-content',
-                turbo_stream: true,
-                custom_params: { tab: 'notifications', page: pagy&.page }.compact,
-                html: { class: 'pt-2' }
-              ) %>
+<% review_ids = local_assigns.fetch(:inbox_review_comment_ids, Set.new) %>
+<% review_ratings = local_assigns.fetch(:inbox_review_ratings, {}) %>
+<% last_read_comment_id = local_assigns.fetch(:inbox_last_read_comment_id, 0).to_i %>
+<% last_read_report_id = local_assigns.fetch(:inbox_last_read_report_id, 0).to_i %>
+<% chip_classes = 'inline-flex items-center gap-1.5 border px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+<% chips = [['all', 'Усі'], ['comments', 'Коментарі'], ['reviews', 'Відгуки'], ['reports', 'Помилки']] %>
+
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <nav aria-label="Фільтр вхідних" class="flex flex-wrap gap-2">
+      <% chips.each do |key, label| %>
+        <% next unless counts.key?(key.to_sym) %>
+        <% active = filter == key %>
+        <%= link_to studio_section_path(section: 'inbox', filter: key),
+                    aria: { current: ('page' if active) },
+                    data: { turbo_frame: 'tab-content', turbo_action: 'advance' },
+                    class: "#{chip_classes} #{active ? 'border-brand bg-brand-subtle/40 font-semibold text-fg' : 'border-line/70 bg-main/70 text-fg-muted hover:border-line-strong hover:text-fg'}" do %>
+          <span><%= label %></span>
+          <span class="text-xs tabular-nums text-fg-subtle"><%= counts[key.to_sym] %></span>
         <% end %>
+      <% end %>
+    </nav>
+    <%= ui_button(corners: :square, as: :link, href: calendar_fictions_path(subscriptions: true), variant: :outline, size: :sm,
+                  html: turbo_drive_visit_data) do %>
+      <%= studio_origami_icon(:calendar, 'size-3.5') %>
+      <span><%= t('notifications.inbox.calendar') %></span>
+    <% end %>
+  </div>
+
+  <% if entries.any? %>
+    <% entries.group_by { |entry| entry.created_at.to_date.beginning_of_week }.each do |week_start, week_entries| %>
+      <section class="border border-line/70 bg-surface/65 backdrop-blur-sm">
+        <header class="flex items-baseline justify-between gap-3 border-b border-line/70 px-4 py-2.5">
+          <h3 class="text-sm font-medium text-fg"><%= inbox_week_label(week_start) %></h3>
+          <% if week_entries.size > 1 %>
+            <p class="text-xs tabular-nums text-fg-brand">
+              <%= t('notifications.inbox.entries_count', count: week_entries.size) %>
+            </p>
+          <% end %>
+        </header>
+        <div class="divide-y divide-line/60">
+          <% previous_day = nil %>
+          <% week_entries.each do |entry| %>
+            <% day = entry.created_at.to_date %>
+            <% rail_day = (day unless day == previous_day) %>
+            <% previous_day = day %>
+            <% if entry.comment? %>
+              <%= render 'studio/tabs/inbox_comment',
+                         comment: entry.record,
+                         day: rail_day,
+                         review: review_ids.include?(entry.record.id),
+                         rating: review_ratings[entry.record.id],
+                         unread: last_read_comment_id.positive? && entry.record.id > last_read_comment_id %>
+            <% else %>
+              <%= render 'studio/tabs/paragraph_report_groups',
+                         paragraph_report_groups: [entry.record],
+                         paragraph_report_digests: digests,
+                         day: rail_day,
+                         unread: last_read_report_id.positive? && entry.record.report_ids.any? { |id| id > last_read_report_id } %>
+            <% end %>
+          <% end %>
+        </div>
       </section>
     <% end %>
 
-    <% if comments.any? %>
-      <section class="min-w-0 space-y-3" aria-labelledby="studio-comments-heading">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="studio-comments-heading" class="text-base font-medium text-fg">
-            <%= t('studio.notifications.comments_title') %>
-          </h2>
-          <%= ui_button(as: :link, href: calendar_fictions_path(subscriptions: true), variant: :outline, size: :sm,
-                        html: turbo_drive_visit_data) do %>
-            <%= stroke_icon(:calendar) %>
-            <span><%= t('notifications.inbox.calendar') %></span>
-          <% end %>
-        </div>
-        <div class="space-y-4">
-          <% comments.group_by { |n| n.created_at.to_date }.each do |date, notifications| %>
-            <div>
-              <div class="mb-2 text-xs text-fg-muted">
-                <%= l(date, format: :long) == l(Date.today, format: :long) ? "Сьогодні" : l(date, format: :long) %>
-              </div>
-              <div class="flex flex-col gap-3">
-                <% notifications.each do |notification| %>
-                  <div class="relative flex items-start gap-3 rounded-xl border border-line bg-main p-3 transition-colors hover:border-line-strong">
-                    <%= image_tag avatar_image_url(notification.user.avatar.image), alt: '', class: 'hidden size-10 shrink-0 rounded-full object-cover sm:block', height: '40', width: '40' %>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <%= link_to notification.user.name, profile_path(notification.user.sqid), turbo_drive_visit_data.merge(class: 'text-sm font-medium text-fg hover:text-brand hover:underline') %>
-                        <time class="text-[11px] text-fg-subtle" datetime="<%= notification.created_at.iso8601 %>">
-                          <%= time_ago_in_words(notification.created_at) %> тому
-                        </time>
-                      </div>
-                      <%= link_to commentable_title(notification.commentable), comment_url(notification), turbo_drive_visit_data.merge(class: 'mt-1 inline-block max-w-full truncate rounded bg-brand-subtle px-2 py-0.5 text-xs text-fg-brand hover:underline') %>
-                      <p class="mt-1 break-words text-sm text-fg"><%= notification.content %></p>
-                    </div>
-                  </div>
-                <% end %>
-              </div>
-            </div>
-          <% end %>
-        </div>
-        <%= ui_pagination(
-              pagy,
-              frame_id: 'tab-content',
-              turbo_stream: true,
-              custom_params: { tab: 'notifications', reports_page: reports_pagy&.page }.compact,
-              html: { class: 'pt-2' }
-            ) %>
-      </section>
-    <% end %>
-  </div>
-<% else %>
-  <div class="rounded-lg border border-line bg-card p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
-    <div class="mx-auto h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-      <svg class="w-7 h-7 sm:w-8 sm:h-8 text-fg-brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.556 8.5h8m-8 3.5H12m7.111-7H4.89a.896.896 0 0 0-.629.256.868.868 0 0 0-.26.619v9.25c0 .232.094.455.26.619A.896.896 0 0 0 4.89 16H9l3 4 3-4h4.111a.896.896 0 0 0 .629-.256.868.868 0 0 0 .26-.619v-9.25a.868.868 0 0 0-.26-.619.896.896 0 0 0-.63-.256Z" />
-      </svg>
+    <%= ui_pagination(
+          pagy,
+          frame_id: 'tab-content',
+          turbo_stream: true,
+          form_path: tab_studio_path('notifications'),
+          custom_params: { filter: filter },
+          html: { class: 'pt-2' }
+        ) %>
+  <% else %>
+    <div class="border border-line/70 bg-surface/65 p-6 backdrop-blur-sm sm:p-8">
+      <% if filter == 'reports' %>
+        <h3 class="text-lg font-medium text-fg">Звітів про помилки поки немає</h3>
+        <p class="mt-2 text-sm text-fg-muted">Коли читач позначить помилку в тексті ваших творів, звіт з’явиться тут.</p>
+      <% elsif filter == 'reviews' %>
+        <h3 class="text-lg font-medium text-fg">Відгуків поки немає</h3>
+        <p class="mt-2 text-sm text-fg-muted">Відгуки читачів на ваші твори з’являтимуться тут.</p>
+      <% elsif filter == 'comments' %>
+        <h3 class="text-lg font-medium text-fg">Коментарів поки немає</h3>
+        <p class="mt-2 text-sm text-fg-muted">Коментарі до ваших творів і публікацій з’являтимуться тут.</p>
+      <% else %>
+        <h3 class="text-lg font-medium text-fg">Поки що немає сповіщень про ваші твори</h3>
+        <p class="mt-2 text-sm text-fg-muted">Коментарі та повідомлення про помилки з’являтимуться тут.</p>
+      <% end %>
     </div>
-    <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Поки що немає сповіщень про ваші твори</h3>
-    <p class="mb-2 text-fg-muted relative z-10 text-sm sm:text-base">Коментарі та повідомлення про помилки з’являтимуться тут.</p>
-  </div>
-  <div class="mt-8 mb-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
-    <%= ui_button(as: :link, href: fictions_path, html: turbo_drive_visit_data.merge(class: 'relative z-10')) do %>
-      Читати ранобе
+    <% if filter == 'all' %>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <%= ui_button(corners: :square, as: :link, href: fictions_path, html: turbo_drive_visit_data) do %>
+          Читати ранобе
+        <% end %>
+        <%= ui_button(corners: :square, as: :link, href: calendar_fictions_path, variant: :outline, html: turbo_drive_visit_data) do %>
+          Календар оновлень
+        <% end %>
+      </div>
     <% end %>
-    <%= ui_button(as: :link, href: calendar_fictions_path, variant: :outline, html: turbo_drive_visit_data.merge(class: 'relative z-10')) do %>
-      Календар оновлень
-    <% end %>
-  </div>
-<% end %>
+  <% end %>
+</div>

@@ -1,10 +1,11 @@
-<div class="bg-page p-8 rounded-xl shadow-xl border border-line max-w-2xl">
-  <h2 class="text-3xl font-medium text-fg mb-2">Налаштування твору</h2>
-  <p class="text-fg-muted mb-6"><%= t('fictions.license.frozen_form_note') %></p>
+<div class="max-w-2xl">
+  <p class="mb-6 text-sm text-fg-muted"><%= t('fictions.license.frozen_form_note') %></p>
 
   <%= render 'fictions/license_fields', f: f, fiction: fiction %>
 
   <% if fiction.license_clearable_by?(current_user) %>
-    <%= f.submit "Зберегти Налаштування", class: "token-raw cursor-pointer w-full bg-stone-700 dark:bg-zinc-700 text-stone-100 dark:text-zinc-300 font-medium py-3 px-6 rounded-lg hover:bg-stone-600 dark:hover:bg-zinc-600 transition duration-300 mt-4" %>
+    <div class="mt-6 flex justify-end border-t border-line/70 pt-6">
+      <%= ui_button(corners: :square, as: :submit, label: 'Зберегти Налаштування', size: :lg) %>
+    </div>
   <% end %>
 </div>

@@ -17,16 +17,17 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, secret.first(8)
   end
 
-  test 'the api card stays folded until a new secret is shown' do
+  test 'the api section is always visible without a collapsible wrapper' do
     sign_in users(:user_two)
-    get studio_index_path(tab: 'teams')
+    get studio_section_path(section: 'access')
 
-    assert_select 'details#api-access:not([open])'
+    assert_select 'section#api-access'
+    assert_select 'details#api-access', count: 0
 
     post api_tokens_path, params: token_params
     follow_redirect!
 
-    assert_select 'details#api-access[open]'
+    assert_select 'section#api-access'
   end
 
   test 'the secret is not shown on the next visit' do
@@ -34,7 +35,7 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
     post api_tokens_path, params: token_params
     follow_redirect!
 
-    get studio_index_path(tab: 'teams')
+    get studio_section_path(section: 'access')
 
     assert_select '[data-api-token-secret]', count: 0
     assert_includes response.body, 'Claude'
@@ -44,7 +45,7 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
   test 'a reader without a team does not get the form' do
     sign_in users(:user_one_one_zero)
 
-    get studio_index_path(tab: 'teams')
+    get studio_section_path(section: 'access')
 
     assert_response :success
     assert_select 'form[action=?]', api_tokens_path, count: 0
@@ -57,7 +58,7 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
 
     delete api_token_path(token)
 
-    assert_redirected_to studio_index_path(tab: 'teams')
+    assert_redirected_to studio_section_path(section: 'access')
     assert_not_predicate token.reload, :usable?
   end
 
@@ -76,7 +77,7 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
     ApiToken.issue!(user:, name: 'Публікація', scopes: %w[chapters:read chapters:publish])
     sign_in user
 
-    get studio_index_path(tab: 'teams')
+    get studio_section_path(section: 'access')
 
     assert_includes response.body, I18n.t('api_tokens.publish_warning')
     assert_includes response.body, I18n.t('api_tokens.live_edits')
@@ -87,7 +88,7 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
     ApiToken.issue!(user:, name: 'Чернетки', scopes: ApiToken::DEFAULT_SCOPES)
     sign_in user
 
-    get studio_index_path(tab: 'teams')
+    get studio_section_path(section: 'access')
 
     assert_not_includes response.body, I18n.t('api_tokens.live_edits')
   end

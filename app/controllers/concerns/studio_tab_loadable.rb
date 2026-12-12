@@ -6,24 +6,26 @@ module StudioTabLoadable
   extend ActiveSupport::Concern
 
   STUDIO_TAB_HASH_DEFAULTS = %i[
-    cover_quality_flags listing_nudge_flags fiction_open_report_counts paragraph_report_digests
+    cover_quality_flags listing_nudge_flags fiction_open_report_counts paragraph_report_digests inbox_counts
   ].freeze
 
   STUDIO_TAB_COLLECTION_DEFAULTS = (%i[
-    comments fictions publications avatars scanlators bookshelves epub_export_requests api_tokens
-    paragraph_report_groups
+    fictions publications avatars scanlators bookshelves epub_export_requests api_tokens
+    inbox_entries inbox_review_comment_ids inbox_review_ratings
+    inbox_last_read_comment_id inbox_last_read_report_id works_filter
   ] + STUDIO_TAB_HASH_DEFAULTS).freeze
 
   private
 
+  # The URL is the state: /studio/<section> first, then legacy ?tab=, then the default section.
   def set_active_tab
-    requested = params[:tab].presence || session[:studio_tab].presence || default_tab
+    requested = Studio::TabCatalog.tab_for_section(params[:section]) || params[:tab].presence || default_tab
     @active_tab = Studio::TabCatalog.normalize_tab_id(requested)
-    session[:studio_tab] = @active_tab
   end
 
+  # Bare /studio lands on the works list, the section used most.
   def default_tab
-    'blogs'
+    'writings'
   end
 
   def load_tab_content

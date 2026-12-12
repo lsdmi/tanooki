@@ -16,8 +16,10 @@ module Fictions
     def find_live_fiction
       scope = if action_name.to_sym.in?(self.class::CHAPTER_LIST_ACTIONS)
                 Fiction
-              else
+              elsif action_name == 'show'
                 Fiction.includes(:genres, :scanlators, :fiction_ratings, cover_attachment: :blob)
+              else
+                Fiction.includes(:genres, :scanlators, cover_attachment: :blob)
               end
       scope.find(params.expect(:id))
     end

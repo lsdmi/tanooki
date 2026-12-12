@@ -1,178 +1,158 @@
-<!-- Desktop Table View -->
-<div class="hidden md:block rounded-lg relative overflow-x-auto">
-  <%= render 'shared/jellyfish_ornament' %>
-  <table class="w-full divide-y divide-line text-left text-sm text-fg">
-    <thead class="bg-brand-subtle text-xs uppercase tracking-normal text-fg-muted">
-      <tr>
-        <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Публікація</th>
-        <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Статистика</th>
-        <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Дата створення</th>
-        <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Дії</th>
-      </tr>
-    </thead>
+<div class="space-y-5">
+  <% pf = local_assigns[:posts_filter] %>
+  <% counts = pf&.counts || { all: pagy&.count || publications.size } %>
+  <% chip_classes = 'inline-flex items-center gap-1.5 border px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
 
-    <tbody class="divide-y divide-line">
-      <% publications.each do |publication| %>
-        <tr class="hover:bg-brand-subtle transition-colors duration-200">
-          <th scope="row" class="whitespace-nowrap p-4 text-sm font-medium text-fg">
-            <div class="flex items-center space-x-3">
-              <div class="h-10 w-10 rounded-lg bg-brand-subtle flex items-center justify-center">
-                <svg class="h-5 w-5 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+  <div class="relative z-20 flex flex-wrap items-center gap-2">
+    <% if pf && counts[:all].to_i.positive? %>
+      <nav aria-label="Фільтр дописів" class="flex flex-wrap gap-2">
+        <% [['all', 'Усі'], ['published', 'Опубліковані'], ['draft', 'Чернетки']].each do |key, label| %>
+          <% next unless counts.key?(key.to_sym) %>
+          <% next if key != 'all' && counts[key.to_sym].to_i.zero? && pf.status != key %>
+          <% active = pf.status == key %>
+          <%= link_to studio_section_path(section: 'posts', **pf.url_params(status: (key unless key == 'all'))),
+                      aria: { current: ('page' if active) },
+                      data: { turbo_frame: 'publications-list', turbo_action: 'advance' },
+                      class: "#{chip_classes} #{active ? 'border-brand bg-brand-subtle/40 font-semibold text-fg' : 'border-line/70 bg-main/70 text-fg-muted hover:border-line-strong hover:text-fg'}" do %>
+            <span><%= label %></span>
+            <span class="text-xs tabular-nums text-fg-subtle"><%= counts[key.to_sym] %></span>
+          <% end %>
+        <% end %>
+      </nav>
+
+      <%= form_with url: studio_section_path(section: 'posts'), method: :get,
+                    data: { controller: 'debounced-submit', turbo_frame: 'publications-results', turbo_action: 'advance' },
+                    class: 'flex min-w-[14rem] flex-1 items-center border border-line/70 bg-surface/55 backdrop-blur-sm' do %>
+        <%= hidden_field_tag :status, pf.status unless pf.status == 'all' %>
+        <%= hidden_field_tag :sort, pf.sort unless pf.sort == 'newest' %>
+        <div class="relative flex min-w-0 flex-1 items-center">
+          <span class="pointer-events-none pl-3.5 text-fg-subtle">
+            <%= origami_nav_icon(:search, 'size-4 shrink-0') %>
+          </span>
+          <%= text_field_tag :q, pf.query,
+                             placeholder: 'Пошук за назвою допису...',
+                             autocomplete: 'off',
+                             data: { action: 'input->debounced-submit#submit' },
+                             aria: { label: 'Пошук за назвою допису' },
+                             class: 'w-full border-0 bg-transparent px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-0' %>
+          <% if pf.query.present? %>
+            <%= link_to 'Скинути', studio_section_path(section: 'posts', **pf.url_params(q: nil)),
+                        data: { turbo_frame: 'publications-list', turbo_action: 'advance' },
+                        class: 'mr-2.5 shrink-0 px-2 py-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg-brand' %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% sort_options = [['newest', 'Новіші'], ['popular', 'Популярні'], ['title', 'За назвою']] %>
+      <% current_sort_label = sort_options.to_h.fetch(pf.sort, 'Новіші') %>
+      <div class="relative" data-controller="dropdown" data-action="keydown.esc->dropdown#close click@window->dropdown#closeOutside">
+        <button type="button"
+                data-action="dropdown#toggle"
+                data-dropdown-target="button"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                class="<%= chip_classes %> border-line/70 bg-main/70 font-medium text-fg hover:border-line-strong hover:text-fg-brand">
+          <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-fg-subtle">Сортування</span>
+          <span><%= current_sort_label %></span>
+          <svg class="size-3.5 text-fg-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div data-dropdown-target="menu"
+             role="menu"
+             class="absolute right-0 top-full z-40 mt-1 hidden min-w-44 border border-line-strong/70 bg-main py-1 shadow-lg">
+          <% sort_options.each do |value, label| %>
+            <% selected = pf.sort == value %>
+            <%= link_to label,
+                        studio_section_path(section: 'posts', **pf.url_params(sort: (value unless value == 'newest'))),
+                        role: 'menuitem',
+                        data: { turbo_frame: 'publications-list', turbo_action: 'advance', action: 'click->dropdown#close' },
+                        class: "block px-4 py-2 text-sm transition-colors #{selected ? 'bg-brand-subtle/60 font-medium text-fg-brand' : 'text-fg hover:bg-brand-subtle/40 hover:text-fg-brand'}" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= ui_button(corners: :square, as: :link, href: new_publication_path, html: { data: { turbo: false }, class: 'ml-auto shrink-0' }) do %>
+      <%= studio_origami_icon(:plus, 'size-3.5') %>
+      <span>Додати допис</span>
+    <% end %>
+  </div>
+
+  <%= turbo_frame_tag 'publications-results', class: 'block space-y-5' do %>
+    <% if publications.any? %>
+      <div class="grid grid-cols-1 gap-px border border-line/70 bg-line/60 lg:grid-cols-2">
+        <% publications.each do |publication| %>
+          <article class="group flex items-start justify-between gap-3 bg-surface/65 p-3.5 backdrop-blur-sm transition-colors hover:bg-brand-subtle/25 sm:p-4">
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <%= link_to publication_studio_title_path(publication),
+                            publication_studio_title_html(publication).merge(class: 'text-sm font-semibold text-fg transition-colors hover:text-fg-brand line-clamp-1') do %>
+                  <%= publication.title %>
+                <% end %>
+                <%= render 'shared/draft_badge', record: publication, compact: true %>
               </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <%= link_to publication_studio_title_path(publication),
-                              publication_studio_title_html(publication) do %>
-                    <%= publication.title %>
-                  <% end %>
-                  <%= render 'shared/draft_badge', record: publication, compact: true %>
-                </div>
-                <p class="text-xs text-fg-muted mt-1">
-                  <%= publication.excerpt&.truncate(60) || "Без опису" %>
-                </p>
-              </div>
-            </div>
-          </th>
-          <td class="p-4 text-sm text-fg-muted">
-            <div class="space-y-1">
-              <div class="flex items-center space-x-2">
-                <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                <span class="font-medium"><%= publication.views %></span>
-                <span class="text-xs">переглядів</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-                <span class="font-medium"><%= publication.comments_count %></span>
-                <span class="text-xs">коментарів</span>
-              </div>
-            </div>
-          </td>
-          <td class="whitespace-nowrap p-4 text-sm font-medium text-fg-muted">
-            <div class="flex items-center space-x-2">
-              <svg class="h-4 w-4 text-fg-subtle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span><%= l(publication.public_at, format: :short).downcase.downcase %></span>
-            </div>
-          </td>
-          <td class="p-4 text-right">
-            <div class="flex items-center space-x-2">
-              <!-- Edit Button -->
-              <%= link_to edit_publication_path(publication.slug), data: { turbo: false }, class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200" do %>
-                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
+
+              <% if publication.excerpt.present? %>
+                <p class="line-clamp-1 text-xs text-fg-muted"><%= publication.excerpt %></p>
               <% end %>
 
-              <!-- Delete Button -->
-              <%= sweet_alert_button(
-                content_tag(:svg, content_tag(:path, nil, stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"), class: "h-4 w-4", xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor"),
-                {
-                  description: "Впевнені, що хочете видалити публікацію?",
-                  message: "",
-                  tag_id: nil,
-                  url: publication_path(publication, page: params[:page]),
-                  button_class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-status-danger-solid hover:text-status-danger-solid transition-colors duration-200"
-                }
-              ) %>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-fg-subtle">
+                <span><%= t('studio.counts.views', count: publication.views.to_i) %></span>
+                <span aria-hidden="true" class="text-line-strong">·</span>
+                <span><%= t('studio.counts.comments', count: publication.comments_count.to_i) %></span>
+                <span aria-hidden="true" class="text-line-strong">·</span>
+                <span><%= l(publication.public_at, format: :short).downcase %></span>
+              </div>
             </div>
-          </td>
-        </tr>
+
+            <div class="flex shrink-0 items-center gap-1">
+              <%= link_to edit_publication_path(publication.slug),
+                          data: { turbo: false },
+                          title: 'Редагувати',
+                          aria: { label: 'Редагувати' },
+                          class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-line-strong hover:text-fg-brand' do %>
+                <%= studio_origami_icon(:edit, 'size-4') %>
+              <% end %>
+
+              <%= sweet_alert_button(
+                    studio_origami_icon(:trash, 'size-4'),
+                    {
+                      description: 'Впевнені, що хочете видалити публікацію?',
+                      message: '',
+                      tag_id: nil,
+                      url: publication_path(publication, page: params[:page]),
+                      button_class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-status-danger-solid/40 hover:text-status-danger-solid'
+                    }
+                  ) %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+
+      <% if pagy %>
+        <p class="text-center text-xs tabular-nums text-fg-subtle">
+          Показано <%= pagy.offset + 1 %>–<%= pagy.offset + publications.size %> із <%= pagy.count %>
+        </p>
+
+        <%= ui_pagination(
+              pagy,
+              frame_id: 'publications-list',
+              form_path: studio_section_path(section: 'posts'),
+              custom_params: pf ? pf.url_params : {},
+              html: { class: 'pt-1' }
+            ) %>
       <% end %>
-    </tbody>
-  </table>
-</div>
-
-<!-- Mobile Card View -->
-<div class="md:hidden space-y-4">
-  <% publications.each do |publication| %>
-    <div class="bg-card rounded-lg border border-line p-4 shadow-sm hover:shadow-md transition-shadow duration-200">
-      <!-- Header with icon and title -->
-      <div class="flex items-start space-x-3 mb-3">
-        <div class="h-10 w-10 rounded-lg bg-brand-subtle flex items-center justify-center flex-shrink-0">
-          <svg class="h-5 w-5 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <%= link_to publication_studio_title_path(publication),
-                        publication_studio_title_html(publication, variant: :mobile) do %>
-              <%= publication.title %>
-            <% end %>
-            <%= render 'shared/draft_badge', record: publication, compact: true %>
-          </div>
-          <p class="text-xs text-fg-muted mt-1">
-            <%= publication.excerpt&.truncate(80) || "Без опису" %>
-          </p>
-        </div>
+    <% elsif pf && (pf.query.present? || pf.status != 'all') %>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Нічого не знайдено</h3>
+        <p class="mt-1 text-sm text-fg-muted">Спробуйте інший запит або скиньте фільтр.</p>
       </div>
-
-      <!-- Statistics -->
-      <div class="flex items-center space-x-4 mb-3 text-sm">
-        <div class="flex items-center space-x-1">
-          <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-          </svg>
-          <span class="font-medium text-fg"><%= publication.views %></span>
-          <span class="text-xs text-fg-muted">переглядів</span>
-        </div>
-        <div class="flex items-center space-x-1">
-          <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-          <span class="font-medium text-fg"><%= publication.comments_count %></span>
-          <span class="text-xs text-fg-muted">коментарів</span>
-        </div>
+    <% else %>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Дописи відсутні</h3>
+        <p class="mt-1.5 text-sm text-fg-muted">Створіть перший допис, щоб поділитися думками з читачами.</p>
       </div>
-
-      <!-- Footer with date and actions -->
-      <div class="flex items-center justify-between pt-3 border-t border-line">
-        <div class="flex items-center space-x-2 text-sm text-fg-muted">
-          <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span><%= l(publication.public_at, format: :short).downcase.downcase %></span>
-        </div>
-
-        <div class="flex items-center space-x-2">
-          <!-- Edit Button -->
-          <%= link_to edit_publication_path(publication.slug), data: { turbo: false }, class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200" do %>
-            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
-          <% end %>
-
-          <!-- Delete Button -->
-          <%= sweet_alert_button(
-            content_tag(:svg, content_tag(:path, nil, stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"), class: "h-4 w-4", xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor"),
-            {
-              description: "Впевнені, що хочете видалити публікацію?",
-              message: "",
-              tag_id: nil,
-              url: publication_path(publication, page: params[:page]),
-              button_class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-status-danger-solid hover:text-status-danger-solid transition-colors duration-200"
-            }
-          ) %>
-        </div>
-      </div>
-    </div>
+    <% end %>
   <% end %>
 </div>
-
-<!-- Pagination -->
-<%= ui_pagination(
-      pagy,
-      frame_id: 'tab-content',
-      form_path: studio_index_path(tab: 'blogs'),
-      turbo_stream: true,
-      html: { class: 'p-6 border-t border-line' }
-    ) %>

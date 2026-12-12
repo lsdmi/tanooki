@@ -1,207 +1,172 @@
-<div class="mx-auto">
-  <!-- Main Content Area -->
-  <div class="grid lg:grid-cols-3 gap-8">
+<% input_class = 'block w-full border border-line-strong/70 bg-main px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand' %>
 
-    <!-- Left Column - Basic Info -->
-    <div class="lg:col-span-1 space-y-6">
-
-      <!-- Title Section -->
-      <div class="bg-card rounded-xl border border-line p-6 shadow-sm">
-        <div class="flex items-center mb-4">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Основна інформація</h3>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <%= f.label :title, 'Назва', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.input :title, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:title].any?}" }, label: false, placeholder: 'Назва Команди' %>
-            <%= tag.p scanlator.errors[:title].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:title].first %>
-            <% end if scanlator.errors[:title].any? %>
-          </div>
-
-          <div>
-            <%= f.label :description, 'Опис', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.text_area :description, class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:description].any?}", rows: 4, placeholder: "Ваша Історія (необов'язково)" %>
-            <%= tag.p scanlator.errors[:description].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:description].first %>
-            <% end if scanlator.errors[:description].any? %>
-          </div>
-
-          <div>
-            <%= f.label :notice, 'Оголошення', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.text_area :notice, id: 'scanlator_notice', class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:notice].any?}", rows: 4, placeholder: "Наприклад: Шукаємо редактора… (необов'язково)" %>
-            <p class="mt-2.5 text-sm text-fg-muted">Показується на профілі команди та у вкладці «Про твір» на сторінках ваших творів. Зручно для набору людей або короткого статусу.</p>
-            <%= tag.p scanlator.errors[:notice].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:notice].first %>
-            <% end if scanlator.errors[:notice].any? %>
-          </div>
-        </div>
+<div class="space-y-6">
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <!-- Left Column: Profile, Members & Links -->
+    <div class="space-y-5 lg:col-span-7">
+      <div>
+        <%= f.label :title, 'Назва', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+        <%= f.input :title,
+                    input_html: { class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:title].any?}" },
+                    label: false,
+                    placeholder: 'Назва команди' %>
+        <% if scanlator.errors[:title].any? %>
+          <p class="mt-1 flex items-center text-xs text-status-danger-solid"><%= scanlator.errors[:title].first %></p>
+        <% end %>
       </div>
 
-      <!-- Contact Information Section -->
-      <div class="bg-card rounded-xl border border-line p-6 shadow-sm">
-        <div class="flex items-center mb-4">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Контактна інформація</h3>
+      <div>
+        <%= f.label :description, 'Опис', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+        <%= f.text_area :description,
+                        rows: 3,
+                        class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:description].any?}",
+                        placeholder: "Коротко про команду (необов'язково)" %>
+        <% if scanlator.errors[:description].any? %>
+          <p class="mt-1 flex items-center text-xs text-status-danger-solid"><%= scanlator.errors[:description].first %></p>
+        <% end %>
+      </div>
+
+      <div>
+        <div class="mb-1.5 flex items-baseline justify-between gap-2">
+          <%= f.label :notice, 'Оголошення', class: 'block text-xs font-medium text-fg-muted' %>
+          <p class="text-[11px] text-fg-subtle">на профілі команди та у вкладці «Про твір»</p>
+        </div>
+        <%= f.text_area :notice,
+                        id: 'scanlator_notice',
+                        rows: 3,
+                        class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:notice].any?}",
+                        placeholder: "Наприклад: Шукаємо редактора… (необов'язково)" %>
+        <% if scanlator.errors[:notice].any? %>
+          <p class="mt-1 flex items-center text-xs text-status-danger-solid"><%= scanlator.errors[:notice].first %></p>
+        <% end %>
+      </div>
+
+      <% if can_manage_scanlator_members?(current_user, scanlator: scanlator) %>
+        <div>
+          <%= f.label :member_ids, 'Учасники', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+          <% default_member_ids = f.object.users.ids.presence || [current_user.id] %>
+          <% selected_ids = params[:scanlator].present? ? params[:scanlator][:member_ids]&.reject(&:blank?) : default_member_ids %>
+          <%= f.select :member_ids,
+                       options_for_select(User.order(:name).pluck(:name, :id), selected: selected_ids),
+                       {},
+                       { data: { controller: 'slim' }, multiple: true, class: "block w-full border border-line-strong/70 bg-main p-2 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if scanlator.errors[:member_ids].any?}" } %>
+          <% if scanlator.errors[:member_ids].any? %>
+            <p class="mt-1 flex items-center text-xs text-status-danger-solid"><%= scanlator.errors[:member_ids].first %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="grid gap-4 border-t border-line/70 pt-5 sm:grid-cols-2">
+        <div>
+          <%= f.label :telegram_id, 'Телеграм ID', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+          <%= f.input :telegram_id,
+                      input_html: { class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:telegram_id].any?}" },
+                      label: false,
+                      placeholder: "ID без @ (необов'язково)" %>
+          <% if scanlator.errors[:telegram_id].any? %>
+            <p class="mt-1 text-xs text-status-danger-solid"><%= scanlator.errors[:telegram_id].first %></p>
+          <% end %>
         </div>
 
-        <div class="space-y-4">
-          <div>
-            <%= f.label :telegram_id, 'Телеграм ID', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.input :telegram_id, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:telegram_id].any?}" }, label: false, placeholder: "ID акаунту без @ (необов'язково)" %>
-            <%= tag.p scanlator.errors[:telegram_id].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:telegram_id].first %>
-            <% end if scanlator.errors[:telegram_id].any? %>
-          </div>
+        <div>
+          <%= f.label :bank_url, 'Посилання на Банку', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+          <%= f.input :bank_url,
+                      input_html: { class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:bank_url].any?}" },
+                      label: false,
+                      placeholder: 'https://send.monobank.ua/jar/…' %>
+          <% if scanlator.errors[:bank_url].any? %>
+            <p class="mt-1 text-xs text-status-danger-solid"><%= scanlator.errors[:bank_url].first %></p>
+          <% end %>
+        </div>
 
-          <div>
-            <%= f.label :bank_url, 'Посилання на Банку', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.input :bank_url, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:bank_url].any?}" }, label: false, placeholder: "https://send.monobank.ua/jar/… (необов'язково)" %>
-            <%= tag.p scanlator.errors[:bank_url].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:bank_url].first %>
-            <% end if scanlator.errors[:bank_url].any? %>
-          </div>
-
-          <div>
-            <%= f.label :extra_url, 'Додаткове Посилання', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.input :extra_url, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:extra_url].any?}" }, label: false, placeholder: "Додаткове Посилання (необов'язково)" %>
-            <%= tag.p scanlator.errors[:extra_url].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:extra_url].first %>
-            <% end if scanlator.errors[:extra_url].any? %>
-          </div>
+        <div class="sm:col-span-2">
+          <%= f.label :extra_url, 'Додаткове посилання', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+          <%= f.input :extra_url,
+                      input_html: { class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:extra_url].any?}" },
+                      label: false,
+                      placeholder: "Сайт, Discord або соцмережа (необов'язково)" %>
+          <% if scanlator.errors[:extra_url].any? %>
+            <p class="mt-1 text-xs text-status-danger-solid"><%= scanlator.errors[:extra_url].first %></p>
+          <% end %>
         </div>
       </div>
     </div>
 
-    <!-- Right Column - Team & Media -->
-    <div class="lg:col-span-2 space-y-6">
-      <div class="bg-card rounded-xl border border-line p-6 shadow-sm">
-        <div class="flex items-center mb-6">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
+    <!-- Right Column: Media & Settings -->
+    <div class="space-y-5 lg:col-span-5">
+      <div>
+        <span class="mb-1.5 block text-xs font-medium text-fg-muted">Портретик</span>
+        <% avatar_attached = f.object.avatar.attached? %>
+        <div class="relative flex items-center gap-4 border border-dashed border-line-strong/70 bg-main p-3 transition-colors hover:border-brand/60 <%= 'border-status-danger-solid' if scanlator.errors[:avatar].any? %>"
+             data-controller="dropzone"
+             data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
+          <div class="relative flex size-24 shrink-0 items-center justify-center overflow-hidden border border-line/70 bg-surface/50">
+            <%= tag.img src: (url_for(f.object.avatar) if avatar_attached),
+                        alt: '',
+                        class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless avatar_attached}",
+                        data: { dropzone_target: 'preview' } %>
+            <svg aria-hidden="true" class="size-6 text-fg-subtle <%= 'hidden' if avatar_attached %>" data-dropzone-target="placeholder" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
           </div>
-          <h3 class="text-lg font-medium text-fg">Команда та медіа</h3>
+          <div class="pointer-events-none min-w-0 flex-1">
+            <p class="text-xs text-fg-muted"><span class="font-medium text-fg">Натисніть</span> або перетягніть файл</p>
+            <p class="mt-0.5 text-[11px] text-fg-subtle">1:1 · PNG, JPEG, WebP чи SVG</p>
+            <%= tag.div f.object.avatar.blob&.filename,
+                        class: "mt-1 truncate text-xs font-medium text-fg-muted #{'hidden' unless avatar_attached}",
+                        data: { dropzone_target: 'name' } %>
+          </div>
+          <%= f.file_field :avatar,
+                           class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',
+                           accept: 'image/jpeg,image/png,image/svg+xml,image/webp,image/avif',
+                           aria: { label: 'Обрати портретик' },
+                           data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
         </div>
-
-        <div class="space-y-6">
-          <!-- Team Members -->
-          <div>
-            <%= f.label :member_ids, 'Учасники', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <% if can_manage_scanlator_members?(current_user, scanlator: scanlator) %>
-              <% default_member_ids = f.object.users.ids.presence || [current_user.id] %>
-              <% if params[:scanlator].present? %>
-                <%= f.select :member_ids, options_for_select(User.order(:name).pluck(:name, :id), selected: params[:scanlator][:member_ids]&.reject(&:blank?)), {}, { data: { controller: 'slim' }, multiple: true, class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:member_ids].any? }" } %>
-              <% else %>
-                <%= f.select :member_ids, options_for_select(User.order(:name).pluck(:name, :id), selected: default_member_ids), {}, { data: { controller: 'slim' }, multiple: true, class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if scanlator.errors[:member_ids].any? }" } %>
-              <% end %>
-              <%= tag.p scanlator.errors[:member_ids].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-                <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                <%= scanlator.errors[:member_ids].first %>
-              <% end if scanlator.errors[:member_ids].any? %>
-              <p class="text-xs text-fg-muted mt-1">Оберіть учасників команди</p>
-            <% end %>
-          </div>
-
-          <!-- Banner Image -->
-          <div>
-            <%= f.label :banner, 'Банер', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <div class="flex justify-center items-center w-full">
-              <div class="relative flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface-strong transition-all duration-200 hover:border-brand/50 <%= 'border-status-danger-subtle-border dark:border-status-danger-solid' if scanlator.errors[:banner].any? %>"
-                   data-controller="dropzone">
-                <div class="pointer-events-none flex flex-col items-center justify-center pt-5 pb-6">
-                  <svg aria-hidden="true" class="mb-3 h-8 w-8 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-                  <p class="mb-2 text-sm text-fg-muted"><span class="font-medium">Натисніть,</span> аби обрати файл</p>
-                  <p class="text-xs text-fg-muted">SVG, PNG, JPEG чи WebP</p>
-                  <%= tag.div f.object.banner.blob&.filename, class: 'pointer-events-none mt-2 text-center text-sm text-fg-muted', data: { dropzone_target: 'name' } %>
-                </div>
-                <%= f.file_field :banner,
-                                 class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
-                                 aria: { label: 'Обрати банер' },
-                                 data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
-              </div>
-            </div>
-            <%= tag.p scanlator.errors[:banner].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-2 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:banner].first %>
-            <% end if scanlator.errors[:banner].any? %>
-          </div>
-
-          <!-- Avatar Image -->
-          <div>
-            <%= f.label :avatar, 'Портретик', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <div class="flex justify-center items-center w-full">
-              <div class="relative flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface-strong transition-all duration-200 hover:border-brand/50 <%= 'border-status-danger-subtle-border dark:border-status-danger-solid' if scanlator.errors[:avatar].any? %>"
-                   data-controller="dropzone">
-                <div class="pointer-events-none flex flex-col items-center justify-center pt-5 pb-6">
-                  <svg aria-hidden="true" class="mb-3 h-8 w-8 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                  <p class="mb-2 text-sm text-fg-muted"><span class="font-medium">Натисніть,</span> аби обрати файл</p>
-                  <p class="text-xs text-fg-muted">SVG, PNG, JPEG чи WebP</p>
-                  <%= tag.div f.object.avatar.blob&.filename, class: 'pointer-events-none mt-2 text-center text-sm text-fg-muted', data: { dropzone_target: 'name' } %>
-                </div>
-                <%= f.file_field :avatar,
-                                 class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
-                                 aria: { label: 'Обрати портретик' },
-                                 data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
-              </div>
-            </div>
-            <%= tag.p scanlator.errors[:avatar].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-2 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= scanlator.errors[:avatar].first %>
-            <% end if scanlator.errors[:avatar].any? %>
-          </div>
-        </div>
+        <% if scanlator.errors[:avatar].any? %>
+          <p class="mt-1 text-xs text-status-danger-solid"><%= scanlator.errors[:avatar].first %></p>
+        <% end %>
       </div>
 
-      <!-- Settings Section -->
-      <div class="bg-card rounded-xl border border-line p-6 shadow-sm">
-        <div class="flex items-center mb-4">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+      <div>
+        <span class="mb-1.5 block text-xs font-medium text-fg-muted">Банер</span>
+        <% banner_attached = f.object.banner.attached? %>
+        <div class="relative flex aspect-[16/7] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border border-dashed border-line-strong/70 bg-main transition-colors hover:border-brand/60 <%= 'border-status-danger-solid' if scanlator.errors[:banner].any? %>"
+             data-controller="dropzone"
+             data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
+          <%= tag.img src: (url_for(f.object.banner) if banner_attached),
+                      alt: '',
+                      class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless banner_attached}",
+                      data: { dropzone_target: 'preview' } %>
+          <div class="pointer-events-none flex flex-col items-center justify-center px-4 text-center <%= 'hidden' if banner_attached %>"
+               data-dropzone-target="placeholder">
+            <svg aria-hidden="true" class="mb-2 size-6 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+            <p class="text-xs text-fg-muted"><span class="font-medium text-fg">Натисніть</span> або перетягніть файл</p>
+            <p class="mt-0.5 text-[11px] text-fg-subtle">PNG, JPEG, WebP чи SVG</p>
           </div>
-          <h3 class="text-lg font-medium text-fg">Налаштування</h3>
+          <%= tag.div f.object.banner.blob&.filename,
+                      class: "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-black/55 px-2 py-1 text-center text-xs text-white #{'hidden' unless banner_attached}",
+                      data: { dropzone_target: 'name' } %>
+          <%= f.file_field :banner,
+                           class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',
+                           accept: 'image/jpeg,image/png,image/svg+xml,image/webp,image/avif',
+                           aria: { label: 'Обрати банер' },
+                           data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
         </div>
+        <% if scanlator.errors[:banner].any? %>
+          <p class="mt-1 text-xs text-status-danger-solid"><%= scanlator.errors[:banner].first %></p>
+        <% end %>
+      </div>
 
-        <div class="flex items-center p-4 bg-surface-strong rounded-lg border border-line-strong">
-          <%= f.input :convertable, as: :boolean, label: false, input_html: { class: 'w-4 h-4 text-fg-brand bg-surface-strong rounded border-line-strong focus:ring-brand' } %>
-          <label for="convertable" class="ml-3 text-sm text-fg-secondary">Дозволити конвертацію та завантаження творів у EPUB</label>
+      <div class="border border-line/70 bg-surface/40 px-3.5 py-3">
+        <div class="flex items-start gap-2.5">
+          <%= f.check_box :convertable, class: 'mt-0.5 size-4 border-line-strong bg-main text-fg-brand focus:ring-brand' %>
+          <%= f.label :convertable, 'Дозволити конвертацію та завантаження творів у EPUB', class: 'cursor-pointer text-xs text-fg-secondary' %>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Submit Section -->
-  <div class="mt-8 pt-6 border-t border-line">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center space-x-4">
-        <div class="flex items-center text-sm text-fg-muted">
-        </div>
-      </div>
-
-      <div class="flex items-center space-x-3">
-        <%= link_to "Скасувати", :back, class: "px-4 py-2 text-sm font-medium text-fg-secondary bg-card border border-line-strong rounded-lg hover:bg-surface-strong transition-colors duration-200" %>
-        <%= ui_button(as: :submit, label: 'Зберегти Профіль', size: :lg) %>
-      </div>
-    </div>
+  <div class="flex flex-wrap items-center justify-end gap-3 border-t border-line/70 pt-5">
+    <%= link_to 'Скасувати', studio_section_path(section: 'teams'),
+                class: 'border border-line-strong/70 bg-main px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:border-brand/60 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+    <%= ui_button(corners: :square, as: :submit, label: scanlator.persisted? ? 'Зберегти' : 'Створити команду') %>
   </div>
 </div>

@@ -1,0 +1,25 @@
+<div class="min-h-96 space-y-6 border border-line bg-main p-8" id="flash-toast-preview">
+  <p class="text-sm text-fg-muted">Top-right below the navbar. Hover pauses the timer.</p>
+  <div class="flex flex-wrap gap-3">
+    <%= render Ui::ButtonComponent.new(label: 'Notice (success)', variant: :outline, html: { data: { toast_type: 'notice', toast_message: 'На все добре!' } }) %>
+    <%= render Ui::ButtonComponent.new(label: 'Alert (warning)', variant: :outline, html: { data: { toast_type: 'alert', toast_message: 'Перевірте та виправте форму реєстрації.' } }) %>
+    <%= render Ui::ButtonComponent.new(label: 'Error', variant: :outline, html: { data: { toast_type: 'error', toast_message: 'Не вдалося зберегти зміни. Спробуйте ще раз.' } }) %>
+    <%= render Ui::ButtonComponent.new(label: 'Long notice', variant: :outline, html: { data: { toast_type: 'notice', toast_message: 'Полицю оновлено: додано 3 твори та збережено новий порядок відображення.' } }) %>
+    <%= render Ui::ButtonComponent.new(label: 'Toggle dark', variant: :ghost, html: { data: { toggle_dark: true } }) %>
+  </div>
+</div>
+<script>
+  import('flash_toast').then(({ showFlashToast }) => {
+    const root = document.getElementById('flash-toast-preview')
+
+    root.addEventListener('click', (event) => {
+      const button = event.target.closest('button')
+      if (!button) return
+      if (button.dataset.toggleDark) {
+        document.documentElement.classList.toggle('dark')
+        return
+      }
+      showFlashToast(button.dataset.toastMessage, button.dataset.toastType)
+    })
+  })
+</script>

@@ -1,32 +1,38 @@
 :root {
-  --ss-primary-color: #0891b2; /* Cyan color to match form theme */
-  --ss-bg-color: #f9fafb; /* Light gray background */
-  --ss-font-color: #111827; /* Dark text */
-  --ss-font-placeholder-color: #6b7280; /* Medium gray placeholder */
-  --ss-disabled-color: #e5e7eb; /* Light gray disabled */
-  --ss-border-color: #d1d5db; /* Light gray border */
-  --ss-highlight-color: #fef3c7; /* Light yellow highlight */
-  --ss-success-color: #059669; /* Green success */
-  --ss-error-color: #dc2626; /* Red error */
-  --ss-main-height: 30px;
+  --ss-primary-color: var(--color-brand, #f59e0b);
+  --ss-bg-color: var(--color-main, #ffffff);
+  --ss-font-color: var(--color-fg, #111827);
+  --ss-font-placeholder-color: var(--color-fg-subtle, #6b7280);
+  --ss-disabled-color: var(--color-surface-subtle, #e5e7eb);
+  --ss-border-color: var(--color-line-strong, #d1d5db);
+  --ss-highlight-color: var(--color-brand-subtle, #fef3c7);
+  --ss-chip-bg: var(--color-brand-subtle, #fef3c7);
+  --ss-chip-border: color-mix(in srgb, var(--color-brand, #f59e0b) 45%, transparent);
+  --ss-chip-text: var(--color-fg-brand, #b45309);
+  --ss-success-color: #059669;
+  --ss-error-color: #dc2626;
+  --ss-main-height: 36px;
   --ss-content-height: 300px;
-  --ss-spacing-l: 7px;
+  --ss-spacing-l: 8px;
   --ss-spacing-m: 5px;
   --ss-spacing-s: 3px;
-  --ss-animation-timing: 0.2s;
-  --ss-border-radius: 6px; /* Match form border radius */
+  --ss-animation-timing: 0.15s;
+  --ss-border-radius: 0px;
 }
 
 .dark {
-  --ss-primary-color: #f43f5e; /* Rose color for dark mode */
-  --ss-bg-color: #3f3f46; /* Dark zinc background */
-  --ss-font-color: #fafafa; /* Light text */
-  --ss-font-placeholder-color: #a1a1aa; /* Medium zinc placeholder */
-  --ss-disabled-color: #52525b; /* Dark zinc disabled */
-  --ss-border-color: #52525b; /* Dark zinc border */
-  --ss-highlight-color: #fef3c7; /* Light yellow highlight */
-  --ss-success-color: #10b981; /* Green success */
-  --ss-error-color: #ef4444; /* Red error */
+  --ss-primary-color: var(--color-brand, #fbbf24);
+  --ss-bg-color: var(--color-main, #18181b);
+  --ss-font-color: var(--color-fg, #fafafa);
+  --ss-font-placeholder-color: var(--color-fg-subtle, #a1a1aa);
+  --ss-disabled-color: var(--color-surface-subtle, #3f3f46);
+  --ss-border-color: var(--color-line-strong, #52525b);
+  --ss-highlight-color: var(--color-brand-subtle, #451a03);
+  --ss-chip-bg: var(--color-brand-subtle, #451a03);
+  --ss-chip-border: color-mix(in srgb, var(--color-brand, #fbbf24) 45%, transparent);
+  --ss-chip-text: var(--color-fg-brand, #fcd34d);
+  --ss-success-color: #10b981;
+  --ss-error-color: #ef4444;
 }
 
 @keyframes ss-valueIn {
@@ -58,14 +64,17 @@
 }
 
 .ss-main {
-  display: flex;
+  display: flex !important;
+  align-items: center;
   background-color: var(--ss-bg-color);
   color: var(--ss-font-color);
   border: 1px solid var(--ss-border-color);
 }
 
 .ss-main:focus {
-  box-shadow: 0 0 5px var(--ss-primary-color)
+  border-color: var(--ss-primary-color);
+  outline: 1px solid var(--ss-primary-color);
+  box-shadow: none
 }
 
 .ss-main.ss-disabled {
@@ -145,8 +154,9 @@
   user-select: none;
   align-items: center;
   width: fit-content;
-  background-color: var(--ss-primary-color);
-  border-radius: var(--ss-border-radius);
+  background-color: var(--ss-chip-bg);
+  border: 1px solid var(--ss-chip-border);
+  border-radius: 0px;
   animation-name: ss-valueIn;
   animation-duration: var(--ss-animation-timing);
   animation-timing-function: ease-out;
@@ -161,7 +171,8 @@
 
 .ss-main .ss-values .ss-value .ss-value-text {
   font-size: 12px;
-  color: var(--ss-bg-color);
+  font-weight: 500;
+  color: var(--ss-font-color);
   line-height: 1;
   padding: var(--ss-spacing-s) var(--ss-spacing-m)
 }
@@ -173,7 +184,7 @@
   width: var(--ss-spacing-l);
   padding: var(--ss-spacing-s) var(--ss-spacing-m);
   cursor: pointer;
-  border-left: solid 1px var(--ss-bg-color);
+  border-left: solid 1px var(--ss-chip-border);
   box-sizing: content-box
 }
 
@@ -184,7 +195,7 @@
 
 .ss-main .ss-values .ss-value .ss-value-delete svg path {
   fill: none;
-  stroke: var(--ss-bg-color);
+  stroke: var(--ss-chip-text);
   stroke-width: 18;
   stroke-linecap: round;
   stroke-linejoin: round
@@ -217,10 +228,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   width: 12px;
   height: 12px;
-  margin: auto var(--ss-spacing-m) auto var(--ss-spacing-m)
+  margin: auto 0.75rem auto 0.5rem
 }
 
 .ss-main .ss-arrow path {
@@ -303,7 +314,9 @@
 }
 
 .ss-content .ss-search input:focus {
-  box-shadow: 0 0 5px var(--ss-primary-color)
+  border-color: var(--ss-primary-color);
+  outline: 1px solid var(--ss-primary-color);
+  box-shadow: none
 }
 
 .ss-content .ss-search .ss-addable {
@@ -465,13 +478,14 @@
 }
 
 .ss-content .ss-list .ss-option:hover {
-  color: var(--ss-bg-color);
-  background-color: var(--ss-primary-color)
+  color: var(--ss-chip-text);
+  background-color: var(--ss-chip-bg)
 }
 
 .ss-content .ss-list .ss-option.ss-highlighted,.ss-content .ss-list .ss-option:not(.ss-disabled).ss-selected {
-  color: var(--ss-bg-color);
-  background-color: var(--ss-primary-color)
+  color: var(--ss-chip-text);
+  background-color: var(--ss-chip-bg);
+  font-weight: 500
 }
 
 .ss-content .ss-list .ss-option.ss-disabled {

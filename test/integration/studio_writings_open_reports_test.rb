@@ -28,8 +28,7 @@ class StudioWritingsOpenReportsTest < ActionDispatch::IntegrationTest
     get studio_index_path(tab: 'writings')
 
     assert_response :success
-    assert_select '[aria-label=Статистика] [title=?]', label, text: /2/
-    assert_select '[aria-label=Статистика] [role=tooltip]', text: label
+    assert_select 'span', text: "2 #{label}"
   end
 
   test 'writings tab hides open report counts when there are none' do
@@ -38,7 +37,6 @@ class StudioWritingsOpenReportsTest < ActionDispatch::IntegrationTest
     get studio_index_path(tab: 'writings')
 
     assert_response :success
-    assert_select '[aria-label=Статистика]'
-    assert_select '.text-status-warning-subtle-fg', count: 0
+    assert_select 'span', text: /помил/, count: 0
   end
 end

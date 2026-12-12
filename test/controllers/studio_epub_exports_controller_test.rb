@@ -5,19 +5,20 @@ require 'test_helper'
 class StudioEpubExportsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'studio epub tab is remembered in the session' do
+  test 'studio epub section renders at its URL and does not rely on the session' do
     sign_in users(:user_one)
 
-    get studio_index_path(tab: 'epub_exports')
+    get studio_section_path(section: 'exports')
 
     assert_response :success
-    assert_equal 'epub_exports', session[:studio_tab]
+    assert_select '#epub_exports-tab[aria-current=page]'
+    assert_nil session[:studio_tab]
   end
 
-  test 'studio epub tab shows only current user exports' do
-    user = users(:user_one)
+  test 'studio epub tab shows only current user exports for regular user' do
+    user = users(:user_two)
     own_export = create_epub_export(user, 'own.epub')
-    create_epub_export(users(:user_two), 'other.epub')
+    create_epub_export(users(:user_one), 'other.epub')
     sign_in user
 
     get studio_index_path(tab: 'epub_exports')
@@ -25,6 +26,19 @@ class StudioEpubExportsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes response.body, own_export.filename
     assert_not_includes response.body, 'other.epub'
+  end
+
+  test 'studio epub tab shows all exports for admin' do
+    admin = users(:user_one)
+    own_export = create_epub_export(admin, 'own.epub')
+    other_export = create_epub_export(users(:user_two), 'other.epub')
+    sign_in admin
+
+    get studio_index_path(tab: 'epub_exports')
+
+    assert_response :success
+    assert_includes response.body, own_export.filename
+    assert_includes response.body, other_export.filename
   end
 
   private

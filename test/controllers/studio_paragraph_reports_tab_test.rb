@@ -21,7 +21,7 @@ class StudioParagraphReportsTabTest < ActionDispatch::IntegrationTest
     get studio_index_path(tab: 'notifications')
 
     assert_response :success
-    assert_select '#studio-paragraph-reports-heading', text: /Повідомлення про помилки/
+    assert_select 'nav[aria-label="Фільтр вхідних"] a', text: /Помилки/
     assert_select 'blockquote', text: /Цитата для Studio/
   end
 
@@ -47,7 +47,7 @@ class StudioParagraphReportsTabTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'blockquote', text: /Цитата для Studio/, count: 0
-    assert_select '#studio-paragraph-reports-heading', count: 0
+    assert_select 'nav[aria-label="Фільтр вхідних"] a', text: /Помилки\s*0/
   end
 
   test 'a reader without a team does not see the paragraph reports section' do
@@ -58,7 +58,7 @@ class StudioParagraphReportsTabTest < ActionDispatch::IntegrationTest
     get studio_index_path(tab: 'notifications')
 
     assert_response :success
-    assert_select '#studio-paragraph-reports-heading', count: 0
+    assert_select 'nav[aria-label="Фільтр вхідних"] a', text: /Помилки/, count: 0
     assert_select 'blockquote', text: /Цитата для Studio/, count: 0
   end
 

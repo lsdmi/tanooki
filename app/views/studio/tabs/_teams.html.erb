@@ -1,43 +1,82 @@
 <% scanlators = local_assigns.fetch(:scanlators, []) %>
 <% pagy = local_assigns.fetch(:pagy, nil) %>
-<div class="space-y-6">
-  <%= render 'studio/tabs/api_tokens', api_tokens: local_assigns.fetch(:api_tokens, []) %>
+<% tf = local_assigns[:teams_filter] %>
+<% chip_classes = 'inline-flex items-center gap-1.5 border px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
 
-  <!-- CTA Card -->
-  <div class="col-span-2 rounded-lg border border-line bg-card p-6 text-center shadow-sm relative overflow-hidden">
-    <!-- SVG Ornament -->
-    <%= render 'shared/jellyfish_ornament' %>
-    <div class="mx-auto h-20 w-20 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-      <svg class="h-10 w-10 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-      </svg>
-    </div>
-    <h3 class="mb-2 text-lg font-medium leading-none text-fg relative z-10">Додайте команду!</h3>
-    <p class="mb-4 text-fg-muted relative z-10">Створіть перекладацьку сторінку, щоб керувати командою та взаємодіяти з читачами!</p>
-    <%= ui_button(as: :link, href: new_scanlator_path, html: { data: { turbo: false }, class: 'relative z-10' }) do %>
-      <svg class="w-5 h-5 -ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-      </svg>
-      Додати команду
+<div class="space-y-5">
+  <div class="relative z-20 flex flex-wrap items-center gap-2">
+    <% if tf %>
+      <%= form_with url: studio_section_path(section: 'teams'), method: :get,
+                    data: { controller: 'debounced-submit', turbo_frame: 'scanlators-list', turbo_action: 'advance' },
+                    class: 'flex min-w-[14rem] flex-1 items-center border border-line/70 bg-surface/55 backdrop-blur-sm' do %>
+        <%= hidden_field_tag :sort, tf.sort unless tf.sort == 'title' %>
+        <div class="relative flex min-w-0 flex-1 items-center">
+          <span class="pointer-events-none pl-3.5 text-fg-subtle">
+            <%= origami_nav_icon(:search, 'size-4 shrink-0') %>
+          </span>
+          <%= text_field_tag :q, tf.query,
+                             placeholder: 'Пошук команди за назвою...',
+                             autocomplete: 'off',
+                             data: { action: 'input->debounced-submit#submit' },
+                             aria: { label: 'Пошук команди за назвою' },
+                             class: 'w-full border-0 bg-transparent px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-0' %>
+          <% if tf.query.present? %>
+            <%= link_to 'Скинути', studio_section_path(section: 'teams', **tf.url_params(q: nil)),
+                        data: { turbo_frame: 'tab-content', turbo_action: 'advance' },
+                        class: 'mr-2.5 shrink-0 px-2 py-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg-brand' %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% sort_options = [['title', 'За назвою'], ['fictions', 'Більше творів'], ['newest', 'Новіші']] %>
+      <% current_sort_label = sort_options.to_h.fetch(tf.sort, 'За назвою') %>
+      <div class="relative" data-controller="dropdown" data-action="keydown.esc->dropdown#close click@window->dropdown#closeOutside">
+        <button type="button"
+                data-action="dropdown#toggle"
+                data-dropdown-target="button"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                class="<%= chip_classes %> border-line/70 bg-main/70 font-medium text-fg hover:border-line-strong hover:text-fg-brand">
+          <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-fg-subtle">Сортування</span>
+          <span><%= current_sort_label %></span>
+          <svg class="size-3.5 text-fg-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div data-dropdown-target="menu"
+             role="menu"
+             class="absolute right-0 top-full z-40 mt-1 hidden min-w-44 border border-line-strong/70 bg-main py-1 shadow-lg">
+          <% sort_options.each do |value, label| %>
+            <% selected = tf.sort == value %>
+            <%= link_to label,
+                        studio_section_path(section: 'teams', **tf.url_params(sort: (value unless value == 'title'))),
+                        role: 'menuitem',
+                        data: { turbo_frame: 'tab-content', turbo_action: 'advance', action: 'click->dropdown#close' },
+                        class: "block px-4 py-2 text-sm transition-colors #{selected ? 'bg-brand-subtle/60 font-medium text-fg-brand' : 'text-fg hover:bg-brand-subtle/40 hover:text-fg-brand'}" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= ui_button(corners: :square, as: :link, href: new_scanlator_path, html: { data: { turbo: false }, class: 'ml-auto shrink-0' }) do %>
+      <%= studio_origami_icon(:plus, 'size-3.5') %>
+      <span>Додати команду</span>
     <% end %>
   </div>
 
-  <!-- Teams List -->
-  <% if scanlators.any? %>
-    <%= turbo_frame_tag "scanlators-list" do %>
-      <%= render 'scanlators/team_grid', scanlators: scanlators, pagy: pagy %>
-    <% end %>
-  <% else %>
-    <div class="rounded-lg border border-line bg-card p-8 text-center shadow-sm relative overflow-hidden">
-      <!-- SVG Ornament -->
-      <%= render 'shared/ornament' %>
-      <div class="mx-auto h-16 w-16 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-        <svg class="h-8 w-8 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
+  <%= turbo_frame_tag 'scanlators-list', class: 'block space-y-5' do %>
+    <% if scanlators.any? %>
+      <%= render 'scanlators/team_grid', scanlators: scanlators, pagy: pagy, teams_filter: tf %>
+    <% elsif tf&.query.present? %>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Нічого не знайдено</h3>
+        <p class="mt-1 text-sm text-fg-muted">Спробуйте інший запит або скиньте пошук.</p>
       </div>
-      <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Команди відсутні</h3>
-      <p class="mb-2 text-fg-muted relative z-10">Створіть команду та почніть перекладати разом!</p>
-    </div>
+    <% else %>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Команди відсутні</h3>
+        <p class="mt-1.5 text-sm text-fg-muted">Створіть команду та почніть перекладати разом.</p>
+      </div>
+    <% end %>
   <% end %>
 </div>

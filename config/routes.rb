@@ -203,6 +203,11 @@ Rails.application.routes.draw do
       get :tab
     end
   end
+  # Section URLs (/studio/works). Slugs must match Studio::TabCatalog::SECTION_TABS.
+  get 'studio/:section', to: 'studio#index', as: :studio_section,
+                         constraints: {
+                           section: /works|posts|shelves|exports|teams|inbox|profile|settings|access|pokemons/
+                         }
   namespace :studio do
     resources :paragraph_reports, only: :update
   end
@@ -275,6 +280,8 @@ Rails.application.routes.draw do
 
   get '/pokemon/wild', to: 'wild_encounters#show', as: :wild_encounter
   get '/pokemon/dex', to: 'pokemon_dex#show', as: :pokemon_dex
+  get '/pokemon/bag', to: 'pokemon_bag#show', as: :pokemon_bag
+  get '/pokemon/top_trainers', to: 'pokemon_top_trainers#show', as: :pokemon_top_trainers
   post '/pokemon/catch', to: 'user_pokemons#create', as: :catch_pokemon
   post '/pokemon/training', to: 'user_pokemons#training', as: :training_pokemon
   patch '/pokemon/teams', to: 'pokemon_teams#update', as: :pokemon_teams

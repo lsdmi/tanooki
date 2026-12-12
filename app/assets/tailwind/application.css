@@ -5,6 +5,7 @@
 @source '../../views/**/*.{erb,html}';
 @source '../../javascript/controllers/reader_settings_controller.js';
 @source '../../javascript/flash_toast.js';
+@source '../../javascript/controllers/chat_widget_controller.js';
 
 @theme {
   /* @font-face rules live in stylesheets/application.css (Propshaft digests the font URLs there). */

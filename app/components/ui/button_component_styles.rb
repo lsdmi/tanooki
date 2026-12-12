@@ -53,9 +53,31 @@ module Ui
       lg: 'size-10 rounded-lg'
     }.freeze
 
+    SQUARE_VARIANT_OVERRIDES = {
+      outline: [
+        'border-fg/25 bg-surface/60 text-fg backdrop-blur-sm',
+        'hover:border-brand hover:text-fg-brand focus-visible:ring-brand'
+      ].join(' ').freeze
+    }.freeze
+
+    # Square text buttons copy the orange «Сховище» button from /library: bold caps, roomy padding, a firmer shadow.
+    SQUARE_TEXT_CLASSES = 'px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em]'
+    SQUARE_TEXT_SIZE_PATTERN = /\b(?:px|py)-\S+|\btext-(?:xs|sm|base)\b/
+
     # Figma's resting shadow; ghost has none and :fab brings its own shadow-lg.
     SHADOW_CLASSES = 'shadow-xs'
     UNSHADOWED_VARIANTS = %i[ghost].freeze
+
+    def square_size_classes(classes, icon_only)
+      stripped = classes.gsub(/\brounded(?:-\w+)?/, 'rounded-none')
+      return stripped if icon_only
+
+      "#{stripped.gsub(SQUARE_TEXT_SIZE_PATTERN, '').squish} #{SQUARE_TEXT_CLASSES}"
+    end
+
+    def shadow_class_for(corners, variant)
+      corners == :square && variant == :primary ? 'shadow-sm' : SHADOW_CLASSES
+    end
 
     INERT_LINK_CLASSES = 'pointer-events-none opacity-50'
     SPINNER_CLASSES = 'size-4 shrink-0 animate-spin'

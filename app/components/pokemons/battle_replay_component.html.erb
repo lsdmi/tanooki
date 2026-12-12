@@ -33,7 +33,7 @@
         </div>
       </div>
 
-      <div class="grid cursor-pointer grid-cols-3 items-center gap-2 rounded-lg bg-surface p-3 ring-1 ring-inset ring-line sm:gap-3 sm:p-4"
+      <div class="grid cursor-pointer grid-cols-3 items-center gap-2 border border-line bg-surface p-3 sm:gap-3 sm:p-4"
            data-action="click->battle-replay#stepForward"
            title="<%= t('pokemons.battle.replay.step_forward') %>">
         <div class="flex min-w-0 flex-col items-center gap-1 justify-self-center">
@@ -42,7 +42,7 @@
             <img data-battle-replay-target="attackerSprite" alt="" class="size-12 object-contain sm:size-14" hidden decoding="async">
           </div>
           <% if hp_bars? %>
-            <div class="h-1.5 w-full max-w-[6.5rem] overflow-hidden rounded-full bg-line"
+            <div class="h-1.5 w-full max-w-[6.5rem] overflow-hidden bg-line"
                  data-battle-replay-target="attackerMeter"
                  role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
               <div data-battle-replay-target="attackerHp" class="h-full w-full bg-status-success-solid transition-[width] duration-300 ease-out"></div>
@@ -66,7 +66,7 @@
             <img data-battle-replay-target="defenderSprite" alt="" class="size-12 object-contain sm:size-14" hidden decoding="async">
           </div>
           <% if hp_bars? %>
-            <div class="h-1.5 w-full max-w-[6.5rem] overflow-hidden rounded-full bg-line"
+            <div class="h-1.5 w-full max-w-[6.5rem] overflow-hidden bg-line"
                  data-battle-replay-target="defenderMeter"
                  role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
               <div data-battle-replay-target="defenderHp" class="h-full w-full bg-status-success-solid transition-[width] duration-300 ease-out"></div>
@@ -78,7 +78,7 @@
     <% end %>
   <% end %>
 
-  <div class="flex flex-col gap-1 rounded-lg bg-surface p-4 ring-1 ring-inset ring-line">
+  <div class="flex flex-col gap-1 border border-line bg-surface p-4">
     <%= tag.h3 battle.legacy? ? 'Бій завершено!' : t('pokemons.battle.finished', count: rounds_count),
                class: 'text-sm/5 font-medium text-fg' %>
     <p class="text-sm/5 text-fg-secondary">

@@ -8,7 +8,8 @@ export default class extends Controller {
     connectSlimSelect(this, () => new SlimSelect({
       select: this.element,
       settings: {
-        closeOnSelect: false,
+        closeOnSelect: !this.element.multiple,
+        showSearch: this.element.multiple || this.element.options.length > 6,
         placeholderText: "Оберіть зі списку",
         searchPlaceholder: 'Пошук',
         searchText: 'Нічого не знайдено',

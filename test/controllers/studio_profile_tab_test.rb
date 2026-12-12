@@ -2,31 +2,40 @@
 
 require 'test_helper'
 
-# The Studio «Профіль» tab: account, content filter and notification settings as sections of one screen.
+# Studio «Профіль» holds the account form. The 18+ filter and notifications moved to «Налаштування».
 class StudioProfileTabTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
   setup do
     sign_in users(:user_two)
+  end
+
+  test 'profile is the account form without section tabs' do
     get studio_index_path(tab: 'profile')
+
+    assert_select '[role=tablist]', count: 0
+    assert_select 'section#profile-account #user_avatar_id'
   end
 
-  test 'sections are tabs' do
-    assert_select '[role=tablist] a[role=tab][data-tabs-target=tab]', count: 3
+  test 'profile no longer carries the content filter or notification cards' do
+    get studio_index_path(tab: 'profile')
+
+    assert_select '#content-filter-card', count: 0
+    assert_select '#notification-settings-card', count: 0
   end
 
-  test 'the account tab is selected first' do
-    assert_select 'a#profile-tab-account[aria-selected=true]', text: 'Акаунт'
-    assert_select 'a#profile-tab-content[aria-selected=false]', text: 'Контент'
+  test 'profile forwards legacy #content and #notifications links to settings' do
+    get studio_index_path(tab: 'profile')
+
+    assert_select '[data-controller~=studio-legacy-anchor][data-studio-legacy-anchor-settings-path-value=?]',
+                  studio_section_path(section: 'settings')
   end
 
-  test 'the notifications tab follows the content one' do
-    assert_select 'a#profile-tab-notifications[aria-selected=false]', text: 'Сповіщення'
-  end
+  test 'settings page holds the content filter and the notification sections' do
+    get studio_section_path(section: 'settings')
 
-  test 'only the account panel is open' do
-    assert_select 'section#profile-panel-account:not([hidden]) #user_avatar_id'
-    assert_select 'section#profile-panel-content[hidden] #content-filter-card'
-    assert_select 'section#profile-panel-notifications[hidden] #notification-settings-card'
+    assert_response :success
+    assert_select 'section#content #content-filter-card'
+    assert_select 'section#notifications #notification-settings-card'
   end
 end

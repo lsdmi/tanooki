@@ -10,6 +10,7 @@ module ApplicationHelper
   include Comments::PresentationHelper
   include Contests::PagesHelper
   include Notifications::NavBadgeHelper
+  include Studio::InboxTimelineHelper
   include Studio::MenuHelper
   include ExternalUrls::UrlsHelper
   include Fictions::FormattingHelper

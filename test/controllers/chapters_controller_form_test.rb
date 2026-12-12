@@ -104,7 +104,7 @@ class ChaptersControllerFormTest < ActionDispatch::IntegrationTest
     get new_chapter_url(fiction: 'one')
 
     assert_select 'input[data-published-at-suggestion-target=date]'
-    assert_select 'select[data-published-at-suggestion-target=time]'
+    assert_select 'input[data-published-at-suggestion-target=time]'
   end
 
   test 'new chapter form offers no schedule suggestion when the latest chapter is live' do

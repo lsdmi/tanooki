@@ -3,7 +3,7 @@
 
 <%= link_to reading_path(fiction),
             turbo_drive_visit_data.merge(
-              class: 'mt-2 block rounded-md border border-line bg-surface/70 px-3 py-2 text-xs leading-snug text-fg-secondary hover:bg-surface-strong dark:bg-main/40 dark:hover:bg-surface/60'
+              class: 'inline-flex items-center gap-1.5 border-l-2 border-line-strong bg-surface/60 px-2 py-0.5 text-[11px] leading-snug text-fg-muted transition-colors hover:border-brand hover:bg-brand-subtle/30 hover:text-fg'
             ) do %>
-  <p class="whitespace-normal"><%= flag.body %></p>
+  <span><%= flag.body %></span>
 <% end %>

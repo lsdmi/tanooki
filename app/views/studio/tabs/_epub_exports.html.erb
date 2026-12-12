@@ -1,91 +1,64 @@
 <% epub_export_requests = local_assigns.fetch(:epub_export_requests, []) %>
+<% pagy = local_assigns[:pagy] %>
+<% has_pending = epub_export_requests.any? { |request| !request.downloadable? && !request.failed? } %>
 
-<div class="space-y-6">
-  <div class="rounded-lg border border-line bg-card p-6 text-center shadow-sm relative overflow-hidden">
-    <%= render 'shared/jellyfish_ornament' %>
-    <div class="mx-auto h-20 w-20 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-      <svg class="h-10 w-10 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14" />
-      </svg>
-    </div>
-    <h3 class="mb-2 text-lg font-medium leading-none text-fg relative z-10">EPUB-завантаження</h3>
-    <p class="text-fg-muted relative z-10">Останні згенеровані EPUB-файли доступні протягом 24 годин.</p>
+<div class="space-y-5"
+     data-controller="epub-exports-poll"
+     data-epub-exports-poll-active-value="<%= has_pending %>"
+     data-epub-exports-poll-url-value="<%= studio_section_path(section: 'exports', page: pagy&.page) %>">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <p class="text-xs text-fg-muted">
+      Останні згенеровані EPUB-файли доступні протягом <span class="font-medium text-fg-secondary">24 годин</span>.
+    </p>
   </div>
 
   <% if epub_export_requests.any? %>
-    <div class="rounded-lg border border-line bg-card shadow-sm">
-      <div class="hidden sm:block rounded-lg relative overflow-x-auto">
-        <%= render 'shared/jellyfish_ornament' %>
-        <table class="w-full divide-y divide-line text-left text-sm text-fg">
-          <thead class="bg-brand-subtle text-xs uppercase tracking-normal text-fg-muted">
-            <tr>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary">Файл</th>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Статус</th>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Створено</th>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-right">Дії</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-line">
-            <% epub_export_requests.each do |export_request| %>
-              <tr class="hover:bg-brand-subtle transition-colors duration-200">
-                <th scope="row" class="p-4 text-sm font-medium text-fg">
-                  <%= export_request.filename.presence || export_request.volume_title.presence || "EPUB ##{export_request.id}" %>
-                </th>
-                <td class="p-4 text-center text-sm text-fg-muted"><%= export_request.status_label %></td>
-                <td class="whitespace-nowrap p-4 text-center text-sm text-fg-muted">
-                  <%= l(export_request.created_at, format: :short_datetime) %>
-                </td>
-                <td class="p-4 text-right">
-                  <% if export_request.downloadable? %>
-                    <%= ui_button(as: :link,
-                                  href: url_for(controller: :downloads, action: :epub_export_file, token: export_request.token, only_path: true),
-                                  size: :lg,
-                                  label: 'Завантажити',
-                                  html: { data: { turbo: false } }) %>
-                  <% elsif export_request.failed? %>
-                    <span class="text-sm text-status-danger-solid"><%= export_request.error_message.presence || t('downloads.alerts.error') %></span>
-                  <% else %>
-                    <span class="text-sm text-fg-muted">Готується...</span>
-                  <% end %>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
+    <div class="divide-y divide-line/70 border border-line/70 bg-surface/65 backdrop-blur-sm">
+      <% epub_export_requests.each do |export_request| %>
+        <article class="flex items-center justify-between gap-3 px-3.5 py-3 transition-colors hover:bg-brand-subtle/20 sm:px-4">
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-medium text-fg">
+              <%= export_request.filename.presence || export_request.volume_title.presence || "EPUB ##{export_request.id}" %>
+            </p>
+            <p class="mt-0.5 text-xs tabular-nums text-fg-subtle">
+              <%= l(export_request.created_at, format: :short_datetime) %>
+              <span aria-hidden="true" class="text-line-strong">·</span>
+              <%= export_request.status_label %>
+            </p>
+          </div>
 
-      <div class="space-y-3 p-4 sm:hidden">
-        <% epub_export_requests.each do |export_request| %>
-          <article class="rounded-lg border border-line bg-card p-4 shadow-sm">
-            <p class="font-medium text-fg"><%= export_request.filename.presence || export_request.volume_title.presence || "EPUB ##{export_request.id}" %></p>
-            <p class="mt-1 text-sm text-fg-muted"><%= l(export_request.created_at, format: :short_datetime) %> · <%= export_request.status_label %></p>
-            <div class="mt-3">
-              <% if export_request.downloadable? %>
-                <%= ui_button(as: :link,
-                              href: url_for(controller: :downloads, action: :epub_export_file, token: export_request.token, only_path: true),
-                              size: :lg,
-                              label: 'Завантажити',
-                              html: { data: { turbo: false } }) %>
-              <% elsif export_request.failed? %>
-                <span class="text-sm text-status-danger-solid"><%= export_request.error_message.presence || t('downloads.alerts.error') %></span>
-              <% else %>
-                <span class="text-sm text-fg-muted">Готується...</span>
-              <% end %>
-            </div>
-          </article>
-        <% end %>
-      </div>
+          <div class="shrink-0">
+            <% if export_request.downloadable? %>
+              <%= ui_button(corners: :square, as: :link,
+                            href: url_for(controller: :downloads, action: :epub_export_file, token: export_request.token, only_path: true),
+                            size: :sm,
+                            label: 'Завантажити',
+                            html: { data: { turbo: false } }) %>
+            <% elsif export_request.failed? %>
+              <span class="text-xs text-status-danger-solid"><%= export_request.error_message.presence || t('downloads.alerts.error') %></span>
+            <% else %>
+              <span class="inline-flex items-center gap-1.5 text-xs text-fg-muted">
+                <span class="size-1.5 animate-pulse bg-brand" aria-hidden="true"></span>
+                Готується...
+              </span>
+            <% end %>
+          </div>
+        </article>
+      <% end %>
     </div>
+
+    <% if pagy && pagy.pages > 1 %>
+      <%= ui_pagination(
+            pagy,
+            frame_id: 'tab-content',
+            form_path: studio_section_path(section: 'exports'),
+            html: { class: 'pt-1' }
+          ) %>
+    <% end %>
   <% else %>
-    <div class="rounded-lg border border-line bg-card p-8 text-center shadow-sm relative overflow-hidden">
-      <%= render 'shared/ornament' %>
-      <div class="mx-auto h-16 w-16 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-        <svg class="h-8 w-8 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14" />
-        </svg>
-      </div>
-      <h3 class="mb-2 text-lg font-medium text-fg relative z-10">У вас ще немає EPUB-завантажень</h3>
-      <p class="text-fg-muted relative z-10">Коли ви створите EPUB, він з'явиться тут.</p>
+    <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+      <h3 class="text-base font-semibold text-fg">У вас ще немає EPUB-завантажень</h3>
+      <p class="mt-1.5 text-sm text-fg-muted">Коли ви створите EPUB, він з'явиться тут.</p>
     </div>
   <% end %>
 </div>

@@ -8,6 +8,6 @@ class OauthConnectionsController < ApplicationController
     application = Doorkeeper::Application.find_by!(uid: params.expect(:id))
     Doorkeeper::AccessToken.revoke_all_for(application.id, current_user)
     Doorkeeper::AccessGrant.revoke_all_for(application.id, current_user)
-    redirect_to studio_index_path(tab: 'teams'), notice: t('oauth_connections.revoked')
+    redirect_to studio_section_path(section: 'access'), notice: t('oauth_connections.revoked')
   end
 end

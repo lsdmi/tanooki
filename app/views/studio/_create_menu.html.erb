@@ -1,0 +1,30 @@
+<%# The one place to make something in Studio. A native disclosure, so it works without JavaScript and survives tab switches. %>
+<details id="studio-create" class="group mb-5 lg:mb-6">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-2 border border-brand bg-brand px-3.5 py-2.5 text-sm font-semibold text-fg-on-brand transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+    <span class="inline-flex items-center gap-3">
+      <%= stroke_icon(:plus, 'size-5') %>
+      <span>Створити</span>
+    </span>
+    <svg class="size-3.5 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+    </svg>
+  </summary>
+
+  <ul class="mt-2 divide-y divide-line/60 border border-line-strong/70 border-t-2 border-t-brand bg-main">
+    <% [
+         [new_fiction_path, 'Твір', 'Ранобе або переклад з розділами'],
+         [new_publication_path, 'Публікація', 'Допис у блозі команди або читача'],
+         [new_bookshelf_path, 'Полиця', 'Добірка творів для читачів'],
+         [new_scanlator_path, 'Команда', 'Переклади, розділи і учасники']
+       ].each do |path, title, hint| %>
+      <li>
+        <%= link_to path, turbo_drive_visit_data.merge(class: 'flex items-start gap-3 px-4 py-3 transition-colors hover:bg-brand-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand') do %>
+          <span class="min-w-0">
+            <span class="block text-[13px] font-medium text-fg"><%= title %></span>
+            <span class="block text-xs text-fg-muted"><%= hint %></span>
+          </span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</details>

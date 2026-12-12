@@ -60,6 +60,7 @@ export default class extends Controller {
     this.fp = flatpickr(el, {
       dateFormat: "Y-m-d",
       locale: ukrainianLocale,
+      monthSelectorType: "static",
       allowInput: true,
       disableMobile: true,
     })
@@ -75,13 +76,13 @@ export default class extends Controller {
   }
 
   destroyPickerAndStripPortal() {
-    if (this.fp) {
-      try {
-        this.fp.destroy()
-      } finally {
-        this.fp = null
-      }
+    if (!this.fp) return
+    const container = this.fp.calendarContainer
+    try {
+      this.fp.destroy()
+    } finally {
+      this.fp = null
+      container?.remove()
     }
-    document.querySelectorAll(".flatpickr-calendar").forEach((node) => node.remove())
   }
 }

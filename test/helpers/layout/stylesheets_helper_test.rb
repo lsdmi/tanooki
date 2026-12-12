@@ -48,10 +48,10 @@ module Layout
       assert_equal %w[home_showcase], page_stylesheets
     end
 
-    test 'studio index loads sweetalert styles deferred' do
+    test 'studio index loads slimselect, home_showcase, and sweetalert styles deferred' do
       assign_controller(:studio, :index)
 
-      assert_equal %w[sweetal2], page_stylesheets
+      assert_equal %w[slimselect home_showcase sweetal2], page_stylesheets
       assert deferred_page_stylesheet?('sweetal2')
     end
 

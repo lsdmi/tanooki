@@ -1,4 +1,4 @@
-<div class="mt-4 rounded-lg border border-line bg-surface-strong p-4">
-  <p class="text-sm font-medium text-fg"><%= t('api_tokens.limits_title') %></p>
+<div class="border-l-2 border-l-brand bg-surface/40 px-3.5 py-3">
+  <p class="text-xs font-semibold uppercase tracking-[0.12em] text-fg-muted"><%= t('api_tokens.limits_title') %></p>
   <%= render 'shared/api_limits', usage: Api::Limits::Usage.snapshot(current_user) %>
 </div>

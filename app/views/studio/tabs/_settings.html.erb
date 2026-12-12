@@ -1,0 +1,11 @@
+<%# Studio «Налаштування»: the 18+ content filter and notification settings, as two anchored sections. %>
+<%# Each section scrolls under the sticky navbar (scroll-mt), so /studio/settings#content lands on the title. %>
+<div class="space-y-8">
+  <section id="content" class="scroll-mt-24" aria-label="<%= t('content_filters.title') %>">
+    <%= render 'studio/tabs/content_filter' %>
+  </section>
+
+  <section id="notifications" class="scroll-mt-24" aria-label="Сповіщення">
+    <%= render Notifications::SettingsCardComponent.new(user: current_user) %>
+  </section>
+</div>

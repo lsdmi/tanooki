@@ -294,35 +294,57 @@ export default class extends Controller {
     try {
       if (!this.hasMessagesTarget || !this.messagesTarget || !data) return
 
+      const authorName = data.user_name || 'User'
+      const lastMessage = this.messagesTarget.lastElementChild
+      const dayKey = data.created_at ? new Date(data.created_at).toDateString() : ''
+      const newDay = Boolean(dayKey) && (!lastMessage || lastMessage.dataset.day !== dayKey)
+      const grouped = Boolean(!newDay && lastMessage && lastMessage.dataset.userName === authorName)
+
+      if (newDay) {
+        this.messagesTarget.insertAdjacentHTML('beforeend', `
+        <div class="-mx-3.5 flex items-center gap-3 py-1.5" data-day="${dayKey}">
+          <span class="h-px flex-1 bg-line/70"></span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">${this.dayLabel(data.created_at)}</span>
+          <span class="h-px flex-1 bg-line/70"></span>
+        </div>
+      `)
+      }
+
       const defaultAvatar = `data:image/svg+xml;base64,${this.safeBtoa(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-          <circle cx="16" cy="16" r="16" fill="#0891b2"/>
-          <text x="16" y="20" text-anchor="middle" fill="white" font-size="12" font-family="Arial, sans-serif">
-            ${(data.user_name || 'U').charAt(0).toUpperCase()}
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+          <circle cx="14" cy="14" r="14" fill="#d97706"/>
+          <text x="14" y="18" text-anchor="middle" fill="#09090b" font-size="11" font-weight="600" font-family="Arial, sans-serif">
+            ${authorName.charAt(0).toUpperCase()}
           </text>
         </svg>
       `)}`
 
       const avatarUrl = data.user_avatar || defaultAvatar
-      const messageHtml = `
-        <div class="flex items-start space-x-3" data-message-id="${data.id || Date.now()}">
-          <div class="flex-shrink-0">
-            <img src="${avatarUrl}" alt="${data.user_name || 'User'}" class="w-8 h-8 rounded-full border border-brand/30">
+      const messageHtml = grouped
+        ? `
+        <div class="-mx-3.5 py-0.5 pl-[3.25rem] pr-3.5 transition-colors hover:bg-brand-subtle/30" data-message-id="${data.id || Date.now()}" data-user-name="${this.escapeHtml(authorName)}" data-day="${dayKey}">
+          <p class="text-[13px] leading-snug text-fg break-words">
+            ${this.escapeHtml(data.content || '')}
+          </p>
+        </div>
+      `
+        : `
+        <div class="-mx-3.5 flex items-start gap-2.5 px-3.5 transition-colors hover:bg-brand-subtle/30 ${newDay || !lastMessage ? 'pt-1' : 'border-t border-line/50 pt-2.5'}" data-message-id="${data.id || Date.now()}" data-user-name="${this.escapeHtml(authorName)}" data-day="${dayKey}">
+          <div class="shrink-0 pt-0.5">
+            <img src="${avatarUrl}" alt="${this.escapeHtml(authorName)}" class="size-7 rounded-full object-cover ring-1 ring-brand/40">
           </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center space-x-2 mb-1">
-              <span class="font-medium text-fg text-sm">
-                ${data.user_name || 'User'}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline gap-2">
+              <span class="truncate text-[13px] font-semibold text-fg">
+                ${this.escapeHtml(authorName)}
               </span>
-              <span class="text-xs text-fg-muted">
-                ${data.formatted_time || 'now'}
+              <span class="shrink-0 text-[11px] text-fg-muted">
+                ${this.escapeHtml(data.formatted_time || 'now')}
               </span>
             </div>
-            <div class="bg-card dark:bg-surface-hover rounded-lg px-3 py-2 shadow-sm border border-line">
-              <p class="text-fg text-sm break-words">
-                ${this.escapeHtml(data.content || '')}
-              </p>
-            </div>
+            <p class="mt-0.5 text-[13px] leading-snug text-fg break-words">
+              ${this.escapeHtml(data.content || '')}
+            </p>
           </div>
         </div>
       `
@@ -336,6 +358,17 @@ export default class extends Controller {
     } catch (error) {
       console.error("Error adding message:", error)
     }
+  }
+
+  dayLabel(isoDate) {
+    const date = new Date(isoDate)
+    const today = new Date()
+    const yesterday = new Date(today)
+    yesterday.setDate(today.getDate() - 1)
+
+    if (date.toDateString() === today.toDateString()) return 'Сьогодні'
+    if (date.toDateString() === yesterday.toDateString()) return 'Вчора'
+    return date.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit' })
   }
 
   scrollToBottom(container = this.messagesTarget) {

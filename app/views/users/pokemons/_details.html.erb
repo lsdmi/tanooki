@@ -5,7 +5,7 @@
               'Вік' => time_ago_in_words(selected_pokemon.created_at),
               'Норов' => selected_pokemon.character_label } %>
 <% open = Pokemons::PanelComponent.open_target %>
-<section id="pokemon-details" class="group/fold flex min-w-0 flex-col items-center gap-3 text-center" data-controller="panel-fold"
+<section id="pokemon-details" class="group/fold flex w-full min-w-0 flex-col items-center gap-3 border-t border-line-muted pt-5 text-center" data-controller="panel-fold"
          data-panel-fold-key-value="details" style="view-transition-name: pokemon-details; view-transition-class: pokemon-panel"
          aria-labelledby="pokemon-details-heading">
   <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
@@ -28,7 +28,7 @@
     <% else %>
       <%= form_with url: training_pokemon_path(user_pokemon_id: selected_pokemon.id), data: { turbo_stream: true } do %>
         <%= button_tag type: 'submit',
-                       class: 'text-sm/5 font-medium text-fg-brand underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong' do %>
+                       class: 'bg-brand px-3 py-1.5 text-xs font-semibold tracking-wider text-fg-on-brand uppercase transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-1 focus-visible:ring-brand' do %>
           Тренувати
         <% end %>
       <% end %>

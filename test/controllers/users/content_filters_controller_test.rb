@@ -30,11 +30,11 @@ module Users
       assert_select 'input#user_avatar_id[type=hidden]'
     end
 
-    test 'the profile tab shows the saved choice' do
+    test 'the settings page shows the saved choice' do
       user = users(:user_two)
       sign_in user
 
-      get studio_index_path(tab: 'profile')
+      get studio_section_path(section: 'settings')
 
       assert_response :success
       assert_match(/id="content_filter_rating_all"[^>]*checked/, response.body)

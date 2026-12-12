@@ -27,12 +27,8 @@ class PublicationsController < ApplicationController
   def destroy
     @publication.destroy
     Publications::PublicCache.bust(@publication)
-    @pagy, @publications = pagy(
-      publications,
-      limit: 8,
-      request_path: tab_studio_path('blogs'),
-      page: params[:page] || 1
-    )
+    @posts_filter = Studio::PostsFilter.new(current_user.publications, params)
+    @pagy, @publications = pagy(@posts_filter.call, limit: 12)
 
     render turbo_stream: turbo_stream_destroy_success(refresh_list, t('publications.notices.destroy_success'))
   end
@@ -58,14 +54,6 @@ class PublicationsController < ApplicationController
       redirect_to root_path, notice: t('publications.notices.create_success')
     else
       redirect_to tale_path(@publication), notice: t('publications.notices.update_success')
-    end
-  end
-
-  def publications
-    if current_user.admin?
-      Publication.order(created_at: :desc)
-    else
-      current_user.publications.order(created_at: :desc)
     end
   end
 
@@ -111,7 +99,11 @@ class PublicationsController < ApplicationController
     turbo_stream.update(
       'publications-list',
       partial: 'users/dashboard/publications',
-      locals: { publications: @publications, pagy: @pagy }
+      locals: {
+        publications: @publications,
+        pagy: @pagy,
+        posts_filter: @posts_filter
+      }
     )
   end
 end

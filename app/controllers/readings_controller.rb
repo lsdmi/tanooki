@@ -2,6 +2,8 @@
 
 # User reading list: add, remove, and browse tracked fictions.
 class ReadingsController < ApplicationController
+  helper Readings::ChapterVolumeGroupsHelper
+
   before_action :authenticate_user!
   before_action :set_fiction, only: :show
   before_action :set_chapter, only: :destroy
@@ -10,10 +12,11 @@ class ReadingsController < ApplicationController
   def show
     redirect_to root_path unless current_user.manages_fiction?(@fiction)
 
-    @pagy, @chapters = pagy(
+    @chapters_filter = Readings::ChaptersFilter.new(
       Library::ChapterCatalog.ordered_user_chapters_desc(@fiction, current_user),
-      limit: 36
+      params
     )
+    @pagy, @chapters = pagy(@chapters_filter.call, limit: 36)
     load_paragraph_report_counts
   end
 
@@ -103,6 +106,7 @@ class ReadingsController < ApplicationController
   def chapters_list_locals
     {
       fiction: @fiction, pagy: @pagy, chapters: @chapters,
+      chapters_filter: @chapters_filter,
       paragraph_report_counts: @paragraph_report_counts,
       fiction_open_report_count: @fiction_open_report_count
     }

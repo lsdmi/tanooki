@@ -53,8 +53,8 @@ module TelegramNotifications
 
     # The notifications block of the profile, where the connect button is; the anchor is that tab's id.
     def profile_url
-      Rails.application.routes.url_helpers.studio_index_url(tab: 'profile', anchor: 'notifications',
-                                                            host: ApplicationHelper::PRODUCTION_URL)
+      Rails.application.routes.url_helpers.studio_section_url(section: 'settings', anchor: 'notifications',
+                                                              host: ApplicationHelper::PRODUCTION_URL)
     end
 
     # A reply that fails (the reader blocked the bot meanwhile) must not turn the webhook into an error.

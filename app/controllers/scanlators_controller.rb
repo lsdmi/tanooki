@@ -56,7 +56,7 @@ class ScanlatorsController < ApplicationController
     @scanlator.destroy
     @pagy, @scanlators = pagy(
       scanlators_scope,
-      limit: 8,
+      limit: 30,
       request_path: tab_studio_path('teams'),
       page: params[:page] || 1
     )

@@ -28,7 +28,7 @@
         <%= tag.button type: 'button',
                        title: t('pokemons.teams.clear_slot'),
                        data: { pokemon_team_target: 'slot', pokemon_team_index_param: index, action: 'pokemon-team#focusSlot' },
-                       class: 'flex size-12 items-center justify-center rounded-full bg-main ring-1 ring-inset ring-line focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong sm:size-14' do %>
+                       class: 'flex size-12 items-center justify-center border border-line bg-surface/40 transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-1 focus-visible:ring-brand sm:size-14' do %>
           <%= tag.img alt: '', data: { pokemon_team_sprite: true }, class: 'size-9 object-contain sm:size-10', hidden: true %>
         <% end %>
       </li>

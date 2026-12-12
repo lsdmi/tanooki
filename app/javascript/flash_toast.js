@@ -3,21 +3,21 @@ import Swal from 'sweetalert2'
 const pendingToasts = []
 
 const TOAST_POPUP_BASE = [
-  '!m-3 !box-border !flex !w-auto !max-w-sm !items-center !gap-3 max-sm:!max-w-[calc(100vw-1.5rem)]',
-  '!rounded-none !border !border-l-[3px] !py-2.5 !pl-3.5 !pr-2 !font-sans',
+  '!mx-3 !mb-3 !mt-3 !box-border !flex !w-auto !max-w-sm !items-center !gap-3 max-sm:!max-w-[calc(100vw-1.5rem)]',
+  '!rounded-none !border !border-t-2 !py-2.5 !pl-3.5 !pr-2.5 !font-sans',
   '!bg-main/96 !text-fg !shadow-lg !shadow-slate-900/10 !backdrop-blur-xl',
   'dark:!shadow-black/40',
   '!border-line-strong/75'
 ].join(' ')
 
 const TOAST_TITLE_CLASSES = [
-  '!m-0 !flex-1 !p-0 !text-left !text-sm !font-medium !leading-snug',
+  '!m-0 !flex-1 !p-0 !text-left !text-[13px] !font-medium !leading-snug',
   '!text-fg'
 ].join(' ')
 
 const TOAST_CLOSE_CLASSES = [
   '!order-last !ml-auto !mr-0 !mt-0 !mb-0 !flex !h-7 !w-7 !shrink-0 !items-center !justify-center !rounded-none !border-0',
-  '!bg-transparent !text-lg !font-normal !text-fg-subtle',
+  '!bg-transparent !text-base !font-normal !text-fg-muted',
   'hover:!bg-surface hover:!text-fg-brand'
 ].join(' ')
 
@@ -30,8 +30,8 @@ const TOAST_ICON_PATHS = {
 
 // Status colors, not brand: in dark mode brand is rose and would read as an error.
 const NOTICE_VARIANT = {
-  popup: '!border-l-status-success-solid',
-  timerBar: '!bg-status-success-solid',
+  popup: '!border-t-status-success-solid',
+  timerBar: '!h-[2px] !bg-status-success-solid/70',
   icon: 'circleCheck',
   iconColor: 'text-status-success-solid',
   timer: 3000
@@ -41,15 +41,15 @@ const TOAST_VARIANTS = {
   notice: NOTICE_VARIANT,
   success: NOTICE_VARIANT,
   alert: {
-    popup: '!border-l-status-warning-solid',
-    timerBar: '!bg-status-warning-solid',
+    popup: '!border-t-status-warning-solid',
+    timerBar: '!h-[2px] !bg-status-warning-solid/70',
     icon: 'triangleAlert',
     iconColor: 'text-status-warning-solid',
     timer: 5000
   },
   error: {
-    popup: '!border-l-status-danger-solid',
-    timerBar: '!bg-status-danger-solid',
+    popup: '!border-t-status-danger-solid',
+    timerBar: '!h-[2px] !bg-status-danger-solid/70',
     icon: 'circleX',
     iconColor: 'text-status-danger-solid',
     timer: 5000

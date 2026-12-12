@@ -45,8 +45,7 @@ class PublicationsControllerFormTest < ActionDispatch::IntegrationTest
 
     cover = css_select('input#publication_cover[type=file][aria-label][data-dropzone-target=input]').sole
 
-    assert_includes cover['class'].split, 'opacity-5'
-    assert_not_includes cover['class'].split, 'opacity-0'
+    assert_includes cover['class'].split, 'opacity-0'
     assert_select 'input#publication_cover.sr-only, input#publication_cover.hidden', count: 0
   end
 

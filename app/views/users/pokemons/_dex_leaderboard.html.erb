@@ -1,16 +1,16 @@
 <%# locals: (dex_leaderboard:, opponent:, cooldown:, can_reroll:, has_party: true) %>
-<section class="relative flex flex-col items-center justify-center gap-4 py-2"
-         aria-label="Арена" style="view-transition-name: pokemon-arena">
-  <% if can_reroll && opponent %>
-    <div class="absolute top-0 right-0">
+<section class="flex flex-col gap-4" aria-label="Арена" style="view-transition-name: pokemon-arena">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">Арена</h2>
+    <% if can_reroll && opponent %>
       <%= form_with url: regenerate_pokemon_opponent_path, data: { turbo_stream: true } do %>
         <%= button_tag type: 'submit', title: 'Обрати іншого суперника',
-                       class: 'text-xs/4 text-fg-subtle underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong' do %>
+                       class: 'border border-line bg-main px-2.5 py-1 text-xs font-medium text-fg-secondary hover:border-line-strong hover:text-fg focus:outline-none focus-visible:ring-1 focus-visible:ring-brand' do %>
           Інший
         <% end %>
       <% end %>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 
   <% if !has_party %>
     <%= render 'users/pokemons/empty', message: t('pokemons.opponent.no_party') %>
@@ -19,6 +19,6 @@
   <% elsif opponent %>
     <%= render 'users/pokemons/leaderboard_record', dex_leaderboard:, opponent: %>
   <% else %>
-    <%= render 'users/pokemons/empty', message: t('pokemons.opponent.empty') %>
+    <%= render 'users/pokemons/arena_waiting', message: t('pokemons.opponent.empty') %>
   <% end %>
 </section>

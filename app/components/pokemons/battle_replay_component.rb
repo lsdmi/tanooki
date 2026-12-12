@@ -7,8 +7,8 @@ module Pokemons
   class BattleReplayComponent < ViewComponent::Base
     include SpriteHelper
 
-    SPRITE_RING = 'flex size-14 shrink-0 items-center justify-center rounded-full bg-main ' \
-                  'ring-1 ring-inset ring-line sm:size-16'
+    SPRITE_RING = 'flex size-14 shrink-0 items-center justify-center border border-line bg-main ' \
+                  'sm:size-16'
 
     def initialize(battle:, folded: false)
       super()

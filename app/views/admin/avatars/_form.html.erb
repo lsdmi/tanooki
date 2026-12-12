@@ -9,7 +9,7 @@
         <div class="pointer-events-none mt-2 text-center text-sm text-fg-muted" data-dropzone-target="name"></div>
       </div>
       <%= f.file_field :image,
-                       class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
+                       class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',
                        aria: { label: 'Обрати зображення' },
                        data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
       <%= tag.div avatar.errors[:image].uniq.join(""), class: " font-normal text-center text-red-500 text-2xl mt-1" if avatar.errors.any? %>

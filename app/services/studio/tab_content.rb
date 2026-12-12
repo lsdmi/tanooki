@@ -6,16 +6,17 @@ module Studio
     include Pagy::Backend
     include ParagraphReportsLoader
     include CommentsLoader
+    include InboxLoader
 
     ASSIGNMENT_KEYS = %i[
-      pagy publications pokemon_show scanlators fictions comments avatars bookshelves epub_export_requests
+      pagy publications pokemon_show scanlators fictions avatars bookshelves epub_export_requests
       api_tokens
       cover_quality_flags
       listing_nudge_flags
       fiction_open_report_counts
-      paragraph_report_groups
+      inbox_filter inbox_counts inbox_entries inbox_review_comment_ids inbox_review_ratings
+      inbox_last_read_comment_id inbox_last_read_report_id works_filter posts_filter teams_filter
       paragraph_report_digests
-      reports_pagy
     ].freeze
 
     def initialize(user, active_tab, params = {})
@@ -38,7 +39,8 @@ module Studio
 
     def blogs_content_loader
       # List uses publications.excerpt only — do not with_rich_text_description here.
-      @pagy, @publications = pagy(user.publications.order(created_at: :desc), limit: 8)
+      @posts_filter = PostsFilter.new(user.publications, params)
+      @pagy, @publications = pagy(@posts_filter.call, limit: 12)
     end
 
     def pokemons_content_loader
@@ -46,13 +48,20 @@ module Studio
     end
 
     def teams_content_loader
+      @teams_filter = TeamsFilter.new(scanlators_scope, params)
       @pagy, @scanlators = pagy(
-        scanlators_scope,
-        limit: 8,
+        @teams_filter.call,
+        limit: 30,
         page: params[:page]
       )
+    end
+
+    def access_content_loader
       @api_tokens = user.api_tokens.active.order(created_at: :desc)
     end
+
+    # The settings page reads its state from the content filter and notification helpers in its partials.
+    def settings_content_loader; end
 
     def scanlators_scope
       if user.admin?
@@ -63,20 +72,11 @@ module Studio
     end
 
     def writings_content_loader
-      @pagy, @fictions = pagy(fiction_list.includes(:genres, cover_attachment: :blob), limit: 8)
+      @works_filter = WorksFilter.new(fiction_base_scope, params)
+      @pagy, @fictions = pagy(@works_filter.call.includes(:genres, cover_attachment: :blob), limit: 12)
       @cover_quality_flags = Fictions::CoverQualityFlags.for_fictions(@fictions)
       @listing_nudge_flags = Catalog::ListingNudgeFlags.for_fictions(@fictions)
       @fiction_open_report_counts = open_report_counts_by_fiction(@fictions)
-    end
-
-    def notifications_content_loader
-      @pagy, @comments = pagy(my_comments, limit: 10)
-      preload_chapter_commentable_fictions(@comments)
-      user.update(
-        latest_read_comment_id: latest_comments.first&.id,
-        latest_read_paragraph_report_id: ParagraphReports::InboxCollector.new(user).latest_open_id
-      )
-      load_paragraph_report_groups
     end
 
     def profile_content_loader
@@ -84,16 +84,18 @@ module Studio
     end
 
     def bookshelves_content_loader
-      @bookshelves = user.bookshelves.ordered
+      scope = user.admin? ? Bookshelf.ordered : user.bookshelves.ordered
+      @pagy, @bookshelves = pagy(scope, limit: 20)
     end
 
     def epub_exports_content_loader
       EpubExportRequest.sync_processing_for(user)
-      @epub_export_requests = user.epub_export_requests.with_attached_file.order(created_at: :desc).limit(50)
+      scope = user.admin? ? EpubExportRequest.all : user.epub_export_requests
+      @pagy, @epub_export_requests = pagy(scope.includes(:file_attachment).order(created_at: :desc), limit: 10)
     end
 
-    def fiction_list
-      user.admin? ? fiction_all : dashboard_fiction_list
+    def fiction_base_scope
+      user.admin? ? Fiction.all : Fiction.where(id: user.fictions.select(:id))
     end
 
     def fetch_avatars

@@ -47,7 +47,7 @@ class OauthGrantTest < ActionDispatch::IntegrationTest
 
   test 'studio lists the connection and revoke cuts it off' do
     client, token = connect!
-    get studio_index_path(tab: 'teams')
+    get studio_section_path(section: 'access')
     listed = response.body
     delete oauth_connection_path(client['client_id'])
     post '/mcp', params: rpc('tools/call', name: 'whoami', arguments: {}), headers: bearer(token['access_token']),

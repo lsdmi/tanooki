@@ -2,152 +2,65 @@
 <% editable = !fiction.license_frozen_for?(current_user) %>
 <% paragraph_report_counts = local_assigns.fetch(:paragraph_report_counts, {}) %>
 <% fiction_open_report_count = local_assigns.fetch(:fiction_open_report_count, 0).to_i %>
-<div class="relative z-10 space-y-4 p-4 sm:space-y-6 sm:p-8">
-  <!-- Navigation Header -->
-  <div class="mb-6">
-    <!-- Mobile Navigation -->
-    <div class="lg:hidden mb-4">
-      <!-- Back Button -->
-      <div class="flex items-center mb-3">
-        <%= link_to studio_index_path(tab: 'writings'), turbo_drive_visit_data.merge(class: "inline-flex items-center text-sm text-fg-muted hover:text-fg-brand transition-colors duration-200") do %>
-          <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          Назад до майстерні
-        <% end %>
-      </div>
-
-      <!-- Fiction Title -->
-      <h1 class="text-lg font-medium text-fg mb-2 line-clamp-2">
-        <%= fiction.title %>
-      </h1>
-
-      <!-- Quick Stats -->
-      <%= render 'shared/stat_pill_group' do %>
-        <%= render 'shared/stat_chip', value: pagy.count, label: 'розділів' do %>
-          <svg class="h-3.5 w-3.5 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        <% end %>
-        <%= render 'shared/stat_chip', value: fiction.views, label: 'переглядів' do %>
-          <svg class="h-3.5 w-3.5 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2.25 12s3.75-7.5 9.75-7.5 9.75 7.5 9.75 7.5-3.75 7.5-9.75 7.5S2.25 12 2.25 12z" />
-            <circle cx="12" cy="12" r="3" stroke-width="1.75" />
-          </svg>
-        <% end %>
-        <%= render 'shared/stat_chip', value: fiction.comments_count, label: 'коментарів' do %>
-          <svg class="h-3.5 w-3.5 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.2-3.8 7.5-8.5 7.5a9.3 9.3 0 01-4-.9L3 20l1.2-3.3A7.6 7.6 0 013 12c0-4.2 3.8-7.5 9-7.5s9 3.3 9 7.5z" />
-          </svg>
-        <% end %>
-        <% if fiction_open_report_count.positive? %>
-          <%= render 'shared/stat_chip',
-                     value: fiction_open_report_count,
-                     label: t('chapters.paragraph_reports.studio_label', count: fiction_open_report_count),
-                     tone: :warning do %>
-            <svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 9v3.5m0 3.25h.01M10.3 4.2 2.7 17.1c-.7 1.2.2 2.7 1.6 2.7h15.4c1.4 0 2.3-1.5 1.6-2.7L13.7 4.2c-.7-1.2-2.5-1.2-3.4 0z" />
-            </svg>
-          <% end %>
-        <% end %>
+<div class="relative z-10 mx-auto max-w-screen-xl space-y-5 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
+  <!-- Unified compact header -->
+  <header class="space-y-3">
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      <%= link_to studio_section_path(section: 'works'),
+                  turbo_drive_visit_data.merge(class: 'inline-flex items-center gap-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand') do %>
+        <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Назад до творів</span>
       <% end %>
+      <span aria-hidden="true" class="text-xs text-line-strong">/</span>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">Студія · Розділи</p>
     </div>
 
-    <!-- Desktop Navigation -->
-    <div class="hidden lg:block mb-6">
-      <!-- Breadcrumb Navigation -->
-      <nav class="flex items-center space-x-2 text-sm text-fg-muted mb-4">
-        <%= link_to "Головна", root_path, turbo_drive_visit_data.merge(class: "hover:text-fg-brand transition-colors duration-200") %>
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-        </svg>
-        <%= link_to "Майстерня", studio_index_path(tab: 'writings'), turbo_drive_visit_data.merge(class: "hover:text-fg-brand transition-colors duration-200") %>
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-        </svg>
-        <span class="text-fg font-medium">Розділи</span>
-      </nav>
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      <div class="min-w-0 flex-1">
+        <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: 'group block') do %>
+          <h1 class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-fg transition-colors group-hover:text-fg-brand sm:text-2xl">
+            <span class="inline-block h-6 w-1 shrink-0 bg-brand" aria-hidden="true"></span>
+            <span class="truncate"><%= fiction.title %></span>
+          </h1>
+        <% end %>
 
-      <!-- Fiction Context Header -->
-      <div class="bg-card rounded-xl border border-line p-6 shadow-sm">
-        <div class="flex items-start space-x-4">
-          <!-- Fiction Cover -->
-          <div class="flex-shrink-0">
-            <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: 'relative block') do %>
-              <%= cover_card_picture_tag(fiction.cover,
-                  alt: fiction.title,
-                  class: "w-20 h-24 rounded-lg object-cover shadow-sm border border-line-strong hover:shadow-md transition-shadow duration-200" ) %>
-              <%= render Fictions::CoverAgeBadgeComponent.new(fiction: fiction, size: :md) %>
-            <% end %>
-          </div>
-
-          <!-- Fiction Info -->
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between">
-              <div class="flex-1 min-w-0">
-                <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: "block") do %>
-                  <h1 class="text-2xl font-normal text-fg hover:text-fg-brand transition-colors duration-200 mb-2 line-clamp-2">
-                    <%= fiction.title %>
-                  </h1>
-                <% end %>
-
-                <div class="mb-3">
-                  <%= render 'shared/stat_pill_group' do %>
-                    <%= render 'shared/stat_chip', value: pagy.count, label: 'розділів' do %>
-                      <svg class="h-3.5 w-3.5 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                    <% end %>
-                    <%= render 'shared/stat_chip', value: fiction.views, label: 'переглядів' do %>
-                      <svg class="h-3.5 w-3.5 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2.25 12s3.75-7.5 9.75-7.5 9.75 7.5 9.75 7.5-3.75 7.5-9.75 7.5S2.25 12 2.25 12z" />
-                        <circle cx="12" cy="12" r="3" stroke-width="1.75" />
-                      </svg>
-                    <% end %>
-                    <%= render 'shared/stat_chip', value: fiction.comments_count, label: 'коментарів' do %>
-                      <svg class="h-3.5 w-3.5 shrink-0 opacity-70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.2-3.8 7.5-8.5 7.5a9.3 9.3 0 01-4-.9L3 20l1.2-3.3A7.6 7.6 0 013 12c0-4.2 3.8-7.5 9-7.5s9 3.3 9 7.5z" />
-                      </svg>
-                    <% end %>
-                    <% if fiction_open_report_count.positive? %>
-                      <%= render 'shared/stat_chip',
-                                 value: fiction_open_report_count,
-                                 label: t('chapters.paragraph_reports.studio_label', count: fiction_open_report_count),
-                                 tone: :warning do %>
-                        <svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 9v3.5m0 3.25h.01M10.3 4.2 2.7 17.1c-.7 1.2.2 2.7 1.6 2.7h15.4c1.4 0 2.3-1.5 1.6-2.7L13.7 4.2c-.7-1.2-2.5-1.2-3.4 0z" />
-                        </svg>
-                      <% end %>
-                    <% end %>
-                  <% end %>
-                </div>
-              </div>
-
-              <!-- Quick Actions -->
-              <div class="flex items-center space-x-2">
-                <!-- View Fiction Button -->
-                <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: "inline-flex items-center px-3 py-2 text-sm font-medium text-fg-secondary bg-card border border-line-strong rounded-lg hover:bg-surface-strong transition-colors duration-200") do %>
-                  <svg class="h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 12s3.75-7.5 9.75-7.5 9.75 7.5 9.75 7.5-3.75 7.5-9.75 7.5S2.25 12 2.25 12z" />
-                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" fill="none" />
-                  </svg>
-                  Переглянути
-                <% end %>
-
-                <!-- Edit Fiction Button -->
-                <%= ui_button(as: :link, href: edit_fiction_path(fiction.slug), size: :lg, html: turbo_drive_visit_data) do %>
-                  <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
-                  Редагувати
-                <% end %>
-              </div>
-            </div>
-          </div>
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-fg-subtle tabular-nums">
+          <span><strong class="font-medium text-fg-muted"><%= pagy.count %></strong> розділів</span>
+          <span aria-hidden="true" class="text-line-strong">·</span>
+          <span><strong class="font-medium text-fg-muted"><%= fiction.views %></strong> переглядів</span>
+          <span aria-hidden="true" class="text-line-strong">·</span>
+          <span><strong class="font-medium text-fg-muted"><%= fiction.comments_count %></strong> коментарів</span>
+          <% if fiction_open_report_count.positive? %>
+            <span aria-hidden="true" class="text-line-strong">·</span>
+            <span class="inline-flex items-center gap-1 border border-brand/40 bg-brand-subtle/45 px-1.5 py-0.5 text-[11px] font-semibold text-fg-brand">
+              <%= studio_origami_icon(:warning, 'size-3 shrink-0') %>
+              <span><%= fiction_open_report_count %> <%= t('chapters.paragraph_reports.studio_label', count: fiction_open_report_count) %></span>
+            </span>
+          <% end %>
         </div>
       </div>
+
+      <div class="flex shrink-0 flex-wrap items-center gap-2 lg:flex-nowrap">
+        <%= ui_button(corners: :square, variant: :outline, as: :link, href: fiction_path(fiction), html: turbo_drive_visit_data) do %>
+          <span>Переглянути</span>
+        <% end %>
+
+        <%= ui_button(corners: :square, variant: :outline, as: :link, href: edit_fiction_path(fiction.slug), html: turbo_drive_visit_data) do %>
+          <%= studio_origami_icon(:edit, 'size-3.5') %>
+          <span>Редагувати</span>
+        <% end %>
+
+        <% unless licensed %>
+          <%= ui_button(corners: :square, as: :link, href: new_chapter_path(fiction:), html: { data: { turbo: false } }) do %>
+            <%= studio_origami_icon(:plus, 'size-3.5') %>
+            <span>Додати розділ</span>
+          <% end %>
+        <% end %>
+      </div>
     </div>
-  </div>
+  </header>
 
   <%= render 'catalog/listing_nudge', fiction: fiction %>
 
@@ -155,104 +68,126 @@
     <%= render 'readings/licensed_notice' %>
   <% end %>
 
-  <% if chapters.any? %>
-    <% unless licensed %>
-      <!-- Compact "Add chapter" (Mobile Only) -->
-      <div class="sm:hidden">
-        <%= ui_button(as: :link, href: new_chapter_path(fiction:), full_width: true, html: { data: { turbo: false } }) do %>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 -ml-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" />
-          </svg>
-          Додати розділ
+  <% cf = local_assigns[:chapters_filter] %>
+  <% counts = cf&.counts || { all: pagy.count } %>
+  <% chip_classes = 'inline-flex items-center gap-1.5 border px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+  <% if cf && counts[:all].to_i.positive? %>
+    <div class="relative z-20 flex flex-wrap items-center gap-2">
+      <nav aria-label="Фільтр розділів" class="flex flex-wrap gap-2">
+        <% [['all', 'Усі'], ['draft', 'Чернетки'], ['scheduled', 'Заплановані'], ['reports', 'З помилками']].each do |key, label| %>
+          <% next unless counts.key?(key.to_sym) %>
+          <% next if key != 'all' && counts[key.to_sym].to_i.zero? && cf.status != key %>
+          <% active = cf.status == key %>
+          <%= link_to reading_path(fiction, **cf.url_params(status: (key unless key == 'all'))),
+                      aria: { current: ('page' if active) },
+                      data: { turbo_frame: 'chapters-list', turbo_action: 'advance' },
+                      class: "#{chip_classes} #{active ? 'border-brand bg-brand-subtle/40 font-semibold text-fg' : 'border-line/70 bg-main/70 text-fg-muted hover:border-line-strong hover:text-fg'}" do %>
+            <span><%= label %></span>
+            <span class="text-xs tabular-nums text-fg-subtle"><%= counts[key.to_sym] %></span>
+          <% end %>
         <% end %>
-      </div>
+      </nav>
 
-      <!-- CTA Card -->
-      <div class="hidden sm:block rounded-lg border border-line bg-card p-6 text-center shadow-sm relative overflow-hidden">
-        <%= render 'shared/decorative_ornament' %>
-
-        <div class="mx-auto h-20 w-20 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-          <svg class="h-10 w-10 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
+      <%= form_with url: reading_path(fiction), method: :get,
+                    data: { controller: 'debounced-submit', turbo_frame: 'chapters-results', turbo_action: 'advance' },
+                    class: 'flex min-w-[14rem] flex-1 items-center border border-line/70 bg-surface/55 backdrop-blur-sm' do %>
+        <%= hidden_field_tag :status, cf.status unless cf.status == 'all' %>
+        <%= hidden_field_tag :sort, cf.sort unless cf.sort == 'newest' %>
+        <div class="relative flex min-w-0 flex-1 items-center">
+          <span class="pointer-events-none pl-3.5 text-fg-subtle">
+            <%= origami_nav_icon(:search, 'size-4 shrink-0') %>
+          </span>
+          <%= text_field_tag :q, cf.query,
+                             placeholder: 'Пошук за номером або назвою розділу...',
+                             autocomplete: 'off',
+                             data: { action: 'input->debounced-submit#submit' },
+                             aria: { label: 'Пошук за номером або назвою розділу' },
+                             class: 'w-full border-0 bg-transparent px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-0' %>
+          <% if cf.query.present? %>
+            <%= link_to 'Скинути', reading_path(fiction, **cf.url_params(q: nil)),
+                        data: { turbo_frame: 'chapters-list', turbo_action: 'advance' },
+                        class: 'mr-2.5 shrink-0 px-2 py-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg-brand' %>
+          <% end %>
         </div>
-        <h3 class="mb-2 text-lg font-medium leading-none text-fg relative z-10">Додайте новий розділ!</h3>
-        <p class="mb-4 text-fg-muted relative z-10">Створіть захоплююче продовження улюбленої історії!</p>
-        <%= ui_button(as: :link, href: new_chapter_path(fiction:), html: { data: { turbo: false }, class: 'relative z-10' }) do %>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 -ml-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" />
+      <% end %>
+
+      <% sort_options = [['newest', 'Новіші'], ['oldest', 'З першого розділу']] %>
+      <% current_sort_label = sort_options.to_h.fetch(cf.sort, 'Новіші') %>
+      <div class="relative" data-controller="dropdown" data-action="keydown.esc->dropdown#close click@window->dropdown#closeOutside">
+        <button type="button"
+                data-action="dropdown#toggle"
+                data-dropdown-target="button"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                class="<%= chip_classes %> border-line/70 bg-main/70 font-medium text-fg hover:border-line-strong hover:text-fg-brand">
+          <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-fg-subtle">Сортування</span>
+          <span><%= current_sort_label %></span>
+          <svg class="size-3.5 text-fg-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
           </svg>
-          Додати розділ
-        <% end %>
+        </button>
+        <div data-dropdown-target="menu"
+             role="menu"
+             class="absolute right-0 top-full z-40 mt-1 hidden min-w-44 border border-line-strong/70 bg-main py-1 shadow-lg">
+          <% sort_options.each do |value, label| %>
+            <% selected = cf.sort == value %>
+            <%= link_to label,
+                        reading_path(fiction, **cf.url_params(sort: (value unless value == 'newest'))),
+                        role: 'menuitem',
+                        data: { turbo_frame: 'chapters-list', turbo_action: 'advance', action: 'click->dropdown#close' },
+                        class: "block px-4 py-2 text-sm transition-colors #{selected ? 'bg-brand-subtle/60 font-medium text-fg-brand' : 'text-fg hover:bg-brand-subtle/40 hover:text-fg-brand'}" %>
+          <% end %>
+        </div>
       </div>
-    <% end %>
+    </div>
+  <% end %>
 
-    <!-- Pagination (Top) -->
-    <%= ui_pagination(pagy, pagy_id: 'pagy-top', form_path: reading_path(fiction), html: { class: 'p-2' }) %>
-
-    <!-- Chapters List -->
-    <div class="rounded-lg border border-line bg-card shadow-sm">
-      <!-- Desktop Table View -->
-      <div class="hidden sm:block rounded-lg relative overflow-x-auto">
-        <%= render 'shared/jellyfish_ornament' %>
-        <table class="w-full divide-y divide-line text-left text-sm text-fg">
-          <thead class="bg-brand-subtle text-xs uppercase tracking-normal text-fg-muted">
-            <tr>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary">Розділ</th>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary">Статистика</th>
-              <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary">Дії</th>
-            </tr>
-          </thead>
-
-          <tbody class="divide-y divide-line">
-            <% chapters.each do |chapter| %>
+  <%= turbo_frame_tag 'chapters-results', class: 'block space-y-5' do %>
+    <% if chapters.any? %>
+      <% headings = chapter_volume_headings?(chapters) %>
+      <% chapter_volume_groups(chapters).each do |group| %>
+        <section class="space-y-2">
+          <% if headings %>
+            <h3 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-fg-subtle">
+              <span class="text-fg"><%= chapter_volume_label(group) %></span>
+              <span class="h-px flex-1 bg-line/70" aria-hidden="true"></span>
+            </h3>
+          <% end %>
+          <div class="grid grid-cols-1 gap-px border border-line/70 bg-line/60 lg:grid-cols-2">
+            <% group.each do |chapter| %>
               <%= render Readings::ChapterRowComponent.new(
                     chapter:,
-                    variant: :table_row,
+                    variant: :card,
                     pagy_page: pagy.page,
                     editable:,
                     open_report_count: paragraph_report_counts[chapter.id].to_i
                   ) %>
             <% end %>
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </section>
+      <% end %>
 
-      <!-- Card View (Mobile Only) -->
-      <div class="sm:hidden p-3">
-        <div class="grid grid-cols-1 gap-3">
-          <% chapters.each do |chapter| %>
-            <%= render Readings::ChapterRowComponent.new(
-                  chapter:,
-                  variant: :card,
-                  pagy_page: pagy.page,
-                  editable:,
-                  open_report_count: paragraph_report_counts[chapter.id].to_i
-                ) %>
+      <p class="text-center text-xs tabular-nums text-fg-subtle">
+        Показано <%= pagy.offset + 1 %>–<%= pagy.offset + chapters.size %> із <%= pagy.count %>
+      </p>
+
+      <%= ui_pagination(pagy, form_path: reading_path(fiction), custom_params: cf ? cf.url_params : {}, html: { class: 'pt-1' }) %>
+    <% elsif cf && (cf.query.present? || cf.status != 'all') %>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Нічого не знайдено</h3>
+        <p class="mt-1 text-sm text-fg-muted">Спробуйте інший запит або скиньте фільтр.</p>
+      </div>
+    <% elsif !licensed %>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Розділи відсутні</h3>
+        <p class="mt-1.5 text-sm text-fg-muted">Додайте перший розділ, щоб твір з'явився для читачів.</p>
+        <div class="mt-4">
+          <%= ui_button(corners: :square, as: :link, href: new_chapter_path(fiction:), html: { data: { turbo: false } }) do %>
+            <%= studio_origami_icon(:plus, 'size-3.5') %>
+            <span>Додати перший розділ</span>
           <% end %>
         </div>
       </div>
-    </div>
-
-    <!-- Pagination (Bottom) -->
-    <%= ui_pagination(pagy, form_path: reading_path(fiction), html: { class: 'p-4' }) %>
-  <% elsif !licensed %>
-    <div class="rounded-lg border border-line bg-card p-8 text-center shadow-sm relative overflow-hidden">
-      <%= render 'shared/jellyfish_ornament' %>
-
-      <div class="mx-auto h-16 w-16 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-        <svg class="h-8 w-8 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      </div>
-      <h3 class="mb-4 text-lg font-medium text-fg relative z-10">Розділи відсутні</h3>
-      <p class="mb-4 text-fg-muted relative z-10">Додайте перший розділ та почніть свою історію!</p>
-      <%= ui_button(as: :link, href: new_chapter_path(fiction:), html: { data: { turbo: false }, class: 'relative z-10' }) do %>
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 -ml-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" />
-        </svg>
-        Додати перший розділ
-      <% end %>
-    </div>
+    <% end %>
   <% end %>
 </div>

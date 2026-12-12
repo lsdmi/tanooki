@@ -21,7 +21,7 @@ module Pokemons
       'dragon' => 'bg-indigo-600 dark:bg-indigo-800'
     }.freeze
 
-    TYPE_BADGE = 'inline-flex items-center rounded-full px-2 py-0.5 text-xs/4 font-medium text-white'
+    TYPE_BADGE = 'inline-flex items-center px-2 py-0.5 text-xs/4 font-medium text-white'
     TYPE_ICON = 'pokemon_types/%<key>s.svg'
 
     def pokemon_type_badge(type)

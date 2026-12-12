@@ -16,23 +16,6 @@ module Studio
                        .count
       end
 
-      def load_paragraph_report_groups
-        return clear_paragraph_report_groups unless ParagraphReportsAccess.allowed?(user)
-
-        @reports_pagy, @paragraph_report_groups = pagy_array(
-          ParagraphReports::InboxCollector.new(user).groups,
-          limit: 5,
-          page_param: :reports_page
-        )
-        @paragraph_report_digests = current_digests_for(@paragraph_report_groups.map(&:chapter))
-      end
-
-      def clear_paragraph_report_groups
-        @paragraph_report_groups = []
-        @paragraph_report_digests = {}
-        @reports_pagy = nil
-      end
-
       def current_digests_for(chapters)
         chapters = chapters.uniq
         ActiveRecord::Associations::Preloader.new(records: chapters, associations: :rich_text_content).call

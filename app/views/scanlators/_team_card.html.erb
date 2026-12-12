@@ -1,45 +1,35 @@
-<div class="flex items-center justify-between py-2 px-2 sm:px-4
- hover:bg-brand-subtle transition-colors duration-200
- border border-line rounded-lg m-2 bg-card shadow-xl">
-  <div class="flex items-center gap-4">
-    <div class="h-12 w-12 rounded-full bg-brand-subtle flex items-center justify-center shadow">
-      <%= image_tag scanlator_avatar_url(scanlator.avatar), alt: scanlator.title, class: "h-12 w-12 rounded-full object-cover" %>
-    </div>
-    <div>
-      <div class="font-medium text-fg">
-        <%= link_to scanlator.title, scanlator_path(scanlator), turbo_drive_visit_data.merge(class: "hover:text-fg-brand transition-colors duration-200") %>
-      </div>
-      <div class="flex gap-2 mt-1">
-        <span class="inline-flex items-center px-2 py-1 rounded border border-brand/60 bg-brand-subtle text-fg-brand-hover text-xs font-medium">
-          <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4" />
-          </svg>
-          <%= scanlator.fictions_count %> творів
-        </span>
-        <span class="inline-flex items-center px-2 py-1 rounded border border-brand/60 bg-brand-subtle text-fg-brand-hover text-xs font-medium">
-          <svg class="h-4 w-4 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4.5 17H4a1 1 0 0 1-1-1 3 3 0 0 1 3-3h1m0-3.05A2.5 2.5 0 1 1 9 5.5M19.5 17h.5a1 1 0 0 0 1-1 3 3 0 0 0-3-3h-1m0-3.05a2.5 2.5 0 1 0-2-4.45m.5 13.5h-7a1 1 0 0 1-1-1 3 3 0 0 1 3-3h3a3 3 0 0 1 3 3 1 1 0 0 1-1 1Zm-1-9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
-          </svg>
-          <%= scanlator.members_count %> учасників
-        </span>
-      </div>
+<article class="group flex items-center justify-between gap-3 bg-surface/65 p-3.5 backdrop-blur-sm transition-colors hover:bg-brand-subtle/25 sm:p-4">
+  <div class="flex min-w-0 flex-1 items-center gap-3">
+    <%= image_tag scanlator_avatar_url(scanlator.avatar), alt: '', class: 'size-10 shrink-0 border border-line/60 object-cover' %>
+    <div class="min-w-0 flex-1 space-y-1">
+      <%= link_to scanlator.title, scanlator_path(scanlator),
+                  turbo_drive_visit_data.merge(class: 'block truncate text-sm font-semibold text-fg transition-colors hover:text-fg-brand') %>
+      <p class="flex flex-wrap items-center gap-x-2 text-xs tabular-nums text-fg-subtle">
+        <span><%= t('studio.counts.fictions', count: scanlator.fictions_count) %></span>
+        <span aria-hidden="true" class="text-line-strong">·</span>
+        <span><%= t('studio.counts.members', count: scanlator.members_count) %></span>
+      </p>
     </div>
   </div>
-  <div class="flex flex-col items-end">
-    <%= link_to edit_scanlator_path(scanlator), data: { turbo: false }, class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200", title: "Редагувати" do %>
-      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-      </svg>
+
+  <div class="flex shrink-0 items-center gap-1">
+    <%= link_to edit_scanlator_path(scanlator),
+                data: { turbo: false },
+                title: 'Редагувати',
+                aria: { label: 'Редагувати' },
+                class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-line-strong hover:text-fg-brand' do %>
+      <%= studio_origami_icon(:edit, 'size-4') %>
     <% end %>
+
     <%= sweet_alert_button(
-        content_tag(:svg, content_tag(:path, nil, stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"), class: "h-4 w-4", xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor"),
-        {
-            description: "Впевнені, що хочете видалити команду?",
-            message: "",
+          studio_origami_icon(:trash, 'size-4'),
+          {
+            description: 'Впевнені, що хочете видалити команду?',
+            message: '',
             tag_id: nil,
             url: scanlator_path(scanlator, page: params[:page]),
-            button_class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-status-danger-solid hover:text-status-danger-solid transition-colors duration-200"
-        }
+            button_class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-status-danger-solid/40 hover:text-status-danger-solid'
+          }
         ) %>
   </div>
-</div>
+</article>

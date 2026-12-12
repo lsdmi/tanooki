@@ -11,21 +11,21 @@ class StudioTabLoadableTest < ActiveSupport::TestCase
     @harness = StudioTabLoadableHarness.new(@user)
   end
 
-  test 'default_tab returns blogs' do
-    assert_equal 'blogs', @harness.send(:default_tab)
+  test 'default_tab returns the works list' do
+    assert_equal 'writings', @harness.send(:default_tab)
   end
 
   test 'assign_instance_variables sets empty arrays for missing collections' do
-    @harness.instance_variable_set(:@comments, nil)
+    @harness.instance_variable_set(:@inbox_entries, nil)
     @harness.instance_variable_set(:@fictions, nil)
     @harness.send(:assign_instance_variables)
 
     expected = {
-      comments: [], fictions: [], publications: [], avatars: [], scanlators: [], bookshelves: [],
+      inbox_entries: [], fictions: [], publications: [], avatars: [], scanlators: [], bookshelves: [],
       epub_export_requests: []
     }
     actual = {
-      comments: @harness.instance_variable_get(:@comments),
+      inbox_entries: @harness.instance_variable_get(:@inbox_entries),
       fictions: @harness.instance_variable_get(:@fictions),
       publications: @harness.instance_variable_get(:@publications),
       avatars: @harness.instance_variable_get(:@avatars),
@@ -53,14 +53,14 @@ class StudioTabLoadableTest < ActiveSupport::TestCase
     @harness.send(:assign_instance_variables_from_service, service)
 
     expected = {
-      publications: [], scanlators: [], fictions: [], comments: [], avatars: [], bookshelves: [],
+      publications: [], scanlators: [], fictions: [], inbox_entries: [], avatars: [], bookshelves: [],
       epub_export_requests: []
     }
     actual = {
       publications: @harness.instance_variable_get(:@publications),
       scanlators: @harness.instance_variable_get(:@scanlators),
       fictions: @harness.instance_variable_get(:@fictions),
-      comments: @harness.instance_variable_get(:@comments),
+      inbox_entries: @harness.instance_variable_get(:@inbox_entries),
       avatars: @harness.instance_variable_get(:@avatars),
       bookshelves: @harness.instance_variable_get(:@bookshelves),
       epub_export_requests: @harness.instance_variable_get(:@epub_export_requests)

@@ -1,32 +1,20 @@
-<li class="group relative shrink-0 overflow-visible" role="presentation">
+<li class="list-none">
   <%= link_to(
-    tab_studio_path(item[:id]),
-    data: {
-      turbo_stream: true,
-      tab: item[:id],
-      action: "click->studio-tabs#select"
-    },
-    class: "relative flex size-10 items-center justify-center overflow-visible rounded-lg transition-colors duration-150 #{is_active ? active_classes : inactive_classes}",
-    id: "#{item[:id]}-tab",
-    role: "tab",
-    aria: {
-      controls: item[:id],
-      selected: is_active,
-      label: (item[:badge] ? "#{item[:label]}, #{item[:badge]}" : item[:label])
-    }
-  ) do %>
-    <span class="sr-only"><%= item[:label] %></span>
-    <%= studio_tab_icon(item) %>
+        tab_studio_path(item[:id]),
+        data: {
+          turbo_stream: true,
+          slug: item[:slug].to_s,
+          action: "click->studio-tabs#select"
+        },
+        id: "#{item[:id]}-tab",
+        aria: { current: (is_active ? "page" : nil) },
+        class: "group flex items-center gap-3 border-l-2 px-3 py-2 text-sm transition-colors #{is_active ? 'border-brand bg-brand-subtle/40 font-semibold text-fg' : 'border-transparent text-fg-secondary hover:bg-surface-strong hover:text-fg'}"
+      ) do %>
+    <%= studio_tab_icon(item, "size-5 shrink-0 transition-colors #{is_active ? 'text-fg-brand' : 'text-fg-subtle group-hover:text-fg-brand'}") %>
+    <span class="min-w-0 flex-1 truncate"><%= item[:label] %></span>
+    <% if item[:badge] %>
+      <span class="inline-flex h-5 min-w-5 items-center justify-center border border-brand/40 bg-brand/15 px-1.5 text-[10px] font-semibold leading-none tabular-nums text-fg-brand" aria-hidden="true"><%= item[:badge] %></span>
+      <span class="sr-only">, <%= item[:badge] %> нових</span>
+    <% end %>
   <% end %>
-  <% if item[:badge] %>
-    <span class="pointer-events-none absolute z-10 inline-flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-status-danger-solid px-1 text-[9px] font-medium leading-none text-white"
-          style="top: 6px; right: 6px; box-shadow: 0 0 0 1.5px #fff">
-      <%= item[:badge] %>
-    </span>
-  <% end %>
-  <span class="pointer-events-none absolute left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-md bg-invert px-2 py-1 text-xs/5 text-fg-on-invert opacity-0 shadow-popover transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
-        style="top: calc(100% + 6px)"
-        role="tooltip">
-    <%= item[:label] %>
-  </span>
 </li>

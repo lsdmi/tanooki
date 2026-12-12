@@ -1,104 +1,75 @@
 <%= f.input :fiction_id, as: :hidden, input_html: { value: chapter.fiction&.id || Fiction.find_by(slug: params[:fiction])&.id } %>
 
-<div class="mx-auto">
-  <!-- Top row: details | team -->
-  <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:items-stretch">
-    <!-- Left Column - Chapter Details -->
-    <div class="flex flex-col min-h-0">
-      <div class="flex h-full flex-col sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-6 sm:shadow-sm">
-        <div class="flex items-center gap-3 pb-4 mb-1 border-b border-line-muted dark:border-line/80">
-          <div class="h-9 w-9 shrink-0 rounded-lg bg-amber-400/15 flex items-center justify-center ring-1 ring-amber-500/20">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Деталі розділу</h3>
-        </div>
-        <div class="space-y-5 flex-1 pt-2">
-          <div>
-            <%= f.label :title, 'Заголовок', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.input :title, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if chapter.errors[:title].any?}" }, label: false, placeholder: "Додайте заголовок (необов'язково)" %>
-            <%= tag.p chapter.errors[:title].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= chapter.errors[:title].first %>
-            <% end if chapter.errors[:title].any? %>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <%= f.label :number, 'Номер розділу', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-              <%= f.input :number, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if chapter.errors[:number].any?}", type: 'number', min: 0, step: 0.01, data: { controller: 'number-input' } }, label: false, placeholder: '0' %>
-              <%= tag.p chapter.errors[:number].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-                <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                <%= chapter.errors[:number].first %>
-              <% end if chapter.errors[:number].any? %>
-            </div>
-            <div>
-              <%= f.label :volume_number, 'Номер тому', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-              <%= f.input :volume_number, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if chapter.errors[:volume_number].any?}", type: 'number', min: 0, data: { controller: 'number-input' } }, label: false, placeholder: "0 (необов'язково)" %>
-              <%= tag.p chapter.errors[:volume_number].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-                <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                <%= chapter.errors[:volume_number].first %>
-              <% end if chapter.errors[:volume_number].any? %>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="mx-auto space-y-4">
+  <!-- Single compact metadata row: title | number | volume | team -->
+  <div class="grid grid-cols-2 gap-3 lg:grid-cols-12">
+    <div class="col-span-2 lg:col-span-4">
+      <%= f.label :title, 'Заголовок', class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+      <%= f.input :title, input_html: { class: "border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if chapter.errors[:title].any?}" }, label: false, placeholder: "Необов'язково" %>
+      <%= tag.p chapter.errors[:title].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-xs text-status-danger-solid mt-1 flex items-center' do %>
+        <svg class="h-3.5 w-3.5 mr-1 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <%= chapter.errors[:title].first %>
+      <% end if chapter.errors[:title].any? %>
     </div>
-    <!-- Right Column — team only -->
-    <div class="flex flex-col min-h-0">
-      <div class="flex h-full flex-col sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-6 sm:shadow-sm">
-        <div class="flex items-center gap-3 pb-4 mb-1 border-b border-line-muted dark:border-line/80">
-          <div class="h-9 w-9 shrink-0 rounded-lg bg-amber-400/15 flex items-center justify-center ring-1 ring-amber-500/20">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Перекладацька команда</h3>
-        </div>
-        <div class="space-y-4 pt-2">
-          <% if current_user.scanlators.any? %>
-            <%= f.label :scanlator_ids, 'Оберіть команду', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-          <% else %>
-            <%= f.label :scanlator_ids, 'Наразі ви не перебуваєте у жодній команді', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-          <% end %>
-          <% if f.object.new_record? && params[:chapter].nil? %>
-            <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: current_user.scanlators.ids), {}, { data: { controller: 'slim' }, multiple: true, class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if chapter.errors[:scanlator_ids].any?}" } %>
-          <% elsif params[:chapter].present? %>
-            <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: params[:chapter][:scanlator_ids]&.reject(&:blank?)), {}, { data: { controller: 'slim' }, multiple: true, class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if chapter.errors[:scanlator_ids].any?}" } %>
-          <% else %>
-            <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: f.object.scanlators.ids), {}, { data: { controller: 'slim' }, multiple: true, class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if chapter.errors[:scanlator_ids].any?}" } %>
-          <% end %>
-          <%= tag.p chapter.errors[:scanlator_ids].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-            <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-            <%= chapter.errors[:scanlator_ids].first %>
-          <% end if chapter.errors[:scanlator_ids].any? %>
-          <p class="text-xs text-fg-muted pt-1">Оберіть команду, яка працювала над цим розділом</p>
-        </div>
-      </div>
+
+    <div class="lg:col-span-2">
+      <%= f.label :number, 'Номер розділу', class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+      <%= f.input :number, input_html: { class: "border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 tabular-nums focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none #{'border-status-danger-solid' if chapter.errors[:number].any?}", type: 'number', min: 0, step: 0.01, data: { controller: 'number-input' } }, label: false, placeholder: '0' %>
+      <%= tag.p chapter.errors[:number].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-xs text-status-danger-solid mt-1 flex items-center' do %>
+        <svg class="h-3.5 w-3.5 mr-1 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <%= chapter.errors[:number].first %>
+      <% end if chapter.errors[:number].any? %>
+    </div>
+
+    <div class="lg:col-span-2">
+      <%= f.label :volume_number, 'Том', class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+      <%= f.input :volume_number, input_html: { class: "border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 tabular-nums focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none #{'border-status-danger-solid' if chapter.errors[:volume_number].any?}", type: 'number', min: 0, data: { controller: 'number-input' } }, label: false, placeholder: "Необов'язково" %>
+      <%= tag.p chapter.errors[:volume_number].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-xs text-status-danger-solid mt-1 flex items-center' do %>
+        <svg class="h-3.5 w-3.5 mr-1 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <%= chapter.errors[:volume_number].first %>
+      <% end if chapter.errors[:volume_number].any? %>
+    </div>
+
+    <div class="col-span-2 lg:col-span-4">
+      <% if current_user.scanlators.any? %>
+        <%= f.label :scanlator_ids, 'Команда', class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+      <% else %>
+        <%= f.label :scanlator_ids, 'Команда (ви ще не в команді)', class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+      <% end %>
+      <% if f.object.new_record? && params[:chapter].nil? %>
+        <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: current_user.scanlators.ids), {}, { data: { controller: 'slim' }, multiple: true, class: "border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if chapter.errors[:scanlator_ids].any?}" } %>
+      <% elsif params[:chapter].present? %>
+        <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: params[:chapter][:scanlator_ids]&.reject(&:blank?)), {}, { data: { controller: 'slim' }, multiple: true, class: "border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if chapter.errors[:scanlator_ids].any?}" } %>
+      <% else %>
+        <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: f.object.scanlators.ids), {}, { data: { controller: 'slim' }, multiple: true, class: "border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if chapter.errors[:scanlator_ids].any?}" } %>
+      <% end %>
+      <%= tag.p chapter.errors[:scanlator_ids].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-xs text-status-danger-solid mt-1 flex items-center' do %>
+        <svg class="h-3.5 w-3.5 mr-1 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <%= chapter.errors[:scanlator_ids].first %>
+      <% end if chapter.errors[:scanlator_ids].any? %>
     </div>
   </div>
 
-  <!-- Scheduled publication — full width below the two-column row -->
-  <div class="mb-8 sm:rounded-xl sm:border sm:border-line sm:bg-gradient-to-br sm:from-card sm:to-surface/80 sm:p-6 sm:shadow-sm sm:ring-1 sm:ring-amber-500/5 dark:sm:to-surface/95 dark:sm:ring-amber-500/10">
-    <div class="flex items-start gap-3 pb-4 mb-1 border-b border-line">
-      <div class="h-9 w-9 shrink-0 rounded-lg bg-amber-400/15 flex items-center justify-center ring-1 ring-amber-500/25">
-        <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
+  <!-- Scheduled publication — collapsible when unset so the editor starts higher -->
+  <% schedule_at = chapter.scheduled? ? chapter.published_at.in_time_zone : nil %>
+  <% published_at_date_value = params.dig(:chapter, :published_at_date).presence || schedule_at&.strftime('%Y-%m-%d') %>
+  <% published_at_time_value = params.dig(:chapter, :published_at_time).presence || schedule_at&.strftime('%H:%M') %>
+  <% schedule_open = published_at_date_value.present? || published_at_time_value.present? || chapter.errors[:published_at].any? || chapter.scheduled? %>
+  <details class="group border-t border-line/70 pt-4" <%= 'open' if schedule_open %>>
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted group-hover:text-fg-brand transition-colors">Запланувати публікацію</span>
+        <span class="text-xs text-fg-subtle">Необов'язково — залиште порожнім для негайної публікації</span>
       </div>
-      <div class="min-w-0 flex-1 pt-0.5">
-        <h3 class="text-lg font-medium text-fg leading-snug">Запланувати публікацію</h3>
-        <p class="text-xs text-fg-muted mt-0.5">Необов'язково — керуйте моментом появи розділу</p>
-      </div>
-    </div>
-    <% schedule_at = chapter.scheduled? ? chapter.published_at.in_time_zone : nil %>
-    <% published_at_date_value = params.dig(:chapter, :published_at_date).presence || schedule_at&.strftime('%Y-%m-%d') %>
-    <% published_at_time_value = params.dig(:chapter, :published_at_time).presence || schedule_at&.strftime('%H:%M') %>
-    <% sched_field_class = "dark:[color-scheme:dark] bg-surface-strong dark:bg-surface-strong/90 text-fg text-sm rounded-lg block w-full py-3 px-3 transition-all duration-200 #{'ring-red-200 dark:ring-red-900/20' if chapter.errors[:published_at].any?}" %>
+      <svg class="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+    <% sched_field_class = "dark:[color-scheme:dark] bg-main text-fg text-sm block w-full py-2.5 px-3 #{'ring-red-200 dark:ring-red-900/20' if chapter.errors[:published_at].any?}" %>
     <% publish_suggestion = chapter.new_record? ? chapter_publish_suggestion(chapter.fiction || @fiction) : nil %>
-    <div class="space-y-3 pt-2" data-controller="published-at-suggestion">
+    <div class="mt-4 space-y-3" data-controller="published-at-suggestion">
       <%= f.label :published_at, 'Дата та час публікації', class: 'block text-sm font-medium text-fg-secondary' %>
-      <%# Native time input follows OS 12h/24h; select keeps 24h + 30-minute slots everywhere %>
+      <%# Native time input follows OS 12h/24h; select keeps 24h labels and every minute, searchable by typing %>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <%= label_tag 'chapter_published_at_date', 'Дата', class: 'block text-xs font-medium text-fg-muted mb-1.5' %>
@@ -110,13 +81,63 @@
             data: { controller: 'published-at-date-picker', published_at_suggestion_target: 'date' } %>
         </div>
         <div>
-          <%= label_tag 'chapter_published_at_time', 'Час (24 год, крок 30 хв)', class: 'block text-xs font-medium text-fg-muted mb-1.5' %>
-          <%= select_tag 'chapter[published_at_time]',
-            options_for_select(chapter_publish_time_select_options(published_at_time_value), published_at_time_value),
-            include_blank: 'Оберіть час…',
-            id: 'chapter_published_at_time',
-            class: "#{sched_field_class} [border-right:16px_solid_transparent]",
-            data: { published_at_suggestion_target: 'time' } %>
+          <%= label_tag 'chapter_published_at_time', 'Час (24 год)', class: 'block text-xs font-medium text-fg-muted mb-1.5' %>
+          <div class="relative" data-controller="clock-picker">
+            <%= text_field_tag 'chapter[published_at_time]', published_at_time_value,
+              id: 'chapter_published_at_time',
+              class: "#{sched_field_class} border border-line-strong focus:ring-2 focus:ring-brand focus:border-brand tabular-nums pr-10",
+              placeholder: 'гг:хх',
+              autocomplete: 'off',
+              data: { clock_picker_target: 'input', action: 'input->clock-picker#typed', published_at_suggestion_target: 'time' } %>
+            <button type="button"
+                    data-clock-picker-target="button"
+                    data-action="clock-picker#toggle"
+                    aria-label="Обрати час на годиннику"
+                    aria-expanded="false"
+                    class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand">
+              <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" d="M12 7v5l3 2" />
+              </svg>
+            </button>
+
+            <div data-clock-picker-target="popover" hidden
+                 class="absolute left-0 top-full z-50 mt-2 w-72 border border-line-strong bg-main p-3 shadow-lg">
+              <div class="space-y-2.5">
+                <div>
+                  <p class="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Години</p>
+                  <div class="grid grid-cols-6 gap-1">
+                    <% (0..23).each do |h| %>
+                      <button type="button"
+                              data-clock-picker-target="hour"
+                              data-value="<%= h %>"
+                              data-action="clock-picker#pickHour"
+                              aria-pressed="false"
+                              class="py-1 text-center text-xs font-medium tabular-nums text-fg transition-colors hover:bg-brand-subtle/60 hover:text-fg-brand aria-pressed:bg-brand aria-pressed:font-bold aria-pressed:text-fg-on-brand">
+                        <%= format('%02d', h) %>
+                      </button>
+                    <% end %>
+                  </div>
+                </div>
+
+                <div class="border-t border-line/70 pt-2.5">
+                  <p class="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Хвилини</p>
+                  <div class="grid grid-cols-6 gap-1">
+                    <% (0..55).step(5).each do |m| %>
+                      <button type="button"
+                              data-clock-picker-target="minute"
+                              data-value="<%= m %>"
+                              data-action="clock-picker#pickMinute"
+                              aria-pressed="false"
+                              class="py-1 text-center text-xs font-medium tabular-nums text-fg transition-colors hover:bg-brand-subtle/60 hover:text-fg-brand aria-pressed:bg-brand aria-pressed:font-bold aria-pressed:text-fg-on-brand">
+                        <%= format('%02d', m) %>
+                      </button>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <% if publish_suggestion %>
@@ -132,34 +153,24 @@
         <svg class="h-4 w-4 mr-1 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
         <%= chapter.errors[:published_at].first %>
       <% end if chapter.errors[:published_at].any? %>
-      <div class="rounded-lg bg-surface-strong/80 dark:bg-surface-strong/40 border border-line/80 dark:border-line-strong/60 px-3 py-2.5">
-        <p class="text-xs text-fg-secondary leading-relaxed">Залиште порожнім для негайної публікації. Вкажіть дату та час, щоб розділ з'явився автоматично у визначений момент.</p>
-      </div>
+      <p class="text-xs text-fg-subtle">Вкажіть дату та час, щоб розділ з'явився автоматично у визначений момент.</p>
       <% if chapter.scheduled? %>
-        <div class="flex items-start gap-2.5 p-3 bg-amber-50 dark:bg-amber-900/25 rounded-lg border border-amber-200/90 dark:border-amber-800/80">
+        <div class="flex items-start gap-2.5 p-3 bg-amber-50 dark:bg-amber-900/25 border border-amber-200/90 dark:border-amber-800/80">
           <svg class="h-5 w-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
           <span class="text-sm text-amber-800 dark:text-amber-200 leading-snug">Цей розділ заплановано на <strong><%= l(chapter.published_at, format: :long) %></strong></span>
         </div>
         <p class="text-xs leading-snug text-amber-800 dark:text-amber-200"><%= t('chapters.hints.scheduled_vs_draft') %></p>
       <% end %>
     </div>
-  </div>
+  </details>
 
   <!-- Content Section - Full Width at Bottom -->
-  <div class="sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-6 sm:shadow-sm">
-    <div class="mb-3 flex items-center gap-3 border-b border-line-muted pb-3 dark:border-line/80 sm:mb-4 sm:pb-4">
-      <div class="h-9 w-9 shrink-0 rounded-lg bg-amber-400/15 flex items-center justify-center ring-1 ring-amber-500/20">
-        <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      </div>
-      <h3 class="text-lg font-medium text-fg">Зміст розділу</h3>
-    </div>
-    <div class="space-y-4">
+  <div class="pt-1">
+    <div class="space-y-3">
       <div>
         <%= f.text_area :content, label: false, class: "tinymce block w-full min-h-[400px] focus:ring-0 bg-transparent text-fg border-0 p-0", data: { image_upload_url: chapter_images_path, markdown_import_url: chapter_markdown_imports_path } %>
       </div>
-      <%= tag.div chapter.errors[:content].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'mx-3 mt-2 flex items-center rounded-lg border border-red-200 bg-status-danger-subtle-bg p-3 text-sm text-status-danger-solid dark:border-red-800 sm:mx-0' do %>
+      <%= tag.div chapter.errors[:content].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'mt-2 flex items-center border border-red-200 bg-status-danger-subtle-bg p-3 text-sm text-status-danger-solid dark:border-red-800' do %>
         <svg class="h-4 w-4 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
         <%= chapter.errors[:content].first %>
       <% end if chapter.errors[:content].any? %>

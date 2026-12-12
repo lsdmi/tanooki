@@ -6,11 +6,6 @@ module Studio
     module CommentsLoader
       private
 
-      def my_comments
-        Comment.where(id: latest_comments.pluck(:id)).includes({ user: { avatar: [:image_attachment] } },
-                                                               :commentable).order(id: :desc)
-      end
-
       def preload_chapter_commentable_fictions(comments)
         chapters = comments.filter_map { |comment| comment.commentable if comment.commentable_type == 'Chapter' }
         return if chapters.empty?

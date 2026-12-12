@@ -21,12 +21,12 @@ export default class extends Controller {
   }
 
   setTime(value) {
-    const select = this.timeTarget
-    // Legacy or off-grid times have no option yet; add one so the select can show them.
-    if (![...select.options].some((option) => option.value === value)) {
-      select.add(new Option(value, value))
+    const input = this.timeTarget
+    if (input._flatpickr) {
+      input._flatpickr.setDate(value, false)
+    } else {
+      input.value = value
     }
-    select.value = value
-    select.dispatchEvent(new Event("change", { bubbles: true }))
+    input.dispatchEvent(new Event("change", { bubbles: true }))
   }
 }

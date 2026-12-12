@@ -1,0 +1,4 @@
+<%# Studio «Доступ»: API tokens and connected OAuth apps. Both act on the account, so they live here, not under a team. %>
+<div class="space-y-6">
+  <%= render 'studio/tabs/api_tokens', api_tokens: local_assigns.fetch(:api_tokens, []) %>
+</div>

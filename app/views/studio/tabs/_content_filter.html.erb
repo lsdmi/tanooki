@@ -6,70 +6,64 @@
      ['16', t('content_filters.ratings.no_eighteen')],
      ['0', t('content_filters.ratings.no_sixteen')]
    ] %>
-<div id="content-filter-card" class="rounded-lg border border-line bg-card shadow-sm relative overflow-hidden">
-  <%= render 'shared/decorative_ornament' %>
+<div id="content-filter-card" class="border border-line/70 border-t-2 border-t-brand bg-surface/65 p-4 backdrop-blur-sm sm:p-6">
+  <header class="mb-6 border-b border-line/70 pb-4">
+    <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('content_filters.title') %></h3>
+    <p class="mt-1 text-sm text-fg-muted"><%= t('content_filters.hint') %></p>
+  </header>
 
-  <div class="p-6 sm:p-8">
-    <div class="text-center mb-8">
-      <h3 class="text-xl font-medium text-fg mb-2"><%= t('content_filters.title') %></h3>
-      <p class="text-sm text-fg-muted"><%= t('content_filters.hint') %></p>
-    </div>
-
-    <%= form_with url: content_filter_path, method: :patch, data: { turbo_stream: '' } do %>
-      <div class="mx-auto max-w-2xl space-y-8 lg:max-w-5xl">
-        <fieldset>
-          <legend class="block text-center text-lg font-medium text-fg mb-4"><%= t('content_filters.rating_legend') %></legend>
-          <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <% rating_options.each do |value, label| %>
-              <label class="inline-flex items-center cursor-pointer" for="content_filter_rating_<%= value.presence || 'all' %>">
-                <%= radio_button_tag :max_content_rating, value, selected_rating == value,
-                      id: "content_filter_rating_#{value.presence || 'all'}",
-                      class: 'w-4 h-4 text-fg-secondary bg-surface border-line-strong focus:ring-line-strong focus:ring-2' %>
-                <span class="ml-2 text-fg font-medium"><%= label %></span>
-              </label>
-            <% end %>
-          </div>
-        </fieldset>
-
-        <fieldset data-controller="package-limit" data-package-limit-max-value="<%= ContentFilters::Packages::MAX %>">
-          <legend class="block text-center text-lg font-medium text-fg mb-1"><%= t('content_filters.packages_legend') %></legend>
-          <p class="mb-4 text-center text-sm text-fg-muted"><%= t('content_filters.packages_hint') %></p>
-          <% columns = [%i[relationships moods], %i[worlds]] %>
-          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start lg:gap-x-10">
-            <% columns.each do |column| %>
-              <div class="space-y-6">
-                <% column.each do |group| %>
-                  <div>
-                    <h4 class="mb-2 text-center text-sm font-medium text-fg"><%= t("content_filters.groups.#{group}") %></h4>
-                    <div class="space-y-1">
-                      <% ContentFilters::Packages::GROUPS.fetch(group).each do |package_key| %>
-                        <%= render 'studio/tabs/content_filter_package',
-                                   package_key:,
-                                   selected: selected_packages.include?(package_key) %>
-                      <% end %>
-                    </div>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-        </fieldset>
-
-        <% if local_assigns[:error].present? %>
-          <p class="text-sm text-status-danger-solid text-center"><%= error %></p>
-        <% end %>
-
-        <div class="text-center">
-          <%= ui_button(t('content_filters.save'), as: :submit, size: :md) %>
+  <%= form_with url: content_filter_path, method: :patch, data: { turbo_stream: '' } do %>
+    <div class="space-y-7">
+      <fieldset>
+        <legend class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('content_filters.rating_legend') %></legend>
+        <div class="flex flex-wrap gap-2">
+          <% rating_options.each do |value, label| %>
+            <label class="inline-flex cursor-pointer items-center gap-2 border border-line/70 bg-main px-3 py-2 transition-colors hover:border-line-strong has-[:checked]:border-brand has-[:checked]:bg-brand-subtle/40 has-[:checked]:font-medium"
+                   for="content_filter_rating_<%= value.presence || 'all' %>">
+              <%= radio_button_tag :max_content_rating, value, selected_rating == value,
+                    id: "content_filter_rating_#{value.presence || 'all'}",
+                    class: 'size-4 border-line-strong bg-main text-fg-brand focus:ring-brand' %>
+              <span class="text-sm text-fg"><%= label %></span>
+            </label>
+          <% end %>
         </div>
-      </div>
-    <% end %>
+      </fieldset>
 
-    <div class="text-center mt-4">
-      <%= button_to t('content_filters.reset'), content_filter_path, method: :patch,
-            params: { max_content_rating: '' },
-            class: 'text-sm text-fg-muted underline hover:text-fg',
-            form: { class: 'inline', data: { turbo_stream: '' } } %>
+      <fieldset data-controller="package-limit" data-package-limit-max-value="<%= ContentFilters::Packages::MAX %>">
+        <legend class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('content_filters.packages_legend') %></legend>
+        <p class="mb-4 text-sm text-fg-muted"><%= t('content_filters.packages_hint') %></p>
+        <% columns = [%i[relationships moods], %i[worlds]] %>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start lg:gap-x-10">
+          <% columns.each do |column| %>
+            <div class="space-y-6">
+              <% column.each do |group| %>
+                <div>
+                  <h4 class="mb-2 border-l-2 border-l-brand pl-2.5 text-sm font-medium text-fg"><%= t("content_filters.groups.#{group}") %></h4>
+                  <div class="space-y-0.5">
+                    <% ContentFilters::Packages::GROUPS.fetch(group).each do |package_key| %>
+                      <%= render 'studio/tabs/content_filter_package',
+                                 package_key:,
+                                 selected: selected_packages.include?(package_key) %>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <% if local_assigns[:error].present? %>
+        <p class="text-sm text-status-danger-solid"><%= local_assigns[:error] %></p>
+      <% end %>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line/70 pt-5">
+        <%= button_to t('content_filters.reset'), content_filter_path, method: :patch,
+              params: { max_content_rating: '' },
+              class: 'text-sm text-fg-muted underline hover:text-fg',
+              form: { class: 'inline', data: { turbo_stream: '' } } %>
+        <%= ui_button(t('content_filters.save'), corners: :square, as: :submit, size: :md) %>
+      </div>
     </div>
-  </div>
+  <% end %>
 </div>

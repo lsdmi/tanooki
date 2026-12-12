@@ -1,219 +1,80 @@
 <% bookshelves = local_assigns.fetch(:bookshelves, []) %>
-<%= turbo_frame_tag "bookshelves-list" do %>
-  <div class="space-y-6">
-    <!-- CTA Card -->
-    <div class="col-span-2 rounded-lg border border-line bg-card p-6 text-center shadow-sm relative overflow-hidden">
-      <!-- SVG Ornament -->
-      <%= render 'shared/jellyfish_ornament' %>
-      <div class="mx-auto h-20 w-20 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-        <svg class="h-10 w-10 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-        </svg>
-      </div>
-      <h3 class="mb-2 text-lg font-medium leading-none text-fg relative z-10">Додайте книжкову полицю!</h3>
-      <p class="mb-4 text-fg-muted relative z-10">Згуртуйте улюблені твори в тематичні полиці для зручного доступу!</p>
-      <%= ui_button(as: :link, href: new_bookshelf_path, html: { data: { turbo: false }, class: 'relative z-10' }) do %>
-        <svg class="w-5 h-5 -ml-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-        </svg>
-        Додати полицю
+<% pagy = local_assigns[:pagy] %>
+<% total_count = pagy&.count || bookshelves.size %>
+<%= turbo_frame_tag 'bookshelves-list' do %>
+  <div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-xs font-medium tabular-nums text-fg-muted"><%= t('bookshelves.index.shelves_count', count: total_count) %></p>
+
+      <%= ui_button(corners: :square, as: :link, href: new_bookshelf_path, html: { data: { turbo: false }, class: 'shrink-0' }) do %>
+        <%= studio_origami_icon(:plus, 'size-3.5') %>
+        <span>Додати полицю</span>
       <% end %>
     </div>
 
-    <!-- Bookshelves List -->
     <% if bookshelves.any? %>
-      <div class="rounded-lg border border-line bg-card shadow-sm">
-        <!-- Desktop Table View -->
-        <div class="hidden sm:block rounded-lg relative overflow-x-auto">
-          <%= render 'shared/jellyfish_ornament' %>
-          <table class="w-full divide-y divide-line text-left text-sm text-fg">
-            <thead class="bg-brand-subtle text-xs uppercase tracking-normal text-fg-muted">
-              <tr>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Полиця</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Статистика</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Дата створення</th>
-                <th scope="col" class="whitespace-nowrap p-4 text-xs font-medium uppercase tracking-normal text-fg-secondary text-center">Дії</th>
-              </tr>
-            </thead>
-
-            <tbody class="divide-y divide-line">
-              <% bookshelves.each do |bookshelf| %>
-                <tr class="hover:bg-brand-subtle transition-colors duration-200">
-                  <th scope="row" class="whitespace-nowrap p-4 text-sm font-medium text-fg">
-                    <div class="flex items-center space-x-3">
-                      <div class="h-10 w-10 rounded-lg bg-brand-subtle flex items-center justify-center">
-                        <svg class="h-5 w-5 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4" />
-                        </svg>
-                      </div>
-                      <div>
-                        <div class="font-medium text-fg">
-                          <%= bookshelf.title %>
-                        </div>
-                        <p class="text-xs text-fg-muted mt-1">
-                          <%= bookshelf.description.truncate(60) || "Без опису" %>
-                        </p>
-                      </div>
-                    </div>
-                  </th>
-                  <td class="p-4 text-sm text-fg-muted">
-                    <div class="space-y-1">
-                      <div class="flex items-center space-x-2">
-                        <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                        </svg>
-                        <span class="font-medium"><%= bookshelf.fictions.count %></span>
-                        <span class="text-xs">творів</span>
-                      </div>
-                      <div class="flex items-center space-x-2">
-                        <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                        <span class="font-medium"><%= bookshelf.views || 0 %></span>
-                        <span class="text-xs">переглядів</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="whitespace-nowrap p-4 text-sm font-medium text-fg-muted">
-                    <div class="flex items-center space-x-2">
-                      <svg class="h-4 w-4 text-fg-subtle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      <span><%= l(bookshelf.created_at, format: :short).downcase %></span>
-                    </div>
-                  </td>
-                  <td class="p-4 text-right">
-                    <div class="flex items-center space-x-2">
-                      <!-- View Button -->
-                      <%= link_to bookshelf_path(bookshelf.sqid), turbo_drive_visit_data.merge(class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200") do %>
-                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                      <% end %>
-
-                      <!-- Edit Button -->
-                      <%= link_to edit_bookshelf_path(bookshelf), data: { turbo: false }, class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200" do %>
-                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                      <% end %>
-
-                      <!-- Delete Button -->
-                      <%= sweet_alert_button(
-                        content_tag(:svg, content_tag(:path, nil, stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"), class: "h-4 w-4", xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor"),
-                        {
-                          description: "Впевнені, що хочете видалити полицю?",
-                          message: "",
-                          tag_id: nil,
-                          url: bookshelf_path(bookshelf),
-                          button_class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-status-danger-solid hover:text-status-danger-solid transition-colors duration-200"
-                        }
-                      ) %>
-                    </div>
-                  </td>
-                </tr>
+      <div class="grid grid-cols-1 gap-px border border-line/70 bg-line/60 lg:grid-cols-2">
+        <% bookshelves.each do |bookshelf| %>
+          <article class="group flex items-start justify-between gap-3 bg-surface/65 p-3.5 backdrop-blur-sm transition-colors hover:bg-brand-subtle/25 sm:p-4">
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <%= link_to bookshelf_path(bookshelf.sqid),
+                          turbo_drive_visit_data.merge(class: 'block line-clamp-1 text-sm font-semibold text-fg transition-colors hover:text-fg-brand') do %>
+                <%= bookshelf.title %>
               <% end %>
-            </tbody>
-          </table>
-        </div>
 
-        <!-- Card View (Mobile Only) -->
-        <div class="sm:hidden p-6">
-          <div class="grid grid-cols-1 gap-6">
-            <% bookshelves.each do |bookshelf| %>
-              <div class="bg-card rounded-lg border border-line p-4 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <!-- Header with icon and title -->
-                <div class="flex items-start space-x-3 mb-3">
-                  <div class="h-10 w-10 rounded-lg bg-brand-subtle flex items-center justify-center flex-shrink-0">
-                    <svg class="h-5 w-5 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4" />
-                    </svg>
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <div class="font-medium text-fg">
-                      <%= bookshelf.title %>
-                    </div>
-                    <p class="text-xs text-fg-muted mt-1">
-                      <%= bookshelf.description.truncate(60) || "Без опису" %>
-                    </p>
-                  </div>
-                </div>
+              <% if bookshelf.description.present? %>
+                <p class="line-clamp-1 text-xs text-fg-muted"><%= bookshelf.description %></p>
+              <% end %>
 
-                <!-- Statistics -->
-                <div class="flex items-center space-x-4 mb-3 text-sm">
-                  <div class="flex items-center space-x-1">
-                    <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                    </svg>
-                    <span class="font-medium text-fg"><%= bookshelf.fictions.count %></span>
-                    <span class="text-xs text-fg-muted">творів</span>
-                  </div>
-                  <div class="flex items-center space-x-1">
-                    <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                    <span class="font-medium text-fg"><%= bookshelf.views || 0 %></span>
-                    <span class="text-xs text-fg-muted">переглядів</span>
-                  </div>
-                  <div class="flex items-center space-x-1">
-                    <svg class="h-4 w-4 text-fg-subtle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <span class="text-xs text-fg-muted"><%= l(bookshelf.created_at, format: :short).downcase %></span>
-                  </div>
-                </div>
-
-                <!-- Footer with actions -->
-                <div class="flex items-center justify-end pt-3 border-t border-line">
-                  <div class="flex items-center space-x-2">
-                    <!-- View Button -->
-                    <%= link_to bookshelf_path(bookshelf.sqid), turbo_drive_visit_data.merge(class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200") do %>
-                      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                      </svg>
-                    <% end %>
-
-                    <!-- Edit Button -->
-                    <%= link_to edit_bookshelf_path(bookshelf), data: { turbo: false }, class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:text-fg transition-colors duration-200" do %>
-                      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                      </svg>
-                    <% end %>
-
-                    <!-- Delete Button -->
-                    <%= sweet_alert_button(
-                      content_tag(:svg, content_tag(:path, nil, stroke_linecap: "round", stroke_linejoin: "round", stroke_width: "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"), class: "h-4 w-4", xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor"),
-                      {
-                        description: "Впевнені, що хочете видалити полицю?",
-                        message: "",
-                        tag_id: nil,
-                        url: bookshelf_path(bookshelf),
-                        button_class: "inline-flex h-8 w-8 items-center justify-center rounded-lg text-status-danger-solid hover:text-status-danger-solid transition-colors duration-200"
-                      }
-                    ) %>
-                  </div>
-                </div>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-fg-subtle">
+                <span><%= t('studio.counts.fictions', count: bookshelf.fictions.count) %></span>
+                <span aria-hidden="true" class="text-line-strong">·</span>
+                <span><%= t('studio.counts.views', count: bookshelf.views || 0) %></span>
+                <span aria-hidden="true" class="text-line-strong">·</span>
+                <span><%= l(bookshelf.created_at, format: :short).downcase %></span>
               </div>
-            <% end %>
-          </div>
-        </div>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-1">
+              <%= link_to edit_bookshelf_path(bookshelf),
+                          data: { turbo: false },
+                          title: 'Редагувати',
+                          aria: { label: 'Редагувати' },
+                          class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-line-strong hover:text-fg-brand' do %>
+                <%= studio_origami_icon(:edit, 'size-4') %>
+              <% end %>
+
+              <%= sweet_alert_button(
+                    studio_origami_icon(:trash, 'size-4'),
+                    {
+                      description: 'Впевнені, що хочете видалити полицю?',
+                      message: '',
+                      tag_id: nil,
+                      url: bookshelf_path(bookshelf, page: params[:page]),
+                      button_class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-status-danger-solid/40 hover:text-status-danger-solid'
+                    }
+                  ) %>
+            </div>
+          </article>
+        <% end %>
       </div>
 
+      <% if pagy %>
+        <p class="text-center text-xs tabular-nums text-fg-subtle">
+          Показано <%= pagy.offset + 1 %>–<%= pagy.offset + bookshelves.size %> із <%= pagy.count %>
+        </p>
+
+        <%= ui_pagination(
+              pagy,
+              frame_id: 'bookshelves-list',
+              form_path: studio_section_path(section: 'shelves'),
+              html: { class: 'pt-1' }
+            ) %>
+      <% end %>
     <% else %>
-      <div class="rounded-lg border border-line bg-card p-8 text-center shadow-sm relative overflow-hidden">
-        <!-- SVG Ornament -->
-        <%= render 'shared/ornament' %>
-        <div class="mx-auto h-16 w-16 rounded-full bg-brand-subtle flex items-center justify-center mb-4 relative z-10">
-          <svg class="h-8 w-8 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-          </svg>
-        </div>
-        <h3 class="mb-2 text-lg font-medium text-fg relative z-10">Книжкові полиці відсутні</h3>
-        <p class="mb-2 text-fg-muted relative z-10">Додайте першу полицю та почніть гуртувати твори!</p>
+      <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-base font-semibold text-fg">Книжкові полиці відсутні</h3>
+        <p class="mt-1.5 text-sm text-fg-muted">Додайте першу полицю, щоб згуртувати улюблені твори.</p>
       </div>
     <% end %>
   </div>

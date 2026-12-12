@@ -9,31 +9,32 @@ class StudioTabLoadableActiveTabTest < ActiveSupport::TestCase
     @harness = StudioTabLoadableHarness.new(@user)
   end
 
-  test 'set_active_tab uses params tab when present' do
-    @harness.params = ActionController::Parameters.new(tab: 'teams')
-    @harness.session[:studio_tab] = 'profile'
+  test 'set_active_tab maps the section slug to its tab' do
+    @harness.params = ActionController::Parameters.new(section: 'inbox')
+    @harness.send(:set_active_tab)
+
+    assert_equal 'notifications', @harness.instance_variable_get(:@active_tab)
+  end
+
+  test 'section slug wins over a legacy tab param' do
+    @harness.params = ActionController::Parameters.new(section: 'teams', tab: 'profile')
     @harness.send(:set_active_tab)
 
     assert_equal 'teams', @harness.instance_variable_get(:@active_tab)
-    assert_equal 'teams', @harness.session[:studio_tab]
   end
 
-  test 'set_active_tab falls back to session when params tab blank' do
+  test 'set_active_tab uses the legacy tab param when no section is given' do
+    @harness.params = ActionController::Parameters.new(tab: 'teams')
+    @harness.send(:set_active_tab)
+
+    assert_equal 'teams', @harness.instance_variable_get(:@active_tab)
+  end
+
+  test 'set_active_tab defaults to the works list without section or tab' do
     @harness.params = ActionController::Parameters.new({})
-    @harness.session[:studio_tab] = 'writings'
     @harness.send(:set_active_tab)
 
     assert_equal 'writings', @harness.instance_variable_get(:@active_tab)
-    assert_equal 'writings', @harness.session[:studio_tab]
-  end
-
-  test 'set_active_tab uses default_tab when params and session blank' do
-    @harness.params = ActionController::Parameters.new({})
-    @harness.session = {}
-    @harness.send(:set_active_tab)
-
-    assert_equal 'blogs', @harness.instance_variable_get(:@active_tab)
-    assert_equal 'blogs', @harness.session[:studio_tab]
   end
 
   test 'set_active_tab normalizes unknown tab id to blogs' do

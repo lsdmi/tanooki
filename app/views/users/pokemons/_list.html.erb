@@ -38,8 +38,8 @@
                   action: 'pokemon-image-click#select pokemon-team#assignPokemon'
                 },
                 class: class_names(
-                  'flex size-14 items-center justify-center rounded-full bg-main ring-1 ring-inset ring-line transition-transform hover:z-20 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong aria-pressed:ring-2 aria-pressed:ring-brand sm:size-16',
-                  ('-ml-3 sm:-ml-4' if index.positive?)
+                  'flex size-14 items-center justify-center border border-line bg-main transition-colors hover:z-20 hover:border-line-strong focus:outline-none focus-visible:ring-1 focus-visible:ring-brand aria-pressed:border-brand aria-pressed:bg-brand-subtle sm:size-16',
+                  ('-ml-1' if index.positive?)
                 ) do %>
             <%= pokemon_sprite_tag(user_pokemon.pokemon, alt: '', shiny: user_pokemon.shiny?,
                                    class: 'size-10 object-contain sm:size-12') %>
@@ -74,9 +74,9 @@
                       pokemon_team_id_param: user_pokemon.id,
                       action: 'pokemon-image-click#select pokemon-team#assignPokemon'
                     },
-                    class: 'group flex aspect-square w-full items-center justify-center rounded-full transition-colors hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong aria-pressed:bg-brand-subtle' do %>
+                    class: 'group flex aspect-square w-full items-center justify-center border border-line-muted bg-main transition-colors hover:border-line-strong hover:bg-surface focus:outline-none focus-visible:ring-1 focus-visible:ring-brand aria-pressed:border-brand aria-pressed:bg-brand-subtle' do %>
                 <%= pokemon_sprite_tag(user_pokemon.pokemon, alt: '', shiny: user_pokemon.shiny?,
-                                       class: 'size-11/12 object-contain transition-transform duration-200 group-hover:scale-110') %>
+                                       class: 'size-11/12 object-contain') %>
 
               <% end %>
             </li>

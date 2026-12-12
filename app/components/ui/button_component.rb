@@ -7,6 +7,7 @@ module Ui
 
     VARIANTS = %i[primary outline ghost destructive licensed on_media].freeze
     SIZES = %i[xs sm md lg fab responsive responsive_banner].freeze
+    CORNERS = %i[round square].freeze
     ELEMENT_TYPES = %i[button link submit].freeze
 
     def initialize(label: nil, variant: :primary, size: :lg, as: :button, **options)
@@ -25,7 +26,7 @@ module Ui
 
     private
 
-    attr_reader :label, :variant, :size, :as, :href, :full_width, :icon_only, :loading, :disabled, :html
+    attr_reader :label, :variant, :size, :as, :href, :full_width, :icon_only, :loading, :disabled, :html, :corners
 
     def assign_options(options)
       @href = options[:href]
@@ -34,12 +35,14 @@ module Ui
       @loading = options.fetch(:loading, false)
       @disabled = options.fetch(:disabled, false)
       @html = options.fetch(:html, {})
+      @corners = options.fetch(:corners, :round)
     end
 
     def validate!
       validate_choice!(:variant, variant, VARIANTS)
       validate_choice!(:size, size, SIZES)
       validate_choice!(:as, as, ELEMENT_TYPES)
+      validate_choice!(:corners, corners, CORNERS)
       raise ArgumentError, 'href is required when as: :link' if link? && href.blank?
 
       validate_icon_only! if icon_only
@@ -73,7 +76,7 @@ module Ui
     end
 
     def shadow?
-      size != :fab && UNSHADOWED_VARIANTS.exclude?(variant)
+      !(corners == :square && variant == :outline) && size != :fab && UNSHADOWED_VARIANTS.exclude?(variant)
     end
 
     def button_type
@@ -101,12 +104,26 @@ module Ui
       [css_classes, html[:class]].compact.join(' ')
     end
 
+    # Studio buttons use the sharp editorial style from /library; the rest of the site keeps the Figma radius.
+    def size_classes
+      classes = icon_only ? ICON_ONLY_SIZE_CLASSES.fetch(size) : SIZE_CLASSES.fetch(size)
+      return classes unless corners == :square
+
+      square_size_classes(classes, icon_only)
+    end
+
+    def variant_classes
+      return SQUARE_VARIANT_OVERRIDES.fetch(variant, VARIANT_CLASSES.fetch(variant)) if corners == :square
+
+      VARIANT_CLASSES.fetch(variant)
+    end
+
     def css_classes
       [
         BASE_CLASSES,
-        icon_only ? ICON_ONLY_SIZE_CLASSES.fetch(size) : SIZE_CLASSES.fetch(size),
-        VARIANT_CLASSES.fetch(variant),
-        (SHADOW_CLASSES if shadow?),
+        size_classes,
+        variant_classes,
+        (shadow_class_for(corners, variant) if shadow?),
         ('w-full' if full_width),
         (INERT_LINK_CLASSES if inert? && link?)
       ].compact.join(' ')

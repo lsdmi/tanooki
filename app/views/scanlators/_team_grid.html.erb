@@ -1,13 +1,20 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-0 divide-y-0">
+<% tf = local_assigns[:teams_filter] %>
+<div class="grid grid-cols-1 gap-px border border-line/70 bg-line/60 lg:grid-cols-2 xl:grid-cols-3">
   <% scanlators.each do |scanlator| %>
     <%= render 'scanlators/team_card', scanlator: scanlator %>
   <% end %>
 </div>
 
-<%= ui_pagination(
-      pagy,
-      frame_id: 'tab-content',
-      form_path: studio_index_path(tab: 'teams'),
-      turbo_stream: true,
-      html: { class: 'p-6' }
-    ) %>
+<% if pagy %>
+  <p class="text-center text-xs tabular-nums text-fg-subtle">
+    Показано <%= pagy.offset + 1 %>–<%= pagy.offset + scanlators.size %> із <%= pagy.count %>
+  </p>
+
+  <%= ui_pagination(
+        pagy,
+        frame_id: 'scanlators-list',
+        form_path: studio_section_path(section: 'teams'),
+        custom_params: tf ? tf.url_params : {},
+        html: { class: 'pt-1' }
+      ) %>
+<% end %>

@@ -1,127 +1,96 @@
 <%= f.input :type, as: :hidden, input_html: { value: 'Tale' } %>
 
-<div class="mx-auto">
-  <!-- Main Content Area -->
-  <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
-
-    <!-- Left Column - Basic Info -->
-    <div class="lg:col-span-1 space-y-6">
-
-      <!-- Title Section -->
-      <div class="sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-6 sm:shadow-sm">
-        <div class="flex items-center mb-4">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Основна інформація</h3>
+<div class="space-y-6">
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <!-- Main Column: Title & Content -->
+    <div class="space-y-5 lg:col-span-8">
+      <div>
+        <div class="mb-1.5 flex items-baseline justify-between gap-2">
+          <%= f.label :title, 'Заголовок', class: 'block text-xs font-medium text-fg-muted' %>
+          <span class="text-[11px] text-fg-subtle">мін. 10 симв. для публікації</span>
         </div>
-
-        <div class="space-y-4">
-          <div>
-            <%= f.label :title, 'Заголовок', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.input :title, input_html: { class: "bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200 #{'border-red-300 dark:border-red-500 ring-red-200 dark:ring-red-900/20' if publication.errors[:title].any?}" }, label: false, placeholder: 'Введіть заголовок допису' %>
-            <%= tag.p publication.errors[:title].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-1 flex items-center' do %>
-              <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-              <%= publication.errors[:title].first %>
-            <% end if publication.errors[:title].any? %>
-          </div>
-
-          <div>
-            <%= f.label :tag_ids, 'Теґи', class: 'block text-sm font-medium text-fg-secondary mb-2' %>
-            <%= f.select :tag_ids, options_for_select(tags.pluck(:name, :id), selected: f.object.tags.ids), {}, { data: { controller: 'slim' }, multiple: true, class: 'bg-surface-strong border border-line-strong text-fg text-sm rounded-lg focus:ring-2 focus:ring-brand focus:border-brand block w-full p-3 transition-all duration-200' } %>
-            <p class="text-xs text-fg-muted mt-1">Оберіть відповідні теґи для вашого допису</p>
-          </div>
-        </div>
+        <%= f.input :title,
+                    input_html: { class: "block w-full border border-line-strong/70 bg-main px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if publication.errors[:title].any?}" },
+                    label: false,
+                    placeholder: 'Введіть заголовок допису' %>
+        <% if publication.errors[:title].any? %>
+          <p class="mt-1 flex items-center text-xs text-status-danger-solid">
+            <svg class="mr-1 size-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+            <%= publication.errors[:title].first %>
+          </p>
+        <% end %>
       </div>
 
-      <!-- Cover Image Section -->
-      <div class="sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-6 sm:shadow-sm">
-        <div class="flex items-center mb-4">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Обкладинка</h3>
+      <div>
+        <div class="mb-1.5 flex items-baseline justify-between gap-2">
+          <%= f.label :description, 'Зміст допису', class: 'block text-xs font-medium text-fg-muted' %>
+          <span class="text-[11px] text-fg-subtle">мін. 500 симв. для публікації</span>
         </div>
+        <%= f.text_area :description, label: false, class: 'tinymce block min-h-[420px] w-full border-0 bg-transparent p-0 text-fg focus:ring-0' %>
+        <% if publication.errors[:description].any? %>
+          <p class="mt-2 flex items-center border border-status-danger-subtle-border bg-status-danger-subtle-bg p-3 text-xs text-status-danger-solid">
+            <svg class="mr-2 size-4 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+            <%= publication.errors[:description].first %>
+          </p>
+        <% end %>
+      </div>
+    </div>
 
-        <div class="flex justify-center items-center w-full">
-          <% cover_attached = publication.cover.attached? %>
-          <div class="relative flex h-48 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-2 border-dashed border-line-strong bg-surface-strong transition-all duration-200 hover:border-brand/50 <%= 'border-status-danger-subtle-border dark:border-status-danger-solid' if publication.errors[:cover].any? %>"
-               data-controller="dropzone"
-               data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
-            <%= tag.img src: (url_for(publication.cover) if cover_attached),
-                         alt: "",
-                         class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless cover_attached}",
-                         data: { dropzone_target: 'preview' } %>
-            <div class="pointer-events-none flex flex-col items-center justify-center px-4 pt-5 pb-6 <%= 'hidden' if cover_attached %>"
-                 data-dropzone-target="placeholder">
-              <svg aria-hidden="true" class="mb-3 h-8 w-8 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-              <p class="mb-2 text-sm text-fg-muted"><span class="font-medium">Натисніть</span> або перетягніть файл</p>
-              <p class="text-xs text-fg-muted">SVG, PNG, JPEG чи WebP</p>
-            </div>
-            <%= tag.div publication.cover.blob&.filename,
-                       id: 'image_name',
-                       class: "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-black/55 px-2 py-1 text-center text-xs text-white #{'hidden' unless cover_attached}",
-                       data: { dropzone_target: 'name' } %>
-            <%= f.file_field :cover,
-                             class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
-                             accept: 'image/jpeg,image/png,image/svg+xml,image/webp,image/avif',
-                             aria: { label: t('publications.form.cover_pick', default: 'Обрати обкладинку') },
-                             data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
-          </div>
+    <!-- Side Column: Cover, Tags, Admin -->
+    <div class="space-y-5 lg:col-span-4">
+      <div>
+        <div class="mb-1.5 flex items-baseline justify-between gap-2">
+          <span class="block text-xs font-medium text-fg-muted">Обкладинка</span>
+          <span class="text-[11px] text-fg-subtle">16:10 · обов'язкова для публікації</span>
         </div>
-        <%= tag.p publication.errors[:cover].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'text-sm text-status-danger-solid mt-2 flex items-center' do %>
-          <svg class="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-          <%= publication.errors[:cover].first %>
-        <% end if publication.errors[:cover].any? %>
+        <% cover_attached = publication.cover.attached? %>
+        <div class="relative flex aspect-[16/10] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border border-dashed border-line-strong/70 bg-main transition-colors hover:border-brand/60 <%= 'border-status-danger-solid' if publication.errors[:cover].any? %>"
+             data-controller="dropzone"
+             data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
+          <%= tag.img src: (url_for(publication.cover) if cover_attached),
+                      alt: '',
+                      class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless cover_attached}",
+                      data: { dropzone_target: 'preview' } %>
+          <div class="pointer-events-none flex flex-col items-center justify-center px-4 text-center <%= 'hidden' if cover_attached %>"
+               data-dropzone-target="placeholder">
+            <svg aria-hidden="true" class="mb-2 size-7 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+            <p class="text-xs text-fg-muted"><span class="font-medium text-fg">Натисніть</span> або перетягніть файл</p>
+            <p class="mt-0.5 text-[11px] text-fg-subtle">PNG, JPEG, WebP чи SVG</p>
+          </div>
+          <%= tag.div publication.cover.blob&.filename,
+                      id: 'image_name',
+                      class: "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-black/55 px-2 py-1 text-center text-xs text-white #{'hidden' unless cover_attached}",
+                      data: { dropzone_target: 'name' } %>
+          <%= f.file_field :cover,
+                           class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',
+                           accept: 'image/jpeg,image/png,image/svg+xml,image/webp,image/avif',
+                           aria: { label: t('publications.form.cover_pick', default: 'Обрати обкладинку') },
+                           data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
+        </div>
+        <% if publication.errors[:cover].any? %>
+          <p class="mt-1.5 flex items-center text-xs text-status-danger-solid">
+            <svg class="mr-1 size-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+            <%= publication.errors[:cover].first %>
+          </p>
+        <% end %>
       </div>
 
-      <!-- Admin Options -->
+      <div>
+        <%= f.label :tag_ids, 'Теґи', class: 'mb-1.5 block text-xs font-medium text-fg-muted' %>
+        <%= f.select :tag_ids,
+                     options_for_select(tags.pluck(:name, :id), selected: f.object.tags.ids),
+                     {},
+                     { data: { controller: 'slim' }, multiple: true, class: 'block w-full border border-line-strong/70 bg-main p-2 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand' } %>
+      </div>
+
       <% if current_user.admin? %>
-        <div class="sm:rounded-xl sm:border sm:border-brand/25 sm:bg-gradient-to-r sm:from-brand-subtle sm:to-blue-50 sm:p-6 sm:shadow-sm dark:sm:to-purple-900/20">
-          <div class="flex items-center mb-4">
-            <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-              <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-medium text-fg">Адміністративні налаштування</h3>
-          </div>
-
-          <div class="flex items-center">
-            <%= f.input :highlight, as: :boolean, type: 'checkbox', label: false, input_html: { class: 'w-4 h-4 text-fg-brand bg-surface-strong rounded border-line-strong focus:ring-brand' } %>
-            <label for="inline-checkbox" class="ml-3 text-sm text-fg-secondary">Додати допис до центральної секції головної сторінки</label>
+        <div class="border-l-2 border-l-brand bg-brand-subtle/25 px-3 py-2.5">
+          <div class="flex items-start gap-2.5">
+            <%= f.check_box :highlight, class: 'mt-0.5 size-4 border-line-strong bg-main text-fg-brand focus:ring-brand' %>
+            <%= f.label :highlight, 'Додати допис до центральної секції головної сторінки', class: 'cursor-pointer text-xs text-fg-secondary' %>
           </div>
         </div>
       <% end %>
-    </div>
-
-    <!-- Right Column - Content -->
-    <div class="lg:col-span-2">
-      <div class="sm:rounded-xl sm:border sm:border-line sm:bg-card sm:p-6 sm:shadow-sm">
-        <div class="mb-3 flex items-center sm:mb-6">
-          <div class="h-8 w-8 rounded-lg bg-brand-subtle flex items-center justify-center mr-3">
-            <svg class="h-4 w-4 text-fg-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-medium text-fg">Зміст допису</h3>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <%= f.text_area :description, label: false, class: "tinymce block w-full min-h-[400px] focus:ring-0 bg-transparent text-fg border-0 p-0" %>
-          </div>
-
-          <%= tag.div publication.errors[:description].to_sentence(two_words_connector: "", last_word_connector: ""), class: 'mx-3 mt-2 flex items-center rounded-lg border border-red-200 bg-status-danger-subtle-bg p-3 text-sm text-status-danger-solid dark:border-red-800 sm:mx-0' do %>
-            <svg class="h-4 w-4 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-            <%= publication.errors[:description].first %>
-          <% end if publication.errors[:description].any? %>
-        </div>
-      </div>
     </div>
   </div>
 

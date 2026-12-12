@@ -31,7 +31,7 @@ module Studio
 
       service.call
 
-      assert_equal user.bookshelves.ordered.to_a, service.instance_variable_get(:@bookshelves).to_a
+      assert_equal Bookshelf.ordered.to_a, service.instance_variable_get(:@bookshelves).to_a
     end
 
     test 'call with profile tab loads avatars' do

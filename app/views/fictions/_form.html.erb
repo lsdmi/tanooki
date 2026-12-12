@@ -1,161 +1,76 @@
 <% lookup_query = { action: 'input->fiction-title-lookup#schedule', fiction_title_lookup_target: 'query' } if local_assigns[:lookup] %>
-<% text_field_class = 'w-full bg-surface text-fg placeholder-fg-subtle border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong' %>
-<div class="bg-page p-8 rounded-xl shadow-xl border border-line">
-  <h2 class="text-3xl font-medium text-fg mb-6">Налаштування твору</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div>
-      <div class="relative mb-4">
-        <%= f.label :title, 'Заголовок', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
+<% text_field_class = 'border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2 focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand' %>
+<% label_class = 'mb-1 block text-xs font-medium text-fg-muted' %>
+<div class="space-y-6">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-10">
+    <!-- Left column: titles, author, links, team, description -->
+    <div class="space-y-4">
+      <div>
+        <%= f.label :title, 'Заголовок', class: label_class %>
         <%= f.input :title, input_html: { class: text_field_class, data: lookup_query }.compact, label: false, placeholder: 'Вкажіть заголовок' %>
-        <%= tag.p fiction.errors[:title].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:title].any? %>
+        <%= tag.p fiction.errors[:title].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:title].any? %>
       </div>
 
-      <div class="relative mb-4">
-        <%= f.label :alternative_title, 'Альтернативний заголовок', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.input :alternative_title, input_html: { class: "w-full bg-surface text-fg placeholder-fg-subtle border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong" }, label: false, placeholder: "Альтернативний заголовок (необов'язково)" %>
-        <%= tag.p fiction.errors[:alternative_title].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:alternative_title].any? %>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <%= f.label :alternative_title, 'Альтернативний заголовок', class: label_class %>
+          <%= f.input :alternative_title, input_html: { class: text_field_class }, label: false, placeholder: "Необов'язково" %>
+          <%= tag.p fiction.errors[:alternative_title].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:alternative_title].any? %>
+        </div>
+
+        <div>
+          <%= f.label :english_title, 'Заголовок англійською', class: label_class %>
+          <%= f.input :english_title, input_html: { class: text_field_class, data: lookup_query }.compact, label: false, placeholder: "Необов'язково" %>
+          <%= tag.p fiction.errors[:english_title].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:english_title].any? %>
+        </div>
       </div>
 
-      <div class="relative mb-4">
-        <%= f.label :english_title, 'Заголовок англійською', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.input :english_title, input_html: { class: text_field_class, data: lookup_query }.compact, label: false, placeholder: "Англійський заголовок (необов'язково)" %>
-        <%= tag.p fiction.errors[:english_title].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:english_title].any? %>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <%= f.label :author, 'Автор', class: label_class %>
+          <%= f.input :author, input_html: { class: text_field_class }, label: false, placeholder: "Ім'я автора" %>
+          <%= tag.p fiction.errors[:author].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:author].any? %>
+        </div>
+
+        <div>
+          <%= f.label :origin, 'Походження', class: label_class %>
+          <%= f.select :origin, options_for_select(Fiction.origins.map { |_key, value| value }, selected: Fiction.origins[f.object.origin]), {}, { data: { controller: 'slim' }, class: text_field_class } %>
+        </div>
       </div>
 
-      <div class="relative mb-4">
-        <%= f.label :author, 'Автор', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.input :author, input_html: { class: "w-full bg-surface text-fg placeholder-fg-subtle border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong" }, label: false, placeholder: 'Ім\'я Автора' %>
-        <%= tag.p fiction.errors[:author].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:author].any? %>
-      </div>
-
-      <div class="relative mb-4">
-        <%= f.label :hikka_slug, t('fictions.form.hikka_slug.label'), class: 'block text-fg-secondary text-lg font-medium mb-2' %>
+      <div>
+        <%= f.label :hikka_slug, t('fictions.form.hikka_slug.label'), class: label_class %>
         <%= f.input :hikka_slug, input_html: { class: text_field_class }, label: false, placeholder: 'slug або посилання на hikka.io' %>
-        <p class="mt-1 text-sm text-fg-muted"><%= t('fictions.form.hikka_slug.hint') %></p>
-        <%= tag.p fiction.errors[:hikka_slug].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:hikka_slug].any? %>
+        <p class="mt-1 text-xs text-fg-subtle"><%= t('fictions.form.hikka_slug.hint') %></p>
+        <%= tag.p fiction.errors[:hikka_slug].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:hikka_slug].any? %>
       </div>
 
-      <div class="relative mb-8">
-        <%= f.label :scanlator_ids, 'Перекладацька команда', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: f.object.scanlator_ids.presence || f.object.scanlators.ids), {}, { data: { controller: 'slim' }, multiple: true, class: "w-full bg-surface text-fg border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong" } %>
-        <%= tag.p fiction.errors[:scanlator_ids].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:scanlator_ids].any? %>
+      <div>
+        <%= f.label :scanlator_ids, 'Перекладацька команда', class: label_class %>
+        <%= f.select :scanlator_ids, options_for_select(scanlator_select_options(current_user), selected: f.object.scanlator_ids.presence || f.object.scanlators.ids), {}, { data: { controller: 'slim' }, multiple: true, class: text_field_class } %>
+        <%= tag.p fiction.errors[:scanlator_ids].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:scanlator_ids].any? %>
       </div>
 
-      <div class="bg-surface p-6 rounded-lg border border-line mb-6">
-        <h3 class="text-xl font-medium text-fg mb-4">Промо-секція (необов'язково)</h3>
-        <p class="mb-4 text-fg-muted text-base">
-          Додайте банер і короткий промо-опис, щоб ваш твір міг потрапити у промо-секцію на головній сторінці. Відбір відбувається серед найчитабельніших новинок або нещодавно оновлених чи популярних творів.
-        </p>
-        <div class="relative mb-4">
-          <%= f.label :banner, 'Банер', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-          <div class="relative group">
-            <div class="relative flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface transition duration-300 hover:bg-surface-strong"
-                 data-controller="dropzone">
-              <svg class="pointer-events-none mb-2 h-12 w-12 text-fg-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-              <span class="pointer-events-none mx-1 text-center text-fg-muted">WebP, ширина не менше 1000px, співвідношення сторін банера ~3:1</span>
-              <%= tag.div f.object.banner.blob&.filename, class: 'pointer-events-none text-center text-sm text-fg-muted', data: { dropzone_target: 'name' } %>
-              <%= f.file_field :banner,
-                               id: 'fictions_banner',
-                               class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
-                               aria: { label: 'Обрати банер' },
-                               data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
-            </div>
-            <%= tag.p fiction.errors[:banner].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:banner].any? %>
-          </div>
-        </div>
-        <div class="relative mb-4">
-          <%= f.label :short_description, 'Короткий промо-опис', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-          <%= f.text_area :short_description, class: "w-full bg-surface text-fg placeholder-fg-subtle border border-line rounded-lg p-3", rows: 2, placeholder: 'Опис для промо (від 25 до 120 символів)' %>
-          <%= tag.p fiction.errors[:short_description].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:short_description].any? %>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div id="fiction_expected_chapters" class="relative mb-4 scroll-mt-24">
-        <%= f.label :expected_chapters, 'Очікувана кількість розділів', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.input :expected_chapters, input_html: { id: 'fiction_expected_chapters_input', class: "w-full bg-surface text-fg placeholder-fg-subtle border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong", type: 'number', min: 1 }, label: false, placeholder: '' %>
-        <%= tag.p fiction.errors[:expected_chapters].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:expected_chapters].any? %>
+      <div>
+        <%= f.label :description, 'Опис', class: label_class %>
+        <%= f.text_area :description, class: text_field_class, rows: 5, placeholder: 'Короткий опис твору' %>
+        <%= tag.p fiction.errors[:description].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:description].any? %>
       </div>
 
-      <div class="relative mb-4">
-        <fieldset>
-          <legend class="block text-fg-secondary text-lg font-medium mb-2">
-            <%= t('fictions.form.release.legend') %>
-          </legend>
-          <div class="flex flex-col gap-3">
-            <% FictionListingProgress::RELEASES.each do |release| %>
-              <div>
-                <label class="inline-flex items-center cursor-pointer" for="fiction_release_<%= release %>">
-                  <%= radio_button_tag 'fiction[release]', release, fiction.listing_release == release,
-                                       id: "fiction_release_#{release}",
-                                       class: 'w-4 h-4 text-fg-secondary bg-surface border-line-strong focus:ring-line-strong focus:ring-2' %>
-                  <span class="ml-2 text-fg-secondary text-lg font-medium">
-                    <%= t("fictions.form.release.#{release}.label") %>
-                  </span>
-                </label>
-                <% hint = t("fictions.form.release.#{release}.hint", default: '') %>
-                <%= tag.p hint, class: 'text-fg-muted text-sm mt-1 ml-6' if hint.present? %>
-              </div>
-            <% end %>
-          </div>
-        </fieldset>
-        <%= tag.p fiction.errors[:paused_at].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:paused_at].any? %>
-      </div>
-
-      <%= render 'fictions/license_fields', f: f, fiction: fiction if fiction.persisted? %>
-
-      <div class="relative mb-4">
-        <%= f.label :origin, 'Походження', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.select :origin, options_for_select(Fiction.origins.map { |key, value| value }, selected: Fiction.origins[f.object.origin]), {}, { class: "w-full bg-surface text-fg border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong" } %>
-      </div>
-
-      <% content_rating_hints = Fiction.content_ratings.keys.index_with { |band| t("fictions.form.content_rating.hints.#{band}") } %>
-      <div class="relative mb-4"
-           data-controller="content-rating-hint"
-           data-action="change->content-rating-hint#show"
-           data-content-rating-hint-hints-value="<%= content_rating_hints.to_json %>">
-        <fieldset aria-describedby="fiction_content_rating_hint">
-          <legend class="block text-fg-secondary text-lg font-medium mb-2">
-            <%= t('fictions.form.content_rating.legend') %>
-          </legend>
-          <div class="flex flex-wrap gap-x-6 gap-y-2">
-            <% Fiction.content_ratings.each_key do |band| %>
-              <label class="inline-flex items-center cursor-pointer" for="fiction_content_rating_<%= band %>">
-                <%= f.radio_button :content_rating, band,
-                      class: 'w-4 h-4 text-fg-secondary bg-surface border-line-strong focus:ring-line-strong focus:ring-2',
-                      required: true %>
-                <span class="ml-2 text-fg-secondary text-lg font-medium">
-                  <%= t("fictions.form.content_rating.labels.#{band}") %>
-                </span>
-              </label>
-            <% end %>
-          </div>
-        </fieldset>
-        <p id="fiction_content_rating_hint"
-           class="text-fg-muted text-sm mt-1"
-           data-content-rating-hint-target="hint"
-           aria-live="polite">
-          <%= t("fictions.form.content_rating.hints.#{fiction.content_rating}") %>
-        </p>
-        <%= tag.p fiction.errors[:content_rating].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:content_rating].any? %>
-      </div>
-
-      <div id="fiction_genre_ids" class="relative mb-4 scroll-mt-24">
-        <%= f.label :genre_ids, 'Жанри', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.select :genre_ids, options_for_select(genres.pluck(:name, :id), selected: f.object.genre_ids.presence || f.object.genres.ids), {}, { id: 'fiction_genre_ids_select', data: { controller: 'slim' }, multiple: true, class: 'w-full bg-surface text-fg border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong' } %>
+      <div id="fiction_genre_ids" class="scroll-mt-24">
+        <%= f.label :genre_ids, 'Жанри', class: label_class %>
+        <%= f.select :genre_ids, options_for_select(genres.pluck(:name, :id), selected: f.object.genre_ids.presence || f.object.genres.ids), {}, { id: 'fiction_genre_ids_select', data: { controller: 'slim' }, multiple: true, class: text_field_class } %>
       </div>
 
       <% tag_selected = fiction_tag_selected_names(fiction) %>
-      <div id="fiction_tag_names" class="relative mb-6 scroll-mt-24">
-        <%= label_tag 'fiction_tag_names_select', t('fictions.form.tags.label'), class: 'block text-fg-secondary text-lg font-medium mb-2' %>
+      <div id="fiction_tag_names" class="scroll-mt-24">
+        <%= label_tag 'fiction_tag_names_select', t('fictions.form.tags.label'), class: label_class %>
         <%= hidden_field_tag 'fiction[tag_names][]', '', id: nil %>
         <%= select_tag 'fiction[tag_names][]',
                        options_for_select(fiction_tag_option_names(tag_selected), selected: tag_selected),
                        multiple: true,
                        id: 'fiction_tag_names_select',
-                       class: 'w-full bg-surface text-fg border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong',
+                       class: text_field_class,
                        data: {
                          controller: 'fiction-tags',
                          fiction_tags_max_value: FictionTag::MAX_PER_FICTION,
@@ -163,36 +78,38 @@
                          fiction_tags_status_id_value: 'fiction_tag_status',
                          fiction_tags_counter_template_value: t('fictions.form.tags.counter', current: '__CURRENT__', max: '__MAX__')
                        } %>
-        <p id="fiction_tag_status" class="mt-1 text-sm text-fg-muted" aria-live="polite">
+        <p id="fiction_tag_status" class="mt-1 text-xs text-fg-subtle" aria-live="polite">
           <span data-counter><%= t('fictions.form.tags.counter', current: tag_selected.size, max: FictionTag::MAX_PER_FICTION) %></span>
           <span data-message class="ml-2 text-status-danger-solid"></span>
         </p>
-        <p class="text-fg-muted text-sm mt-1"><%= t('fictions.form.tags.hint') %></p>
-        <%= tag.p fiction.errors[:tag_names].to_sentence, class: 'mt-1 text-sm text-status-danger-solid' if fiction.errors[:tag_names].any? %>
+        <p class="mt-0.5 text-xs text-fg-subtle"><%= t('fictions.form.tags.hint') %></p>
+        <%= tag.p fiction.errors[:tag_names].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:tag_names].any? %>
       </div>
+    </div>
 
-      <div class="relative mb-4">
-        <%= f.label :description, 'Опис', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <%= f.text_area :description, class: "w-full bg-surface text-fg placeholder-fg-subtle border border-line rounded-lg p-3 focus:ring-2 focus:ring-line-strong focus:border-line-strong", rows: 4, placeholder: 'Короткий опис твору' %>
-        <%= tag.p fiction.errors[:description].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:description].any? %>
-      </div>
-
-      <div class="mb-4" data-controller="fiction-cover-preview"
+    <!-- Right column: cover, release status, rating, chapters, license -->
+    <div class="space-y-4 lg:border-l lg:border-line/70 lg:pl-10">
+      <div data-controller="fiction-cover-preview"
            data-fiction-cover-preview-min-width-value="<%= CoverImageValidator::MIN_WIDTH %>"
            data-fiction-cover-preview-min-height-value="<%= CoverImageValidator::MIN_HEIGHT %>"
            data-fiction-cover-preview-ideal-aspect-value="<%= CoverImageValidator::IDEAL_ASPECT %>"
            data-fiction-cover-preview-aspect-tolerance-value="<%= CoverImageValidator::ASPECT_TOLERANCE %>"
            data-fiction-cover-preview-max-megabytes-value="<%= CoverImageValidator::MAX_BYTE_SIZE / 1.megabyte %>">
-        <%= f.label :cover, 'Обкладинка', class: 'block text-fg-secondary text-lg font-medium mb-2' %>
-        <div class="relative group">
-          <div class="relative flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface transition duration-300 hover:bg-surface-strong"
+        <%= f.label :cover, 'Обкладинка', class: label_class %>
+        <div class="relative group flex items-stretch gap-3">
+          <% if f.object.cover.attached? && f.object.cover.persisted? %>
+            <div class="relative aspect-[2/3] w-24 shrink-0 overflow-hidden border border-line-strong/70 bg-page">
+              <%= image_tag f.object.cover, alt: f.object.title.to_s, class: 'size-full object-cover' %>
+            </div>
+          <% end %>
+          <div class="relative flex h-36 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center border-2 border-dashed border-line-strong/70 bg-surface/35 px-4 transition hover:border-brand/60 hover:bg-brand-subtle/20"
                data-controller="dropzone">
-            <svg class="pointer-events-none mb-2 h-12 w-12 text-fg-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-            <span class="pointer-events-none text-fg-muted">WebP, AVIF, JPEG або PNG — мін. 600×800px, 3:4, до 2 МБ</span>
-            <%= tag.div f.object.cover.blob&.filename, class: 'pointer-events-none text-center text-sm text-fg-muted', data: { dropzone_target: 'name' } %>
+            <%= studio_origami_icon(:plus, 'pointer-events-none mb-2 size-7 text-fg-muted') %>
+            <span class="pointer-events-none text-center text-xs text-fg-muted">WebP, AVIF, JPEG або PNG — мін. 600×800px, 3:4, до 2 МБ</span>
+            <%= tag.div f.object.cover.blob&.filename, class: 'pointer-events-none mt-1 max-w-full truncate text-center text-xs font-medium text-fg-brand', data: { dropzone_target: 'name' } %>
             <%= f.file_field :cover,
                              id: 'fictions_cover',
-                             class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-5',
+                             class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',
                              aria: { label: 'Обрати обкладинку' },
                              accept: 'image/webp,image/avif,image/jpeg,image/png',
                              data: {
@@ -201,29 +118,129 @@
                                action: 'change->dropzone#update change->fiction-cover-preview#preview'
                              } %>
           </div>
-          <%= tag.p fiction.errors[:cover].to_sentence, class: 'absolute -bottom-5 text-xs text-status-danger-solid' if fiction.errors[:cover].any? %>
         </div>
+        <%= tag.p fiction.errors[:cover].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:cover].any? %>
 
-        <div data-fiction-cover-preview-target="panel" class="mt-4 hidden rounded-lg border border-line bg-surface p-4">
-          <p class="mb-3 text-sm font-medium text-fg">Попередній перегляд</p>
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <div class="relative aspect-[2/3] w-36 shrink-0 overflow-hidden border border-line bg-page shadow-md">
+        <div data-fiction-cover-preview-target="panel" class="mt-3 hidden border border-line/70 bg-surface/40 p-3">
+          <p class="mb-2 text-xs font-medium text-fg">Попередній перегляд</p>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <div class="relative aspect-[2/3] w-28 shrink-0 overflow-hidden border border-line bg-page shadow-sm">
               <img data-fiction-cover-preview-target="previewImage"
                    alt=""
                    class="absolute inset-0 h-full w-full object-cover object-center">
             </div>
-            <div class="min-w-0 flex-1 text-sm">
-              <p data-fiction-cover-preview-target="success" class="hidden rounded-md bg-emerald-50 px-3 py-2 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <div class="min-w-0 flex-1 text-xs">
+              <p data-fiction-cover-preview-target="success" class="hidden border-l-2 border-emerald-500 bg-emerald-50 px-2.5 py-1.5 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
                 Обкладинка відповідає вимогам якості.
               </p>
               <ul data-fiction-cover-preview-target="warnings"
-                  class="hidden list-disc space-y-1 pl-5 text-amber-800 dark:text-amber-300"></ul>
+                  class="hidden list-disc space-y-1 pl-4 text-amber-800 dark:text-amber-300"></ul>
             </div>
           </div>
         </div>
       </div>
+
+      <div id="fiction_expected_chapters" class="scroll-mt-24">
+        <%= f.label :expected_chapters, 'Очікувана кількість розділів', class: label_class %>
+        <%= f.input :expected_chapters, input_html: { id: 'fiction_expected_chapters_input', class: "#{text_field_class} tabular-nums", type: 'number', min: 1 }, label: false, placeholder: '' %>
+        <%= tag.p fiction.errors[:expected_chapters].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:expected_chapters].any? %>
+      </div>
+
+      <fieldset class="border-t border-line/70 pt-4">
+        <legend class="mb-2 block text-xs font-medium text-fg-muted">
+          <%= t('fictions.form.release.legend') %>
+        </legend>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <% FictionListingProgress::RELEASES.each do |release| %>
+            <% hint = t("fictions.form.release.#{release}.hint", default: '') %>
+            <label class="block cursor-pointer" for="fiction_release_<%= release %>">
+              <%= radio_button_tag 'fiction[release]', release, fiction.listing_release == release,
+                                   id: "fiction_release_#{release}",
+                                   class: 'peer sr-only' %>
+              <span class="flex min-h-11 items-center border border-line/70 bg-main/70 px-3 py-2 text-sm font-medium text-fg transition-colors hover:border-line-strong peer-checked:border-brand peer-checked:bg-brand-subtle/40 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
+                <%= t("fictions.form.release.#{release}.label") %>
+              </span>
+              <%= tag.span hint, class: 'mt-1.5 hidden px-0.5 text-xs leading-snug text-fg-subtle peer-checked:block' if hint.present? %>
+            </label>
+          <% end %>
+        </div>
+        <%= tag.p fiction.errors[:paused_at].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:paused_at].any? %>
+      </fieldset>
+
+      <% content_rating_hints = Fiction.content_ratings.keys.index_with { |band| t("fictions.form.content_rating.hints.#{band}") } %>
+      <div class="border-t border-line/70 pt-4"
+           data-controller="content-rating-hint"
+           data-action="change->content-rating-hint#show"
+           data-content-rating-hint-hints-value="<%= content_rating_hints.to_json %>">
+        <fieldset aria-describedby="fiction_content_rating_hint">
+          <legend class="mb-2 block text-xs font-medium text-fg-muted">
+            <%= t('fictions.form.content_rating.legend') %>
+          </legend>
+          <div class="flex flex-wrap gap-2">
+            <% Fiction.content_ratings.each_key do |band| %>
+              <label class="cursor-pointer" for="fiction_content_rating_<%= band %>">
+                <%= f.radio_button :content_rating, band,
+                      class: 'peer sr-only',
+                      required: true %>
+                <span class="inline-flex items-center border border-line/70 bg-main/70 px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:border-line-strong hover:text-fg peer-checked:border-brand peer-checked:bg-brand-subtle/40 peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
+                  <%= t("fictions.form.content_rating.labels.#{band}") %>
+                </span>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+        <p id="fiction_content_rating_hint"
+           class="mt-1.5 text-xs text-fg-subtle"
+           data-content-rating-hint-target="hint"
+           aria-live="polite">
+          <%= t("fictions.form.content_rating.hints.#{fiction.content_rating}") %>
+        </p>
+        <%= tag.p fiction.errors[:content_rating].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:content_rating].any? %>
+      </div>
+
+      <%= render 'fictions/license_fields', f: f, fiction: fiction if fiction.persisted? %>
     </div>
   </div>
 
-  <%= f.submit "Зберегти Налаштування", class: "token-raw cursor-pointer w-full bg-stone-700 dark:bg-zinc-700 text-stone-100 dark:text-zinc-300 font-medium py-3 px-6 rounded-lg hover:bg-stone-600 dark:hover:bg-zinc-600 transition duration-300 mt-8" %>
+  <!-- Collapsible promo section -->
+  <% promo_open = fiction.banner.attached? || fiction.short_description.present? || fiction.errors[:banner].any? || fiction.errors[:short_description].any? %>
+  <details class="group border-t border-line/70 pt-4" <%= 'open' if promo_open %>>
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted transition-colors group-hover:text-fg-brand">Промо-секція</span>
+        <span class="text-xs text-fg-subtle">Необов'язково — банер і короткий опис для головної сторінки</span>
+      </div>
+      <svg class="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
+      <div>
+        <%= f.label :banner, 'Банер', class: label_class %>
+        <div class="relative flex h-36 w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed border-line-strong/70 bg-surface/35 px-4 transition hover:border-brand/60 hover:bg-brand-subtle/20"
+             data-controller="dropzone">
+          <%= studio_origami_icon(:plus, 'pointer-events-none mb-2 size-6 text-fg-muted') %>
+          <span class="pointer-events-none text-center text-xs text-fg-muted">WebP, ширина від 1000px, співвідношення ~3:1</span>
+          <%= tag.div f.object.banner.blob&.filename, class: 'pointer-events-none mt-1 text-center text-xs font-medium text-fg-brand', data: { dropzone_target: 'name' } %>
+          <%= f.file_field :banner,
+                           id: 'fictions_banner',
+                           class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',
+                           aria: { label: 'Обрати банер' },
+                           data: { dropzone_target: 'input', action: 'change->dropzone#update' } %>
+        </div>
+        <%= tag.p fiction.errors[:banner].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:banner].any? %>
+      </div>
+
+      <div>
+        <%= f.label :short_description, 'Короткий промо-опис', class: label_class %>
+        <%= f.text_area :short_description, class: text_field_class, rows: 5, placeholder: 'Опис для промо (від 25 до 120 символів)' %>
+        <%= tag.p fiction.errors[:short_description].to_sentence, class: 'mt-1 text-xs text-status-danger-solid' if fiction.errors[:short_description].any? %>
+      </div>
+    </div>
+  </details>
+
+  <div class="flex justify-end border-t border-line/70 pt-5">
+    <%= ui_button(corners: :square, as: :submit, label: 'Зберегти Налаштування', size: :lg) %>
+  </div>
 </div>

@@ -1,18 +1,23 @@
 # frozen_string_literal: true
 
 module Studio
-  # Sidebar / tab strip entries for the studio area (+id+, +label+, +icon+ asset basename).
-  # Icons: withicons-anime (MIT) via Iconify — app/assets/images/studio/*.svg
+  # Sidebar / tab strip entries for the studio area (+id+, +slug+, +label+, +icon+ origami name).
   module MenuHelper
+    include OrigamiIconsHelper
+
+    # Grouped rail: quick access at top, then work, community, personal, and the game as its own block.
     MENU_ITEMS = [
-      { id: 'blogs', label: 'Блоги', icon: 'blogs' },
-      { id: 'teams', label: 'Команди', icon: 'teams' },
-      { id: 'writings', label: 'Писальня', icon: 'writings' },
-      { id: 'pokemons', label: 'Покемони', icon: 'pokemons' },
-      { id: 'bookshelves', label: 'Полиці', icon: 'bookshelves' },
-      { id: 'epub_exports', label: 'EPUB', icon: 'epub_exports' },
-      { id: 'profile', label: 'Профіль', icon: 'profile' },
-      { id: 'notifications', label: 'Сповіщення', icon: 'notifications' }
+      # Top quick-access item has no group label.
+      { id: 'notifications', slug: 'inbox', label: 'Вхідні', icon: :inbox, group: nil },
+      { id: 'writings', slug: 'works', label: 'Твори', icon: :book_open, group: 'Робота' },
+      { id: 'blogs', slug: 'posts', label: 'Публікації', icon: :publications, group: 'Робота' },
+      { id: 'bookshelves', slug: 'shelves', label: 'Полиці', icon: :library, group: 'Робота' },
+      { id: 'epub_exports', slug: 'exports', label: 'EPUB', icon: :epub_exports, group: 'Робота' },
+      { id: 'teams', slug: 'teams', label: 'Команди', icon: :teams, group: 'Спільнота' },
+      { id: 'profile', slug: 'profile', label: 'Профіль', icon: :profile, group: 'Особисте' },
+      { id: 'settings', slug: 'settings', label: 'Налаштування', icon: :settings, group: 'Особисте' },
+      { id: 'access', slug: 'access', label: 'Доступ', icon: :access, group: 'Особисте' },
+      { id: 'pokemons', slug: 'pokemons', label: 'Покемони', icon: :pokemons, group: 'Гра' }
     ].freeze
 
     def studio_menu_items
@@ -24,14 +29,14 @@ module Studio
       end
     end
 
-    def studio_tab_icon(item)
-      image_tag(
-        "studio/#{item[:icon]}.svg",
-        class: 'h-6 w-6',
-        alt: '',
-        aria: { hidden: true },
-        draggable: false
-      )
+    def studio_menu_groups
+      studio_menu_items.group_by { |item| item[:group] }.map do |label, items|
+        { label:, items: }
+      end
+    end
+
+    def studio_tab_icon(item, classes = 'size-5 shrink-0')
+      studio_origami_icon(item[:icon], classes)
     end
 
     def studio_paragraph_reports_badge_count

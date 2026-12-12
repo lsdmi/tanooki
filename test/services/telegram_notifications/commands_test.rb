@@ -38,14 +38,14 @@ module TelegramNotifications
       handle_update(text_update('/stop'))
 
       assert_nil TelegramLink.of(@user).reload.chat_id
-      assert_includes @api.sent.sole[:text], 'href="https://baka.in.ua/studio?tab=profile#notifications"'
+      assert_includes @api.sent.sole[:text], 'href="https://baka.in.ua/studio/settings#notifications"'
     end
 
     test 'start without a token points to the site' do
       handle_update(text_update('/start'))
 
       assert_includes @api.sent.sole[:text], 'налаштування профілю'
-      assert_includes @api.sent.sole[:text], 'href="https://baka.in.ua/studio?tab=profile#notifications"'
+      assert_includes @api.sent.sole[:text], 'href="https://baka.in.ua/studio/settings#notifications"'
     end
 
     test 'start addressed to the bot by name still works' do

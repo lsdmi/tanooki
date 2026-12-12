@@ -64,12 +64,30 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     assert_select '#pokemon-details p[data-panel-fold-target=closed]', text: /витривалість/
   end
 
+  test 'the tab renders lazy turbo frames for bag and top trainers' do
+    sign_in users(:user_one)
+
+    get tab_studio_path('pokemons')
+
+    assert_select 'turbo-frame#pokemon-bag'
+    assert_select "turbo-frame#pokemon-top-trainers-frame[src='#{pokemon_top_trainers_path}'][loading=lazy]"
+  end
+
+  test 'bag endpoint renders trainer items inside the pokemon-bag turbo frame' do
+    sign_in users(:user_one)
+
+    get pokemon_bag_path
+
+    assert_response :success
+    assert_select 'turbo-frame#pokemon-bag'
+  end
+
   test 'a trainer in the top is marked on the board without a separate own row' do
     user = users(:user_one)
     create_pokemon_battle(attacker: user, defender: users(:user_two))
     sign_in user
 
-    get tab_studio_path('pokemons')
+    get pokemon_top_trainers_path
 
     assert_select '#pokemon-top-trainers li[aria-current=true]', count: 1
     assert_select '#pokemon-top-trainers li[aria-current=true] a', text: user.name
@@ -83,7 +101,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     Rails.cache.write(Pokemons::DexLeaderboard.top_cache_key, others)
     sign_in user
 
-    get tab_studio_path('pokemons')
+    get pokemon_top_trainers_path
 
     assert_select '#pokemon-top-trainers li[aria-current=true]', count: 1, text: /#{place}\s+#{user.name}/
   end
@@ -95,7 +113,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     row = /5\s+#{user.name}/
     sign_in user
 
-    get tab_studio_path('pokemons')
+    get pokemon_top_trainers_path
 
     assert_select '#pokemon-top-trainers ol[hidden][data-panel-fold-target=open] li[aria-current=true]', text: row
     assert_select '#pokemon-top-trainers ol[data-panel-fold-target=closed] li[aria-current=true]', text: row
@@ -107,7 +125,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     create_pokemon_battle(attacker: users(:user_two), defender: third)
     sign_in users(:user_one)
 
-    get tab_studio_path('pokemons')
+    get pokemon_top_trainers_path
 
     assert_select '#pokemon-top-trainers li[aria-current=true]', count: 0
     assert_select '#pokemon-top-trainers p', text: I18n.t('pokemons.top.join')

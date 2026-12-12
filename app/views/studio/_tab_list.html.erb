@@ -1,23 +1,25 @@
-<% items = studio_menu_items %>
-<% active_classes   = "bg-brand text-fg-on-brand shadow-sm" %>
-<% inactive_classes = "text-fg-muted hover:bg-surface-strong hover:text-fg" %>
+<% groups = studio_menu_groups %>
+<% active_slug = Studio::TabCatalog.section_for_tab(active_tab) %>
 
-<ul
-  class="studio-tab-list mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 overflow-visible rounded-xl border bg-card p-2 shadow-md"
-  id="default-tab"
-  role="tablist"
-  aria-label="Studio"
-  data-controller="studio-tabs"
-  data-studio-tabs-active-value="<%= active_tab %>"
-  data-studio-tabs-path-value="<%= studio_index_path %>">
-  <% items.each do |item| %>
-    <%= render partial: "studio/tab_item",
-               locals: {
-                 item: item,
-                 is_active: (active_tab == item[:id]),
-                 active_classes: active_classes,
-                 inactive_classes: inactive_classes,
-                 active_tab: active_tab
-               } %>
+<%# Rail on desktop, two-column section list on mobile. Same markup; the URL follows the active section. %>
+<nav id="default-tab"
+     data-controller="studio-tabs"
+     data-studio-tabs-active-value="<%= active_slug %>"
+     data-studio-tabs-path-value="<%= studio_index_path %>"
+     aria-label="Розділи студії"
+     class="grid grid-cols-2 gap-x-4 gap-y-5 lg:block lg:space-y-4">
+  <% groups.each do |group| %>
+    <%# The game block sits under the rail behind a divider, and spans both columns on mobile. %>
+    <div class="<%= 'col-span-2 border-t border-line/70 pt-4' if group[:label] == 'Гра' %>">
+      <% if group[:label].present? %>
+        <p class="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= group[:label] %></p>
+      <% end %>
+      <ul class="flex flex-col">
+        <% group[:items].each do |item| %>
+          <%= render partial: "studio/tab_item",
+                     locals: { item: item, is_active: (active_tab == item[:id]) } %>
+        <% end %>
+      </ul>
+    </div>
   <% end %>
-</ul>
+</nav>

@@ -10,14 +10,14 @@ class ApiTokensController < ApplicationController
     token = ApiToken.issue!(
       user: current_user, name: token_params[:name], scopes: token_params[:scopes], expires_at: expiry_from_params
     )
-    redirect_to studio_index_path(tab: 'teams'), flash: { api_token_secret: token.secret }
+    redirect_to studio_section_path(section: 'access'), flash: { api_token_secret: token.secret }
   rescue ActiveRecord::RecordInvalid => e
-    redirect_to studio_index_path(tab: 'teams'), alert: e.record.errors.full_messages.to_sentence
+    redirect_to studio_section_path(section: 'access'), alert: e.record.errors.full_messages.to_sentence
   end
 
   def destroy
     current_user.api_tokens.find(params.expect(:id)).revoke!
-    redirect_to studio_index_path(tab: 'teams'), notice: t('api_tokens.revoked')
+    redirect_to studio_section_path(section: 'access'), notice: t('api_tokens.revoked')
   end
 
   private

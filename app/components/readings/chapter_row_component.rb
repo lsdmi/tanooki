@@ -9,6 +9,10 @@ module Readings
     include Layout::TurboDriveHelper
 
     VARIANTS = %i[table_row card].freeze
+    DELETE_BUTTON_CLASS = 'inline-flex size-7 items-center justify-center border border-transparent ' \
+                          'text-status-danger-solid/75 transition-colors hover:border-status-danger-solid/60 ' \
+                          'hover:bg-status-danger-subtle-bg hover:text-status-danger-solid ' \
+                          'focus:outline-none focus-visible:ring-2 focus-visible:ring-status-danger-solid'
 
     # editable: false on a licensed fiction for the team (no edit or delete, drafts not linked).
     def initialize(chapter:, variant: :table_row, pagy_page: 1, editable: true, open_report_count: 0)
@@ -80,36 +84,12 @@ module Readings
 
     def delete_button
       sweet_alert_button(
-        delete_button_icon,
+        helpers.studio_origami_icon(:trash, 'size-4'),
         description: 'Впевнені, що хочете видалити розділ?',
         message: '',
         tag_id: nil,
         url: delete_url,
-        button_class: ChapterRowComponentStyles::DELETE_ACTION_CLASSES
-      )
-    end
-
-    def delete_button_icon
-      helpers.content_tag(
-        :svg,
-        delete_button_path,
-        class: 'h-4 w-4',
-        xmlns: 'http://www.w3.org/2000/svg',
-        fill: 'none',
-        viewBox: '0 0 24 24',
-        stroke: 'currentColor',
-        'aria-hidden': 'true'
-      )
-    end
-
-    def delete_button_path
-      helpers.content_tag(
-        :path,
-        nil,
-        stroke_linecap: 'round',
-        stroke_linejoin: 'round',
-        stroke_width: '2',
-        d: ChapterRowComponentStyles::DELETE_ICON_PATH
+        button_class: DELETE_BUTTON_CLASS
       )
     end
   end

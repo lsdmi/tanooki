@@ -1,0 +1,19 @@
+<%# locals: (message:) %>
+<%# Arena with no opponent yet: your trainer on the left, an empty slot on the right, the same grid as a live duel. %>
+<div class="flex flex-col gap-4">
+  <% if request.env['warden'] && current_user %>
+    <div class="grid grid-cols-[1fr_auto_1fr] items-start gap-2 sm:gap-3">
+      <%= render 'users/pokemons/trainer', user: current_user, caption: nil, large: true %>
+
+      <span class="mt-4 shrink-0 px-1 text-xs font-semibold tracking-wider text-fg-subtle uppercase sm:mt-5" aria-hidden="true">проти</span>
+
+      <div class="flex min-w-0 flex-col items-center gap-1.5 text-center">
+        <span class="flex size-14 items-center justify-center border border-dashed border-line-strong text-lg text-fg-subtle md:size-16"
+              aria-hidden="true">?</span>
+        <span class="text-xs/4 text-fg-subtle">Суперник</span>
+      </div>
+    </div>
+  <% end %>
+
+  <p class="border-t border-line-muted pt-3 text-center text-sm/6 text-fg-muted"><%= message %></p>
+</div>

@@ -1,135 +1,112 @@
 .swal-container {
-  border-radius: 1rem !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 0 !important;
 }
 
 .swal2-popup:not(.swal2-toast) {
-  border-radius: 0.75rem !important;
-  padding: 1.25rem !important;
+  border-radius: 0 !important;
+  padding: 1.5rem !important;
   margin: 0.5rem !important;
-  color: #374151;
-  border: 1px solid #e5e7eb;
-  background-color: #ffffff;
-  max-width: 20rem !important;
-  width: 90% !important;
-  font-family: Montserrat, ui-sans-serif, system-ui, sans-serif !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
-  backdrop-filter: blur(10px) !important;
+  color: var(--color-fg, #111827) !important;
+  border: 1px solid var(--color-line-strong, #d1d5db) !important;
+  border-top: 2px solid var(--color-brand, #f59e0b) !important;
+  background-color: var(--color-main, #ffffff) !important;
+  max-width: 22rem !important;
+  width: 92% !important;
+  font-family: inherit !important;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.22) !important;
 }
 
 .swal2-title.title {
-  font-size: 1.125rem !important;
-  font-weight: 500 !important;
-  line-height: 1.6 !important;
-  color: #111827 !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  color: var(--color-fg, #111827) !important;
 }
 
 .swal2-confirm {
-  color: #fff !important;
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
-  font-weight: 500 !important;
-  border-radius: 0.5rem !important;
-  font-size: 0.875rem !important;
+  color: #ffffff !important;
+  background: #dc2626 !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
   padding: 0.625rem 1.25rem !important;
-  border: none !important;
+  border: 1px solid #dc2626 !important;
   cursor: pointer !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2), 0 2px 4px -1px rgba(220, 38, 38, 0.1) !important;
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-.swal2-confirm::before {
-  content: '' !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: -100% !important;
-  width: 100% !important;
-  height: 100% !important;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
-  transition: left 0.5s !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  box-shadow: none !important;
 }
 
 .swal2-confirm:hover {
-  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%) !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 8px 15px -3px rgba(220, 38, 38, 0.3), 0 4px 6px -2px rgba(220, 38, 38, 0.15) !important;
+  background: #b91c1c !important;
+  border-color: #b91c1c !important;
 }
 
-.swal2-confirm:hover::before {
-  left: 100% !important;
-}
-
-.swal2-confirm:active {
-  transform: translateY(0) !important;
+.swal2-confirm:focus-visible {
+  outline: 2px solid #dc2626 !important;
+  outline-offset: 2px !important;
 }
 
 .swal2-cancel {
-  color: #6b7280 !important;
-  background-color: #ffffff !important;
-  border: 1px solid #d1d5db !important;
-  font-weight: 500 !important;
-  border-radius: 0.5rem !important;
-  font-size: 0.875rem !important;
+  color: var(--color-fg-muted, #4b5563) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--color-line-strong, #d1d5db) !important;
+  font-weight: 600 !important;
+  border-radius: 0 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
   padding: 0.625rem 1.25rem !important;
   cursor: pointer !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  box-shadow: none !important;
 }
 
 .swal2-cancel:hover {
-  background-color: #f9fafb !important;
-  color: #374151 !important;
-  border-color: #9ca3af !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  background-color: var(--color-surface-subtle, #f3f4f6) !important;
+  color: var(--color-fg, #111827) !important;
+  border-color: var(--color-fg-muted, #6b7280) !important;
 }
 
-.swal2-cancel:active {
-  transform: translateY(0) !important;
+.swal2-cancel:focus-visible {
+  outline: 2px solid var(--color-brand, #f59e0b) !important;
+  outline-offset: 2px !important;
 }
 
 .htmlContainer {
-  font-size: 1.125rem !important;
-  color: #111827 !important;
-  line-height: 1.6 !important;
-  margin-bottom: 1rem !important;
-  font-weight: 500 !important;
+  font-size: 0.9375rem !important;
+  color: var(--color-fg, #111827) !important;
+  line-height: 1.5 !important;
+  margin-bottom: 1.25rem !important;
+  font-weight: 600 !important;
 }
 
 .actions {
   display: flex !important;
-  gap: 0.75rem !important;
+  gap: 0.5rem !important;
   justify-content: flex-end !important;
-  margin-top: 1rem !important;
+  margin-top: 0.75rem !important;
   align-items: center !important;
 }
 
-/* Responsive adjustments */
 @media (max-width: 640px) {
   .swal2-popup:not(.swal2-toast) {
-    padding: 1rem !important;
+    padding: 1.25rem !important;
     margin: 0.25rem !important;
-    max-width: calc(100vw - 1rem) !important;
-    border-radius: 0.5rem !important;
+    max-width: calc(100vw - 1.5rem) !important;
   }
-  
+
   .actions {
     flex-direction: column !important;
     gap: 0.5rem !important;
     width: 100% !important;
   }
-  
+
   .swal2-confirm,
   .swal2-cancel {
     width: 100% !important;
     justify-content: center !important;
     padding: 0.75rem 1.25rem !important;
   }
-  
-  .htmlContainer {
-    font-size: 1rem !important;
-    margin-bottom: 0.875rem !important;
-  }
 }
-

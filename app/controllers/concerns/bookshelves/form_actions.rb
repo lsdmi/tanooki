@@ -21,22 +21,31 @@ module Bookshelves
     end
 
     def load_selected_fictions
-      ids = if params[:bookshelf]&.key?(:fiction_ids)
-              Array(params.dig(:bookshelf, :fiction_ids)).compact_blank
-            elsif @bookshelf&.persisted?
-              @bookshelf.fictions.pluck(:id)
-            else
-              []
-            end
+      ids = selected_fiction_ids
+      @selected_fictions = if ids.any?
+                             Fiction.where(id: ids).includes(cover_attachment: :blob).order(:title)
+                           else
+                             Fiction.none
+                           end
+    end
 
-      @selected_fictions = ids.any? ? Fiction.where(id: ids).order(:title) : Fiction.none
+    def selected_fiction_ids
+      return Array(params.dig(:bookshelf, :fiction_ids)).compact_blank if params[:bookshelf]&.key?(:fiction_ids)
+      return @bookshelf.fictions.pluck(:id) if @bookshelf&.persisted?
+
+      []
+    end
+
+    def pagy_studio_bookshelves
+      scope = current_user.admin? ? Bookshelf.ordered : current_user.bookshelves.ordered
+      pagy(scope, limit: 20, request_path: studio_section_path(section: 'shelves'), page: params[:page] || 1)
     end
 
     def refresh_list
       turbo_stream.update(
         'bookshelves-list',
         partial: 'studio/tabs/bookshelves',
-        locals: { bookshelves: @bookshelves }
+        locals: { bookshelves: @bookshelves, pagy: @pagy }
       )
     end
   end

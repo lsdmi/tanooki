@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 module Bookshelves
-  # JSON options for Slim Select on bookshelf forms (avoids loading all fictions).
+  # JSON options for fiction search on bookshelf forms (avoids loading all fictions).
   class FictionSearch
     LIMIT = 30
 
     class << self
       def call(query:)
         stripped = query.to_s.strip
-        scope = Fiction.order(:title)
+        scope = Fiction.includes(cover_attachment: :blob).order(:title)
 
         if stripped.present?
           pattern = "%#{ActiveRecord::Base.sanitize_sql_like(stripped)}%"
@@ -24,7 +24,18 @@ module Bookshelves
       private
 
       def option_for(fiction)
-        { text: fiction.title, value: fiction.id.to_s }
+        {
+          text: fiction.title,
+          value: fiction.id.to_s,
+          author: fiction.author,
+          cover_url: cover_url(fiction)
+        }
+      end
+
+      def cover_url(fiction)
+        return unless fiction.cover.attached?
+
+        Rails.application.routes.url_helpers.rails_blob_path(fiction.cover, only_path: true)
       end
     end
   end
