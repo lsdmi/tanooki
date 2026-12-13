@@ -17,10 +17,11 @@ module Search
 
     def measure(&)
       totals = { opensearch_ms: 0.0, sql_ms: 0.0, sql_count: 0 }
+      owner = Thread.current
       started = monotonic_ms
 
-      result = ActiveSupport::Notifications.subscribed(opensearch_callback(totals), 'search.searchkick') do
-        ActiveSupport::Notifications.subscribed(sql_callback(totals), 'sql.active_record', &)
+      result = ActiveSupport::Notifications.subscribed(opensearch_callback(totals, owner), 'search.searchkick') do
+        ActiveSupport::Notifications.subscribed(sql_callback(totals, owner), 'sql.active_record', &)
       end
 
       log(totals, total_ms: monotonic_ms - started)
@@ -31,14 +32,17 @@ module Search
 
     attr_reader :query
 
-    def opensearch_callback(totals)
+    def opensearch_callback(totals, owner)
       lambda do |_name, start, finish, _id, _payload|
+        return unless Thread.current == owner
+
         totals[:opensearch_ms] += (finish - start) * 1000
       end
     end
 
-    def sql_callback(totals)
+    def sql_callback(totals, owner)
       lambda do |_name, start, finish, _id, payload|
+        return unless Thread.current == owner
         return if payload[:name] == 'SCHEMA' || payload[:cached]
 
         totals[:sql_ms] += (finish - start) * 1000

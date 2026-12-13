@@ -5,7 +5,9 @@ module Search
   class SuggestionsController < ApplicationController
     include Fictions::CatalogIncludeEighteenPreference
 
-    rate_limit to: 60, within: 1.minute, by: -> { client_ip }, only: :index
+    RATE_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new(size: 4.megabytes)
+
+    rate_limit to: 60, within: 1.minute, by: -> { client_ip }, store: RATE_LIMIT_STORE, only: :index
 
     before_action :resolve_catalog_include_eighteen, only: :index
 

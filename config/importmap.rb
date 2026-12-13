@@ -22,7 +22,7 @@ pin 'controllers/note_reference_controller', preload: false
 pin 'controllers/sweet_alert_controller', preload: false
 pin 'slim-select', to: 'https://cdnjs.cloudflare.com/ajax/libs/slim-select/2.8.2/slimselect.es.min.js',
                    preload: false
-pin 'sweetalert2', to: 'https://ga.jspm.io/npm:sweetalert2@11.14.0/dist/sweetalert2.all.min.js',
+pin 'sweetalert2', to: 'https://ga.jspm.io/npm:sweetalert2@11.26.27/dist/sweetalert2.all.min.js',
                    preload: false
 pin '@rails/actioncable', to: 'actioncable.esm.js', preload: false
 pin_all_from 'app/javascript/channels', under: 'channels', preload: false

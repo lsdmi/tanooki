@@ -75,53 +75,51 @@ module Search
     end
 
     def released_chapter_counts(fictions)
-      return {} if fictions.empty?
-
-      Chapter.released.where(fiction_id: fictions.map(&:id)).group(:fiction_id).count
+      fictions.to_h { |fiction| [fiction.id, fiction.chapter_count.to_i] }
     end
 
     def find_authors
-      needle = query.downcase
-      cached_authors.select { |author| author.downcase.include?(needle) }.first(AUTHORS_LIMIT)
-    end
-
-    def cached_authors
-      Rails.cache.fetch('search_overlay_distinct_authors', expires_in: 15.minutes) do
-        Fiction.where.not(author: [nil, '']).distinct.order(:author).pluck(:author)
-      end
+      directory.authors.select { |author| author.downcase.include?(downcased_query) }.first(AUTHORS_LIMIT)
     end
 
     def find_scanlators
-      Scanlator.where('title LIKE ?', like_pattern).order(:title).limit(SCANLATORS_LIMIT).to_a
+      directory.scanlators.select { |s| s.title.downcase.include?(downcased_query) }.first(SCANLATORS_LIMIT)
     end
 
     def find_taxonomy
       tags = matching_tags.map { |tag| { kind: :tag, record: tag } }
       remaining = TAXONOMY_LIMIT - tags.size
-      genres = remaining.positive? ? Genre.where('name LIKE ?', like_pattern).order(:name).limit(remaining).to_a : []
+      genres = remaining.positive? ? matching_genres(remaining) : []
       tags + genres.map { |genre| { kind: :genre, record: genre } }
     end
 
     def matching_tags
-      FictionTags::CatalogFacet.visible(explicit: explicit_tags)
-                               .where('name LIKE ?', like_pattern)
-                               .order(:name).limit(TAXONOMY_LIMIT).to_a
+      directory.tags
+               .select { |tag| (explicit_tags || !tag.explicit) && tag.name.downcase.include?(downcased_query) }
+               .first(TAXONOMY_LIMIT)
+    end
+
+    def matching_genres(limit)
+      directory.genres.select { |genre| genre.name.downcase.include?(downcased_query) }.first(limit)
     end
 
     def find_site_features
-      needle = query.downcase
       SITE_FEATURES.select do |feature|
-        feature[:title].downcase.include?(needle) ||
-          feature[:keywords].any? { |kw| kw.include?(needle) || needle.include?(kw) }
+        feature[:title].downcase.include?(downcased_query) ||
+          feature[:keywords].any? { |kw| kw.include?(downcased_query) || downcased_query.include?(kw) }
       end.first(FEATURES_LIMIT)
     end
 
     def find_tales
-      Publication.where('title LIKE ?', like_pattern).order(created_at: :desc).limit(TALES_LIMIT).to_a
+      directory.tales.select { |tale| tale.title.downcase.include?(downcased_query) }.first(TALES_LIMIT)
     end
 
-    def like_pattern
-      @like_pattern ||= "%#{ActiveRecord::Base.sanitize_sql_like(query)}%"
+    def directory
+      @directory ||= Search::OverlayDirectory.current
+    end
+
+    def downcased_query
+      @downcased_query ||= query.downcase
     end
   end
 end
