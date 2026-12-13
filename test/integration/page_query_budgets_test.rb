@@ -14,6 +14,7 @@ class PageQueryBudgetsTest < ActionDispatch::IntegrationTest
   # after lazy comments/TOC drawers (~12 queries cold).
   HOME_QUERIES = 70
   FICTIONS_INDEX_QUERIES = 80
+  ALPHABETICAL_QUERIES = 25
   FICTION_SHOW_QUERIES = 50
   CHAPTER_SHOW_QUERIES = 15
   # Studio blogs list uses publications.excerpt only (~30 cold); 40 ≈ +25% headroom.
@@ -35,6 +36,12 @@ class PageQueryBudgetsTest < ActionDispatch::IntegrationTest
   test 'fictions index stays within its SQL budget and loads no chapter bodies' do
     Rails.cache.clear
     assert_list_page_query_budget(FICTIONS_INDEX_QUERIES) { get fictions_url }
+    assert_response :success
+  end
+
+  test 'alphabetical catalog stays within its SQL budget and loads no chapter bodies' do
+    Rails.cache.clear
+    assert_list_page_query_budget(ALPHABETICAL_QUERIES) { get alphabetical_fictions_url }
     assert_response :success
   end
 

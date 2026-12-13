@@ -46,12 +46,7 @@ module FictionListSorter
 
   def with_last_chapter_order(scope, direction)
     dir = direction.to_s.downcase == 'asc' ? 'ASC' : 'DESC'
-    max_chapters = Chapter.released
-                          .select('fiction_id, MAX(COALESCE(published_at, created_at)) AS max_created_at')
-                          .group(:fiction_id)
-
-    scope.joins("LEFT JOIN (#{max_chapters.to_sql}) AS chapters_max ON chapters_max.fiction_id = fictions.id")
-         .order(Arel.sql("COALESCE(chapters_max.max_created_at, fictions.created_at) #{dir}"))
+    scope.order(Arel.sql("COALESCE(fictions.last_chapter_at, fictions.created_at) #{dir}"))
          .order('fictions.id ASC')
   end
 

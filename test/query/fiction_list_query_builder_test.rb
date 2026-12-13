@@ -13,6 +13,7 @@ module FictionListQueryBuilderTestHelpers
     attrs[:content] = ('a' * 500) if chapter.content.blank? ||
                                      chapter.content.body.to_plain_text.length < 500
     chapter.update!(attrs)
+    Catalog::RefreshChapterStats.call(chapter.fiction)
   end
 end
 

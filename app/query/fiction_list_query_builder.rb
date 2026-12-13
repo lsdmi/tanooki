@@ -21,7 +21,7 @@ class FictionListQueryBuilder
     @search_matched_ids = nil
   end
 
-  DEFAULT_INCLUDES = %i[cover_attachment genres fiction_ratings].freeze
+  DEFAULT_INCLUDES = [{ cover_attachment: :blob }, :genres, :fiction_ratings].freeze
 
   def call(includes: DEFAULT_INCLUDES)
     scope = FILTER_STEPS.reduce(@relation) { |results, step| send(step, results) }

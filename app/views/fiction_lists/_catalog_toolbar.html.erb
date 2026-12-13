@@ -4,7 +4,7 @@
 <% frame_data = { turbo_frame: 'fiction-list-page', turbo_action: 'advance' } %>
 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 md:gap-4">
   <%= form_with url: alphabetical_fictions_path, method: :get, class: 'min-w-0 w-full sm:flex-1',
-                data: frame_data do %>
+                data: frame_data.merge(controller: 'catalog-search', action: 'submit->catalog-search#submit') do %>
     <% unless current_sort == FictionListQueryBuilder::DEFAULT_SORT %>
       <%= hidden_field_tag :sort, current_sort %>
     <% end %>
@@ -16,6 +16,7 @@
       <%= text_field_tag :q, params[:q],
             placeholder: t('fiction_lists.search_placeholder'),
             autocomplete: 'off',
+            data: { catalog_search_target: 'input', action: 'input->catalog-search#queue' },
             class: 'min-w-0 flex-1 border-0 bg-transparent text-sm text-fg outline-none placeholder:text-fg-muted sm:text-base' %>
     </label>
   <% end %>
