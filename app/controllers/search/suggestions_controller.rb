@@ -6,6 +6,9 @@ module Search
     include Fictions::CatalogIncludeEighteenPreference
 
     RATE_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new(size: 4.megabytes)
+    # Rendered frames per process. Keys carry everything the result depends on (18+, tags, content filter).
+    RESULT_CACHE = ActiveSupport::Cache::MemoryStore.new(size: 16.megabytes)
+    RESULT_TTL = 60.seconds
 
     rate_limit to: 60, within: 1.minute, by: -> { client_ip }, store: RATE_LIMIT_STORE, only: :index
 
@@ -15,16 +18,28 @@ module Search
       @query = params[:q].to_s.strip
       return render_empty_state if @query.length < Fictions::Search::MIN_QUERY_LENGTH
 
+      html = RESULT_CACHE.fetch(result_cache_key, expires_in: RESULT_TTL) { build_result_html }
+      render html: html, layout: false
+    end
+
+    private
+
+    def build_result_html
       @result = Search::SuggestionTiming.measure(query: @query) do
         Search::OverlaySuggestions.call(
           query: @query, fiction_scope: overlay_fiction_scope, explicit_tags: catalog_explicit_tags?
         )
       end
       Search::EmptyQueryLog.record(@query) if @result.empty?
-      render layout: false
+      render_to_string(:index, layout: false)
     end
 
-    private
+    def result_cache_key
+      [
+        'search/suggestions/v1', @query.downcase, catalog_include_eighteen?, catalog_explicit_tags?,
+        current_content_filter.fingerprint
+      ].join('|')
+    end
 
     def render_empty_state
       @recent_fictions = recent_ranobe.to_a
