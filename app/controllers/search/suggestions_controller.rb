@@ -13,9 +13,11 @@ module Search
       @query = params[:q].to_s.strip
       return render_empty_state if @query.length < Fictions::Search::MIN_QUERY_LENGTH
 
-      @result = Search::OverlaySuggestions.call(
-        query: @query, fiction_scope: overlay_fiction_scope, explicit_tags: catalog_explicit_tags?
-      )
+      @result = Search::SuggestionTiming.measure(query: @query) do
+        Search::OverlaySuggestions.call(
+          query: @query, fiction_scope: overlay_fiction_scope, explicit_tags: catalog_explicit_tags?
+        )
+      end
       Search::EmptyQueryLog.record(@query) if @result.empty?
       render layout: false
     end
