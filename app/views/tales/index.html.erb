@@ -5,42 +5,26 @@
 <% top_tags = (@publication_tag_counts || {}).sort_by { |_, count| -count.to_i }.first(6).map(&:first) %>
 
 <div class="home-theme min-h-screen">
-  <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <% 28.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :fixed, sparks: 28)) %>
 
   <div class="relative z-10 mx-auto max-w-[1300px] px-4 py-6 lg:py-10">
     <div class="px-2 xl:px-0">
-      <header class="relative mb-8 text-center sm:mb-10">
-        <span class="pointer-events-none absolute inset-x-0 -top-4 z-0 select-none text-center text-[4rem] font-normal leading-none tracking-tight text-fg/[0.05] sm:-top-7 sm:text-[7.5rem] lg:text-[9.5rem]" aria-hidden="true">БЛОГИ</span>
-        <div class="relative z-10 flex flex-col items-center">
-          <div class="min-w-0 max-w-2xl">
-            <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
-              Публікації та огляди спільноти
-            </p>
-            <h1 class="min-w-0 break-words text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
-              Новини та
-              <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">блоги</span>
-            </h1>
-            <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
-              Огляди ранобе, добірки, новини перекладів і авторські колонки.
-            </p>
-
-            <% if top_tags.any? %>
-              <nav class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Популярні теми">
-                <% top_tags.each do |tag_name| %>
-                  <%= link_to tag_name,
-                              search_index_path(search: [tag_name]),
-                              turbo_drive_visit_data.merge(
-                                class: 'border border-line/70 bg-surface/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-muted backdrop-blur-sm transition-colors hover:border-amber-500/50 hover:text-fg-brand'
-                              ) %>
-                <% end %>
-              </nav>
-            <% end %>
-          </div>
-        </div>
-      </header>
+      <%= render Ui::PageHeroComponent.new(kicker: 'Публікації та огляди спільноти', title: 'Новини та', accent: 'блоги', watermark: 'БЛОГИ', variant: :catalog) do %>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+            Огляди ранобе, добірки, новини перекладів і авторські колонки.
+          </p>
+          <% if top_tags.any? %>
+            <nav class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Популярні теми">
+              <% top_tags.each do |tag_name| %>
+                <%= link_to tag_name,
+                            tales_path(tag: tag_name),
+                            turbo_drive_visit_data.merge(
+                              class: 'border border-line/70 bg-surface/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-muted backdrop-blur-sm transition-colors hover:border-amber-500/50 hover:text-fg-brand'
+                            ) %>
+              <% end %>
+            </nav>
+          <% end %>
+      <% end %>
 
       <% if lead_tale %>
         <section class="mb-10" aria-labelledby="tales-featured">
@@ -61,7 +45,7 @@
               <div class="flex flex-1 flex-col justify-center p-5 sm:p-6">
                 <div class="mb-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-[0.12em]">
                   <% if lead_tag %>
-                    <%= link_to lead_tag.name, search_index_path(search: [lead_tag.name]),
+                    <%= link_to lead_tag.name, tales_path(tag: lead_tag.name),
                                 turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
                     <span class="text-fg-subtle/60" aria-hidden="true">·</span>
                   <% end %>
@@ -97,7 +81,7 @@
                     <div class="flex min-w-0 flex-1 flex-col justify-center">
                       <div class="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-[0.12em]">
                         <% if primary_tag %>
-                          <%= link_to primary_tag.name, search_index_path(search: [primary_tag.name]),
+                          <%= link_to primary_tag.name, tales_path(tag: primary_tag.name),
                                       turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
                           <span class="text-fg-subtle/60" aria-hidden="true">·</span>
                         <% end %>

@@ -195,7 +195,11 @@ Rails.application.routes.draw do
       get :fiction_options
     end
   end
-  resources :search, only: :index
+  get 'search/suggestions', to: 'search/suggestions#index', as: :search_suggestions
+  get 'search', to: redirect(status: 301) { |_params, request|
+    terms = Array(request.params[:search]).filter_map { |t| t.to_s.strip.presence }.join(' ')
+    terms.present? ? "/fictions/alphabetical?q=#{CGI.escape(terms)}" : '/fictions/alphabetical'
+  }
   resources :api_tokens, only: %i[create destroy]
   resources :oauth_connections, only: :destroy
   resources :studio, only: :index do

@@ -1,8 +1,5 @@
 <div class="home-theme relative min-h-screen overflow-hidden">
-  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <% 16.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <% if @genre_showcase.any? %>
     <h1 class="sr-only"><%= @skeleton.genre.name %></h1>

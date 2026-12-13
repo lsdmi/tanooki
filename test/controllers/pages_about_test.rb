@@ -9,6 +9,14 @@ class PagesAboutTest < ActionDispatch::IntegrationTest
     assert_select 'a[href=?]', friends_path, text: 'Друзі Баки'
   end
 
+  test 'about page shows platform scale stats and closing CTAs' do
+    get about_url
+
+    assert_select 'dt', text: 'розділів'
+    assert_select 'a[href=?]', fictions_path, text: 'Перейти до Сховища'
+    assert_select 'a[href=?]', ExternalUrls.site_url, text: 'Наш Telegram'
+  end
+
   test 'about page renders credentials copy' do
     get about_url
 

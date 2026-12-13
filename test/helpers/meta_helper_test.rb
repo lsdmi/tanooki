@@ -14,13 +14,6 @@ class MetaHelperTest < ActionView::TestCase
     assert_equal 'Бака — ранобе українською', meta_title
   end
 
-  test 'should get meta_title for search path' do
-    request.path = search_index_path
-    controller.params[:search] = ['test']
-
-    assert_equal 'test | Бака', meta_title
-  end
-
   test 'should get meta_title for publication path' do
     @publication = publications(:tale_approved_one)
 
@@ -40,12 +33,6 @@ class MetaHelperTest < ActionView::TestCase
     assert_equal @publication.description.to_plain_text.split(/(?<=[.?!])\s+/).first, meta_description
   end
 
-  test 'should get meta_description for search path' do
-    request.path = search_index_path
-
-    assert_equal Meta::PageDescription::DEFAULT_DESCRIPTION, meta_description
-  end
-
   test 'meta_image returns expected URL for home controller' do
     @highlights = [Struct.new(:cover).new('/psyduck_background.webp')]
     request.path = root_path
@@ -53,32 +40,10 @@ class MetaHelperTest < ActionView::TestCase
     assert_equal 'http://example.com/psyduck_background.webp', meta_image
   end
 
-  test 'meta_image returns expected URL for search controller with results' do
-    @results = [Struct.new(:cover).new('results_cover.jpg')]
-    request.path = search_index_path
-
-    assert_equal 'http://example.com/results_cover.jpg', meta_image
-  end
-
-  test 'meta_image returns expected URL for search controller without results' do
-    @results = []
-    request.path = search_index_path
-
-    assert_match(%r{\Ahttp://example.com/.*psyduck_background}, meta_image)
-  end
-
   test 'meta_image returns expected URL for other controllers with publication' do
     @publication = publications(:tale_approved_one)
 
     assert_match(%r{\Ahttp://example.com/rails/active_storage/}, meta_image)
-  end
-
-  test 'meta_image returns fallback URL when no results or publication covers are available' do
-    request.path = search_index_path
-    @results = []
-    @publication = nil
-
-    assert_match(%r{\Ahttp://example.com/.*psyduck_background}, meta_image)
   end
 
   test 'meta_image is absolute for contest covers' do
@@ -93,12 +58,8 @@ class MetaHelperTest < ActionView::TestCase
     assert_match(%r{\Ahttp://example.com/rails/active_storage/}, meta_image)
   end
 
-  test 'meta_type returns website for root and search pages' do
+  test 'meta_type returns website for root page' do
     request.path = root_path
-
-    assert_equal 'website', meta_type
-
-    request.path = search_index_path
 
     assert_equal 'website', meta_type
   end
@@ -122,13 +83,5 @@ class MetaHelperTest < ActionView::TestCase
     @publication.cover.blob.update!(metadata: { 'width' => 600, 'height' => 900 })
 
     assert_equal({ width: 600, height: 900 }, meta_image_dimensions)
-  end
-
-  test 'meta_image_dimensions is nil for asset-path fallbacks' do
-    request.path = search_index_path
-    @results = []
-    @publication = nil
-
-    assert_nil meta_image_dimensions
   end
 end

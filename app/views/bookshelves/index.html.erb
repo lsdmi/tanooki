@@ -1,21 +1,10 @@
 <div class="home-theme bookshelves-hub relative min-h-screen overflow-x-clip">
-  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <% 16.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-[1300px] px-4 pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pt-14">
     <div class="px-2 xl:px-0">
-      <header class="bookshelves-hub-reveal relative mb-10 text-center sm:mb-12">
-        <span class="pointer-events-none absolute inset-x-0 -top-6 z-0 select-none text-center text-[4.5rem] font-normal leading-none text-fg/[0.06] sm:-top-8 sm:text-[11rem]" aria-hidden="true">ПОЛИЦІ</span>
-        <div class="relative z-10 flex flex-col items-center">
-          <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
-            Колекції читачів
-          </p>
-          <h1 class="hub-hero-title min-w-0 text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
-            <%= t('bookshelves.index.title') %>
-            <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500"><%= t('bookshelves.index.title_sub') %></span>
-          </h1>
+      <div class="bookshelves-hub-reveal">
+      <%= render(Ui::PageHeroComponent.new(kicker: 'Колекції читачів', title: t('bookshelves.index.title'), accent: t('bookshelves.index.title_sub'), watermark: 'ПОЛИЦІ')) do %>
           <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
             <%= t('bookshelves.index.lead') %>
           </p>
@@ -26,6 +15,7 @@
               <span><%= t('bookshelves.index.curators_count', count: @hub_stats[:curators_count]) %></span>
             </p>
           <% end %>
+      </div>
           <% if user_signed_in? %>
             <div class="mt-5">
               <%= link_to new_bookshelf_path,
@@ -37,8 +27,7 @@
               <% end %>
             </div>
           <% end %>
-        </div>
-      </header>
+      <% end %>
 
       <% if @popular.empty? && @recent.empty? %>
         <p class="text-center text-sm text-fg-muted"><%= t('bookshelves.index.empty') %></p>

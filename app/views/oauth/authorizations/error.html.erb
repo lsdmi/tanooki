@@ -1,6 +1,7 @@
-<div class="mx-auto w-full max-w-lg px-4 py-8">
-  <section class="rounded-lg border border-line bg-card p-6 shadow-sm">
-    <h1 class="text-xl font-medium text-fg"><%= t('oauth_consent.error') %></h1>
-    <p class="mt-3 text-sm text-fg-muted"><%= t('oauth_consent.error_hint') %></p>
-  </section>
-</div>
+<section class="relative flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-10">
+  <%= render(Ui::EditorialCardComponent.new(tag: :div, rule: :brand_top, padding: 'p-6 sm:p-10', class: 'w-full max-w-xl flex flex-col')) do %>
+    <%= render(Ui::KickerComponent.new(size: :section, tone: :muted, margin: '')) { 'Авторизація' } %>
+    <h1 class="mt-2 text-2xl font-normal leading-tight tracking-tight text-fg md:text-3xl"><%= t('oauth_consent.error') %></h1>
+    <p class="mt-3 text-base text-fg-muted"><%= t('oauth_consent.error_hint') %></p>
+  <% end %>
+</section>

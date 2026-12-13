@@ -1,10 +1,7 @@
 <% page_gutter = 'mx-5 md:mx-6 lg:mx-4' %>
 
 <div class="home-theme relative isolate overflow-x-clip">
-  <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <% 28.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :fixed, sparks: 28)) %>
 
   <div class="relative z-10 w-full home-hero-bleed">
     <%= render 'root/hero' %>

@@ -1,71 +1,106 @@
-<div id="ecommerce-search-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full antialiased">
-  <div class="relative p-4 w-full max-w-2xl max-h-full">
-    <div class="relative border border-line-strong/80 border-t-2 border-t-brand bg-main/95 p-4 shadow-2xl backdrop-blur-xl dark:bg-surface-strong md:p-6">
+<div data-controller="search-overlay"
+     data-search-overlay-url-value="<%= search_suggestions_path %>">
+  <div id="search-overlay-modal"
+       data-search-overlay-target="dialog"
+       data-action="click->search-overlay#backdropClick"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Пошук по сайту"
+       aria-hidden="true"
+       class="fixed inset-0 z-50 hidden flex items-start justify-center bg-black/55 opacity-0 backdrop-blur-xs antialiased transition-opacity duration-150 motion-reduce:transition-none sm:p-4 sm:pt-16">
+    <div data-search-overlay-target="panel"
+         class="relative flex h-dvh w-full translate-y-1 flex-col border-t-2 border-t-brand bg-main/98 shadow-2xl transition-transform duration-150 motion-reduce:transition-none dark:bg-surface-strong sm:h-auto sm:max-h-[80vh] sm:max-w-2xl sm:border sm:border-line-strong/80 sm:border-t-2 sm:border-t-brand">
+      <%# Origami folded-corner accent %>
+      <span aria-hidden="true" class="pointer-events-none absolute top-0 right-0 hidden size-3 bg-gradient-to-bl from-brand/35 via-brand/15 to-transparent sm:block"></span>
 
-      <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-fg-brand">Пошук по сайту</h3>
-        <button type="button" class="ms-auto inline-flex size-8 items-center justify-center border border-line/70 text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle hover:text-fg-brand" data-modal-toggle="ecommerce-search-modal">
+      <div class="flex items-center gap-2 border-b border-line/70 px-4 py-3 sm:px-5">
+        <%= form_with url: alphabetical_fictions_path,
+                      method: :get,
+                      class: 'flex min-w-0 flex-1 items-center gap-2.5',
+                      data: { turbo_frame: '_top', action: 'submit->search-overlay#onFormSubmit' } do %>
+          <span class="relative inline-flex size-4.5 shrink-0 items-center justify-center">
+            <span data-search-overlay-target="searchIcon" class="inline-flex">
+              <%= origami_nav_icon(:search, 'size-4.5 text-fg-brand') %>
+            </span>
+            <svg data-search-overlay-target="spinner" class="hidden size-4 animate-spin text-fg-brand" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
+              <path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z" />
+            </svg>
+          </span>
+          <label for="search-overlay-input" class="sr-only">Пошук творів, авторів, команд, теґів</label>
+          <%= text_field_tag :q, nil,
+                             id: 'search-overlay-input',
+                             inputmode: 'search',
+                             enterkeyhint: 'search',
+                             placeholder: 'Твори, автори, команди, теґи…',
+                             autocomplete: 'off',
+                             role: 'combobox',
+                             aria: {
+                               expanded: 'true',
+                               controls: 'search-overlay-results',
+                               autocomplete: 'list'
+                             },
+                             data: {
+                               search_overlay_target: 'input',
+                               action: 'input->search-overlay#onInput keydown->search-overlay#onInputKeydown'
+                             },
+                             class: 'min-w-0 flex-1 border-0 bg-transparent py-1 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-0 sm:text-base' %>
+        <% end %>
+
+        <button type="button"
+                data-search-overlay-target="clearButton"
+                data-action="click->search-overlay#clear"
+                aria-label="Очистити запит"
+                class="hidden shrink-0 border border-line/70 bg-surface/60 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle/60 hover:text-fg-brand">
+          Очистити
+        </button>
+
+        <button type="button"
+                data-action="click->search-overlay#close"
+                aria-label="Закрити пошук"
+                class="hidden shrink-0 border border-line-strong/80 bg-surface/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle/60 hover:text-fg-brand sm:inline-flex">
+          Esc
+        </button>
+
+        <button type="button"
+                data-action="click->search-overlay#close"
+                aria-label="Закрити пошук"
+                class="inline-flex size-8 shrink-0 items-center justify-center border border-line/70 text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle hover:text-fg-brand sm:hidden">
           <svg class="size-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
           </svg>
-          <span class="sr-only">Close modal</span>
         </button>
       </div>
 
-      <%= simple_form_for :search, url: search_index_path, method: :get, html: { class: "w-full mx-auto pb-5 mb-5 border-b border-line/70" } do |form| %>
-        <label for="search-bar" class="mb-2 text-sm font-medium text-fg sr-only">Search</label>
-        <div class="relative">
-          <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
-            <svg class="size-4 text-fg-muted" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
-            </svg>
-          </div>
-          <%= form.input nil,
-                        type: 'search',
-                        input_html: {
-                          id: 'search-bar',
-                          class: 'block w-full border border-line-strong bg-surface p-3.5 ps-10 pe-24 text-sm text-fg placeholder-fg-subtle focus:border-brand focus:ring-1 focus:ring-brand'
-                        },
-                        placeholder: 'Пошук серед усіх категорій...',
-                        required: true %>
-          <button type="submit" class="absolute end-2 bottom-2 bg-brand px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand">Пошук</button>
-        </div>
-      <% end %>
+      <p data-search-overlay-target="shortHint"
+         class="hidden border-b border-line/50 bg-surface/50 px-4 py-2 text-xs text-fg-muted sm:px-5">
+        Введіть ще 1 символ для пошуку
+      </p>
 
-      <div class="mb-5">
-        <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">Щойно переглянуті ранобе</h3>
-        <ul class="space-y-1.5 text-sm text-fg-secondary">
-          <% recent_ranobe.each do |fiction| %>
-            <li class="flex items-center gap-2">
-              <span class="size-1 shrink-0 bg-brand" aria-hidden="true"></span>
-              <%= link_to fiction.title, fiction_path(fiction), class: 'transition-colors hover:text-fg-brand' %>
-            </li>
-          <% end %>
-        </ul>
+      <div data-search-overlay-target="errorBanner"
+           role="alert"
+           class="hidden border-b border-line/60 bg-surface/70 px-4 py-3 text-xs text-fg-secondary sm:px-5">
+        Пошук тимчасово недоступний — натисніть <kbd class="border border-line-strong px-1 py-0.5 text-[10px] font-semibold">Enter</kbd>, щоб шукати у Сховищі.
       </div>
 
-      <div class="mb-5">
-        <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">Варті уваги новини</h3>
-        <ul class="space-y-1.5 text-sm text-fg-secondary">
-          <% popular_blogs.each do |blog| %>
-            <li class="flex items-center gap-2">
-              <span class="size-1 shrink-0 bg-brand" aria-hidden="true"></span>
-              <%= link_to blog.title, tale_path(blog), class: 'transition-colors hover:text-fg-brand' %>
-            </li>
-          <% end %>
-        </ul>
+      <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5" role="listbox" aria-label="Результати пошуку">
+        <%= turbo_frame_tag 'search-overlay-results',
+                            class: 'block transition-opacity duration-150',
+                            data: {
+                              search_overlay_target: 'frame',
+                              action: 'turbo:frame-load->search-overlay#onFrameLoad turbo:frame-missing->search-overlay#onFrameError turbo:fetch-request-error->search-overlay#onFrameError click->search-overlay#onResultClick'
+                            } do %>
+          <p class="py-6 text-center text-xs text-fg-muted">Завантаження…</p>
+        <% end %>
       </div>
 
-      <div>
-        <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">Обрані відео</h3>
-        <div class="grid grid-cols-2 gap-3">
-          <% popular_videos.each do |video| %>
-            <%= link_to youtube_video_path(video), class: 'group block border border-line-strong/70 bg-surface/60 p-2.5 transition-colors hover:border-brand/60' do %>
-              <%= image_tag video_thumbnail_url(video.thumbnail), alt: video.title, class: "mb-2 h-32 w-full object-cover", loading: 'lazy', decoding: 'async' %>
-              <%= tag.h2 video.title, class: 'line-clamp-2 text-xs font-medium text-fg transition-colors group-hover:text-fg-brand' %>
-            <% end %>
-          <% end %>
+      <div class="hidden items-center justify-between border-t border-line/60 bg-surface/40 px-5 py-2 text-[11px] text-fg-muted sm:flex">
+        <div class="flex items-center gap-3">
+          <span><kbd class="border border-line-strong/80 px-1 py-0.5 text-[10px] font-semibold">↑↓</kbd> навігація</span>
+          <span><kbd class="border border-line-strong/80 px-1 py-0.5 text-[10px] font-semibold">Enter</kbd> відкрити</span>
+          <span><kbd class="border border-line-strong/80 px-1 py-0.5 text-[10px] font-semibold">Esc</kbd> закрити</span>
         </div>
+        <span class="uppercase tracking-[0.1em] text-fg-subtle">Сховище</span>
       </div>
 
     </div>

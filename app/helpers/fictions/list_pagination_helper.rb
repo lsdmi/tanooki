@@ -7,6 +7,7 @@ module Fictions
     CATALOG_MID_AD_AFTER = 12
 
     CATALOG_SORT_BUTTON_LABELS = {
+      'relevance' => 'За релевантністю',
       'updated_desc' => 'Нові оновлення',
       'updated_asc' => 'Старі оновлення',
       'title_asc' => 'А-Я',
@@ -24,7 +25,7 @@ module Fictions
     end
 
     def catalog_sort_key
-      FictionListQueryBuilder.normalize_sort(params[:sort])
+      FictionListQueryBuilder.normalize_sort(params[:sort], has_query: catalog_has_search_query?)
     end
 
     def catalog_sort_button_label(key = catalog_sort_key)
@@ -36,7 +37,8 @@ module Fictions
     end
 
     def catalog_sort_options
-      FictionListQueryBuilder::SORTS.map { |key| [catalog_sort_option_label(key), key] }
+      keys = catalog_has_search_query? ? [FictionListQueryBuilder::RELEVANCE_SORT] + FictionListQueryBuilder::SORTS : FictionListQueryBuilder::SORTS
+      keys.map { |key| [catalog_sort_option_label(key), key] }
     end
 
     def catalog_path_with(overrides = {})
@@ -65,12 +67,20 @@ module Fictions
 
     private
 
+    def catalog_has_search_query?
+      params[:q].to_s.strip.length >= Fictions::Search::MIN_QUERY_LENGTH
+    end
+
+    def catalog_default_sort
+      catalog_has_search_query? ? FictionListQueryBuilder::RELEVANCE_SORT : FictionListQueryBuilder::DEFAULT_SORT
+    end
+
     def merge_catalog_pagy_extras!(extra)
       query = params[:q].to_s.strip
       extra[:q] = query if query.present?
       extra[:view] = 'list' if params[:view] == 'list'
-      sort = FictionListQueryBuilder.normalize_sort(params[:sort])
-      extra[:sort] = sort unless sort == FictionListQueryBuilder::DEFAULT_SORT
+      sort = catalog_sort_key
+      extra[:sort] = sort unless sort == catalog_default_sort
     end
 
     def apply_catalog_param(query, key, value)

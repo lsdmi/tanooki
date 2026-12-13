@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Meta
-  # Resolves page <title> copy from search terms, I18n, and page assigns.
+  # Resolves page <title> copy from I18n and page assigns.
   class PageTitle
     DEFAULT_TITLE = 'Бака — ранобе українською'
     CONTENT_RECORD_PRIORITY = %i[chapter youtube_video scanlator user bookshelf].freeze
@@ -11,8 +11,7 @@ module Meta
     end
 
     def resolve
-      title_from_search ||
-        title_from_i18n ||
+      title_from_i18n ||
         title_from_record ||
         title_from_annual_awards ||
         default_title
@@ -21,12 +20,6 @@ module Meta
     private
 
     attr_reader :context
-
-    def title_from_search
-      return unless context[:search_index_page]
-
-      "#{Array(context.fetch(:search_terms)).to_sentence} | Бака"
-    end
 
     def title_from_i18n
       request_path = context[:request_path]

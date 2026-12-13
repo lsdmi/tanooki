@@ -1,28 +1,32 @@
-<%# Public shareable battle: result + replay. Same quiet HUD language as Studio. %>
-<div class="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-8 md:gap-8 md:py-12">
-  <header class="flex flex-col gap-2">
-    <p class="text-xs/4 text-fg-subtle"><%= t('pokemons.battle.share_label') %></p>
-    <h1 class="text-lg/6 font-medium text-fg sm:text-xl/7">
-      <%= t('pokemons.battle.share_title', winner: @battle.winner.name, loser: @battle.loser.name) %>
-    </h1>
-    <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm/5 text-fg-secondary">
-      <%= link_to @battle.attacker.name, profile_path(@battle.attacker.sqid),
-                  turbo_drive_visit_data.merge(class: 'font-medium text-fg hover:text-fg-brand') %>
-      <%= battle_result_badge(@battle.attacker_won?) %>
-      <span class="text-fg-subtle" aria-hidden="true">·</span>
-      <%= link_to @battle.defender.name, profile_path(@battle.defender.sqid),
-                  turbo_drive_visit_data.merge(class: 'font-medium text-fg hover:text-fg-brand') %>
-      <%= battle_result_badge(!@battle.attacker_won?) %>
-    </p>
-    <% unless @battle.ranked? %>
-      <p class="text-xs/4 text-fg-muted"><%= t('pokemons.battle.unranked') %></p>
+<%# Public shareable battle: result + replay, in the same editorial frame as the other pages. %>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute)) %>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-20 pt-8 sm:pt-12">
+    <header class="flex flex-col items-center gap-3 text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-fg-brand"><%= t('pokemons.battle.share_label') %></p>
+      <h1 class="hub-hero-title text-[1.75rem] font-normal leading-tight tracking-tight text-fg sm:text-4xl"><%= t('pokemons.battle.share_title', winner: @battle.winner.name, loser: @battle.loser.name) %></h1>
+      <p class="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-sm/5 text-fg-secondary">
+        <%= link_to @battle.attacker.name, profile_path(@battle.attacker.sqid),
+                    turbo_drive_visit_data.merge(class: 'font-medium text-fg hover:text-fg-brand') %>
+        <%= battle_result_badge(@battle.attacker_won?) %>
+        <span class="text-fg-subtle" aria-hidden="true">·</span>
+        <%= link_to @battle.defender.name, profile_path(@battle.defender.sqid),
+                    turbo_drive_visit_data.merge(class: 'font-medium text-fg hover:text-fg-brand') %>
+        <%= battle_result_badge(!@battle.attacker_won?) %>
+      </p>
+      <% unless @battle.ranked? %>
+        <p class="text-xs/4 text-fg-muted"><%= t('pokemons.battle.unranked') %></p>
+      <% end %>
+    </header>
+
+    <%= render(Ui::EditorialCardComponent.new(tag: :section, rule: :brand_top, padding: 'p-3 sm:p-5')) do %>
+      <%= render Pokemons::BattleReplayComponent.new(battle: @battle) %>
     <% end %>
-  </header>
 
-  <%= render Pokemons::BattleReplayComponent.new(battle: @battle) %>
-
-  <p class="text-sm/5 text-fg-subtle">
-    <%= link_to t('pokemons.battle.back_to_studio'), studio_index_path(tab: 'pokemons'),
-                turbo_drive_visit_data.merge(class: 'underline-offset-4 hover:text-fg hover:underline') %>
-  </p>
+    <p class="text-center text-sm text-fg-subtle">
+      <%= link_to t('pokemons.battle.back_to_studio'), studio_index_path(tab: 'pokemons'),
+                  turbo_drive_visit_data.merge(class: 'underline-offset-4 hover:text-fg-brand hover:underline') %>
+    </p>
+  </div>
 </div>

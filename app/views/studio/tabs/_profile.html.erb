@@ -4,7 +4,7 @@
   <div data-controller="studio-legacy-anchor"
        data-studio-legacy-anchor-settings-path-value="<%= studio_section_path(section: 'settings') %>"
        data-studio-legacy-anchor-anchors-value="<%= %w[content notifications].to_json %>">
-    <%= tag.section id: 'profile-account', class: 'border border-line/70 border-t-2 border-t-brand bg-surface/65 p-4 backdrop-blur-sm sm:p-6' do %>
+    <%= render(Ui::EditorialCardComponent.new(tag: :section, rule: :brand_top, padding: 'p-4 sm:p-6', id: 'profile-account')) do %>
       <%= simple_form_for current_user, url: user_path(current_user), method: :put, data: { turbo_stream: '' } do |f| %>
         <div class="space-y-6">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/70 pb-3">

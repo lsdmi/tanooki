@@ -67,7 +67,6 @@ module Meta
         root_path => method(:highlights_cover),
         fictions_path => method(:fictions_cover),
         bookshelves_path => method(:bookshelves_hub_cover),
-        search_index_path => method(:results_cover),
         youtube_videos_path => method(:youtube_video_cover),
         tales_path => method(:tales_cover)
       }

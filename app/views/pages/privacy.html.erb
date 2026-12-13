@@ -1,144 +1,155 @@
-<div class="bg-surface min-h-screen">
-  <div class="container mx-auto px-4 py-8 relative z-10">
-    <div class="max-w-4xl mx-auto">
-      <div class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <div class="text-center">
-          <h1 class="text-3xl font-normal text-fg mb-4">
-            Політика конфіденційності
-          </h1>
-          <p class="text-lg text-fg-muted leading-relaxed">
-            Ця сторінка пояснює, як вебсайт <strong>baka.in.ua</strong> («Бака», «ми») обробляє персональні дані відвідувачів і зареєстрованих користувачів, які технології трекінгу використовуються та які у вас є права.
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 12)) %>
+
+  <div class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-12">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Правова інформація', title: 'Політика', accent: 'конфіденційності', watermark: 'ПРИВАТНІСТЬ') do %>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
+        Ця сторінка пояснює, як вебсайт <strong class="text-fg">baka.in.ua</strong> («Бака», «ми») обробляє персональні дані відвідувачів і зареєстрованих користувачів, які технології трекінгу використовуються та які у вас є права.
+      </p>
+      <p class="mt-4 text-xs font-medium uppercase tracking-[0.14em] text-fg-subtle">
+        Останнє оновлення: <%= l(Date.new(2026, 5, 8), format: :long) %>
+      </p>
+    <% end %>
+
+    <nav class="mb-8 flex flex-wrap justify-center gap-2" aria-label="Зміст сторінки">
+      <a href="#data" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Які дані</a>
+      <a href="#cookies" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Cookies</a>
+      <a href="#third-party" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Сторонні сервіси</a>
+      <a href="#storage" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Зберігання</a>
+      <a href="#rights" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Ваші права</a>
+    </nav>
+
+    <div class="space-y-6">
+      <%= render Ui::EditorialCardComponent.new(id: 'operator', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "01 · Оператор" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Хто відповідає за обробку даних</h2>
+        <p class="leading-relaxed text-fg-secondary">
+          Оператором персональних даних у розумінні цієї політики є адміністрація проєкту <strong class="text-fg">baka.in.ua</strong>. З питань конфіденційності ви можете зв’язатися з нами через
+          <a href="<%= telegram_site_url %>" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Telegram</a>.
+        </p>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new(id: 'data', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "02 · Дані" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Які дані ми можемо збирати</h2>
+        <ul class="list-disc space-y-3 pl-6 leading-relaxed text-fg-secondary">
+          <li>
+            <strong class="text-fg">Дані облікового запису.</strong> Якщо ви реєструєтесь або входите через Google, ми обробляємо інформацію, необхідну для автентифікації та профілю (зокрема електронну пошту, ім’я користувача та дані, які ви додаєте в профіль).
+          </li>
+          <li>
+            <strong class="text-fg">Контент і активність.</strong> Публікації, коментарі, оцінки, повідомлення в чаті, прогрес читання та інші дії, які ви виконуєте на платформі й які зберігаються в нашій системі.
+          </li>
+          <li>
+            <strong class="text-fg">Технічні та журнальні дані.</strong> IP-адреса, тип браузера, мова, час запиту, сторінки переходів та подібні метадані, які сервери й стандартне програмне забезпечення можуть фіксувати для безпеки, діагностики та стабільної роботи сервісу.
+          </li>
+        </ul>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new(class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "03 · Мета" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Навіщо ми використовуємо дані</h2>
+        <ul class="list-disc space-y-2 pl-6 leading-relaxed text-fg-secondary">
+          <li>надання та підтримка функцій сайту (читання, публікації, пошук, профіль);</li>
+          <li>зв’язок з вами щодо облікового запису (наприклад, підтвердження електронної пошти, відновлення доступу);</li>
+          <li>модерація, безпека, запобігання зловживанням і дотримання правил спільноти;</li>
+          <li>аналітика відвідувань (за вашою згодою через банер на сайті) та показ реклами (див. розділ про cookies).</li>
+        </ul>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new(class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "04 · Підстави" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Правові підстави</h2>
+        <p class="mb-3 leading-relaxed text-fg-secondary">
+          Ми обробляємо дані на підставі: виконання угоди з користувачем (надання сервісу), законного інтересу (безпека, покращення сервісу, аналітика в обґрунтованих межах) та, де потрібно, вашої згоди (наприклад, додаткові маркетингові або аналітичні cookies, якщо ви їх приймаєте через відповідний механізм на сайті).
+        </p>
+        <p class="text-sm leading-relaxed text-fg-secondary">
+          Залежно від вашого місцезнаходження можуть застосовуватися вимоги законодавства про захист даних. У разі суперечності між цією політикою та чинним для вас законом пріоритет має закон.
+        </p>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new(id: 'cookies', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "05 · Cookies" } %>
+        <h2 class="mb-1 text-xl font-medium tracking-tight text-fg sm:text-2xl">Cookies та локальне сховище</h2>
+        <p class="my-3 leading-relaxed text-fg-secondary">
+          Сайт може використовувати файли cookie та локальне сховище браузера (наприклад, для збереження теми оформлення, сесії входу, налаштувань). Частина cookie є <strong class="text-fg">необхідною</strong> для роботи сервісу. Реклама Google AdSense може використовувати cookie та подібні технології незалежно від банера згоди. Google Analytics завантажується лише якщо ви натиснули «Дозволити аналітику» у банері (або раніше зберегли такий вибір).
+        </p>
+        <p class="leading-relaxed text-fg-secondary">
+          Ви можете керувати cookie в налаштуваннях свого браузера. Вимкнення cookie може обмежити функціональність сайту або персоналізацію реклами.
+        </p>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new(id: 'third-party', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "06 · Сторонні сервіси" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Сторонні сервіси</h2>
+        <div class="space-y-4 leading-relaxed text-fg-secondary">
+          <p>
+            <strong class="text-fg">Google Analytics.</strong> Для розуміння відвідуваності може використовуватися Google Analytics лише після вашої згоди через банер cookie на сайті. Політика конфіденційності Google:
+            <a href="https://policies.google.com/privacy" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">policies.google.com/privacy</a>.
           </p>
-          <p class="text-sm text-fg-subtle mt-4">
-            Останнє оновлення: <%= l(Date.new(2026, 5, 8), format: :long) %>
+          <p>
+            <strong class="text-fg">Google AdSense.</strong> На сайті може відображатися реклама Google. Google може використовувати cookie та подібні технології для персоналізації оголошень. Докладніше:
+            <a href="https://policies.google.com/technologies/ads" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Реклама Google</a>
+            та
+            <a href="https://adssettings.google.com" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">налаштування реклами Google</a>.
+          </p>
+          <p>
+            <strong class="text-fg">Вбудований YouTube.</strong> Сторінки з відео можуть містити плеєр YouTube; перегляд може передавати дані Google відповідно до
+            <a href="https://policies.google.com/privacy" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">політики Google</a>.
+          </p>
+          <p>
+            <strong class="text-fg">Вхід через Google.</strong> Якщо ви використовуєте OAuth Google, застосовуються також умови та політика конфіденційності Google.
           </p>
         </div>
-      </div>
+      <% end %>
 
-      <div class="space-y-8">
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">1. Хто відповідає за обробку даних</h2>
-          <p class="text-fg-secondary leading-relaxed">
-            Оператором персональних даних у розумінні цієї політики є адміністрація проєкту <strong>baka.in.ua</strong>. З питань конфіденційності ви можете зв’язатися з нами через
-            <a href="<%= telegram_site_url %>" class="text-fg-brand hover:underline" target="_blank" rel="noopener">Telegram</a>.
-          </p>
-        </section>
+      <%= render Ui::EditorialCardComponent.new(class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "07 · Передача" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Передача та зберігання</h2>
+        <p class="leading-relaxed text-fg-secondary">
+          Дані обробляються на серверах і в інфраструктурі, які ми використовуємо для роботи baka.in.ua, а також можуть оброблятися постачальниками хостингу, пошти, аналітики та реклами. Ми вживаємо розумних організаційних і технічних заходів для захисту інформації; жодна система не є абсолютно безпечною.
+        </p>
+      <% end %>
 
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">2. Які дані ми можемо збирати</h2>
-          <ul class="list-disc pl-6 space-y-3 text-fg-secondary leading-relaxed">
-            <li>
-              <strong>Дані облікового запису.</strong> Якщо ви реєструєтесь або входите через Google, ми обробляємо інформацію, необхідну для автентифікації та профілю (зокрема електронну пошту, ім’я користувача та дані, які ви додаєте в профіль).
-            </li>
-            <li>
-              <strong>Контент і активність.</strong> Публікації, коментарі, оцінки, повідомлення в чаті, прогрес читання та інші дії, які ви виконуєте на платформі й які зберігаються в нашій системі.
-            </li>
-            <li>
-              <strong>Технічні та журнальні дані.</strong> IP-адреса, тип браузера, мова, час запиту, сторінки переходів та подібні метадані, які сервери й стандартне програмне забезпечення можуть фіксувати для безпеки, діагностики та стабільної роботи сервісу.
-            </li>
-          </ul>
-        </section>
+      <%= render Ui::EditorialCardComponent.new(id: 'storage', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "08 · Термін" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Термін зберігання</h2>
+        <p class="leading-relaxed text-fg-secondary">
+          Ми зберігаємо дані стільки, скільки потрібно для цілей, зазначених у цій політиці, виконання юридичних зобов’язань або вирішення спорів. Після видалення облікового запису або за вашим запитом частину даних може бути видалено або знеособлено відповідно до технічних і правових вимог.
+        </p>
+      <% end %>
 
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">3. Навіщо ми використовуємо дані</h2>
-          <ul class="list-disc pl-6 space-y-2 text-fg-secondary leading-relaxed">
-            <li>надання та підтримка функцій сайту (читання, публікації, пошук, профіль);</li>
-            <li>зв’язок з вами щодо облікового запису (наприклад, підтвердження електронної пошти, відновлення доступу);</li>
-            <li>модерація, безпека, запобігання зловживанням і дотримання правил спільноти;</li>
-            <li>аналітика відвідувань (за вашою згодою через банер на сайті) та показ реклами (див. розділ про cookies).</li>
-          </ul>
-        </section>
+      <%= render Ui::EditorialCardComponent.new(id: 'rights', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "09 · Права" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Ваші права</h2>
+        <p class="mb-3 leading-relaxed text-fg-secondary">
+          Залежно від застосовного законодавства ви можете мати право на доступ до своїх персональних даних, їх виправлення, обмеження обробки, заперечення проти певної обробки, перенесення даних або видалення — у передбачених законом випадках.
+        </p>
+        <p class="leading-relaxed text-fg-secondary">
+          Щоб скористатися правами або поставити запитання, напишіть нам у
+          <a href="<%= telegram_site_url %>" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Telegram</a>.
+          Ви також маєте право подати скаргу до наглядового органу у сфері захисту даних у вашій країні.
+        </p>
+      <% end %>
 
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">4. Правові підстави</h2>
-          <p class="text-fg-secondary leading-relaxed mb-3">
-            Ми обробляємо дані на підставі: виконання угоди з користувачем (надання сервісу), законного інтересу (безпека, покращення сервісу, аналітика в обґрунтованих межах) та, де потрібно, вашої згоди (наприклад, додаткові маркетингові або аналітичні cookies, якщо ви їх приймаєте через відповідний механізм на сайті).
-          </p>
-          <p class="text-fg-secondary leading-relaxed text-sm">
-            Залежно від вашого місцезнаходження можуть застосовуватися вимоги законодавства про захист даних. У разі суперечності між цією політикою та чинним для вас законом пріоритет має закон.
-          </p>
-        </section>
+      <%= render Ui::EditorialCardComponent.new(class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "10 · Діти" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Діти</h2>
+        <p class="leading-relaxed text-fg-secondary">
+          Сервіс не призначений для навмисного збору даних від дітей молодше 13 років (або іншого віку цифрової згоди у вашій юрисдикції). Якщо ви батько й вважаєте, що дитина надала нам персональні дані без згоди, зв’яжіться з нами — ми вживемо кроків для видалення відповідної інформації.
+        </p>
+      <% end %>
 
-        <section id="cookies" class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-1">5. Cookies та локальне сховище</h2>
-          <p class="text-fg-secondary leading-relaxed mb-3">
-            Сайт може використовувати файли cookie та локальне сховище браузера (наприклад, для збереження теми оформлення, сесії входу, налаштувань). Частина cookie є <strong>необхідною</strong> для роботи сервісу. Реклама Google AdSense може використовувати cookie та подібні технології незалежно від банера згоди. Google Analytics завантажується лише якщо ви натиснули «Дозволити аналітику» у банері (або раніше зберегли такий вибір).
-          </p>
-          <p class="text-fg-secondary leading-relaxed">
-            Ви можете керувати cookie в налаштуваннях свого браузера. Вимкнення cookie може обмежити функціональність сайту або персоналізацію реклами.
-          </p>
-        </section>
+      <%= render Ui::EditorialCardComponent.new(class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "11 · Зміни" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Зміни до політики</h2>
+        <p class="leading-relaxed text-fg-secondary">
+          Ми можемо оновлювати цю політику; актуальна версія завжди буде на цій сторінці. Про суттєві зміни доцільно повідомляти користувачів додатково (наприклад, через оголошення на сайті або електронну пошту), якщо це виправдано змінами у практиці обробки даних.
+        </p>
+      <% end %>
 
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">6. Сторонні сервіси</h2>
-          <div class="space-y-4 text-fg-secondary leading-relaxed">
-            <p>
-              <strong>Google Analytics.</strong> Для розуміння відвідуваності може використовуватися Google Analytics лише після вашої згоди через банер cookie на сайті. Політика конфіденційності Google:
-              <a href="https://policies.google.com/privacy" class="text-fg-brand hover:underline" target="_blank" rel="noopener">policies.google.com/privacy</a>.
-            </p>
-            <p>
-              <strong>Google AdSense.</strong> На сайті може відображатися реклама Google. Google може використовувати cookie та подібні технології для персоналізації оголошень. Докладніше:
-              <a href="https://policies.google.com/technologies/ads" class="text-fg-brand hover:underline" target="_blank" rel="noopener">Реклама Google</a>
-              та
-              <a href="https://adssettings.google.com" class="text-fg-brand hover:underline" target="_blank" rel="noopener">налаштування реклами Google</a>.
-            </p>
-            <p>
-              <strong>Вбудований YouTube.</strong> Сторінки з відео можуть містити плеєр YouTube; перегляд може передавати дані Google відповідно до
-              <a href="https://policies.google.com/privacy" class="text-fg-brand hover:underline" target="_blank" rel="noopener">політики Google</a>.
-            </p>
-            <p>
-              <strong>Вхід через Google.</strong> Якщо ви використовуєте OAuth Google, застосовуються також умови та політика конфіденційності Google.
-            </p>
-          </div>
-        </section>
-
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">7. Передача та зберігання</h2>
-          <p class="text-fg-secondary leading-relaxed">
-            Дані обробляються на серверах і в інфраструктурі, які ми використовуємо для роботи baka.in.ua, а також можуть оброблятися постачальниками хостингу, пошти, аналітики та реклами. Ми вживаємо розумних організаційних і технічних заходів для захисту інформації; жодна система не є абсолютно безпечною.
-          </p>
-        </section>
-
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">8. Термін зберігання</h2>
-          <p class="text-fg-secondary leading-relaxed">
-            Ми зберігаємо дані стільки, скільки потрібно для цілей, зазначених у цій політиці, виконання юридичних зобов’язань або вирішення спорів. Після видалення облікового запису або за вашим запитом частину даних може бути видалено або знеособлено відповідно до технічних і правових вимог.
-          </p>
-        </section>
-
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">9. Ваші права</h2>
-          <p class="text-fg-secondary leading-relaxed mb-3">
-            Залежно від застосовного законодавства ви можете мати право на доступ до своїх персональних даних, їх виправлення, обмеження обробки, заперечення проти певної обробки, перенесення даних або видалення — у передбачених законом випадках.
-          </p>
-          <p class="text-fg-secondary leading-relaxed">
-            Щоб скористатися правами або поставити запитання, напишіть нам у
-            <a href="<%= telegram_site_url %>" class="text-fg-brand hover:underline" target="_blank" rel="noopener">Telegram</a>.
-            Ви також маєте право подати скаргу до наглядового органу у сфері захисту даних у вашій країні.
-          </p>
-        </section>
-
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">10. Діти</h2>
-          <p class="text-fg-secondary leading-relaxed">
-            Сервіс не призначений для навмисного збору даних від дітей молодше 13 років (або іншого віку цифрової згоди у вашій юрисдикції). Якщо ви батько й вважаєте, що дитина надала нам персональні дані без згоди, зв’яжіться з нами — ми вживемо кроків для видалення відповідної інформації.
-          </p>
-        </section>
-
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">11. Зміни до політики</h2>
-          <p class="text-fg-secondary leading-relaxed">
-            Ми можемо оновлювати цю політику; актуальна версія завжди буде на цій сторінці. Про суттєві зміни доцільно повідомляти користувачів додатково (наприклад, через оголошення на сайті або електронну пошту), якщо це виправдано змінами у практиці обробки даних.
-          </p>
-        </section>
-
-        <div class="text-center">
-          <div class="bg-surface-strong rounded-lg p-6 border border-line-strong">
-            <%= link_to "Правила спільноти", rules_path,
-                class: "token-raw inline-flex items-center px-4 py-2 bg-stone-600 hover:bg-stone-700 text-white font-medium rounded-lg transition-colors duration-200 text-sm mr-2 mb-2 sm:mb-0" %>
-            <%= ui_button(as: :link, href: root_path, size: :lg, label: 'На головну') %>
-          </div>
-        </div>
+      <div class="flex flex-col justify-center gap-3 border border-line/70 bg-surface/65 px-6 py-8 backdrop-blur-sm sm:flex-row sm:px-8">
+        <%= ui_button(as: :link, href: rules_path, size: :lg, corners: :square, variant: :outline, label: 'Правила спільноти') %>
+        <%= ui_button(as: :link, href: root_path, size: :lg, corners: :square, label: 'На головну') %>
       </div>
     </div>
   </div>

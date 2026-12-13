@@ -3,9 +3,9 @@
 module Fictions
   # Permits and normalizes fiction catalog URL filters for queries and Pagy links.
   class ListFilters
-    KEYS = %i[genre tags only_new longreads evening top_rated finished licensed include_eighteen].freeze
-    # `genre` is one id and `tags` a list of slugs; every other key is a flag written as `1`.
-    FLAG_KEYS = (KEYS - %i[genre tags]).freeze
+    KEYS = %i[genre tags author only_new longreads evening top_rated finished licensed include_eighteen].freeze
+    # `genre` is one id, `tags` a list of slugs, `author` a string; every other key is a flag written as `1`.
+    FLAG_KEYS = (KEYS - %i[genre tags author]).freeze
     # Read for one release after the rename; never written into query/pagy hashes.
     LEGACY_INCLUDE_EIGHTEEN_KEY = :adult_content
     PERMIT_KEYS = (KEYS - %i[tags] + [LEGACY_INCLUDE_EIGHTEEN_KEY, :page]).freeze
@@ -44,8 +44,10 @@ module Fictions
     end
 
     def to_query_hash
-      query = normalized.slice(*KEYS).except(:tags).to_h
+      query = normalized.slice(*KEYS).except(:tags, :author).to_h
       query[:tags] = tag_slugs if tag_slugs.any?
+      author = normalized_author
+      query[:author] = author if author.present?
       query
     end
 
@@ -54,14 +56,16 @@ module Fictions
         genre = normalized[:genre].to_s
         h[:genre] = genre if genre.match?(/\A\d+\z/)
         h[:tags] = tag_slugs if tag_slugs.any?
-
-        FLAG_KEYS.each do |key|
-          h[key] = '1' if truthy?(normalized[key])
-        end
+        h[:author] = normalized_author if normalized_author.present?
+        append_flag_params!(h)
       end
     end
 
     private
+
+    def append_flag_params!(hash)
+      FLAG_KEYS.each { |key| hash[key] = '1' if truthy?(normalized[key]) }
+    end
 
     def normalized
       @normalized ||= begin
@@ -71,6 +75,10 @@ module Fictions
         end
         attrs.except(LEGACY_INCLUDE_EIGHTEEN_KEY)
       end
+    end
+
+    def normalized_author
+      normalized[:author].to_s.strip.presence
     end
 
     def tag_slugs

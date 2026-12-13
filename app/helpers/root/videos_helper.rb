@@ -13,13 +13,6 @@ module Root
     MAXRES_POSTER = 'maxresdefault.jpg'
     SD_POSTER = 'sddefault.jpg'
 
-    def home_videos_editorial_cards(videos)
-      ordered = videos.to_a
-      return { featured: nil, supporting: [] } if ordered.empty?
-
-      { featured: ordered.first, supporting: ordered.drop(1).first(SUPPORTING_VIDEO_COUNT) }
-    end
-
     def home_video_tag_labels(video)
       Search::TagCounts.labels_from_youtube_video(video, limit: Search::TagCounts::HOME_YOUTUBE_TAG_LIMIT)
     end

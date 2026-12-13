@@ -43,6 +43,7 @@ module Fictions
     def catalog_active_filter_chips
       chips = []
       append_search_chip!(chips)
+      append_author_chip!(chips)
       append_genre_chip!(chips)
       append_tag_chips!(chips)
       append_quick_filter_chips!(chips)
@@ -60,6 +61,17 @@ module Fictions
         label: "«#{query.truncate(40)}»",
         href: catalog_path_with(q: nil),
         remove_label: t('fiction_lists.filters.remove_tag', name: query)
+      }
+    end
+
+    def append_author_chip!(chips)
+      author = params[:author].to_s.strip
+      return if author.blank?
+
+      chips << {
+        label: t('fiction_lists.filters.author', name: author.truncate(40)),
+        href: catalog_path_with(author: nil),
+        remove_label: t('fiction_lists.filters.remove_tag', name: author)
       }
     end
 

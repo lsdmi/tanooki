@@ -31,9 +31,17 @@ class SiteFriendTest < ActiveSupport::TestCase
     assert_equal SiteFriend.all.map(&:url).sort, grouped.map(&:url).sort
   end
 
+  test 'domain drops www and keeps a meaningful path' do
+    friend = SiteFriend.new(name: 'X', url: 'https://www.example.com/', description: nil, section: :support)
+    telegram = SiteFriend.new(name: 'Y', url: 'https://t.me/PPMUa', description: nil, section: :manga)
+
+    assert_equal 'example.com', friend.domain
+    assert_equal 't.me/PPMUa', telegram.domain
+  end
+
   test 'sections use expected titles' do
     titles = SiteFriend.sections.map { |group| group[:section].title }
 
-    assert_equal %w[Перегляд Манґа Аніме Підтримка], titles
+    assert_equal %w[Перегляд Манґа Підтримка], titles
   end
 end

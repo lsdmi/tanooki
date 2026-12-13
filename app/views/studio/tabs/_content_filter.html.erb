@@ -6,7 +6,7 @@
      ['16', t('content_filters.ratings.no_eighteen')],
      ['0', t('content_filters.ratings.no_sixteen')]
    ] %>
-<div id="content-filter-card" class="border border-line/70 border-t-2 border-t-brand bg-surface/65 p-4 backdrop-blur-sm sm:p-6">
+<%= render(Ui::EditorialCardComponent.new(tag: :div, rule: :brand_top, padding: 'p-4 sm:p-6', id: 'content-filter-card')) do %>
   <header class="mb-6 border-b border-line/70 pb-4">
     <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('content_filters.title') %></h3>
     <p class="mt-1 text-sm text-fg-muted"><%= t('content_filters.hint') %></p>
@@ -66,4 +66,4 @@
       </div>
     </div>
   <% end %>
-</div>
+<% end %>

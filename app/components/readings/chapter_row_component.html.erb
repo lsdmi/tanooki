@@ -13,10 +13,10 @@
       <span><strong class="font-medium text-fg-muted"><%= chapter.thanks_count %></strong> <%= t('chapters.thanks.studio_label') %></span>
       <% if open_report_count? %>
         <span aria-hidden="true" class="mx-1.5 text-line-strong">·</span>
-        <span class="inline-flex items-center gap-1 border border-brand/40 bg-brand-subtle/45 px-1.5 py-0.5 text-[11px] font-semibold text-fg-brand">
+        <%= render(Ui::BadgeComponent.new(size: :sm, uppercase: false)) do %>
           <%= helpers.studio_origami_icon(:warning, 'size-3 shrink-0') %>
           <span><%= open_report_count %> <%= open_report_label %></span>
-        </span>
+        <% end %>
       <% end %>
     </td>
     <td class="p-4 text-right">
@@ -42,10 +42,10 @@
         <span><strong class="font-medium text-fg-muted"><%= chapter.thanks_count %></strong> <%= t('chapters.thanks.studio_label') %></span>
         <% if open_report_count? %>
           <span aria-hidden="true" class="text-line-strong">·</span>
-          <span class="inline-flex items-center gap-1 border border-brand/40 bg-brand-subtle/45 px-1.5 py-0.5 text-[11px] font-semibold text-fg-brand">
+          <%= render(Ui::BadgeComponent.new(size: :sm, uppercase: false)) do %>
             <%= helpers.studio_origami_icon(:warning, 'size-3 shrink-0') %>
             <span><%= open_report_count %> <%= open_report_label %></span>
-          </span>
+          <% end %>
         <% end %>
       </div>
 

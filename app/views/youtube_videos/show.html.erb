@@ -7,10 +7,7 @@
         aria: { hidden: true }
       ) %>
   <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
-  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <% 16.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 pt-6 pb-10 md:pt-10 2xl:px-0">
     <article class="youtube-show max-w-none">
@@ -28,7 +25,7 @@
               <span>
                 Канал:
                 <%= link_to @youtube_video.youtube_channel_title,
-                            search_index_path(search: [@youtube_video.youtube_channel_title]),
+                            youtube_videos_path(channel: @youtube_video.youtube_channel_title),
                             class: 'font-medium text-fg transition-colors hover:text-fg-brand' %>
               </span>
               <span class="text-fg-subtle/60" aria-hidden="true">·</span>
@@ -64,7 +61,7 @@
                     <span class="text-brand/60" aria-hidden="true">·</span>
                   <% end %>
                   <%= link_to tag_name,
-                              search_index_path(search: [tag_name]),
+                              youtube_videos_path(tag: tag_name),
                               class: 'font-medium text-fg-muted transition-colors hover:text-fg-brand' %>
                 <% end %>
               </div>

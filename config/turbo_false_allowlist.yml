@@ -6,7 +6,7 @@ allowed:
   - app/views/fictions/edit.html.erb:31
   - app/views/fictions/new.html.erb:10
   - app/views/fictions/_contest_form.html.erb:8
-  - app/views/contests/participations/new.html.erb:34
+  - app/views/contests/participations/new.html.erb:31
   - app/views/scanlators/edit.html.erb:8
   - app/views/scanlators/new.html.erb:8
   - app/views/chapters/edit.html.erb:10
@@ -19,7 +19,7 @@ allowed:
   - app/views/readings/chapter_row_component/_actions.html.erb:4
   - app/components/readings/chapter_row_component.rb:67
   - app/helpers/publications/form_helper.rb:25
-  - app/views/scanlators/_team_card.html.erb:17
+  - app/views/scanlators/_team_card.html.erb:19
   - app/views/studio/tabs/_bookshelves.html.erb:9
   - app/views/studio/tabs/_bookshelves.html.erb:40
   - app/views/studio/tabs/_teams.html.erb:61
@@ -31,8 +31,8 @@ allowed:
   # Category E — OmniAuth (external redirect; Turbo fetch hits CORS on Google)
   - app/views/users/sessions/_omniauth.html.erb:7
   # OAuth consent must fully navigate to the client's redirect, or Muse never exchanges the code.
-  - app/views/oauth/authorizations/new.html.erb:6
-  - app/views/oauth/authorizations/new.html.erb:36
+  - app/views/oauth/authorizations/new.html.erb:8
+  - app/views/oauth/authorizations/new.html.erb:38
 
   # Category F — EPUB / special
   - app/views/studio/tabs/_epub_exports.html.erb:36

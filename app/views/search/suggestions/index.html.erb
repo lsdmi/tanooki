@@ -1,0 +1,187 @@
+<% hl = '<mark class="bg-transparent font-semibold text-fg-brand">\1</mark>' %>
+<%= turbo_frame_tag 'search-overlay-results' do %>
+  <div class="sr-only"
+       aria-live="polite"
+       role="status"
+       data-search-meta="true"
+       data-search-term="<%= @result.query %>"
+       data-results-count="<%= @result.total_count %>">
+    <%= @result.empty? ? 'Нічого не знайдено' : "Знайдено результатів: #{@result.total_count}" %>
+  </div>
+
+  <% if @result.empty? %>
+    <div class="py-8 text-center">
+      <p class="text-sm font-medium text-fg">Нічого не знайдено за «<%= @result.query %>»</p>
+      <p class="mt-1 text-xs text-fg-muted">Перевірте написання або спробуйте іншу назву</p>
+      <%= link_to 'Відкрити Сховище',
+                  alphabetical_fictions_path,
+                  role: 'option',
+                  data: { search_option: true, result_type: 'storage_empty', turbo_frame: '_top' },
+                  class: 'mt-4 inline-flex items-center gap-2 border border-line-strong bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-fg transition-colors hover:border-brand/60 hover:text-fg-brand aria-selected:border-brand aria-selected:bg-brand-subtle aria-selected:text-fg-brand' %>
+    </div>
+  <% else %>
+    <div class="space-y-4">
+      <% if @result.fictions.any? %>
+        <section aria-label="Твори">
+          <h4 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+            Твори <span class="text-fg-subtle">· <%= @result.fictions.size %></span>
+          </h4>
+          <ul class="divide-y divide-line/50 border border-line/60 bg-surface/40">
+            <% @result.fictions.each do |fiction| %>
+              <% chapters_count = @result.chapter_counts[fiction.id].to_i %>
+              <li>
+                <%= link_to fiction_path(fiction),
+                            role: 'option',
+                            data: { search_option: true, result_type: 'fiction', turbo_frame: '_top' },
+                            class: 'group flex items-center gap-3 px-3 py-2 transition-colors hover:bg-brand-subtle/50 aria-selected:border-l-2 aria-selected:border-l-brand aria-selected:bg-brand-subtle aria-selected:outline-none' do %>
+                  <% if fiction.cover.attached? %>
+                    <%= image_tag fiction.cover, alt: fiction.title, class: 'h-12 w-9 shrink-0 object-cover bg-surface-strong', loading: 'lazy', decoding: 'async' %>
+                  <% else %>
+                    <div class="h-12 w-9 shrink-0 bg-surface-strong"></div>
+                  <% end %>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-fg group-hover:text-fg-brand"><%= highlight(fiction.title, @result.query, highlighter: hl) %></p>
+                    <p class="flex items-center gap-1.5 truncate text-xs text-fg-muted">
+                      <span class="truncate"><%= highlight(fiction.scanlators.map(&:title).join(', ').presence || fiction.author, @result.query, highlighter: hl) %></span>
+                      <% if chapters_count.positive? %>
+                        <span class="shrink-0">· <%= chapters_count %> розд.</span>
+                      <% end %>
+                      <% if fiction.completed_at.present? && fiction.paused_at.nil? %>
+                        <span class="shrink-0 border border-brand/40 bg-brand-subtle/60 px-1.5 py-0.2 text-[10px] font-semibold uppercase tracking-[0.06em] text-fg-brand">Завершено</span>
+                      <% end %>
+                    </p>
+                  </div>
+                  <span aria-hidden="true" class="shrink-0 text-xs text-fg-brand opacity-0 transition-opacity group-aria-selected:opacity-100">↵</span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+
+      <% if @result.authors.any? %>
+        <section aria-label="Автори">
+          <h4 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+            Автори <span class="text-fg-subtle">· <%= @result.authors.size %></span>
+          </h4>
+          <ul class="flex flex-wrap gap-2">
+            <% @result.authors.each do |author| %>
+              <li>
+                <%= link_to alphabetical_fictions_path(author: author),
+                            role: 'option',
+                            data: { search_option: true, result_type: 'author', turbo_frame: '_top' },
+                            class: 'inline-flex items-center border border-line-strong/70 bg-surface/60 px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand/60 hover:text-fg-brand aria-selected:border-brand aria-selected:bg-brand-subtle aria-selected:text-fg-brand' do %>
+                  <%= highlight(author, @result.query, highlighter: hl) %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+
+      <% if @result.scanlators.any? %>
+        <section aria-label="Команди">
+          <h4 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+            Команди <span class="text-fg-subtle">· <%= @result.scanlators.size %></span>
+          </h4>
+          <ul class="flex flex-wrap gap-2">
+            <% @result.scanlators.each do |scanlator| %>
+              <li>
+                <%= link_to scanlator_path(scanlator),
+                            role: 'option',
+                            data: { search_option: true, result_type: 'scanlator', turbo_frame: '_top' },
+                            class: 'inline-flex items-center border border-line-strong/70 bg-surface/60 px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand/60 hover:text-fg-brand aria-selected:border-brand aria-selected:bg-brand-subtle aria-selected:text-fg-brand' do %>
+                  <%= highlight(scanlator.title, @result.query, highlighter: hl) %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+
+      <% if @result.taxonomy.any? %>
+        <section aria-label="Теґи й жанри">
+          <h4 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+            Теґи й жанри <span class="text-fg-subtle">· <%= @result.taxonomy.size %></span>
+          </h4>
+          <ul class="flex flex-wrap gap-2">
+            <% @result.taxonomy.each do |item| %>
+              <% path = item[:kind] == :tag ? alphabetical_fictions_path(tags: [item[:record].slug]) : alphabetical_fictions_path(genre: item[:record].id) %>
+              <li>
+                <%= link_to path,
+                            role: 'option',
+                            data: { search_option: true, result_type: item[:kind].to_s, turbo_frame: '_top' },
+                            class: 'inline-flex items-center gap-0.5 border border-line-strong/70 bg-surface/60 px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand/60 hover:text-fg-brand aria-selected:border-brand aria-selected:bg-brand-subtle aria-selected:text-fg-brand' do %>
+                  <% if item[:kind] == :tag %><span class="text-fg-brand/75" aria-hidden="true">#</span><% end %>
+                  <span><%= highlight(item[:record].name, @result.query, highlighter: hl) %></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+
+      <% if @result.site_features.any? %>
+        <section aria-label="Розділи сайту">
+          <h4 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+            Розділи сайту <span class="text-fg-subtle">· <%= @result.site_features.size %></span>
+          </h4>
+          <ul class="divide-y divide-line/50 border border-line/60 bg-surface/40">
+            <% @result.site_features.each do |feature| %>
+              <li>
+                <%= link_to feature[:path],
+                            role: 'option',
+                            data: { search_option: true, result_type: 'feature', turbo_frame: '_top' },
+                            class: 'group flex items-center justify-between gap-3 px-3 py-2 text-sm transition-colors hover:bg-brand-subtle/50 aria-selected:border-l-2 aria-selected:border-l-brand aria-selected:bg-brand-subtle' do %>
+                  <span class="font-medium text-fg"><%= highlight(feature[:title], @result.query, highlighter: hl) %></span>
+                  <span class="flex items-center gap-2 truncate text-xs text-fg-muted">
+                    <span class="truncate"><%= feature[:subtitle] %></span>
+                    <span aria-hidden="true" class="shrink-0 text-fg-brand opacity-0 transition-opacity group-aria-selected:opacity-100">↵</span>
+                  </span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+
+      <% if @result.tales.any? %>
+        <section aria-label="Новини">
+          <h4 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
+            Новини <span class="text-fg-subtle">· <%= @result.tales.size %></span>
+          </h4>
+          <ul class="divide-y divide-line/50 border border-line/60 bg-surface/40">
+            <% @result.tales.each do |tale| %>
+              <li>
+                <%= link_to tale_path(tale),
+                            role: 'option',
+                            data: { search_option: true, result_type: 'tale', turbo_frame: '_top' },
+                            class: 'group flex items-center justify-between gap-2 px-3 py-2 text-sm text-fg transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand aria-selected:border-l-2 aria-selected:border-l-brand aria-selected:bg-brand-subtle aria-selected:text-fg-brand' do %>
+                  <span class="truncate"><%= highlight(tale.title, @result.query, highlighter: hl) %></span>
+                  <span aria-hidden="true" class="shrink-0 text-xs text-fg-brand opacity-0 transition-opacity group-aria-selected:opacity-100">↵</span>
+                <% end %>
+              </li>
+            <% end %>
+            <li>
+              <%= link_to "Усі новини за запитом «#{@result.query}» →",
+                          tales_path(q: @result.query),
+                          role: 'option',
+                          data: { search_option: true, result_type: 'tales_all', turbo_frame: '_top' },
+                          class: 'block px-3 py-2 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle/50 aria-selected:border-l-2 aria-selected:border-l-brand aria-selected:bg-brand-subtle' %>
+            </li>
+          </ul>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="mt-4 border-t border-line/70 pt-3">
+    <%= link_to alphabetical_fictions_path(q: @result.query),
+                role: 'option',
+                data: { search_option: true, result_type: 'storage_all', turbo_frame: '_top' },
+                class: 'flex items-center justify-between gap-2 px-3 py-2 text-sm font-medium text-fg-brand transition-colors hover:bg-brand-subtle/60 aria-selected:border-l-2 aria-selected:border-l-brand aria-selected:bg-brand-subtle' do %>
+      <span class="truncate">Шукати «<%= @result.query %>» у Сховищі</span>
+      <kbd class="hidden shrink-0 border border-line-strong px-1.5 py-0.5 text-[10px] font-semibold uppercase text-fg-muted sm:inline">Enter</kbd>
+    <% end %>
+  </div>
+<% end %>

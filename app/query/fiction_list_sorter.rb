@@ -35,6 +35,10 @@ module FictionListSorter
     TITLE_SORT_SQL
   end
 
+  def with_relevance_order(scope, ids)
+    scope.in_order_of(:id, ids.map(&:to_i))
+  end
+
   def with_title_order(scope, direction)
     dir = direction.to_s.downcase == 'asc' ? 'ASC' : 'DESC'
     scope.order(Arel.sql("#{TITLE_SORT_SQL} #{dir}"), 'fictions.id ASC')

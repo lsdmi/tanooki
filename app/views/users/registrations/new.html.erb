@@ -1,95 +1,71 @@
-<section class="relative min-h-screen flex items-center justify-center py-10 px-4">
-  <div class="w-full max-w-7xl bg-main/90 rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden border border-line">
-    <!-- Left: Welcome and Registration Form -->
-    <div class="flex-1 flex flex-col justify-center p-10 md:p-14">
-      <h1 class="text-3xl md:text-4xl font-normal text-fg mb-2 tracking-tighter leading-tight">
-        Ласкаво просимо до Баки!
-      </h1>
-      <p class="text-lg md:text-xl text-fg-muted font-normal mb-6">
-        Вже маєте обліковий запис?
-        <%= link_to 'Поринути до Світу Аніме', new_user_session_path, class: 'font-medium text-status-success-solid hover:underline transition' %>
-      </p>
-      <div class="token-raw bg-emerald-50 dark:bg-zinc-900/70 rounded-xl shadow-inner p-6 md:p-8 mb-4 border border-line">
-        <%= simple_form_for(resource, as: resource_name, url: register_path) do |f| %>
-          <%= f.input :avatar_id, as: :hidden, input_html: { value: Avatar.all.sample.id } %>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <%= f.input :email,
-                id: 'email',
-                required: true,
-                autofocus: true,
-                label: "Електронна Адреса",
-                placeholder: "email@example.com",
-                input_html: {
-                  autocomplete: "email",
-                  class: "w-full py-3 px-4 rounded-lg border border-line bg-main text-base text-fg outline-none transition focus:border-emerald-400 focus-visible:outline-none #{'border-red-500' if resource.errors[:email].any? }"
-                },
-                label_html: {
-                  class: 'block text-sm font-medium text-fg-secondary mb-1'
-                } %>
-              <%= tag.span resource.errors[:email].uniq.to_sentence(two_words_connector: "", last_word_connector: ""), class: "flex items-center font-medium text-red-500 text-xs mt-1 ml-1" if resource.errors[:email].any? %>
-            </div>
-            <div>
-              <%= f.input :name,
-                id: 'name',
-                required: true,
-                label: "Прізвисько",
-                placeholder: "username",
-                input_html: {
-                  autocomplete: "name",
-                  class: "w-full py-3 px-4 rounded-lg border border-line bg-main text-base text-fg outline-none transition focus:border-emerald-400 focus-visible:outline-none #{'border-red-500' if resource.errors[:name].any? }"
-                },
-                label_html: {
-                  class: 'block text-sm font-medium text-fg-secondary mb-1'
-                } %>
-              <%= tag.span resource.errors[:name].join(''), class: "flex items-center font-medium text-status-danger-solid text-xs mt-1 ml-1" if resource.errors[:name].any? %>
-            </div>
+<section class="relative flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-10">
+  <%= render(Ui::EditorialCardComponent.new(tag: :div, rule: :brand_top, padding: 'p-6 sm:p-10', class: 'w-full max-w-xl flex flex-col')) do %>
+    <%= render(Ui::KickerComponent.new(size: :section, tone: :muted, margin: '')) { 'Реєстрація' } %>
+    <h1 class="mt-2 text-3xl font-normal leading-tight tracking-tight text-fg md:text-4xl">
+      Ласкаво просимо до Баки!
+    </h1>
+    <p class="mt-2 text-base text-fg-muted">
+      Вже маєте обліковий запис?
+      <%= link_to 'Увійти', new_user_session_path, class: 'font-medium text-fg-brand underline-offset-4 hover:underline' %>
+    </p>
+
+    <div class="mt-6 border-t border-line/60 pt-6">
+      <%= simple_form_for(resource, as: resource_name, url: register_path) do |f| %>
+        <%= f.input :avatar_id, as: :hidden, input_html: { value: Avatar.all.sample.id } %>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div>
+            <%= f.input :email,
+              id: 'email',
+              required: true,
+              autofocus: true,
+              label: "Електронна Адреса",
+              placeholder: "email@example.com",
+              input_html: {
+                autocomplete: "email",
+                class: "w-full border bg-main px-3 py-2.5 text-base text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-inset #{resource.errors[:email].any? ? 'border-status-danger-solid focus:ring-status-danger-solid' : 'border-line-strong/70 focus:border-brand focus:ring-brand'}"
+              },
+              label_html: {
+                class: 'mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted'
+              } %>
+            <%= tag.span resource.errors[:email].uniq.to_sentence(two_words_connector: "", last_word_connector: ""), class: "mt-1 block text-xs text-status-danger-solid" if resource.errors[:email].any? %>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
-            <div>
-              <%= f.input :password,
-                id: 'password',
-                required: true,
-                label: "Пароль",
-                placeholder: "***********",
-                input_html: {
-                  autocomplete: "new-password",
-                  class: "w-full py-3 px-4 rounded-lg border border-line bg-main text-base text-fg outline-none transition focus:border-emerald-400 focus-visible:outline-none #{'border-red-500' if resource.errors[:password].any? }"
-                },
-                label_html: {
-                  class: 'block text-sm font-medium text-fg-secondary mb-1'
-                } %>
-              <%= tag.span resource.errors[:password].to_sentence(two_words_connector: "", last_word_connector: ""), class: "flex items-center font-medium text-red-500 text-xs mt-1 ml-1" if resource.errors[:password].any? %>
-            </div>
-            <div>
-              <%= f.input :password_confirmation,
-                id: 'password_confirmation',
-                required: true,
-                label: "Підтвердження Паролю",
-                placeholder: "***********",
-                input_html: {
-                  autocomplete: "new-password",
-                  class: "w-full py-3 px-4 rounded-lg border border-line bg-main text-base text-fg outline-none transition focus:border-emerald-400 focus-visible:outline-none #{'border-red-500' if resource.errors[:password_confirmation].any? }"
-                },
-                label_html: {
-                  class: 'block text-sm font-medium text-fg-secondary mb-1'
-                } %>
-              <%= tag.span resource.errors[:password_confirmation].to_sentence(two_words_connector: "", last_word_connector: ""), class: "flex items-center font-medium text-red-500 text-xs mt-1 ml-1" if resource.errors[:password_confirmation].any? %>
-            </div>
+          <div>
+            <%= f.input :name,
+              id: 'name',
+              required: true,
+              label: "Прізвисько",
+              placeholder: "Ваш нікнейм",
+              input_html: {
+                autocomplete: "username",
+                class: "w-full border bg-main px-3 py-2.5 text-base text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-1 focus:ring-inset #{resource.errors[:name].any? ? 'border-status-danger-solid focus:ring-status-danger-solid' : 'border-line-strong/70 focus:border-brand focus:ring-brand'}"
+              },
+              label_html: {
+                class: 'mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted'
+              } %>
+            <%= tag.span resource.errors[:name].join(''), class: "mt-1 block text-xs text-status-danger-solid" if resource.errors[:name].any? %>
           </div>
-          <%= button_tag "Зареєструватися", form: 'new_user', class: "mt-8 w-full py-3 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-medium text-lg shadow-lg transition uppercase tracking-normal" %>
-        <% end %>
-        <div class="mt-6">
-          <%= render 'users/sessions/omniauth' %>
+          <div>
+            <%= render 'users/shared/password_field', f:, attribute: :password, label: 'Пароль', id: 'password',
+                       autocomplete: 'new-password',
+                       aside: (@minimum_password_length ? tag.span("мін. #{@minimum_password_length} симв.", class: 'text-xs text-fg-subtle') : nil),
+                       error: resource.errors[:password].to_sentence(two_words_connector: "", last_word_connector: "") %>
+          </div>
+          <div>
+            <%= render 'users/shared/password_field', f:, attribute: :password_confirmation, label: 'Підтвердження Пароля', id: 'password_confirmation',
+                       autocomplete: 'new-password',
+                       error: resource.errors[:password_confirmation].to_sentence(two_words_connector: "", last_word_connector: "") %>
+          </div>
         </div>
-        <div class="flex justify-end mt-4">
-          <%= link_to 'Забули пароль?', new_user_password_path, class: 'text-sm font-medium text-status-success-solid hover:underline transition' %>
-        </div>
-      </div>
+        <%= button_tag "Зареєструватися", form: 'new_user', data: { turbo_submits_with: 'Реєстрація…' }, class: 'mt-6 w-full bg-brand px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-fg-on-brand transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+        <p class="mt-3 text-center text-xs text-fg-muted">
+          Реєструючись, ви погоджуєтесь із
+          <%= link_to 'правилами', rules_path, class: 'text-fg-brand underline-offset-4 hover:underline' %>
+          та
+          <%= link_to 'політикою конфіденційності', privacy_path, class: 'text-fg-brand underline-offset-4 hover:underline' %>.
+        </p>
+      <% end %>
+
+      <%= render 'users/sessions/omniauth' %>
     </div>
-    <!-- Right: Visual -->
-    <div class="token-raw hidden md:flex flex-1 items-center justify-center bg-gradient-to-tr from-emerald-100 via-main to-emerald-50 dark:from-zinc-950 dark:to-zinc-950">
-      <%= image_tag 'registration.png', alt: 'registration', class: 'token-raw w-80 h-80 object-cover rounded-xl shadow-lg border-4 border-emerald-100 dark:border-zinc-800' %>
-    </div>
-  </div>
+  <% end %>
 </section>

@@ -67,10 +67,6 @@ module Pokemons
       t('pokemons.titles')[TITLE_PERCENTILES.rindex { |from| from <= percentile.to_f }]
     end
 
-    def trophy_icon(size)
-      lucide_icon(TROPHY_PATHS, size)
-    end
-
     def scout_icon(size = 'size-3.5')
       lucide_icon(BINOCULARS_PATHS, size)
     end

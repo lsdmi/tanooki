@@ -33,9 +33,11 @@ class FictionListsController < ApplicationController
   private
 
   def catalog_query_params
+    q = params[:q].is_a?(String) ? params[:q] : nil
+    has_query = q.to_s.strip.length >= Fictions::Search::MIN_QUERY_LENGTH
     Fictions::ListFilters.permit_for_query(params).merge(
-      q: params[:q].is_a?(String) ? params[:q] : nil,
-      sort: FictionListQueryBuilder.normalize_sort(params[:sort])
+      q: q,
+      sort: FictionListQueryBuilder.normalize_sort(params[:sort], has_query: has_query)
     )
   end
 

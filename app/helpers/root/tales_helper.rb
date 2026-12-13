@@ -24,10 +24,6 @@ module Root
       )
     end
 
-    def tale_published_date(publication)
-      l(publication.public_at, format: :short).downcase
-    end
-
     private
 
     def mixed_media_items(records, kind)

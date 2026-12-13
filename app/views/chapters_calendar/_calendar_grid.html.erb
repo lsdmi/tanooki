@@ -57,13 +57,13 @@
                 <% rating_key = fiction_update[:content_rating].to_s %>
                 <div class="mb-2 flex items-center justify-between gap-2">
                   <div class="flex shrink-0 items-center gap-1.5">
-                    <span class="inline-block border border-brand/45 bg-brand-subtle px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-brand tabular-nums">
+                    <%= render(Ui::BadgeComponent.new(size: :sm, class: 'inline-block')) do %>
                       <%= fiction_update[:chapters_released_at] %>
-                    </span>
+                    <% end %>
                     <% if rating_key.in?(%w[16 18]) %>
-                      <span class="<%= rating_key == '18' ? 'token-raw border border-rose-500/50 bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'token-raw border border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300' %> inline-block px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] tabular-nums">
+                      <%= render(Ui::BadgeComponent.new(variant: rating_key == '18' ? :eighteen : :sixteen, size: :sm, class: 'inline-block')) do %>
                         <%= rating_key == '18' ? FictionContentRating::EIGHTEEN_LABEL : FictionContentRating::SIXTEEN_LABEL %>
-                      </span>
+                      <% end %>
                     <% end %>
                   </div>
                   <%= link_to fiction_update[:scanlator_title], scanlator_path(fiction_update[:scanlator_slug]),

@@ -33,7 +33,7 @@
     <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-fg-muted">
       <p class="author flex min-w-0 flex-wrap items-center justify-center gap-x-1">
         <span>Автор:</span>
-        <%= link_to fiction.author, search_index_path(search: [fiction.author]), rel: 'author', class: chapter_meta_link_class %>
+        <%= link_to fiction.author, alphabetical_fictions_path(author: fiction.author), rel: 'author', class: chapter_meta_link_class %>
       </p>
       <% if chapter.scanlators.any? %>
         <span class="text-fg-subtle select-none" aria-hidden="true">·</span>

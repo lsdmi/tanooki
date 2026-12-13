@@ -8,20 +8,35 @@ module Bookshelves
     class << self
       def call(query:)
         stripped = query.to_s.strip
-        scope = Fiction.includes(cover_attachment: :blob).order(:title)
-
-        if stripped.present?
-          pattern = "%#{ActiveRecord::Base.sanitize_sql_like(stripped)}%"
-          scope = scope.where(
-            'title LIKE :q OR alternative_title LIKE :q OR english_title LIKE :q OR author LIKE :q',
-            q: pattern
-          )
-        end
-
-        scope.limit(LIMIT).map { |fiction| option_for(fiction) }
+        fictions = find_fictions(stripped)
+        fictions.map { |fiction| option_for(fiction) }
       end
 
       private
+
+      def find_fictions(stripped)
+        if stripped.length >= Fictions::Search::MIN_QUERY_LENGTH
+          records = Fictions::Search.records(
+            stripped,
+            limit: LIMIT,
+            includes: [{ cover_attachment: :blob }]
+          )
+          return records unless records.nil?
+        end
+
+        fallback_scope(stripped).limit(LIMIT)
+      end
+
+      def fallback_scope(stripped)
+        scope = Fiction.includes(cover_attachment: :blob).order(:title)
+        return scope if stripped.blank?
+
+        pattern = "%#{ActiveRecord::Base.sanitize_sql_like(stripped)}%"
+        scope.where(
+          'title LIKE :q OR alternative_title LIKE :q OR english_title LIKE :q OR author LIKE :q',
+          q: pattern
+        )
+      end
 
       def option_for(fiction)
         {

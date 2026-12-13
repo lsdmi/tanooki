@@ -1,280 +1,246 @@
-<div class="bg-surface min-h-screen">
-  <div class="container mx-auto px-4 py-8 relative z-10">
-    <div class="max-w-4xl mx-auto">
-      <!-- Header Section -->
-      <div class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <div class="text-center">
-          <h1 class="text-3xl font-normal text-fg mb-4">
-            Правила спільноти
-          </h1>
-          <p class="text-lg text-fg-muted leading-relaxed">
-            Дізнайся про принципи, які допомагають створити та підтримувати дружню і продуктивну атмосферу для всіх учасників платформи baka.in.ua
-          </p>
-        </div>
-      </div>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 12)) %>
 
-      <!-- Main Content Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Left Column - Prohibited Content -->
-        <div class="lg:col-span-2">
-          <section class="bg-main rounded-lg shadow-md p-6 border border-line mb-8">
-            <div class="flex items-center mb-6">
-              <div class="w-10 h-10 bg-status-danger-subtle-bg rounded-full flex items-center justify-center mr-4">
-                <svg class="w-5 h-5 text-status-danger-solid" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-                </svg>
-              </div>
-              <h2 class="text-2xl font-medium text-red-800 dark:text-red-300">
-                Заборонено
-              </h2>
-            </div>
-            <div class="space-y-6">
-              <div class="border-l-4 border-red-500 pl-4">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Публікації російською мовою
-                </h3>
-                <p class="text-fg-secondary leading-relaxed">
-                  Заборонено публікувати новини, блоги та переклади російською мовою або перекладені з російської. Це включає всі форми контенту та коментарів.
-                </p>
-              </div>
+  <div class="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-8 sm:pt-12">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Для всіх учасників', title: 'Правила', accent: 'спільноти', watermark: 'ПРАВИЛА') do %>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
+        Дізнайся про принципи, які допомагають створити та підтримувати дружню і продуктивну атмосферу для всіх учасників платформи baka.in.ua
+      </p>
+    <% end %>
 
-              <div id="licensed-content" class="border-l-4 border-red-500 pl-4 scroll-mt-24">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Ліцензійний контент
-                </h3>
-                <div class="space-y-3 text-fg-secondary leading-relaxed">
-                  <p>
-                    Не дозволяється публікувати ліцензійний контент без відповідних прав. Поважайте авторські права та інтелектуальну власність.
-                  </p>
-                  <p>
-                    Щойно українське видавництво отримало права на твір, команда зобов'язана позначити його в налаштуваннях твору як «Офіційно ліцензовано українською», вказати видавництво або посилання на офіційне видання і припинити публікацію.
-                  </p>
-                  <p>
-                    Позначка заморожує твір для команди: не можна додавати, публікувати, планувати чи редагувати розділи, а також редагувати сам твір. Заплановані розділи стають чернетками. З уже опублікованих розділів на сайті лишаються лише перші шість як ознайомчий фрагмент, решта приховуються, але не видаляються. На запит правовласника адміністрація приховує й ознайомчий фрагмент.
-                  </p>
-                  <p>
-                    Протягом 24 годин після позначки команда може зняти її самостійно. Після цього — лише через адміністрацію в <a href="<%= telegram_site_url %>" class="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener">Telegram</a>.
-                  </p>
-                  <p>
-                    Сайт надає інструмент для позначки, але не відстежує ліцензії самостійно. Відповідальність за вчасну позначку несе команда, яка публікує твір.
-                  </p>
-                </div>
-              </div>
-
-              <div class="border-l-4 border-red-500 pl-4">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Неприйнятна поведінка в коментарях
-                </h3>
-                <p class="text-fg-secondary leading-relaxed">
-                  Заборонено образи, приниження, булінг, дискримінацію, загрози та будь-яку форму токсичної поведінки. Поважайте інших користувачів.
-                </p>
-              </div>
-
-              <div class="border-l-4 border-red-500 pl-4">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Нецензурна лексика в коментарях
-                </h3>
-                <p class="text-fg-secondary leading-relaxed">
-                  Не дозволяється використання нецензурної лексики, кальок та неприйнятних виразів. Підтримуйте культурний рівень спілкування.
-                </p>
-              </div>
-
-              <div class="border-l-4 border-red-500 pl-4">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Спам та реклама
-                </h3>
-                <p class="text-fg-secondary leading-relaxed">
-                  Заборонено розміщення спаму, небажаної реклами та контенту, що не стосується тематики платформи.
-                </p>
-              </div>
-
-              <div class="border-l-4 border-red-500 pl-4">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Вікові обмеження
-                </h3>
-                <ul class="list-disc pl-5 space-y-2 text-fg-secondary leading-relaxed">
-                  <li>Твори 16+ мають бути позначені маркуванням 16+.</li>
-                  <li>Твори 18+ мають бути позначені та захищені обмеженням доступу. Публікація відвертого сексуального контенту під позначкою 16+ є порушенням правил.</li>
-                  <li>Читач може приховати зі своїх списків твори 18+ або окремі жанри в налаштуваннях профілю. Сам твір і пряме посилання лишаються.</li>
-                </ul>
-              </div>
-
-              <div class="border-l-4 border-red-500 pl-4">
-                <h3 class="text-lg font-medium text-fg mb-2">
-                  Невичитаний машинний переклад
-                </h3>
-                <ul class="list-disc pl-5 space-y-2 text-fg-secondary leading-relaxed">
-                  <li>ШІ — інструмент, а не автор. Перекладати, редагувати й оформлювати розділи з його допомогою можна, але результат має вичитати людина.</li>
-                  <li>За кожен опублікований розділ відповідає команда, навіть якщо його оформив чи залив на сайт ШІ.</li>
-                  <li>Розділи з невичитаним машинним перекладом (ламані речення, плутанина в іменах і родах, залишки відповіді чат-бота на кшталт «Ось переклад:») можуть бути приховані або видалені за процедурою розгляду порушень. Автоматичні ШІ-детектори доказом не вважаються.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <!-- Right Column - Allowed Content & Guidelines -->
-        <div class="space-y-8">
-          <!-- Allowed Content -->
-          <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-            <div class="flex items-center mb-6">
-              <div class="w-10 h-10 bg-status-success-subtle-bg rounded-full flex items-center justify-center mr-4">
-                <svg class="w-5 h-5 text-status-success-solid" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <h2 class="text-xl font-medium text-green-800 dark:text-green-300">
-                Дозволено
-              </h2>
-            </div>
-            <div class="space-y-4">
-              <div class="border-l-4 border-green-500 pl-4">
-                <h3 class="font-medium text-fg mb-1">
-                  Переклади з інших мов
-                </h3>
-                <p class="text-sm text-fg-secondary">
-                  Перекладати та поширювати контент з будь-якої мови, крім російської
-                </p>
-              </div>
-
-              <div class="border-l-4 border-green-500 pl-4">
-                <h3 class="font-medium text-fg mb-1">
-                  Переклад з допомогою ШІ
-                </h3>
-                <p class="text-sm text-fg-secondary">
-                  Перекладати, редагувати й оформлювати розділи за допомогою ШІ, якщо людина вичитала результат
-                </p>
-              </div>
-
-              <div class="border-l-4 border-green-500 pl-4">
-                <h3 class="font-medium text-fg mb-1">
-                  Розвиток проекту
-                </h3>
-                <p class="text-sm text-fg-secondary">
-                  Створення нових перекладів та публікацій
-                </p>
-              </div>
-
-              <div class="border-l-4 border-green-500 pl-4">
-                <h3 class="font-medium text-fg mb-1">
-                  Конструктивні пропозиції
-                </h3>
-                <p class="text-sm text-fg-secondary">
-                  Пропозиції щодо покращення функціоналу
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Community Guidelines -->
-          <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-            <div class="flex items-center mb-6">
-              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mr-4">
-                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                </svg>
-              </div>
-              <h2 class="text-xl font-medium text-blue-800 dark:text-blue-300">
-                Настанови
-              </h2>
-            </div>
-
-            <div class="space-y-4">
-              <div class="text-sm text-fg-secondary">
-                <p class="mb-3"><strong>Повага до спільноти:</strong> Будьте ввічливими та поважайте різні точки зору.</p>
-                <p class="mb-3"><strong>Якість контенту:</strong> Створюйте якісний та корисний контент для спільноти.</p>
-                <p><strong>Допомога:</strong> Допомагайте новим користувачам та підтримуйте дружню атмосферу.</p>
-              </div>
-            </div>
-          </section>
-
-          <% if contests_surfaces_visible? %>
-            <section class="bg-main rounded-lg shadow-md p-6 border border-line" aria-labelledby="rules-contests-heading">
-              <h2 id="rules-contests-heading" class="text-xl font-medium text-fg mb-3">
-                <%= t('contests.rules.section_title') %>
-              </h2>
-              <p class="mb-4 text-sm text-fg-secondary leading-relaxed">
-                <%= t('contests.rules.page_blurb') %>
-              </p>
-              <div class="flex flex-col gap-2">
-                <%= link_to t('contests.rules.page_link'), rules_path(anchor: 'contest-rules'),
-                            class: 'text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline
-                                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
-                <% public_archive_contests.each do |contest| %>
-                  <%= link_to contest.title, contest_path(contest),
-                              class: 'text-sm font-medium text-fg-secondary hover:text-fg hover:underline
-                                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
-                <% end %>
-              </div>
-            </section>
-          <% end %>
-        </div>
-      </div>
-
+    <nav class="mb-8 flex flex-wrap justify-center gap-2" aria-label="Зміст сторінки">
+      <a href="#prohibited" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Заборонено</a>
+      <a href="#licensed-content" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Ліцензійний контент</a>
+      <a href="#allowed" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Дозволено</a>
       <% if contests_surfaces_visible? %>
-        <section id="contest-rules" class="mt-8 scroll-mt-24 bg-main rounded-lg shadow-md p-6 border border-line"
-                 aria-labelledby="contest-rules-heading">
-          <h2 id="contest-rules-heading" class="text-2xl font-medium text-fg mb-4">
-            <%= t('contests.rules.title') %>
-          </h2>
-          <%= render 'contests/general_rules' %>
-        </section>
+        <a href="#contest-rules" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Конкурси</a>
+      <% end %>
+      <a href="#violations" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Порушення</a>
+      <a href="#rights-holders" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Правовласникам</a>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div class="space-y-6 lg:col-span-2">
+        <%= render Ui::EditorialCardComponent.new(id: 'prohibited', class: 'scroll-mt-24', tone: :danger) do %>
+          <%= render(Ui::KickerComponent.new(tone: :danger, margin: 'mb-1')) { "01 · Обмеження" } %>
+
+          <h2 class="mb-6 text-2xl font-medium tracking-tight text-fg">Заборонено</h2>
+          <div class="divide-y divide-line/50">
+            <div class="border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Публікації російською мовою
+              </h3>
+              <p class="leading-relaxed text-fg-secondary">
+                Заборонено публікувати новини, блоги та переклади російською мовою або перекладені з російської. Це включає всі форми контенту та коментарів.
+              </p>
+            </div>
+
+            <div id="licensed-content" class="scroll-mt-24 border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Ліцензійний контент
+              </h3>
+              <div class="space-y-3 leading-relaxed text-fg-secondary">
+                <p>
+                  Не дозволяється публікувати ліцензійний контент без відповідних прав. Поважайте авторські права та інтелектуальну власність.
+                </p>
+                <p>
+                  Щойно українське видавництво отримало права на твір, команда зобов'язана позначити його в налаштуваннях твору як «Офіційно ліцензовано українською», вказати видавництво або посилання на офіційне видання і припинити публікацію.
+                </p>
+                <p>
+                  Позначка заморожує твір для команди: не можна додавати, публікувати, планувати чи редагувати розділи, а також редагувати сам твір. Заплановані розділи стають чернетками. З уже опублікованих розділів на сайті лишаються лише перші шість як ознайомчий фрагмент, решта приховуються, але не видаляються. На запит правовласника адміністрація приховує й ознайомчий фрагмент.
+                </p>
+                <p>
+                  Протягом 24 годин після позначки команда може зняти її самостійно. Після цього — лише через адміністрацію в <a href="<%= telegram_site_url %>" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Telegram</a>.
+                </p>
+                <p>
+                  Сайт надає інструмент для позначки, але не відстежує ліцензії самостійно. Відповідальність за вчасну позначку несе команда, яка публікує твір.
+                </p>
+              </div>
+            </div>
+
+            <div class="border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Неприйнятна поведінка в коментарях
+              </h3>
+              <p class="leading-relaxed text-fg-secondary">
+                Заборонено образи, приниження, булінг, дискримінацію, загрози та будь-яку форму токсичної поведінки. Поважайте інших користувачів.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Нецензурна лексика в коментарях
+              </h3>
+              <p class="leading-relaxed text-fg-secondary">
+                Не дозволяється використання нецензурної лексики, кальок та неприйнятних виразів. Підтримуйте культурний рівень спілкування.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Спам та реклама
+              </h3>
+              <p class="leading-relaxed text-fg-secondary">
+                Заборонено розміщення спаму, небажаної реклами та контенту, що не стосується тематики платформи.
+              </p>
+            </div>
+
+            <div class="border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Вікові обмеження
+              </h3>
+              <ul class="list-disc space-y-2 pl-5 leading-relaxed text-fg-secondary">
+                <li>Твори 16+ мають бути позначені маркуванням 16+.</li>
+                <li>Твори 18+ мають бути позначені та захищені обмеженням доступу. Публікація відвертого сексуального контенту під позначкою 16+ є порушенням правил.</li>
+                <li>Читач може приховати зі своїх списків твори 18+ або окремі жанри в налаштуваннях профілю. Сам твір і пряме посилання лишаються.</li>
+              </ul>
+            </div>
+
+            <div class="border-l-2 border-status-danger-solid/50 py-6 first:pt-0 pl-4">
+              <h3 class="mb-2 text-lg font-medium text-fg">
+                Невичитаний машинний переклад
+              </h3>
+              <ul class="list-disc space-y-2 pl-5 leading-relaxed text-fg-secondary">
+                <li>ШІ — інструмент, а не автор. Перекладати, редагувати й оформлювати розділи з його допомогою можна, але результат має вичитати людина.</li>
+                <li>За кожен опублікований розділ відповідає команда, навіть якщо його оформив чи залив на сайт ШІ.</li>
+                <li>Розділи з невичитаним машинним перекладом (ламані речення, плутанина в іменах і родах, залишки відповіді чат-бота на кшталт «Ось переклад:») можуть бути приховані або видалені за процедурою розгляду порушень. Автоматичні ШІ-детектори доказом не вважаються.</li>
+              </ul>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="space-y-6">
+        <%= render Ui::EditorialCardComponent.new(id: 'allowed', class: 'scroll-mt-24', padding: 'p-6', tone: :success) do %>
+          <%= render(Ui::KickerComponent.new(tone: :success, margin: 'mb-1')) { "02 · Що вітається" } %>
+
+          <h2 class="mb-5 text-xl font-medium tracking-tight text-fg">Дозволено</h2>
+          <div class="space-y-4">
+            <div class="border-l-2 border-status-success-solid pl-4">
+              <h3 class="mb-1 font-medium text-fg">
+                Переклади з інших мов
+              </h3>
+              <p class="text-sm text-fg-secondary">
+                Перекладати та поширювати контент з будь-якої мови, крім російської
+              </p>
+            </div>
+
+            <div class="border-l-2 border-status-success-solid pl-4">
+              <h3 class="mb-1 font-medium text-fg">
+                Переклад з допомогою ШІ
+              </h3>
+              <p class="text-sm text-fg-secondary">
+                Перекладати, редагувати й оформлювати розділи за допомогою ШІ, якщо людина вичитала результат
+              </p>
+            </div>
+
+            <div class="border-l-2 border-status-success-solid pl-4">
+              <h3 class="mb-1 font-medium text-fg">
+                Розвиток проекту
+              </h3>
+              <p class="text-sm text-fg-secondary">
+                Створення нових перекладів та публікацій
+              </p>
+            </div>
+
+            <div class="border-l-2 border-status-success-solid pl-4">
+              <h3 class="mb-1 font-medium text-fg">
+                Конструктивні пропозиції
+              </h3>
+              <p class="text-sm text-fg-secondary">
+                Пропозиції щодо покращення функціоналу
+              </p>
+            </div>
+          </div>
+        <% end %>
+
+        <%= render Ui::EditorialCardComponent.new(padding: 'p-6') do %>
+          <%= render(Ui::KickerComponent.new(margin: 'mb-1')) { "03 · Культура спільноти" } %>
+
+          <h2 class="mb-5 text-xl font-medium tracking-tight text-fg">Настанови</h2>
+          <div class="space-y-4 text-sm leading-relaxed text-fg-secondary">
+            <p><strong class="text-fg">Повага до спільноти:</strong> Будьте ввічливими та поважайте різні точки зору.</p>
+            <p><strong class="text-fg">Якість контенту:</strong> Створюйте якісний та корисний контент для спільноти.</p>
+            <p><strong class="text-fg">Допомога:</strong> Допомагайте новим користувачам та підтримуйте дружню атмосферу.</p>
+          </div>
+        <% end %>
+
+        <% if contests_surfaces_visible? %>
+          <%= render Ui::EditorialCardComponent.new(id: 'contests', class: 'scroll-mt-24', padding: 'p-6', 'aria-labelledby': 'rules-contests-heading') do %>
+
+            <h2 id="rules-contests-heading" class="mb-3 text-xl font-medium tracking-tight text-fg">
+              <%= t('contests.rules.section_title') %>
+            </h2>
+            <p class="mb-4 text-sm leading-relaxed text-fg-secondary">
+              <%= t('contests.rules.page_blurb') %>
+            </p>
+            <div class="flex flex-col gap-2">
+              <%= link_to t('contests.rules.page_link'), rules_path(anchor: 'contest-rules'),
+                          class: 'text-sm font-medium text-fg-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+              <% public_archive_contests.each do |contest| %>
+                <%= link_to contest.title, contest_path(contest),
+                            class: 'text-sm font-medium text-fg-secondary underline-offset-4 hover:text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <% if contests_surfaces_visible? %>
+      <%= render Ui::EditorialCardComponent.new(id: 'contest-rules', class: 'mt-6 scroll-mt-24', 'aria-labelledby': 'contest-rules-heading') do %>
+
+        <h2 id="contest-rules-heading" class="mb-4 text-2xl font-medium tracking-tight text-fg">
+          <%= t('contests.rules.title') %>
+        </h2>
+        <%= render 'contests/general_rules' %>
+      <% end %>
+    <% end %>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <%= render Ui::EditorialCardComponent.new(id: 'violations', class: 'scroll-mt-24') do %>
+          <%= render(Ui::KickerComponent.new) { "04 · Модерація" } %>
+
+          <h2 class="mb-4 text-xl font-medium tracking-tight text-fg">
+            Процедура розгляду порушень
+        </h2>
+        <div class="space-y-4 text-sm leading-relaxed text-fg-secondary">
+          <p><strong class="text-fg">Принцип справедливості:</strong> Ми дотримуємося принципу презумпції невинуватості. Адміністрація надає всі необхідні докази порушення правил.</p>
+          <p><strong class="text-fg">Процедура розгляду:</strong> Докази надаються користувачу для ознайомлення та можливості надання пояснень або спростування звинувачень.</p>
+          <p><strong class="text-fg">Вирішення спору:</strong> Користувач має право довести свою невинуватість або погодитися на редагування контенту відповідно до правил спільноти.</p>
+          <p><strong class="text-fg">Наслідки неспівпраці:</strong> У разі небажання співпрацювати або відсутності відповіді, контент може бути видалений відповідно до правил модерації.</p>
+        </div>
       <% end %>
 
-      <!-- Consequences & Contact -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-        <!-- Violation Process -->
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">
-            Процедура розгляду порушень
-          </h2>
-          <div class="space-y-4 text-sm text-fg-secondary leading-relaxed">
-            <p><strong>Принцип справедливості:</strong> Ми дотримуємося принципу презумпції невинуватості. Адміністрація надає всі необхідні докази порушення правил.</p>
-            <p><strong>Процедура розгляду:</strong> Докази надаються користувачу для ознайомлення та можливості надання пояснень або спростування звинувачень.</p>
-            <p><strong>Вирішення спору:</strong> Користувач має право довести свою невинуватість або погодитися на редагування контенту відповідно до правил спільноти.</p>
-            <p><strong>Наслідки неспівпраці:</strong> У разі небажання співпрацювати або відсутності відповіді, контент може бути видалений відповідно до правил модерації.</p>
-          </div>
-        </section>
+        <%= render Ui::EditorialCardComponent.new(id: 'appeals', class: 'scroll-mt-24') do %>
+          <%= render(Ui::KickerComponent.new) { "05 · Звернення" } %>
 
-        <!-- Contact & Appeals -->
-        <section class="bg-main rounded-lg shadow-md p-6 border border-line">
-          <h2 class="text-xl font-medium text-fg mb-4">
+          <h2 class="mb-4 text-xl font-medium tracking-tight text-fg">
             Звернення та скарги
-          </h2>
-          <div class="space-y-3 text-sm text-fg-secondary">
-            <p id="rights-holders" class="scroll-mt-24"><strong>Правовласникам:</strong> Якщо ви автор, правовласник або представник видавництва і бачите, що ваш твір перекладають на сайті без дозволу, напишіть нам у <a href="<%= telegram_site_url %>" class="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener">Telegram</a>. Вкажіть назву твору, посилання на нього на сайті та підтвердження прав. Ми зупинимо переклад і приберемо опубліковані розділи.</p>
-            <p>Якщо ви вважаєте, що ваше порушення було помилковим, звертайтеся до адміністрації через <a href="<%= telegram_site_url %>" class="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener">Telegram</a>.</p>
-            <p>Для скарг на інших користувачів або повідомлення про порушення правил, також звертайтеся до нас через <a href="<%= telegram_site_url %>" class="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener">Telegram</a>.</p>
-          </div>
-        </section>
-      </div>
-
-      <!-- Call to Action -->
-      <div class="text-center mt-8">
-        <div class="bg-surface-strong rounded-lg p-6 border border-line-strong">
-          <h3 class="text-lg font-medium text-fg mb-3">
-            Разом ми створюємо кращу спільноту
-          </h3>
-          <p class="text-fg-muted mb-4 text-sm">
-            Дотримання цих правил допомагає нам підтримувати дружню та продуктивну атмосферу для всіх учасників
-          </p>
-          <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <%= link_to "Повернутися на головну", root_path,
-                class: "token-raw inline-flex items-center px-4 py-2 bg-stone-600 hover:bg-stone-700 text-white font-medium rounded-lg transition-colors duration-200 text-sm" %>
-            <% unless current_user.present? %>
-              <%= link_to "Приєднатися до спільноти", register_path,
-                  class: "inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 text-sm" %>
-            <% else %>
-              <a href="<%= telegram_site_url %>" target="_blank" rel="noopener"
-                 class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 text-sm">
-                Наш Telegram
-              </a>
-            <% end %>
-          </div>
+        </h2>
+        <div class="space-y-3 text-sm leading-relaxed text-fg-secondary">
+          <p id="rights-holders" class="scroll-mt-24"><strong class="text-fg">Правовласникам:</strong> Якщо ви автор, правовласник або представник видавництва і бачите, що ваш твір перекладають на сайті без дозволу, напишіть нам у <a href="<%= telegram_site_url %>" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Telegram</a>. Вкажіть назву твору, посилання на нього на сайті та підтвердження прав. Ми зупинимо переклад і приберемо опубліковані розділи.</p>
+          <p>Якщо ви вважаєте, що ваше порушення було помилковим, звертайтеся до адміністрації через <a href="<%= telegram_site_url %>" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Telegram</a>.</p>
+          <p>Для скарг на інших користувачів або повідомлення про порушення правил, також звертайтеся до нас через <a href="<%= telegram_site_url %>" class="text-fg-brand underline-offset-4 hover:underline" target="_blank" rel="noopener">Telegram</a>.</p>
         </div>
-      </div>
-      </div>
+      <% end %>
+    </div>
 
+    <div class="mt-10 border border-line/70 bg-surface/65 px-6 py-8 text-center backdrop-blur-sm sm:px-8">
+      <h3 class="mb-2 text-lg font-medium tracking-tight text-fg">
+        Разом ми створюємо кращу спільноту
+      </h3>
+      <p class="mx-auto mb-6 max-w-xl text-sm leading-relaxed text-fg-secondary">
+        Дотримання цих правил допомагає нам підтримувати дружню та продуктивну атмосферу для всіх учасників
+      </p>
+      <div class="flex flex-col justify-center gap-3 sm:flex-row">
+        <%= ui_button(as: :link, href: root_path, size: :lg, corners: :square, variant: :outline, label: 'Повернутися на головну') %>
+        <% unless current_user.present? %>
+          <%= ui_button(as: :link, href: register_path, size: :lg, corners: :square, label: 'Приєднатися до спільноти') %>
+        <% else %>
+          <%= ui_button(as: :link, href: telegram_site_url, size: :lg, corners: :square, label: 'Наш Telegram', html: { target: '_blank', rel: 'noopener' }) %>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>

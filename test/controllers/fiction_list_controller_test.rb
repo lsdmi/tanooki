@@ -95,7 +95,7 @@ class FictionListsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'alphabetical prioritizes the first covers and lazy-loads the rest' do
-    get alphabetical_fictions_url
+    get alphabetical_fictions_url, params: { include_eighteen: '1' }
 
     assert_select 'img[fetchpriority=high]', minimum: 1
     assert_select 'img[loading=lazy]', minimum: 1

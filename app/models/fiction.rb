@@ -22,7 +22,9 @@ class Fiction < ApplicationRecord
   include FictionSearch
 
   friendly_id :slug_candidates
-  searchkick callbacks: SearchkickCallbacks.mode
+  searchkick callbacks: SearchkickCallbacks.mode,
+             word_start: FictionSearch::WORD_START_FIELDS,
+             settings: FictionSearch::SEARCHKICK_SETTINGS
   extend Pagy::Searchkick
 
   attr_accessor :genre_ids, :scanlator_ids, :user_id

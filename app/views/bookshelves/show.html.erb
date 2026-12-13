@@ -1,27 +1,12 @@
 <div class="home-theme bookshelves-hub relative min-h-screen overflow-x-clip">
-  <div class="home-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <% 16.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 pb-20 pt-6 sm:pb-24 sm:pt-8 lg:pt-10 2xl:px-0">
     <%= render 'bookshelves/breadcrumbs', bookshelf: @bookshelf %>
 
-    <header class="bookshelves-hub-reveal relative mb-10 text-center sm:mb-12">
-      <span class="pointer-events-none absolute inset-x-0 -top-6 z-0 select-none text-center text-[4.5rem] font-normal leading-none text-fg/[0.06] sm:-top-8 sm:text-[11rem]" aria-hidden="true">ПОЛИЦЯ</span>
-      <div class="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
-        <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
-          <%= t('bookshelves.show.eyebrow') %>
-        </p>
-        <% title_words = @bookshelf.title.to_s.split %>
-        <h1 class="hub-hero-title min-w-0 break-words text-[2.25rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
-          <% if title_words.size > 1 %>
-            <%= title_words[0...-1].join(' ') %>
-          <% end %>
-          <% if title_words.any? %>
-            <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500"><%= title_words.last %></span>
-          <% end %>
-        </h1>
+    <% title_words = @bookshelf.title.to_s.split %>
+    <div class="bookshelves-hub-reveal">
+    <%= render(Ui::PageHeroComponent.new(kicker: t('bookshelves.show.eyebrow'), title: title_words[0...-1].join(' '), accent: title_words.last, watermark: 'ПОЛИЦЯ')) do %>
         <p class="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted sm:mt-4">
           <%= link_to @bookshelf.user_name,
                       profile_path(@bookshelf.user_sqid),
@@ -30,6 +15,7 @@
             <span class="text-brand/60" aria-hidden="true">·</span>
             <span class="tabular-nums"><%= t('bookshelves.index.fictions_count', count: @pagy.count) %></span>
           <% end %>
+    </div>
         </p>
         <% if @bookshelf.description.present? %>
           <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
@@ -48,8 +34,7 @@
             <% end %>
           </ul>
         <% end %>
-      </div>
-    </header>
+    <% end %>
 
     <section class="bookshelves-hub-reveal" aria-label="<%= t('bookshelves.show.works') %>">
       <%= render 'bookshelves/hub_section_heading', title: t('bookshelves.show.works') %>

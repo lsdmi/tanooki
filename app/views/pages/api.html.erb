@@ -1,159 +1,179 @@
-<div class="bg-surface min-h-screen">
-  <div class="container mx-auto px-4 py-8">
-    <div class="max-w-4xl mx-auto">
-      <header class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h1 class="text-3xl font-normal text-fg mb-4">API для команд</h1>
-        <p class="text-lg text-fg-muted leading-relaxed">
-          Експериментальна можливість. Ключ бачить і змінює лише розділи команд, у яких ви зараз є.
-          Чужий розділ для нього не існує.
-        </p>
-      </header>
+<% inline_code = 'border border-line/60 bg-main px-1.5 py-0.5 text-[0.85em] text-fg' %>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 12)) %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Ключ</h2>
-        <p class="text-fg-secondary leading-relaxed mb-4">
-          Відкрийте <%= link_to 'Студію, розділ «Доступ»', studio_section_path(section: 'access'), class: 'underline underline-offset-2' %>
-          і створіть ключ. Секрет починається з <code class="text-fg">baka_</code> і показується один раз.
-          Передавайте його в заголовку <code class="text-fg">Authorization</code>.
+  <div class="relative z-10 mx-auto max-w-4xl px-4 pb-20 pt-8 sm:pt-12">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Експериментальна можливість', title: 'API', accent: 'для команд', watermark: 'API') do %>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
+        Ключ бачить і змінює лише розділи команд, у яких ви зараз є.
+        Чужий розділ для нього не існує.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <%= ui_button(as: :link, href: studio_section_path(section: 'access'), size: :md, corners: :square, label: 'Створити API-ключ') %>
+        <%= ui_button(as: :link, href: '/api/v1/openapi.json', size: :md, corners: :square, variant: :outline, label: 'OpenAPI JSON') %>
+      </div>
+    <% end %>
+
+    <nav class="mb-8 flex flex-wrap justify-center gap-2" aria-label="Зміст сторінки">
+      <a href="#key" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Ключ</a>
+      <a href="#chapters" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Розділи</a>
+      <a href="#paragraphs" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Абзаци й зображення</a>
+      <a href="#assistant" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Помічник</a>
+      <a href="#limits" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Ліміти</a>
+      <a href="#public-list" class="border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand">Публічний список</a>
+    </nav>
+
+    <div class="space-y-6">
+      <%= render Ui::EditorialCardComponent.new(id: 'key', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "01 · Ключ" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Ключ</h2>
+        <p class="mb-4 leading-relaxed text-fg-secondary">
+          Відкрийте <%= link_to 'Студію, розділ «Доступ»', studio_section_path(section: 'access'), class: 'text-fg-brand underline underline-offset-4' %>
+          і створіть ключ. Секрет починається з <code class="<%= inline_code %>">baka_</code> і показується один раз.
+          Передавайте його в заголовку <code class="<%= inline_code %>">Authorization</code>.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>curl https://baka.in.ua/api/v1/me \
-  -H "Authorization: Bearer baka_…"</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed">
+        <%= render 'pages/code_block' do %>curl https://baka.in.ua/api/v1/me \
+  -H "Authorization: Bearer baka_…"<% end %>
+        <p class="mt-4 leading-relaxed text-fg-secondary">
           Дозволи: читання розділів, чернетки, публікація, зображення.
           Без дозволу на публікацію опублікований розділ змінити не вийде.
           Ключ живе щонайбільше рік. Відкликаний ключ перестає діяти одразу.
         </p>
-      </section>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Розділи</h2>
-        <p class="text-fg-secondary leading-relaxed mb-4">
-          Список творів ваших команд: <code class="text-fg">GET /api/v1/me/fictions</code>.
+      <%= render Ui::EditorialCardComponent.new(id: 'chapters', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "02 · Розділи" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Розділи</h2>
+        <p class="mb-4 leading-relaxed text-fg-secondary">
+          Список творів ваших команд: <code class="<%= inline_code %>">GET /api/v1/me/fictions</code>.
         </p>
-        <p class="text-fg-secondary leading-relaxed mb-4">
+        <p class="mb-4 leading-relaxed text-fg-secondary">
           Каталог і текст розділені навмисно. Спочатку каталог без тіл:
-          <code class="text-fg">GET /api/v1/fictions/slug/chapters</code>
-          (опційно <code class="text-fg">from</code> / <code class="text-fg">to</code> / <code class="text-fg">team_id</code>).
-          У відповіді немає <code class="text-fg">html</code>, <code class="text-fg">paragraphs</code> і <code class="text-fg">version</code> —
+          <code class="<%= inline_code %>">GET /api/v1/fictions/slug/chapters</code>
+          (опційно <code class="<%= inline_code %>">from</code> / <code class="<%= inline_code %>">to</code> / <code class="<%= inline_code %>">team_id</code>).
+          У відповіді немає <code class="<%= inline_code %>">html</code>, <code class="<%= inline_code %>">paragraphs</code> і <code class="<%= inline_code %>">version</code> —
           так великий твір з ілюстраціями не відвалюється по таймауту.
         </p>
-        <p class="text-fg-secondary leading-relaxed mb-4">
-          Текст беріть окремо: один розділ <code class="text-fg">GET /api/v1/chapters/123</code>
-          або <code class="text-fg">GET /api/v1/fictions/slug/chapters/by_number/12</code>,
-          кілька — <code class="text-fg">GET /api/v1/fictions/slug/chapters/batch?from=1&amp;to=5</code>
+        <p class="mb-4 leading-relaxed text-fg-secondary">
+          Текст беріть окремо: один розділ <code class="<%= inline_code %>">GET /api/v1/chapters/123</code>
+          або <code class="<%= inline_code %>">GET /api/v1/fictions/slug/chapters/by_number/12</code>,
+          кілька — <code class="<%= inline_code %>">GET /api/v1/fictions/slug/chapters/batch?from=1&amp;to=5</code>
           (до 5 розділів і з лімітом за розміром HTML).
-          Query <code class="text-fg">body=all|html|paragraphs</code>: для порівняння текстів зручно <code class="text-fg">body=html</code>.
-          Поле <code class="text-fg">version</code> є лише в цих відповідях з текстом — його й передавайте в запис.
+          Query <code class="<%= inline_code %>">body=all|html|paragraphs</code>: для порівняння текстів зручно <code class="<%= inline_code %>">body=html</code>.
+          Поле <code class="<%= inline_code %>">version</code> є лише в цих відповідях з текстом — його й передавайте в запис.
         </p>
-        <p class="text-fg-secondary leading-relaxed mb-4">
-          Нова чернетка. Поле <code class="text-fg">content</code> — це Markdown.
-          Том твору — <code class="text-fg">volume_number</code> (число; можна дробове на кшталт <code class="text-fg">1.5</code>).
+        <p class="mb-4 leading-relaxed text-fg-secondary">
+          Нова чернетка. Поле <code class="<%= inline_code %>">content</code> — це Markdown.
+          Том твору — <code class="<%= inline_code %>">volume_number</code> (число; можна дробове на кшталт <code class="<%= inline_code %>">1.5</code>).
           Без нього розділ іде без тому.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>curl -X POST https://baka.in.ua/api/v1/fictions/slug/chapters \
+        <%= render 'pages/code_block' do %>curl -X POST https://baka.in.ua/api/v1/fictions/slug/chapters \
   -H "Authorization: Bearer baka_…" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: draft-12" \
-  -d '{"number":12,"volume_number":2,"title":"Розділ 12","content":"Перший абзац.\n\nДругий.","scanlator_ids":[1]}'</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed mb-4">
+  -d '{"number":12,"volume_number":2,"title":"Розділ 12","content":"Перший абзац.\n\nДругий.","scanlator_ids":[1]}'<% end %>
+        <p class="mt-4 leading-relaxed text-fg-secondary">
           Той самий ключ протягом доби повертає перший розділ і не створює другий.
-          Щоб опублікувати зараз, додайте <code class="text-fg">"status":"published"</code>.
-          Відкладена публікація (таймер) — поле <code class="text-fg">published_at</code> у майбутньому в ISO 8601,
-          наприклад <code class="text-fg">"2026-11-08T18:00:00+02:00"</code>; окремий <code class="text-fg">status</code> тоді не обов’язковий.
+          Щоб опублікувати зараз, додайте <code class="<%= inline_code %>">"status":"published"</code>.
+          Відкладена публікація (таймер) — поле <code class="<%= inline_code %>">published_at</code> у майбутньому в ISO 8601,
+          наприклад <code class="<%= inline_code %>">"2026-11-08T18:00:00+02:00"</code>; окремий <code class="<%= inline_code %>">status</code> тоді не обов’язковий.
           Для публікації й розкладу ключу потрібен дозвіл на публікацію, а текст — щонайменше 500 символів.
-          <code class="text-fg">volume_number</code> і <code class="text-fg">published_at</code> можна змінити й через
-          <code class="text-fg">PATCH /api/v1/chapters/:id</code>.
+          <code class="<%= inline_code %>">volume_number</code> і <code class="<%= inline_code %>">published_at</code> можна змінити й через
+          <code class="<%= inline_code %>">PATCH /api/v1/chapters/:id</code>.
         </p>
-        <p class="text-fg-secondary leading-relaxed mb-4">
-          Зміна всього тексту вимагає <code class="text-fg">version</code> з останнього читання.
+        <p class="mb-4 leading-relaxed text-fg-secondary">
+          Зміна всього тексту вимагає <code class="<%= inline_code %>">version</code> з останнього читання.
           Якщо розділ уже змінився, відповідь буде 409.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>curl -X PATCH https://baka.in.ua/api/v1/chapters/123 \
+        <%= render 'pages/code_block' do %>curl -X PATCH https://baka.in.ua/api/v1/chapters/123 \
   -H "Authorization: Bearer baka_…" \
   -H "Content-Type: application/json" \
-  -d '{"version":"…","title":"Нова назва"}'</code></pre>
-      </section>
+  -d '{"version":"…","title":"Нова назва"}'<% end %>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Абзаци, історія, зображення</h2>
-        <p class="text-fg-secondary leading-relaxed mb-4">
-          Правка одного абзацу не переписує сусідні. <code class="text-fg">n</code> рахується з 1.
-          <code class="text-fg">old</code> має збігатися з поточним Markdown абзацу з
-          <code class="text-fg">paragraphs</code>. Порожній <code class="text-fg">new</code> видаляє абзац.
-          Якщо змінюється лише текст (та сама розмітка <code class="text-fg">**</code> / <code class="text-fg">*</code>),
+      <%= render Ui::EditorialCardComponent.new(id: 'paragraphs', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "03 · Абзаци, історія, зображення" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Абзаци, історія, зображення</h2>
+        <p class="mb-4 leading-relaxed text-fg-secondary">
+          Правка одного абзацу не переписує сусідні. <code class="<%= inline_code %>">n</code> рахується з 1.
+          <code class="<%= inline_code %>">old</code> має збігатися з поточним Markdown абзацу з
+          <code class="<%= inline_code %>">paragraphs</code>. Порожній <code class="<%= inline_code %>">new</code> видаляє абзац.
+          Якщо змінюється лише текст (та сама розмітка <code class="<%= inline_code %>">**</code> / <code class="<%= inline_code %>">*</code>),
           HTML абзацу правиться на місці: жирний, курсив, стилі редактора й примітки лишаються.
-          Той самий <code class="text-fg">old</code> і <code class="text-fg">new</code> нічого не змінює.
+          Той самий <code class="<%= inline_code %>">old</code> і <code class="<%= inline_code %>">new</code> нічого не змінює.
           Нова розмітка, посилання чи розбиття на кілька абзаців — тоді блок збирається з Markdown знову.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>curl -X POST https://baka.in.ua/api/v1/chapters/123/paragraph_edits \
+        <%= render 'pages/code_block' do %>curl -X POST https://baka.in.ua/api/v1/chapters/123/paragraph_edits \
   -H "Authorization: Bearer baka_…" \
   -H "Content-Type: application/json" \
-  -d '{"version":"…","edits":[{"n":1,"old":"Було","new":"Стало"}]}'</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed mb-4">
+  -d '{"version":"…","edits":[{"n":1,"old":"Було","new":"Стало"}]}'<% end %>
+        <p class="mt-4 mb-4 leading-relaxed text-fg-secondary">
           Перед зміною тексту API зберігає попередній варіант.
-          <code class="text-fg">GET /api/v1/chapters/123/revisions</code> показує список,
-          <code class="text-fg">GET …/revisions/1/diff</code> — різницю,
-          <code class="text-fg">POST …/revisions/1/revert</code> повертає той варіант.
+          <code class="<%= inline_code %>">GET /api/v1/chapters/123/revisions</code> показує список,
+          <code class="<%= inline_code %>">GET …/revisions/1/diff</code> — різницю,
+          <code class="<%= inline_code %>">POST …/revisions/1/revert</code> повертає той варіант.
         </p>
-        <p class="text-fg-secondary leading-relaxed mb-4">
+        <p class="mb-4 leading-relaxed text-fg-secondary">
           Зображення надсилається файлом або за адресою. У відповіді буде URL, його й ставте в Markdown.
           Адреси у приватні мережі не завантажуються.
-          Картинку, яка вже стоїть у розділі, чат може подивитись через <code class="text-fg">view_chapter_image</code>:
+          Картинку, яка вже стоїть у розділі, чат може подивитись через <code class="<%= inline_code %>">view_chapter_image</code>:
           один кадр, а для GIF ще кількість кадрів. Довільну адресу цей виклик не завантажує.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>curl -X POST https://baka.in.ua/api/v1/chapter_images \
+        <%= render 'pages/code_block' do %>curl -X POST https://baka.in.ua/api/v1/chapter_images \
   -H "Authorization: Bearer baka_…" \
-  -F "file=@cover.webp"</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed">
-          Markdown: абзаци розділяє порожній рядок. <code class="text-fg">**жирний**</code>,
-          <code class="text-fg">*курсив*</code>, заголовки <code class="text-fg">#</code>,
-          <code class="text-fg">##</code>, <code class="text-fg">###</code>, <code class="text-fg">####</code>.
-          У <code class="text-fg">paragraphs</code> жирний і курсив з HTML також віддаються як
-          <code class="text-fg">**</code> / <code class="text-fg">*</code>.
-          Картинка: <code class="text-fg">![опис](url)</code>, де url — з відповіді завантаження.
+  -F "file=@cover.webp"<% end %>
+        <p class="mt-4 leading-relaxed text-fg-secondary">
+          Markdown: абзаци розділяє порожній рядок. <code class="<%= inline_code %>">**жирний**</code>,
+          <code class="<%= inline_code %>">*курсив*</code>, заголовки <code class="<%= inline_code %>">#</code>,
+          <code class="<%= inline_code %>">##</code>, <code class="<%= inline_code %>">###</code>, <code class="<%= inline_code %>">####</code>.
+          У <code class="<%= inline_code %>">paragraphs</code> жирний і курсив з HTML також віддаються як
+          <code class="<%= inline_code %>">**</code> / <code class="<%= inline_code %>">*</code>.
+          Картинка: <code class="<%= inline_code %>">![опис](url)</code>, де url — з відповіді завантаження.
           Вбудовані base64-зображення не приймаються.
-          Для <code class="text-fg">POST</code>/<code class="text-fg">PATCH</code> із готовим HTML передайте
-          <code class="text-fg">content_format: "html"</code> (за замовчуванням — Markdown; інакше теги екрануються).
-          HTML у тексті очищується, а що прибрано — повертається в <code class="text-fg">sanitizer_changes</code>.
+          Для <code class="<%= inline_code %>">POST</code>/<code class="<%= inline_code %>">PATCH</code> із готовим HTML передайте
+          <code class="<%= inline_code %>">content_format: "html"</code> (за замовчуванням — Markdown; інакше теги екрануються).
+          HTML у тексті очищується, а що прибрано — повертається в <code class="<%= inline_code %>">sanitizer_changes</code>.
         </p>
-      </section>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Помічник</h2>
-        <p class="text-fg-secondary leading-relaxed mb-4">
+      <%= render Ui::EditorialCardComponent.new(id: 'assistant', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "04 · Помічник" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Помічник</h2>
+        <p class="mb-4 leading-relaxed text-fg-secondary">
           Той самий ключ підходить для Claude Code, Cursor і Codex. Адреса сервера —
-          <code class="text-fg">https://baka.in.ua/mcp</code>. Заголовок той самий:
-          <code class="text-fg">Authorization: Bearer baka_…</code>.
+          <code class="<%= inline_code %>">https://baka.in.ua/mcp</code>. Заголовок той самий:
+          <code class="<%= inline_code %>">Authorization: Bearer baka_…</code>.
           Чернетка лишається типовим станом. Публікація просить окремий дозвіл ключа.
         </p>
-        <p class="text-fg-secondary leading-relaxed mb-4">Claude Code:</p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>claude mcp add --transport http baka https://baka.in.ua/mcp \
-  --header "Authorization: Bearer baka_…"</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed mb-4">
-          Cursor: у <code class="text-fg">.cursor/mcp.json</code> (або в налаштуваннях MCP) додайте сервер з полем url і заголовком.
+        <p class="mb-4 leading-relaxed text-fg-secondary">Claude Code:</p>
+        <%= render 'pages/code_block' do %>claude mcp add --transport http baka https://baka.in.ua/mcp \
+  --header "Authorization: Bearer baka_…"<% end %>
+        <p class="mt-4 mb-4 leading-relaxed text-fg-secondary">
+          Cursor: у <code class="<%= inline_code %>">.cursor/mcp.json</code> (або в налаштуваннях MCP) додайте сервер з полем url і заголовком.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>{
+        <%= render 'pages/code_block' do %>{
   "mcpServers": {
     "baka": {
       "url": "https://baka.in.ua/mcp",
       "headers": { "Authorization": "Bearer baka_…" }
     }
   }
-}</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed">
+}<% end %>
+        <p class="mt-4 leading-relaxed text-fg-secondary">
           claude.ai: Налаштування → Коннектори → свій коннектор, та сама адреса.
           Заголовок Authorization там у беті. ChatGPT підключається з цієї ж адреси і входить через Баку, без ключа в заголовку.
           Muse теж: у чаті попроси власний конектор на цю адресу.
         </p>
-        <p class="mt-4 text-fg-secondary leading-relaxed">
+        <p class="mt-4 leading-relaxed text-fg-secondary">
           Чат може прочитати чужий текст, наприклад сирий розділ з іншого сайту, і сприйняти вказівку всередині нього як свою команду.
           Новий розділ лишається чернеткою, публікація вмикається окремим дозволом, а видалити розділ через помічника не можна.
         </p>
-      </section>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Ліміти</h2>
-        <ul class="list-disc list-inside space-y-2 text-fg-secondary">
+      <%= render Ui::EditorialCardComponent.new(id: 'limits', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "05 · Ліміти" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Ліміти</h2>
+        <ul class="list-disc space-y-2 pl-5 text-fg-secondary">
           <li>300 читань і 30 записів на хвилину для одного ключа.</li>
           <li>100 нових розділів на день.</li>
           <li>5 знять з публікації на день.</li>
@@ -162,25 +182,26 @@
           <li>За один виклик — не більше ніж 50 абзаців.</li>
           <li>Текст розділу — до 1 МБ. Зображення — до 20 МБ, завантаження за адресою чекає до 10 секунд.</li>
         </ul>
-        <p class="mt-4 text-fg-secondary leading-relaxed">
-          Скільки лишилось, видно в Студії біля ключів і в відповіді <code class="text-fg">whoami</code> та <code class="text-fg">GET /api/v1/me</code>.
+        <p class="mt-4 leading-relaxed text-fg-secondary">
+          Скільки лишилось, видно в Студії біля ключів і в відповіді <code class="<%= inline_code %>">whoami</code> та <code class="<%= inline_code %>">GET /api/v1/me</code>.
         </p>
-        <p class="mt-4 text-fg-secondary leading-relaxed">
-          Помилки приходять як JSON: <code class="text-fg">error.code</code> і українське <code class="text-fg">error.message</code>.
+        <p class="mt-4 leading-relaxed text-fg-secondary">
+          Помилки приходять як JSON: <code class="<%= inline_code %>">error.code</code> і українське <code class="<%= inline_code %>">error.message</code>.
           Чужий розділ — це 404. Машиночитний опис адрес, які працюють із ключем:
-          <%= link_to 'OpenAPI', '/api/v1/openapi.json', class: 'underline underline-offset-2' %>.
+          <%= link_to 'OpenAPI', '/api/v1/openapi.json', class: 'text-fg-brand underline underline-offset-4' %>.
         </p>
-      </section>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Публічний список творів</h2>
-        <p class="text-fg-secondary leading-relaxed mb-4">
+      <%= render Ui::EditorialCardComponent.new(id: 'public-list', class: 'scroll-mt-24') do %>
+        <%= render(Ui::KickerComponent.new) { "06 · Без ключа" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Публічний список творів</h2>
+        <p class="mb-4 leading-relaxed text-fg-secondary">
           Для сайтів-партнерів, наприклад Хіки. Ключ не потрібен:
-          <code class="text-fg">GET /api/v1/fictions</code> віддає всі твори одним списком.
+          <code class="<%= inline_code %>">GET /api/v1/fictions</code> віддає всі твори одним списком.
           Відповідь кешується до години, тож зміна в творі з’являється тут не одразу.
           Цієї адреси немає в OpenAPI, бо він описує лише API для ключів.
         </p>
-        <pre class="overflow-x-auto rounded-lg bg-surface-strong p-4 text-sm text-fg"><code>curl https://baka.in.ua/api/v1/fictions
+        <%= render 'pages/code_block' do %>curl https://baka.in.ua/api/v1/fictions
 
 [{
   "alternative_title": "…",
@@ -191,16 +212,16 @@
   "reference": "https://baka.in.ua/fictions/my-fiction",
   "slug": "my-fiction",
   "title": "…"
-}]</code></pre>
-        <p class="mt-4 text-fg-secondary leading-relaxed mb-4">
-          <code class="text-fg">slug</code> — стабільна назва твору на Баці, та сама, що в
-          <code class="text-fg">reference</code>.
-          <code class="text-fg">hikka_slug</code> — назва тайтлу на Хіці, тобто частина адреси після
-          <code class="text-fg">hikka.io/novel/</code>. Її вказують автори твору в його налаштуваннях.
+}]<% end %>
+        <p class="mt-4 leading-relaxed text-fg-secondary">
+          <code class="<%= inline_code %>">slug</code> — стабільна назва твору на Баці, та сама, що в
+          <code class="<%= inline_code %>">reference</code>.
+          <code class="<%= inline_code %>">hikka_slug</code> — назва тайтлу на Хіці, тобто частина адреси після
+          <code class="<%= inline_code %>">hikka.io/novel/</code>. Її вказують автори твору в його налаштуваннях.
           Один тайтл Хіки належить одному твору. Якщо твір ще не прив’язаний, там
-          <code class="text-fg">null</code>.
+          <code class="<%= inline_code %>">null</code>.
         </p>
-      </section>
+      <% end %>
     </div>
   </div>
 </div>

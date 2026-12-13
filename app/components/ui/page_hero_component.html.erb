@@ -1,0 +1,12 @@
+<header class="<%= header_class %>">
+  <% if watermark.present? %>
+    <span class="<%= watermark_class %>" aria-hidden="true"><%= watermark %></span>
+  <% end %>
+  <div class="relative z-10">
+    <div class="<%= inner_class %>">
+      <%= render(Ui::KickerComponent.new(size: :hero)) { kicker } %>
+      <h1 class="<%= title_class %>"><%= title %><% if accent.present? %> <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500"><%= accent %></span><% end %></h1>
+      <%= content %>
+    </div>
+  </div>
+</header>

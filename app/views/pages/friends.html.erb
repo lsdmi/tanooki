@@ -1,94 +1,91 @@
-<div class="relative min-h-screen overflow-hidden">
-  <%= tag.div **lazy_decoration_background(
-        'writer.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat',
-        aria: { hidden: true }
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/92" aria-hidden="true"></div>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 12)) %>
 
-  <div class="relative z-10 container mx-auto px-4 py-10 md:py-12">
-    <div class="mx-auto max-w-4xl">
-      <header class="mb-10 text-center">
-        <h1 class="text-2xl font-normal text-fg md:text-3xl">
-          Друзі Баки
-        </h1>
-        <p class="mt-3 text-sm leading-relaxed text-fg-muted md:text-base">
-          Проєкти та спільноти, які розвивають українську культуру разом із нами.
-        </p>
-      </header>
+  <div class="relative z-10 mx-auto max-w-4xl px-4 pb-20 pt-8 sm:pt-12">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Спільноти поруч', title: 'Друзі', accent: 'Баки', watermark: 'ДРУЗІ') do %>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-pretty text-fg-secondary">
+        Проєкти та спільноти, які розвивають українську культуру разом із нами.
+      </p>
+    <% end %>
 
-      <% if SiteFriend.sections.any? %>
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-start md:gap-x-8">
-          <% SiteFriend.sections.each do |group| %>
-            <section aria-labelledby="friends-<%= group[:section].id %>">
-              <header class="mb-3 px-1">
-                <h2 id="friends-<%= group[:section].id %>" class="text-lg font-medium text-fg">
-                  <%= group[:section].title %>
-                </h2>
-                <p class="mt-1 text-sm text-fg-muted">
-                  <%= group[:section].tagline %>
-                </p>
-              </header>
+    <% if SiteFriend.sections.any? %>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-start md:gap-x-8">
+        <% SiteFriend.sections.each do |group| %>
+          <% support = group[:section].id == :support %>
+          <section aria-labelledby="friends-<%= group[:section].id %>"
+                   class="relative pt-5 <%= 'md:col-span-2' if support %>">
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r <%= support ? 'from-sky-500/80 via-amber-400/80 to-transparent' : 'from-brand/70 via-brand/25 to-transparent' %>" aria-hidden="true"></div>
+            <header class="mb-3">
+              <h2 id="friends-<%= group[:section].id %>" class="text-lg font-medium tracking-tight text-fg">
+                <%= group[:section].title %>
+              </h2>
+              <p class="mt-1 text-sm text-fg-muted">
+                <%= group[:section].tagline %>
+              </p>
+            </header>
 
-              <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-main/95 shadow-sm backdrop-blur-sm">
-                <% group[:friends].each do |friend| %>
-                  <li>
-                    <%= link_to friend.url,
-                                class: 'group block px-5 py-4 transition-colors hover:bg-surface dark:hover:bg-surface/60',
-                                target: '_blank',
-                                rel: 'noopener noreferrer' do %>
-                      <span class="flex items-start justify-between gap-4">
-                        <span class="min-w-0">
-                          <span class="block font-medium text-fg group-hover:text-fg-brand">
-                            <%= friend.name %>
-                          </span>
-                          <% if friend.description.present? %>
-                            <span class="mt-1 block text-sm leading-snug text-fg-muted">
-                              <%= friend.description %>
-                            </span>
-                          <% end %>
+            <ul class="<%= support ? 'grid grid-cols-1 gap-px border border-line/70 bg-line/70 md:grid-cols-2' : 'divide-y divide-line/70 overflow-hidden border border-line/70 bg-surface/65 backdrop-blur-sm' %>">
+              <% group[:friends].each do |friend| %>
+                <li class="<%= 'bg-surface/65 backdrop-blur-sm' if support %>">
+                  <%= link_to friend.url,
+                              class: 'group block h-full px-5 py-4 transition-colors hover:bg-surface-strong/60',
+                              target: '_blank',
+                              rel: 'noopener noreferrer' do %>
+                    <span class="flex items-start justify-between gap-4">
+                      <span class="min-w-0">
+                        <span class="block font-medium text-fg transition-colors group-hover:text-fg-brand">
+                          <%= friend.name %>
                         </span>
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                        </svg>
+                        <span class="mt-0.5 block truncate text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
+                          <%= friend.domain %>
+                        </span>
+                        <% if friend.description.present? %>
+                          <span class="mt-1 block text-sm leading-snug text-fg-muted">
+                            <%= friend.description %>
+                          </span>
+                        <% end %>
                       </span>
-                    <% end %>
-                  </li>
-                <% end %>
-              </ul>
-            </section>
-          <% end %>
-        </div>
-      <% else %>
-        <p class="rounded-xl border border-dashed border-line-strong bg-main/95 px-5 py-8 text-center text-sm leading-relaxed text-fg-muted shadow-sm backdrop-blur-sm">
-          Скоро тут зʼявляться проєкти та спільноти, з якими ми дружимо.
-        </p>
-      <% end %>
+                      <svg class="mt-0.5 h-4 w-4 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                      </svg>
+                    </span>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="border border-dashed border-line-strong bg-surface/65 px-5 py-8 text-center text-sm leading-relaxed text-fg-muted backdrop-blur-sm">
+        Скоро тут зʼявляться проєкти та спільноти, з якими ми дружимо.
+      </p>
+    <% end %>
 
-      <aside class="mt-10 rounded-xl border border-brand/20 bg-main/95 p-5 shadow-sm backdrop-blur-sm md:p-6"
-             aria-label="Стань нашим другом">
-        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div class="min-w-0">
-            <h2 class="text-base font-medium text-fg md:text-lg">
-              Стань нашим другом
-            </h2>
-            <p class="mt-1 text-sm leading-relaxed text-fg-muted">
-              Маєш власний проєкт чи спільноту? Напиши нам до Telegram — радо додамо до списку.
-            </p>
-          </div>
-          <%= ui_button(as: :link,
-                        href: telegram_site_url,
-                        size: :lg,
-                        html: {
-                          target: '_blank',
-                          rel: 'noopener noreferrer',
-                          class: 'shrink-0 w-full sm:w-auto justify-center'
-                        }) do %>
-            <%= render 'root/prefooter/promo/telegram_button_icon' %>
-            Спільнота
-          <% end %>
-        </div>
-      </aside>
-    </div>
+    <%= render Ui::EditorialCardComponent.new(tag: :aside, padding: 'px-6 py-7 sm:px-8 sm:py-8', class: 'mt-12 overflow-hidden sm:mt-14 sm:flex sm:items-center sm:justify-between sm:gap-6', 'aria-label': 'Стань нашим другом') do %>
+      <div class="min-w-0">
+        <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-fg-brand">Долучайтесь</p>
+        <h2 class="mt-1 text-lg font-medium tracking-tight text-fg sm:text-xl">
+          Стань нашим другом
+        </h2>
+        <p class="mt-1 max-w-xl text-sm text-fg-secondary">
+          Маєш власний проєкт чи спільноту? Напиши нам до Telegram — радо додамо до списку.
+        </p>
+      </div>
+      <div class="mt-5 shrink-0 sm:mt-0">
+        <%= ui_button(as: :link,
+                      href: telegram_site_url,
+                      size: :lg,
+                      corners: :square,
+                      html: {
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        class: 'w-full justify-center sm:w-auto'
+                      }) do %>
+          <%= render 'root/prefooter/promo/telegram_button_icon' %>
+          Спільнота
+        <% end %>
+      </div>
+    <% end %>
   </div>
 </div>

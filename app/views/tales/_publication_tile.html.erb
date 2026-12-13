@@ -16,7 +16,7 @@
         <% if idx.positive? %>
           <span class="text-fg-subtle/60" aria-hidden="true">·</span>
         <% end %>
-        <%= link_to tag.name, search_index_path(search: [tag.name]),
+        <%= link_to tag.name, tales_path(tag: tag.name),
                     turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
       <% end %>
       <% if visible_tags.any? %>

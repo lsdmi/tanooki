@@ -4,27 +4,12 @@
 class FictionListQueryBuilder
   TOP_RATED_MIN_AVERAGE = 4.5
   DEFAULT_SORT = 'updated_desc'
-  SORTS = %w[
-    updated_desc
-    updated_asc
-    title_asc
-    title_desc
-    popular_desc
-    popular_asc
-    rating_desc
-    rating_asc
-  ].freeze
+  RELEVANCE_SORT = 'relevance'
+  SORTS = %w[updated_desc updated_asc title_asc title_desc popular_desc popular_asc rating_desc rating_asc].freeze
 
   FILTER_STEPS = %i[
-    by_genre
-    by_tags
-    only_new_fictions
-    longreads_only
-    evening_only
-    top_rated_only
-    finished_only
-    licensed_only
-    matching_query
+    by_genre by_tags by_author only_new_fictions longreads_only
+    evening_only top_rated_only finished_only licensed_only matching_query
   ].freeze
 
   # Third argument is positional on purpose: `params` is a plain filter hash, so keyword args would collide with it.
@@ -33,18 +18,20 @@ class FictionListQueryBuilder
     @relation = relation
     @params = params.to_h.with_indifferent_access
     @explicit_tags = explicit_tags == true
+    @search_matched_ids = nil
   end
 
   DEFAULT_INCLUDES = %i[cover_attachment genres fiction_ratings].freeze
 
   def call(includes: DEFAULT_INCLUDES)
     scope = FILTER_STEPS.reduce(@relation) { |results, step| send(step, results) }
-    FictionListSorter.apply(scope, @params['sort'])
-                     .includes(*includes)
+    apply_sort(scope).includes(*includes)
   end
 
-  def self.normalize_sort(value)
+  def self.normalize_sort(value, has_query: false)
     key = value.to_s
+    return RELEVANCE_SORT if has_query && (key.blank? || key == RELEVANCE_SORT)
+
     SORTS.include?(key) ? key : DEFAULT_SORT
   end
 
@@ -63,6 +50,13 @@ class FictionListQueryBuilder
 
   def by_tags(scope)
     FictionTags::CatalogFilter.apply(scope, @params['tags'], explicit: @explicit_tags)
+  end
+
+  def by_author(scope)
+    author = @params['author'].to_s.strip
+    return scope if author.blank?
+
+    scope.where(author: author)
   end
 
   def only_new_fictions(scope)
@@ -116,15 +110,25 @@ class FictionListQueryBuilder
 
   def matching_query(scope)
     query = @params['q'].to_s.strip
-    return scope if query.length < 2
+    return scope if query.length < Fictions::Search::MIN_QUERY_LENGTH
 
-    like = "%#{ActiveRecord::Base.sanitize_sql_like(query)}%"
-    scope.where(<<~SQL.squish, q: like)
-      fictions.title LIKE :q
-      OR fictions.alternative_title LIKE :q
-      OR fictions.english_title LIKE :q
-      OR fictions.author LIKE :q
-    SQL
+    ids = Fictions::Search.ids(query)
+    unless ids.nil?
+      @search_matched_ids = ids
+      return ids.any? ? scope.where(id: ids) : scope.none
+    end
+
+    Fictions::Search.like_scope(scope, query)
+  end
+
+  def apply_sort(scope)
+    has_query = @params['q'].to_s.strip.length >= Fictions::Search::MIN_QUERY_LENGTH
+    sort_key = self.class.normalize_sort(@params['sort'], has_query: has_query)
+    if sort_key == RELEVANCE_SORT && @search_matched_ids.present?
+      return FictionListSorter.with_relevance_order(scope, @search_matched_ids)
+    end
+
+    FictionListSorter.apply(scope, sort_key)
   end
 
   def licensed_only(scope)

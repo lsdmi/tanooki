@@ -21,8 +21,8 @@ class TalesController < ApplicationController
   before_action :pokemon_appearance, only: %i[index show]
 
   def index
-    @highlights = highlights
-    @pagy, @publications = pagy_countless(publications, limit: PUBLICATIONS_PER_PAGE)
+    @highlights = filtered_tales_request? ? [] : highlights
+    @pagy, @publications = pagy_countless(index_publications_scope, limit: PUBLICATIONS_PER_PAGE)
     @publication_tag_counts = search_tag_counts(publication_search_tags)
     @tile_offset = @highlights.size + ((@pagy.page - 1) * PUBLICATIONS_PER_PAGE)
 
@@ -76,6 +76,26 @@ class TalesController < ApplicationController
 
   def catalog_publications
     Publication.published.includes(cover_attachment: :blob).recent
+  end
+
+  def index_publications_scope
+    filtered_tales_request? ? filtered_publications : publications
+  end
+
+  def filtered_tales_request?
+    params[:q].to_s.strip.present? || params[:tag].to_s.strip.present?
+  end
+
+  def filtered_publications
+    scope = Publication.published.includes(%i[cover_attachment tags]).recent
+    scope = filter_publications_by_query(scope)
+    tag = params[:tag].to_s.strip
+    tag.present? ? scope.joins(:tags).where(tags: { name: tag }).distinct : scope
+  end
+
+  def filter_publications_by_query(scope)
+    q = params[:q].to_s.strip
+    q.present? ? scope.where('publications.title LIKE ?', "%#{ActiveRecord::Base.sanitize_sql_like(q)}%") : scope
   end
 
   def highlights

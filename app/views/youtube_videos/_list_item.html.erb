@@ -20,7 +20,7 @@
     <div class="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]/4 font-medium uppercase tracking-normal">
       <% if video.youtube_channel.present? %>
         <%= link_to video.youtube_channel.title,
-                    search_index_path(search: [video.youtube_channel.title]),
+                    youtube_videos_path(channel: video.youtube_channel.title),
                     turbo_drive_visit_data.merge(class: 'text-fg-brand') %>
         <span class="text-fg-subtle/60" aria-hidden="true">·</span>
       <% end %>
@@ -42,7 +42,7 @@
             <span class="text-fg-subtle/60" aria-hidden="true">·</span>
           <% end %>
           <%= link_to tag_name,
-                      search_index_path(search: [tag_name]),
+                      youtube_videos_path(tag: tag_name),
                       turbo_drive_visit_data.merge(class: 'transition-colors hover:text-fg-brand') %>
         <% end %>
       </div>

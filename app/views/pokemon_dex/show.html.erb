@@ -1,10 +1,21 @@
 <%# Full-page fallback (deep links): same panel as the Studio lazy frame. %>
 <% content_for :title, t('pokemons.dex.title') %>
-<div class="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-8 md:py-12">
-  <p class="text-xs/4 text-fg-subtle">
-    <%= link_to t('pokemons.dex.back'), studio_index_path(tab: 'pokemons'),
-                turbo_drive_visit_data.merge(class: 'underline-offset-4 hover:text-fg hover:underline') %>
-  </p>
-  <h1 class="text-base/6 font-medium text-fg"><%= t('pokemons.dex.title') %></h1>
-  <%= render 'pokemon_dex/panel', dex: @dex %>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute)) %>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 pb-20 pt-8 sm:pt-12">
+    <header class="flex flex-col items-center gap-2 text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">Покемони</p>
+      <h1 class="hub-hero-title text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl"><%= t('pokemons.dex.title') %></h1>
+    </header>
+
+    <p class="text-sm text-fg-subtle">
+      <%= link_to t('pokemons.dex.back'), studio_index_path(tab: 'pokemons'),
+                  turbo_drive_visit_data.merge(class: 'underline-offset-4 hover:text-fg-brand hover:underline') %>
+    </p>
+
+    <%= render(Ui::EditorialCardComponent.new(tag: :section, rule: :brand_top, padding: 'p-4 sm:p-6')) do %>
+      <%= render 'pokemon_dex/panel', dex: @dex %>
+    <% end %>
+  </div>
 </div>

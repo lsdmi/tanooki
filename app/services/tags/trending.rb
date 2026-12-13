@@ -12,7 +12,7 @@ module Tags
         tags = Tag.where(name: trending_tag_names)
 
         tag_data = tags.map do |tag|
-          { name: tag.name, link: search_index_path(search: [tag.name]) }
+          { name: tag.name, link: tales_path(tag: tag.name) }
         end
 
         tag_data.sort_by { |tag| tag[:name] }

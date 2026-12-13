@@ -6,18 +6,12 @@ module Meta
   # Their canonical is the bare catalog, so search keeps one page for the catalogue.
   module RobotsHelper
     def meta_robots(chapter = nil)
-      if devise_controller? || chapter&.license_hidden? || search_results_page? || filtered_catalog_page?
-        return 'noindex, follow'
-      end
+      return 'noindex, follow' if devise_controller? || chapter&.license_hidden? || filtered_catalog_page?
 
       'max-image-preview:large'
     end
 
     private
-
-    def search_results_page?
-      request.path == search_index_path
-    end
 
     # `/fictions/alphabetical?…` with any filter, sort or page is a variant of the one catalogue, not a page of its own.
     def filtered_catalog_page?

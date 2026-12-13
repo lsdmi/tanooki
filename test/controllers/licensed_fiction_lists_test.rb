@@ -3,8 +3,6 @@
 require 'test_helper'
 
 class LicensedFictionListsTest < ActionDispatch::IntegrationTest
-  include SearchControllerTesting
-
   setup do
     ActionController::Base.cache_store.clear
     @licensed = fictions(:two)
@@ -23,16 +21,5 @@ class LicensedFictionListsTest < ActionDispatch::IntegrationTest
         headers: { 'HTTP_REFERER' => alphabetical_fictions_url(licensed: '1', page: 2) }
 
     assert_select 'turbo-stream[target="fiction_details"] #fiction_details.flex-row'
-  end
-
-  test 'search results still list a licensed work' do
-    with_stubbed_tag_counts do
-      with_stubbed_search(Fiction, Publication, YoutubeVideo) do
-        get search_index_url, params: { search: [@licensed.title], filter: 'fiction' }
-      end
-    end
-
-    assert_response :success
-    assert_select 'turbo-frame#fictions-section a[href=?]', fiction_path(@licensed)
   end
 end

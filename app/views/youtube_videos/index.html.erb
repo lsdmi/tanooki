@@ -1,42 +1,26 @@
 <% top_tags = (@video_tag_counts || {}).sort_by { |_, count| -count.to_i }.first(6).map(&:first) %>
 
 <div class="home-theme min-h-screen">
-  <div class="home-backdrop pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
-  <div class="home-sparks pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <% 28.times do %><span></span><% end %>
-  </div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :fixed, sparks: 28)) %>
 
   <div class="relative z-10 mx-auto max-w-[1300px] px-4 py-6 lg:py-10">
     <div class="px-2 xl:px-0">
-      <header class="relative mb-8 text-center sm:mb-10">
-        <span class="pointer-events-none absolute inset-x-0 -top-4 z-0 select-none text-center text-[4rem] font-normal leading-none tracking-tight text-fg/[0.05] sm:-top-7 sm:text-[7.5rem] lg:text-[9.5rem]" aria-hidden="true">ВІДЕО</span>
-        <div class="relative z-10 flex flex-col items-center">
-          <div class="min-w-0 max-w-2xl">
-            <p class="mb-2 text-xs font-medium uppercase tracking-normal text-fg-brand">
-              Добірки з каналів спільноти
-            </p>
-            <h1 class="min-w-0 break-words text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
-              Відео з
-              <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">YouTube</span>
-            </h1>
-            <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
-              Огляди, розбори й свіжі відео з YouTube-каналів спільноти.
-            </p>
-
-            <% if top_tags.any? %>
-              <nav class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Популярні теми">
-                <% top_tags.each do |tag_name| %>
-                  <%= link_to tag_name,
-                              search_index_path(search: [tag_name]),
-                              turbo_drive_visit_data.merge(
-                                class: 'border border-line/70 bg-surface/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-normal text-fg-muted backdrop-blur-sm transition-colors hover:border-amber-500/50 hover:text-fg-brand'
-                              ) %>
-                <% end %>
-              </nav>
-            <% end %>
-          </div>
-        </div>
-      </header>
+      <%= render Ui::PageHeroComponent.new(kicker: 'Добірки з каналів спільноти', title: 'Відео з', accent: 'YouTube', watermark: 'ВІДЕО', variant: :catalog) do %>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-pretty text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+            Огляди, розбори й свіжі відео з YouTube-каналів спільноти.
+          </p>
+          <% if top_tags.any? %>
+            <nav class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Популярні теми">
+              <% top_tags.each do |tag_name| %>
+                <%= link_to tag_name,
+                            youtube_videos_path(tag: tag_name),
+                            turbo_drive_visit_data.merge(
+                              class: 'border border-line/70 bg-surface/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-normal text-fg-muted backdrop-blur-sm transition-colors hover:border-amber-500/50 hover:text-fg-brand'
+                            ) %>
+              <% end %>
+            </nav>
+          <% end %>
+      <% end %>
 
       <% if @highlight %>
         <section class="youtube-index__hero mb-10" aria-labelledby="youtube-featured">

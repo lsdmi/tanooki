@@ -6,9 +6,9 @@
   <span><strong class="font-medium text-fg-muted"><%= fiction.comments_count %></strong> коментарів</span>
   <% if open_reports.positive? %>
     <span aria-hidden="true" class="text-line-strong">·</span>
-    <span class="inline-flex items-center gap-1 border border-brand/40 bg-brand-subtle/45 px-1.5 py-0.5 text-[11px] font-semibold text-fg-brand">
+    <%= render(Ui::BadgeComponent.new(size: :sm, uppercase: false)) do %>
       <%= studio_origami_icon(:warning, 'size-3 shrink-0') %>
       <span><%= open_reports %> <%= t('chapters.paragraph_reports.studio_label', count: open_reports) %></span>
-    </span>
+    <% end %>
   <% end %>
 </div>

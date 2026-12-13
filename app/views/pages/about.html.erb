@@ -1,54 +1,108 @@
 <% site = StructuredData::SiteProfile %>
-<div class="bg-surface min-h-screen">
-  <div class="container mx-auto px-4 py-8 relative z-10">
-    <div class="max-w-4xl mx-auto">
-      <header class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line text-center">
-        <h1 class="text-3xl font-normal text-fg mb-4">Про <%= site::NAME %></h1>
-        <p class="text-lg text-fg-muted leading-relaxed">
-          <%= site::DESCRIPTION %>
-        </p>
-      </header>
+<% stats = About::PlatformStats.call %>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 12)) %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Досвід і спеціалізація</h2>
-        <p class="text-fg-secondary leading-relaxed mb-4">
+  <div class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-12">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Про проєкт', title: 'Про', accent: site::NAME, watermark: 'БАКА') do %>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
+        <%= site::DESCRIPTION %>
+      </p>
+      <dl class="mt-8 grid w-full grid-cols-2 gap-px border border-line/70 bg-line/70 sm:grid-cols-4">
+        <%= link_to fictions_path, class: 'group flex flex-col-reverse bg-surface/65 px-4 py-5 backdrop-blur-sm transition-colors hover:bg-surface-strong/70' do %>
+          <dt class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted transition-colors group-hover:text-fg-brand">творів</dt>
+          <dd class="text-3xl font-normal tabular-nums text-fg"><%= number_with_delimiter(stats[:fictions], delimiter: ' ') %></dd>
+        <% end %>
+        <%= link_to calendar_fictions_path, class: 'group flex flex-col-reverse bg-surface/65 px-4 py-5 backdrop-blur-sm transition-colors hover:bg-surface-strong/70' do %>
+          <dt class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted transition-colors group-hover:text-fg-brand">розділів</dt>
+          <dd class="text-3xl font-normal tabular-nums text-fg"><%= number_with_delimiter(stats[:chapters], delimiter: ' ') %></dd>
+        <% end %>
+        <div class="flex flex-col-reverse bg-surface/65 px-4 py-5 backdrop-blur-sm">
+          <dt class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">команд</dt>
+          <dd class="text-3xl font-normal tabular-nums text-fg"><%= number_with_delimiter(stats[:teams], delimiter: ' ') %></dd>
+        </div>
+        <div class="flex flex-col-reverse bg-surface/65 px-4 py-5 backdrop-blur-sm">
+          <dt class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">рік заснування</dt>
+          <dd class="text-3xl font-normal tabular-nums text-fg"><%= site::FOUNDING_YEAR %></dd>
+        </div>
+      </dl>
+    <% end %>
+
+    <div class="space-y-6">
+      <%= render Ui::EditorialCardComponent.new do %>
+        <%= render(Ui::KickerComponent.new) { "01 · Спеціалізація" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Досвід і спеціалізація</h2>
+        <p class="mb-5 leading-relaxed text-fg-secondary">
           Працюємо з <%= site::FOUNDING_YEAR %> року. Сайт для тих, хто читає або перекладає ранобе й лайт-новели українською.
           Тут є переклади від українських команд, блоги, відео та добірки від користувачів.
         </p>
-        <ul class="list-disc list-inside space-y-2 text-fg-secondary">
+        <ul class="grid gap-x-6 gap-y-3 text-fg-secondary sm:grid-cols-2">
           <% site::EXPERTISE_TOPICS.each do |topic| %>
-            <li><%= topic %></li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
+              <span><%= topic %></span>
+            </li>
           <% end %>
         </ul>
-      </section>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Редакційні стандарти</h2>
-        <div class="space-y-3 text-fg-secondary leading-relaxed">
+      <%= render Ui::EditorialCardComponent.new do %>
+        <%= render(Ui::KickerComponent.new) { "02 · Стандарти" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Редакційні стандарти</h2>
+        <div class="space-y-3 leading-relaxed text-fg-secondary">
           <p>
             Кожна публікація має видиме ім'я автора або команди перекладачів із посиланням на профіль.
             Блоги підписуються іменем автора; ранобе та розділи — ім'ям оригінального автора та командою перекладу.
           </p>
           <p>
-            Ми дотримуємося <%= link_to 'правил спільноти', rules_path, class: 'text-fg-brand hover:underline' %>
+            Ми дотримуємося <%= link_to 'правил спільноти', rules_path, class: 'text-fg-brand underline-offset-4 hover:underline' %>
             щодо мови контенту, авторських прав і якості публікацій.
           </p>
         </div>
-      </section>
+      <% end %>
 
-      <section class="bg-main rounded-lg shadow-md p-6 mb-8 border border-line">
-        <h2 class="text-2xl font-medium text-fg mb-4">Контакти</h2>
-        <div class="space-y-3 text-fg-secondary leading-relaxed">
+      <%= render Ui::EditorialCardComponent.new do %>
+        <%= render(Ui::KickerComponent.new) { "03 · Авторам і командам" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Для авторів і перекладачів</h2>
+        <div class="space-y-3 leading-relaxed text-fg-secondary">
+          <p>
+            На Баці можна вести власні твори, публікувати переклади від імені команди, планувати вихід розділів,
+            збирати відгуки читачів і керувати чернетками в одному місці — у
+            <%= link_to 'Студії', user_signed_in? ? studio_index_path : register_path, class: 'text-fg-brand underline-offset-4 hover:underline' %>.
+          </p>
+          <p>
+            Для автоматизації публікацій і роботи з ШІ-інструментами є
+            <%= link_to 'API для команд', api_docs_path, class: 'text-fg-brand underline-offset-4 hover:underline' %>.
+          </p>
+        </div>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new do %>
+        <%= render(Ui::KickerComponent.new) { "04 · Зв’язок" } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Контакти</h2>
+        <div class="space-y-3 leading-relaxed text-fg-secondary">
           <p>
             З питаннями щодо платформи, співпраці або скарг звертайтеся до нас у
-            <%= link_to 'Telegram', site::SOCIAL_URLS.first, class: 'text-fg-brand hover:underline', target: '_blank', rel: 'noopener noreferrer' %>.
+            <%= link_to 'Telegram', site::SOCIAL_URLS.first, class: 'text-fg-brand underline-offset-4 hover:underline', target: '_blank', rel: 'noopener noreferrer' %>.
           </p>
           <p>
             Проєкти та спільноти, з якими ми співпрацюємо, зібрані на сторінці
-            <%= link_to 'Друзі Баки', friends_path, class: 'text-fg-brand hover:underline' %>.
+            <%= link_to 'Друзі Баки', friends_path, class: 'text-fg-brand underline-offset-4 hover:underline' %>.
           </p>
         </div>
-      </section>
+        <nav class="mt-6 flex flex-wrap gap-2 border-t border-line/60 pt-5" aria-label="Ключові розділи">
+          <%= link_to 'Правила', rules_path, class: 'border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand' %>
+          <%= link_to 'Конфіденційність', privacy_path, class: 'border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand' %>
+          <%= link_to 'Друзі Баки', friends_path, class: 'border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand' %>
+          <%= link_to 'API для команд', api_docs_path, class: 'border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand' %>
+        </nav>
+      <% end %>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center gap-3 border border-line/70 bg-surface/65 px-6 py-8 text-center backdrop-blur-sm sm:flex-row sm:justify-center sm:px-8">
+      <p class="mb-1 w-full text-sm text-fg-muted sm:mb-0 sm:mr-2 sm:w-auto">Почати читати або долучитися?</p>
+      <%= ui_button(as: :link, href: fictions_path, size: :lg, corners: :square, label: 'Перейти до Сховища', html: { class: 'w-full justify-center sm:w-auto' }) %>
+      <%= ui_button(as: :link, href: telegram_site_url, size: :lg, corners: :square, variant: :outline, label: 'Наш Telegram', html: { target: '_blank', rel: 'noopener noreferrer', class: 'w-full justify-center sm:w-auto' }) %>
     </div>
   </div>
 </div>

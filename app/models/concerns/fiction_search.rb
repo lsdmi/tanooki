@@ -7,6 +7,27 @@ module FictionSearch
 
   # Tag names weigh least: a title match always ranks above a work that only carries the word as a tag.
   SEARCH_FIELDS = ['title^2', 'alternative_title', 'author', 'english_title', 'scanlators', 'tag_names^0.5'].freeze
+  WORD_START_FIELDS = %i[title alternative_title english_title author].freeze
+  SEARCHKICK_SETTINGS = {
+    analysis: {
+      char_filter: {
+        ukrainian_normalization: {
+          type: 'mapping',
+          mappings: [
+            "\u02BC => '",
+            'ґ => г',
+            'Ґ => Г'
+          ]
+        }
+      },
+      analyzer: {
+        searchkick_index: { char_filter: %w[ampersand ukrainian_normalization] },
+        searchkick_search: { char_filter: %w[ampersand ukrainian_normalization] },
+        searchkick_search2: { char_filter: %w[ampersand ukrainian_normalization] },
+        searchkick_word_start_index: { char_filter: %w[ukrainian_normalization] }
+      }
+    }
+  }.freeze
 
   def search_data
     {

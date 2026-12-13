@@ -1,0 +1,8 @@
+<%# Code sample with a one-click copy button. Pass the sample as the block body. %>
+<div class="relative" data-controller="code-copy" data-code-copy-copied-value="Скопійовано">
+  <pre class="overflow-x-auto border border-line/70 bg-surface-strong p-4 pr-28 text-sm text-fg"><code data-code-copy-target="code"><%= yield %></code></pre>
+  <button type="button"
+          class="absolute right-2 top-2 border border-line/70 bg-main px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand"
+          data-code-copy-target="button"
+          data-action="code-copy#copy">Копіювати</button>
+</div>

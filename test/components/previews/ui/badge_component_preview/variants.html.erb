@@ -1,0 +1,7 @@
+<div class="flex flex-wrap items-center gap-3 p-6">
+  <%= render Ui::BadgeComponent.new { '12 творів' } %>
+  <%= render Ui::BadgeComponent.new(size: :xs) { '3 розділи' } %>
+  <%= render Ui::BadgeComponent.new(variant: :sixteen, size: :xs) { '16+' } %>
+  <%= render Ui::BadgeComponent.new(variant: :eighteen, size: :xs) { '18+' } %>
+  <%= render Ui::BadgeComponent.new(uppercase: false) { '2 звіти' } %>
+</div>

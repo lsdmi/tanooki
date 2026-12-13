@@ -26,12 +26,20 @@ class YoutubeVideosController < ApplicationController
   private
 
   def highlight
-    YoutubeVideo.one_per_video.order(published_at: :desc).first
+    filtered_videos_scope.first
   end
 
   def other
-    YoutubeVideo.one_per_video.includes(:youtube_channel)
-                .excluding_video(@highlight).order(published_at: :desc)
+    filtered_videos_scope.includes(:youtube_channel).excluding_video(@highlight)
+  end
+
+  def filtered_videos_scope
+    scope = YoutubeVideo.one_per_video.order(published_at: :desc)
+    tag = params[:tag].to_s.strip
+    channel = params[:channel].to_s.strip
+    scope = scope.where('youtube_videos.tags LIKE ?', "%#{ActiveRecord::Base.sanitize_sql_like(tag)}%") if tag.present?
+    scope = scope.joins(:youtube_channel).where(youtube_channels: { title: channel }) if channel.present?
+    scope
   end
 
   def more_videos

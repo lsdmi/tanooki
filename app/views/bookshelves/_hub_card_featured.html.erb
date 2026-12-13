@@ -72,9 +72,9 @@
       <% end %>
 
       <% if entry.fictions_count.positive? %>
-        <span class="shrink-0 border border-brand/45 bg-brand-subtle px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-brand tabular-nums">
+        <%= render(Ui::BadgeComponent.new(size: :sm, class: 'shrink-0')) do %>
           <%= t('bookshelves.index.fictions_count', count: entry.fictions_count) %>
-        </span>
+        <% end %>
       <% end %>
     </div>
 

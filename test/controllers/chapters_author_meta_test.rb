@@ -32,8 +32,8 @@ class ChaptersAuthorMetaTest < ActionDispatch::IntegrationTest
 
     assert_equal @chapter.fiction.author, article_ld.dig('author', 'name')
 
-    expected_author_url = search_index_url(
-      search: [@chapter.fiction.author],
+    expected_author_url = alphabetical_fictions_url(
+      author: @chapter.fiction.author,
       only_path: false,
       **Rails.application.config.action_mailer.default_url_options.symbolize_keys
     )

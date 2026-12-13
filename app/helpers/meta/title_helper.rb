@@ -28,9 +28,7 @@ module Meta
         request_path: request.path,
         controller_name: controller_name,
         action_name: action_name,
-        genre_show_page: genre_show_page?,
-        search_index_page: request.path == search_index_path,
-        search_terms: params[:search]
+        genre_show_page: genre_show_page?
       }
     end
   end

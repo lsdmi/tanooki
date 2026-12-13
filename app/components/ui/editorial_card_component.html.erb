@@ -1,0 +1,6 @@
+<%= content_tag tag, class: card_class, **attributes do %>
+  <% if rule == :gradient %>
+    <div class="<%= gradient_class %>" aria-hidden="true"></div>
+  <% end %>
+  <%= content %>
+<% end %>

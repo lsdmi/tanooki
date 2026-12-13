@@ -35,9 +35,9 @@
                     class: 'home-card-title line-clamp-1 rounded-sm transition-colors duration-200 hover:text-fg-brand group-hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
       </h3>
       <% if age_label %>
-        <span class="<%= age_label == FictionContentRating::EIGHTEEN_LABEL ? 'token-raw border border-rose-500/50 bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'token-raw border border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300' %> shrink-0 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] tabular-nums">
+        <%= render(Ui::BadgeComponent.new(variant: age_label == FictionContentRating::EIGHTEEN_LABEL ? :eighteen : :sixteen, size: :xs, class: 'shrink-0')) do %>
           <%= age_label %>
-        </span>
+        <% end %>
       <% end %>
     </div>
 
@@ -65,9 +65,9 @@
 
   <div class="flex shrink-0 items-center gap-3 sm:gap-4">
     <% if entry.fictions_count.positive? %>
-      <span class="border border-brand/40 bg-brand-subtle px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-fg-brand tabular-nums">
+      <%= render(Ui::BadgeComponent.new(size: :xs)) do %>
         <%= t('bookshelves.index.fictions_count', count: entry.fictions_count) %>
-      </span>
+      <% end %>
     <% end %>
 
     <svg class="hidden h-4 w-4 shrink-0 text-fg-muted/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-fg-brand md:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">

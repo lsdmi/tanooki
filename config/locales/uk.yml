@@ -529,6 +529,7 @@ uk:
       tags_reset: Скинути теґи
     sort:
       menu: Сортування
+      relevance: За релевантністю
       updated_desc: За оновленнями (нові оновлення)
       updated_asc: За оновленнями (старі оновлення)
       title_asc: За алфавітом (А-Я)
@@ -540,6 +541,7 @@ uk:
     filters:
       title: Фільтри
       close: Закрити фільтри
+      author: "Автор: %{name}"
       genres: Жанри
       tags: Теґи
       tags_search: Пошук теґів

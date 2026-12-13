@@ -1,16 +1,4 @@
-<header class="relative mb-10 text-center sm:mb-12">
-  <span class="pointer-events-none absolute inset-x-0 -top-6 z-0 select-none text-center text-[4.5rem] font-normal leading-none text-fg/[0.06] sm:-top-8 sm:text-[11rem]" aria-hidden="true">ЧИТАЛЬНЯ</span>
-
-  <div class="relative z-10 flex flex-col items-center">
-    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-fg-brand">
-      Особиста бібліотека
-    </p>
-
-    <h1 class="hub-hero-title min-w-0 text-[2rem] font-normal leading-none tracking-tighter text-fg sm:text-5xl lg:text-6xl">
-      Моя
-      <span class="inline-block bg-gradient-to-b from-amber-500 to-amber-700 bg-clip-text pb-[0.08em] pr-[0.1em] font-medium text-transparent dark:from-amber-300 dark:to-amber-500">читальня</span>
-    </h1>
-
+<%= render(Ui::PageHeroComponent.new(kicker: 'Особиста бібліотека', title: 'Моя', accent: 'читальня', watermark: 'ЧИТАЛЬНЯ')) do %>
     <% if @history.any? %>
       <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted tabular-nums">
         <span><%= t('bookshelves.index.fictions_count', count: @history.size) %></span>
@@ -33,5 +21,4 @@
         <span>Сховище</span>
       <% end %>
     </div>
-  </div>
-</header>
+<% end %>

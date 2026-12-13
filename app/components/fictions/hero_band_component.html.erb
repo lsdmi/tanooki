@@ -59,7 +59,7 @@
         <% if fiction.author.present? %>
           <span class="<%= CREDIT_ITEM %>">
             <span class="<%= CREDIT_LABEL %>"><%= t('fictions.hero.author') %>:</span>
-            <%= link_to fiction.author, search_index_path(search: [fiction.author]), rel: 'author', class: CREDIT_LINK %>
+            <%= link_to fiction.author, alphabetical_fictions_path(author: fiction.author), rel: 'author', class: CREDIT_LINK %>
           </span>
         <% end %>
         <% if scanlators.any? %>

@@ -17,18 +17,11 @@ class AuthPagesRobotsTest < ActionDispatch::IntegrationTest
     assert_select 'meta[name="robots"][content="max-image-preview:large"]', count: 1
   end
 
-  test 'search results are noindex' do
-    get search_index_path, params: { search: ['ранобе'] }
-
-    assert_select 'meta[name="robots"][content="noindex, follow"]', count: 1
-  end
-
-  test 'sign-in page has a text-only Google button' do
+  test 'sign-in page has a Google button with the G icon' do
     get new_user_session_path
 
-    assert_select '#sign-in-with-google svg', count: 0
-    assert_select 'input[type="submit"]#sign-in-with-google[value="Увійти через Google"], ' \
-                  'button#sign-in-with-google', count: 1
+    assert_select '#sign-in-with-google svg', count: 1
+    assert_select 'button#sign-in-with-google', text: /Увійти через Google/, count: 1
   end
 
   test 'sign-in page uses a neutral email placeholder' do

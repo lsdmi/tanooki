@@ -10,9 +10,9 @@ class FictionsAuthorMetaTest < ActionDispatch::IntegrationTest
   test 'show exposes author byline and meta tags for crawlers' do
     get fiction_url(@fiction)
 
-    author_href = search_index_path(search: [@fiction.author])
-    expected_author_url = Rails.application.routes.url_helpers.search_index_url(
-      search: [@fiction.author],
+    author_href = alphabetical_fictions_path(author: @fiction.author)
+    expected_author_url = Rails.application.routes.url_helpers.alphabetical_fictions_url(
+      author: @fiction.author,
       only_path: false,
       **Rails.application.config.action_mailer.default_url_options.symbolize_keys
     )
@@ -25,8 +25,8 @@ class FictionsAuthorMetaTest < ActionDispatch::IntegrationTest
   test 'show Book JSON-LD includes author with url' do
     get fiction_url(@fiction)
 
-    expected_author_url = Rails.application.routes.url_helpers.search_index_url(
-      search: [@fiction.author],
+    expected_author_url = Rails.application.routes.url_helpers.alphabetical_fictions_url(
+      author: @fiction.author,
       only_path: false,
       **Rails.application.config.action_mailer.default_url_options.symbolize_keys
     )

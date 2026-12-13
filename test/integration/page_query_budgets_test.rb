@@ -9,7 +9,6 @@ require 'test_helper'
 class PageQueryBudgetsTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include QueryBudgetHelper
-  include SearchControllerTesting
 
   # Cold query ceilings (fixture counts + ~25% headroom). Chapter show re-measured 2026-10-16
   # after lazy comments/TOC drawers (~12 queries cold).
@@ -17,8 +16,6 @@ class PageQueryBudgetsTest < ActionDispatch::IntegrationTest
   FICTIONS_INDEX_QUERIES = 80
   FICTION_SHOW_QUERIES = 50
   CHAPTER_SHOW_QUERIES = 15
-  # Cold fixture count for filter=all is ~36 after skipping inactive OS sections; 45 ≈ +25% headroom.
-  SEARCH_QUERIES = 45
   # Studio blogs list uses publications.excerpt only (~30 cold); 40 ≈ +25% headroom.
   STUDIO_BLOGS_QUERIES = 40
 
@@ -53,20 +50,16 @@ class PageQueryBudgetsTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test 'search stays within its SQL budget and loads no chapter bodies' do
-    with_stubbed_tag_counts do
-      with_stubbed_search(Fiction, Publication, YoutubeVideo) do
-        Rails.cache.clear
-        assert_list_page_query_budget(SEARCH_QUERIES) { get search_index_url, params: { search: ['test'] } }
-        assert_response :success
-      end
-    end
-  end
-
   test 'studio blogs tab stays within its SQL budget and loads no Action Text' do
     sign_in users(:user_one)
     Rails.cache.clear
     assert_list_page_query_budget(STUDIO_BLOGS_QUERIES) { get studio_index_url(tab: 'blogs') }
     assert_response :success
+  end
+
+  private
+
+  def with_stubbed_tag_counts(&)
+    Search::TagCounts.stub(:call, {}, &)
   end
 end

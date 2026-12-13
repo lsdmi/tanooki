@@ -43,18 +43,37 @@ class SiteFriend
       section: :manga
     ),
     new(
-      name: 'Animriya Team',
-      url: 'https://t.me/animriya_team',
-      description: 'Озвучення та локалізація аніме.',
-      section: :anime_voice
-    ),
-    new(
       name: 'Повернись живим',
       url: 'https://savelife.in.ua/donate/',
       description: 'Благодійний фонд для армії та медицини.',
       section: :support
+    ),
+    new(
+      name: 'Спільнота Стерненка',
+      url: 'https://www.sternenkofund.org/',
+      description: 'Дрони та обладнання для підрозділів Сил оборони.',
+      section: :support
+    ),
+    new(
+      name: 'Фонд Сергія Притули',
+      url: 'https://prytulafoundation.org/donation',
+      description: 'Техніка, звʼязок і транспорт для українського війська.',
+      section: :support
+    ),
+    new(
+      name: 'Госпітальєри',
+      url: 'https://www.hospitallers.life/',
+      description: 'Медичний добровольчий батальйон на передовій.',
+      section: :support
     )
   ].freeze
+
+  # Host shown under the name, e.g. "mikai.me" or "t.me/PPMUa" without the "www." prefix.
+  def domain
+    uri = URI.parse(url)
+    host = uri.host.to_s.delete_prefix('www.')
+    uri.path.to_s.in?(['', '/']) ? host : "#{host}#{uri.path}"
+  end
 
   def self.all
     LIST

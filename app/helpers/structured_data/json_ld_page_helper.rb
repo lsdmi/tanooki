@@ -68,7 +68,7 @@ module StructuredData
     end
 
     def fiction_author_search_url(fiction)
-      search_index_url(search: [fiction.author], only_path: false, **default_public_url_options)
+      alphabetical_fictions_url(author: fiction.author, only_path: false, **default_public_url_options)
     end
   end
 end
