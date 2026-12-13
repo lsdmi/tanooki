@@ -20,6 +20,8 @@ module Fictions
       { 'english_title' => :word_start }
     ].freeze
     DEFAULT_MISSPELLINGS = { edit_distance: 1, prefix_length: 2 }.freeze
+    # Fuzzy matching on 1–3 character queries matches almost everything and is the slowest OpenSearch path.
+    FUZZY_MIN_QUERY_LENGTH = 4
     SEARCH_ERRORS = [
       Searchkick::Error,
       Faraday::Error,
@@ -82,12 +84,16 @@ module Fictions
       options = {
         fields: fields,
         limit: limit,
-        misspellings: DEFAULT_MISSPELLINGS,
+        misspellings: misspellings_for_query,
         where: merged_where,
         load: load
       }
       options[:includes] = includes if load && includes.present?
       options
+    end
+
+    def misspellings_for_query
+      query.length < FUZZY_MIN_QUERY_LENGTH ? false : DEFAULT_MISSPELLINGS
     end
 
     def merged_where

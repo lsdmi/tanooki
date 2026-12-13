@@ -37,6 +37,34 @@ module Fictions
       assert_not(captured[1][:load])
     end
 
+    test 'short queries (1-3 characters) disable fuzzy matching' do
+      captured = nil
+      fake_results = Struct.new(:hits).new([])
+
+      Fiction.stub(:search, lambda { |_query, **options|
+        captured = options[:misspellings]
+        fake_results
+      }) do
+        Fictions::Search.ids('чар')
+      end
+
+      assert_not captured
+    end
+
+    test 'queries of 4 or more characters keep bounded fuzzy matching' do
+      captured = nil
+      fake_results = Struct.new(:hits).new([])
+
+      Fiction.stub(:search, lambda { |_query, **options|
+        captured = options[:misspellings]
+        fake_results
+      }) do
+        Fictions::Search.ids('монолгю')
+      end
+
+      assert_equal Fictions::Search::DEFAULT_MISSPELLINGS, captured
+    end
+
     test 'ids returns nil on OpenSearch connection error so callers can fall back' do
       Fiction.stub(:search, ->(*) { raise Faraday::ConnectionFailed, 'down' }) do
         assert_nil Fictions::Search.ids('монолог')
