@@ -51,7 +51,7 @@ module Fictions
       assert_not captured
     end
 
-    test 'queries of 4 or more characters keep bounded fuzzy matching' do
+    test 'queries of 7 or more characters allow two typos' do
       captured = nil
       fake_results = Struct.new(:hits).new([])
 
@@ -59,7 +59,21 @@ module Fictions
         captured = options[:misspellings]
         fake_results
       }) do
-        Fictions::Search.ids('монолгю')
+        Fictions::Search.ids('монолгю трав')
+      end
+
+      assert_equal Fictions::Search::WIDE_MISSPELLINGS, captured
+    end
+
+    test 'queries of 4 to 6 characters keep one typo' do
+      captured = nil
+      fake_results = Struct.new(:hits).new([])
+
+      Fiction.stub(:search, lambda { |_query, **options|
+        captured = options[:misspellings]
+        fake_results
+      }) do
+        Fictions::Search.ids('монол')
       end
 
       assert_equal Fictions::Search::DEFAULT_MISSPELLINGS, captured

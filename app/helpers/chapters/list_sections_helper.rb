@@ -79,6 +79,21 @@ module Chapters
       Formatting.number_span(first, last)
     end
 
+    # The «Том N» header shows that volume's extra cover. Volume sections exist only for listed chapters, so a cover
+    # of a volume without chapters never gets a header. Reads the fiction's covers, which the page loads once.
+    def chapter_list_section_cover(fiction, section)
+      return unless section[:kind] == :volume
+
+      fiction.covers.find { |cover| cover.volume_number == section[:volume_number] && cover.image.attached? }
+    end
+
+    def chapter_list_section_cover_tag(cover)
+      tag.span(class: 'block aspect-[2/3] h-10 shrink-0 overflow-hidden shadow-sm ring-1 ring-fg/15 md:h-12') do
+        cover_card_picture_tag(cover.image, class: 'size-full object-cover', width: 64, height: 96,
+                                            loading: 'lazy', decoding: 'async', alt: '')
+      end
+    end
+
     # The group holding the continue chapter, or the first group in the current sort.
     def chapter_list_open_section_key(sections, continue_chapter)
       keys = sections.pluck(:section_key)

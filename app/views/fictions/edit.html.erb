@@ -28,11 +28,17 @@
            back_path: studio_section_path(section: 'works'),
            back_label: 'Назад до творів',
            before_form: before_form do %>
-  <%= simple_form_for @fiction, as: :fiction, url: fiction_path(@fiction), method: :put, html: { class: "form" }, data: { turbo: false } do |f| %>
+  <%= simple_form_for @fiction, as: :fiction, url: fiction_path(@fiction), method: :put, html: { id: 'fiction_edit_form', class: 'form' }, data: { turbo: false } do |f| %>
     <% if frozen %>
       <%= render 'license_frozen_form', fiction: @fiction, f: f %>
     <% else %>
-      <%= render 'form', fiction: @fiction, f: f, genres: @genres %>
+      <%= render 'form', fiction: @fiction, f: f, genres: @genres, submit_outside: true %>
     <% end %>
+  <% end %>
+  <% unless frozen %>
+    <%= render 'fictions/covers/section', fiction: @fiction %>
+    <div class="mt-6 flex justify-end border-t border-line/70 pt-5">
+      <%= ui_button(corners: :square, as: :submit, label: 'Зберегти Налаштування', size: :lg, html: { form: 'fiction_edit_form' }) %>
+    </div>
   <% end %>
 <% end %>

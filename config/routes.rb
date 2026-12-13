@@ -171,6 +171,9 @@ Rails.application.routes.draw do
       get :lookup
     end
     resources :fiction_ratings, only: %i[create update]
+    resources :covers, only: %i[create update destroy], module: :fictions do
+      post :promote, on: :member
+    end
     resource :listing_nudge, only: [], module: :catalog, controller: 'listing_nudges' do
       post :complete
       post :reopen

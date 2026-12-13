@@ -22,6 +22,9 @@ module Fictions
     DEFAULT_MISSPELLINGS = { edit_distance: 1, prefix_length: 2 }.freeze
     # Fuzzy matching on 1–3 character queries matches almost everything and is the slowest OpenSearch path.
     FUZZY_MIN_QUERY_LENGTH = 4
+    # Longer words tolerate two typos (e.g. «монолгю» → «монолог»); short ones keep one to avoid noise.
+    WIDE_FUZZY_MIN_QUERY_LENGTH = 7
+    WIDE_MISSPELLINGS = { edit_distance: 2, prefix_length: 2 }.freeze
     SEARCH_ERRORS = [
       Searchkick::Error,
       Faraday::Error,
@@ -93,7 +96,10 @@ module Fictions
     end
 
     def misspellings_for_query
-      query.length < FUZZY_MIN_QUERY_LENGTH ? false : DEFAULT_MISSPELLINGS
+      return false if query.length < FUZZY_MIN_QUERY_LENGTH
+      return WIDE_MISSPELLINGS if query.length >= WIDE_FUZZY_MIN_QUERY_LENGTH
+
+      DEFAULT_MISSPELLINGS
     end
 
     def merged_where

@@ -10,14 +10,7 @@
     <div class="<%= GRID %>">
       <div class="<%= COVER_WRAP %>">
         <div class="<%= COVER_GLOW %>" aria-hidden="true"></div>
-        <div class="<%= COVER_CELL %>">
-          <% if cover? %>
-            <%= cover_tag(classes: COVER_IMAGE, alt: fiction.title, fetchpriority: 'high') %>
-          <% else %>
-            <div class="<%= COVER_PLACEHOLDER %>"></div>
-          <% end %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md, variant: :ribbon) %>
-        </div>
+        <%= render Fictions::CoverGalleryComponent.new(fiction:) %>
       </div>
 
       <div class="<%= TAGS_CELL %>">

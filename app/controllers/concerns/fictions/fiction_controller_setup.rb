@@ -17,7 +17,8 @@ module Fictions
       scope = if action_name.to_sym.in?(self.class::CHAPTER_LIST_ACTIONS)
                 Fiction
               elsif action_name == 'show'
-                Fiction.includes(:genres, :scanlators, :fiction_ratings, cover_attachment: :blob)
+                Fiction.includes(:genres, :scanlators, :fiction_ratings, cover_attachment: :blob,
+                                                                         covers: { image_attachment: :blob })
               else
                 Fiction.includes(:genres, :scanlators, cover_attachment: :blob)
               end

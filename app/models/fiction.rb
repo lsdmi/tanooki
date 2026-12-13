@@ -37,6 +37,8 @@ class Fiction < ApplicationRecord
   has_many :comments, as: :commentable, dependent: :destroy
   has_one_attached :banner
   has_one_attached :cover
+  has_many :covers, -> { order(:volume_number, :position, :id) },
+           class_name: 'FictionCover', dependent: :destroy, inverse_of: :fiction
   has_many :fiction_scanlators, dependent: :destroy
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy
   has_many :notifications, dependent: :delete_all

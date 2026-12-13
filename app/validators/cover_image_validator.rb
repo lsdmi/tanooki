@@ -43,9 +43,7 @@ class CoverImageValidator
   end
 
   def validate_byte_size
-    return if byte_size <= MAX_BYTE_SIZE
-
-    errors << "Розмір файлу обкладинки не може перевищувати #{MAX_BYTE_SIZE / 1.megabyte} МБ."
+    errors.concat(self.class.size_errors(file))
   end
 
   def extract_dimensions
@@ -71,10 +69,19 @@ class CoverImageValidator
   end
 
   def byte_size
-    if file.respond_to?(:size)
-      file.size
-    else
-      File.size(file.tempfile.path)
+    self.class.byte_size_of(file)
+  end
+
+  class << self
+    # Size check on its own, for callers that must check the upload before it is converted.
+    def size_errors(file)
+      return [] if file.blank? || byte_size_of(file) <= MAX_BYTE_SIZE
+
+      ["Розмір файлу обкладинки не може перевищувати #{MAX_BYTE_SIZE / 1.megabyte} МБ."]
+    end
+
+    def byte_size_of(file)
+      file.respond_to?(:size) ? file.size : File.size(file.tempfile.path)
     end
   end
 end

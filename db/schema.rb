@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -52,7 +52,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "annual_award_snapshots", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+  create_table "annual_award_snapshots", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "year", null: false
     t.json "payload", null: false
     t.datetime "created_at", null: false
@@ -375,6 +375,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.datetime "created_at", null: false
   end
 
+  create_table "fiction_covers", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "fiction_id", null: false
+    t.decimal "volume_number", precision: 9, scale: 1
+    t.string "caption", limit: 80
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fiction_id", "volume_number"], name: "index_fiction_covers_on_fiction_and_volume", unique: true
+  end
+
   create_table "fiction_duplicate_dismissals", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "fiction_id", null: false
     t.bigint "other_fiction_id", null: false
@@ -513,7 +523,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["period_start", "job_class"], name: "index_job_stats_on_period_start_and_job_class"
   end
 
-  create_table "notification_mutes", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+  create_table "notification_mutes", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "fiction_id", null: false
     t.datetime "created_at", null: false
@@ -521,7 +531,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["user_id", "fiction_id"], name: "index_notification_mutes_on_user_id_and_fiction_id", unique: true
   end
 
-  create_table "notifications", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+  create_table "notifications", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "fiction_id", null: false
     t.bigint "chapter_id", null: false
@@ -616,9 +626,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.datetime "created_at", null: false
     t.index ["attacker_id", "created_at"], name: "index_pokemon_battles_on_attacker_id_and_created_at"
     t.index ["defender_id", "created_at"], name: "index_pokemon_battles_on_defender_id_and_created_at"
-    t.index ["pokemon_season_id"], name: "index_pokemon_battles_on_pokemon_season_id"
     t.index ["pokemon_season_id", "attacker_id"], name: "index_pokemon_battles_on_season_and_attacker"
     t.index ["pokemon_season_id", "defender_id"], name: "index_pokemon_battles_on_season_and_defender"
+    t.index ["pokemon_season_id"], name: "index_pokemon_battles_on_pokemon_season_id"
     t.index ["winner_id"], name: "index_pokemon_battles_on_winner_id"
   end
 
@@ -807,7 +817,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["slug"], name: "index_scanlators_on_slug", unique: true
   end
 
-  create_table "search_empty_queries", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+  create_table "search_empty_queries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.date "day", null: false
     t.string "query", limit: 120, null: false
     t.integer "count", default: 0, null: false
@@ -973,7 +983,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
-  create_table "telegram_links", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+  create_table "telegram_links", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "chat_id"
     t.string "token_digest"
@@ -1160,6 +1170,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
   add_foreign_key "contests", "contests", column: "source_contest_id", on_delete: :nullify
   add_foreign_key "contests", "genres", column: "required_genre_id", on_delete: :nullify
   add_foreign_key "epub_export_requests", "users"
+  add_foreign_key "fiction_covers", "fictions", on_delete: :cascade
   add_foreign_key "fiction_duplicate_dismissals", "fictions", column: "other_fiction_id", on_delete: :cascade
   add_foreign_key "fiction_duplicate_dismissals", "fictions", on_delete: :cascade
   add_foreign_key "fiction_duplicate_dismissals", "users", on_delete: :nullify

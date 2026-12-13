@@ -1,0 +1,55 @@
+<% covers = fiction.covers.includes(:image_attachment) %>
+<% standalone_count = covers.count { |c| c.volume_number.nil? } %>
+<div id="fiction_covers" class="space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-fg-subtle">
+    <span>
+      <%= t('fictions.covers.list.standalone_counter',
+            current: standalone_count,
+            max: FictionCover::MAX_STANDALONE_PER_FICTION) %>
+    </span>
+  </div>
+
+  <% if covers.empty? %>
+    <p class="text-xs text-fg-subtle"><%= t('fictions.covers.list.empty') %></p>
+  <% else %>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <% covers.each do |cover| %>
+        <div id="<%= dom_id(cover) %>" class="flex flex-col justify-between gap-2.5 border border-line/70 bg-main/40 p-2.5">
+          <div class="space-y-2">
+            <div class="relative aspect-[2/3] w-full overflow-hidden border border-line-strong/70 bg-page">
+              <%= cover_card_picture_tag(cover.image, class: 'size-full object-cover') %>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center border border-line/70 bg-surface/60 px-2 py-0.5 text-[11px] font-medium text-fg">
+                <% if cover.volume_number %>
+                  <%= t('fictions.covers.list.volume', number: cover.formatted_volume_number) %>
+                <% else %>
+                  <%= t('fictions.covers.list.no_volume') %>
+                <% end %>
+              </span>
+            </div>
+            <% if cover.caption.present? %>
+              <p class="text-xs leading-snug text-fg-subtle"><%= cover.caption %></p>
+            <% end %>
+          </div>
+
+          <div class="space-y-2 border-t border-line/60 pt-2">
+            <details>
+              <summary class="cursor-pointer text-xs font-medium text-fg-muted hover:text-fg-brand">
+                <%= t('fictions.covers.actions.edit') %>
+              </summary>
+              <%= render 'fictions/covers/edit_form', fiction: fiction, cover: cover %>
+            </details>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <%= button_to t('fictions.covers.actions.promote'), promote_fiction_cover_path(fiction, cover), method: :post,
+                            class: 'cursor-pointer text-xs font-medium text-fg-brand hover:underline' %>
+              <%= button_to t('fictions.covers.actions.destroy'), fiction_cover_path(fiction, cover), method: :delete,
+                            form: { data: { turbo_confirm: t('fictions.covers.actions.destroy_confirm') } },
+                            class: 'cursor-pointer text-xs font-medium text-status-danger-solid hover:underline' %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -98,8 +98,8 @@
         <%= f.label :cover, 'Обкладинка', class: label_class %>
         <div class="relative group flex items-stretch gap-3">
           <% if f.object.cover.attached? && f.object.cover.persisted? %>
-            <div class="relative aspect-[2/3] w-24 shrink-0 overflow-hidden border border-line-strong/70 bg-page">
-              <%= image_tag f.object.cover, alt: f.object.title.to_s, class: 'size-full object-cover' %>
+            <div id="fiction_primary_cover" class="relative aspect-[2/3] w-24 shrink-0 overflow-hidden border border-line-strong/70 bg-page">
+              <%= render 'fictions/covers/primary', fiction: f.object %>
             </div>
           <% end %>
           <div class="relative flex h-36 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center border-2 border-dashed border-line-strong/70 bg-surface/35 px-4 transition hover:border-brand/60 hover:bg-brand-subtle/20"
@@ -203,7 +203,7 @@
   </div>
 
   <!-- Collapsible promo section -->
-  <% promo_open = fiction.banner.attached? || fiction.short_description.present? || fiction.errors[:banner].any? || fiction.errors[:short_description].any? %>
+  <% promo_open = fiction.errors[:banner].any? || fiction.errors[:short_description].any? %>
   <details class="group border-t border-line/70 pt-4" <%= 'open' if promo_open %>>
     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
       <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
@@ -240,7 +240,9 @@
     </div>
   </details>
 
-  <div class="flex justify-end border-t border-line/70 pt-5">
-    <%= ui_button(corners: :square, as: :submit, label: 'Зберегти Налаштування', size: :lg) %>
-  </div>
+  <% unless local_assigns[:submit_outside] %>
+    <div class="flex justify-end border-t border-line/70 pt-5">
+      <%= ui_button(corners: :square, as: :submit, label: 'Зберегти Налаштування', size: :lg) %>
+    </div>
+  <% end %>
 </div>

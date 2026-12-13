@@ -35,6 +35,18 @@ module Library
       assert_no_selector 'a.after\\:absolute'
     end
 
+    test 'the catalog card keeps the main cover when the fiction has extra covers' do
+      @reading.update!(status: :active)
+      @reading.fiction.cover.attach(valid_cover_upload)
+      render_entry
+      before = page.all('img', visible: :all).pluck('src')
+
+      FictionCover.create!(fiction: @reading.fiction, position: 0, image: valid_cover_upload)
+      render_entry
+
+      assert_equal before, page.all('img', visible: :all).pluck('src')
+    end
+
     test 'the shelf menu sits beside the title, outside any link' do
       @reading.update!(status: :active)
       render_entry

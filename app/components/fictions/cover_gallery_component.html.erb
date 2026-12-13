@@ -1,0 +1,111 @@
+<% if gallery? %>
+  <div role="region"
+       aria-roledescription="carousel"
+       aria-label="<%= t('fictions.covers.gallery.region_label') %>"
+       tabindex="0"
+       class="focus:outline-none"
+       data-controller="cover-gallery"
+       data-action="keydown.left->cover-gallery#prev keydown.right->cover-gallery#next">
+    <div class="<%= COVER_CELL %> relative aspect-[2/3] w-full cursor-zoom-in touch-pan-y select-none"
+         data-action="click->cover-gallery#openLightbox touchstart->cover-gallery#touchStart touchend->cover-gallery#touchEnd touchcancel->cover-gallery#touchCancel">
+      <% slides.each_with_index do |slide, index| %>
+        <div class="absolute inset-0 transition-opacity duration-300 <%= index.zero? ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0' %>"
+             aria-hidden="<%= index.zero? ? 'false' : 'true' %>"
+             data-cover-gallery-target="slide"
+             data-full-src="<%= full_src(slide.attachment) %>"
+             data-meta="<%= slide.meta.to_s %>">
+          <%= slide_tag(slide, index) %>
+        </div>
+      <% end %>
+
+      <div class="pointer-events-none relative z-20">
+        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md, variant: :ribbon) %>
+      </div>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center justify-center gap-0.5 md:mt-4">
+      <% slides.each_with_index do |_slide, index| %>
+        <button type="button"
+                class="group/dot flex cursor-pointer items-center justify-center rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:p-1.5"
+                aria-label="<%= t('fictions.covers.gallery.dot_label', index: index + 1, total: slides.size) %>"
+                aria-current="<%= index.zero? ? 'true' : 'false' %>"
+                data-cover-gallery-target="dot"
+                data-index="<%= index %>"
+                data-action="click->cover-gallery#go">
+          <span class="block h-1.5 rounded-full transition-all duration-200 <%= index.zero? ? 'w-5 bg-brand' : 'w-1.5 bg-fg/35 group-hover/dot:bg-fg/65' %>"
+                data-cover-gallery-dot-pill></span>
+        </button>
+      <% end %>
+    </div>
+
+    <dialog class="m-auto max-h-[96vh] max-w-[96vw] overflow-visible bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+            aria-label="<%= t('fictions.covers.gallery.region_label') %>"
+            data-cover-gallery-target="lightbox"
+            data-action="close->cover-gallery#unlockScroll click->cover-gallery#backdropClose keydown.left->cover-gallery#prev keydown.right->cover-gallery#next touchstart->cover-gallery#touchStart touchend->cover-gallery#touchEnd touchcancel->cover-gallery#touchCancel">
+      <div class="relative flex flex-col items-center gap-3">
+        <button type="button"
+                class="fixed top-4 right-4 z-30 flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                aria-label="<%= t('fictions.covers.gallery.close_lightbox') %>"
+                data-action="click->cover-gallery#closeLightbox">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="relative flex items-center justify-center">
+          <button type="button"
+                  class="fixed top-1/2 left-4 z-30 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex"
+                  aria-label="<%= t('fictions.covers.gallery.prev') %>"
+                  data-action="click->cover-gallery#prev">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <img src="" alt="" class="max-h-[76vh] max-w-[88vw] object-contain shadow-2xl select-none"
+               data-cover-gallery-target="lightboxImage">
+
+          <button type="button"
+                  class="fixed top-1/2 right-4 z-30 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex"
+                  aria-label="<%= t('fictions.covers.gallery.next') %>"
+                  data-action="click->cover-gallery#next">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-xs text-white/85">
+          <span class="font-medium tracking-wider text-white/70 tabular-nums"
+                data-cover-gallery-target="lightboxCounter"></span>
+          <span class="text-white/90 empty:hidden"
+                aria-live="polite"
+                data-cover-gallery-target="lightboxMeta"></span>
+        </div>
+
+        <div class="flex w-fit max-w-[88vw] items-center gap-2 overflow-x-auto px-1 py-1">
+          <% slides.each_with_index do |slide, index| %>
+            <button type="button"
+                    class="shrink-0 cursor-pointer overflow-hidden rounded-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand <%= index.zero? ? 'opacity-100 ring-2 ring-brand' : 'opacity-50 hover:opacity-85' %>"
+                    aria-label="<%= t('fictions.covers.gallery.dot_label', index: index + 1, total: slides.size) %>"
+                    aria-current="<%= index.zero? ? 'true' : 'false' %>"
+                    data-cover-gallery-target="thumb"
+                    data-index="<%= index %>"
+                    data-action="click->cover-gallery#go">
+              <%= thumb_tag(slide) %>
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </dialog>
+  </div>
+<% else %>
+  <div class="<%= COVER_CELL %>">
+    <% if slides.any? %>
+      <%= slide_tag(slides.first, 0) %>
+    <% else %>
+      <div class="<%= COVER_PLACEHOLDER %>"></div>
+    <% end %>
+    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md, variant: :ribbon) %>
+  </div>
+<% end %>

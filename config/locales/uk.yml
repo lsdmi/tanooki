@@ -32,6 +32,11 @@
 uk:
   activerecord:
     attributes:
+      fiction_cover:
+        fiction: Твір
+        image: Обкладинка
+        volume_number: Том
+        caption: Підпис
       user:
         email: ""
         password: ""
@@ -600,6 +605,41 @@ uk:
         label: Фільтр коментарів
         all: Усі
         reviews: "Відгуки (%{count})"
+    covers:
+      notices:
+        added: Обкладинку додано.
+        updated: Том обкладинки змінено.
+        removed: Обкладинку прибрано.
+        promoted: Обкладинку зроблено основною.
+      errors:
+        missing_image: Немає обкладинки, яку можна зробити основною.
+      actions:
+        promote: Зробити основною
+        destroy: Прибрати
+        destroy_confirm: Прибрати цю обкладинку?
+        add: Додати обкладинку
+        edit: Редагувати
+        save: Зберегти
+      section:
+        title: Додаткові обкладинки
+        hint: Гортаються на сторінці твору. Основна обкладинка лишається в каталозі, на полицях і в пошуку.
+      form:
+        file_label: Обрати обкладинку
+        file_hint: WebP, AVIF, JPEG або PNG — мін. 600×800px, 3:4, до 2 МБ
+        volume_label: Том
+        caption_label: Підпис
+        caption_placeholder: Необов’язково, до 80 символів
+      list:
+        empty: Додаткових обкладинок ще немає.
+        volume: Том %{number}
+        no_volume: Без тому
+        standalone_counter: "Без тому: %{current} / %{max}"
+      gallery:
+        region_label: Обкладинки
+        dot_label: "Обкладинка %{index} з %{total}"
+        prev: Попередня обкладинка
+        next: Наступна обкладинка
+        close_lightbox: Закрити перегляд
     license:
       label: Ліцензовано
       label_short: Ліценз.

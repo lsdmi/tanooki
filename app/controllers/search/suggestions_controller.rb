@@ -25,11 +25,9 @@ module Search
     private
 
     def build_result_html
-      @result = Search::SuggestionTiming.measure(query: @query) do
-        Search::OverlaySuggestions.call(
-          query: @query, fiction_scope: overlay_fiction_scope, explicit_tags: catalog_explicit_tags?
-        )
-      end
+      @result = Search::OverlaySuggestions.call(
+        query: @query, fiction_scope: overlay_fiction_scope, explicit_tags: catalog_explicit_tags?
+      )
       Search::EmptyQueryLog.record(@query) if @result.empty?
       render_to_string(:index, layout: false)
     end

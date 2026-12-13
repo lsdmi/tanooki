@@ -1,0 +1,14 @@
+<%# Volume and caption of an existing cover. Its own form, placed in the list (outside the fiction form). %>
+<% volumes = (FictionCover.free_volume_numbers(fiction) + [cover.volume_number]).compact.uniq.sort %>
+<%= form_with model: cover, scope: :fiction_cover, url: fiction_cover_path(fiction, cover), method: :patch,
+              class: 'mt-2 space-y-2' do |form| %>
+  <% if volumes.any? %>
+    <%= form.select :volume_number,
+                    [[t('fictions.covers.list.no_volume'), nil]] + volumes.map { |n| [t('fictions.covers.list.volume', number: FictionCover.format_volume_number(n)), n] },
+                    {}, { data: { controller: 'slim' }, class: 'border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2' } %>
+  <% end %>
+  <%= form.text_field :caption, maxlength: FictionCover::MAX_CAPTION_LENGTH,
+                      placeholder: t('fictions.covers.form.caption_placeholder'),
+                      class: 'border border-line-strong/70 bg-main text-fg text-sm block w-full px-3 py-2' %>
+  <%= form.submit t('fictions.covers.actions.save'), class: 'cursor-pointer text-xs font-medium text-fg-brand hover:underline' %>
+<% end %>

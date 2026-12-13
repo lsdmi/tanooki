@@ -40,12 +40,17 @@ end %>
     <% section_path = fiction_chapter_section_path(fiction, section[:section_key], order: list_order, filter: read_filter&.value, team: team_filter&.value) %>
     <% section_chapter_ids = chapter_list_section_ids(section) %>
     <div class="accordion group/accordion <%= accordion_shell %>" <%= tag.attributes(data: { section_key: (section[:section_key] unless reader_drawer) }) %>>
-      <div class="accordion-header flex cursor-pointer items-center justify-between gap-2 <%= accordion_head %>"
+      <div class="accordion-header flex cursor-pointer items-center justify-between <%= reader_drawer ? 'gap-2' : 'gap-3' %> <%= accordion_head %>"
            role="button"
            tabindex="0"
            aria-expanded="<%= preload_section || accordion_open ? 'true' : 'false' %>"
            data-action="click->chapters-accordion#toggle keydown.enter->chapters-accordion#toggle keydown.space->chapters-accordion#toggle">
+        <% section_cover = chapter_list_section_cover(fiction, section) unless reader_drawer %>
+        <% if section_cover %>
+          <%= chapter_list_section_cover_tag(section_cover) %>
+        <% end %>
         <h3 class="min-w-0 flex-1 truncate text-left <%= reader_drawer ? 'text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted' : 'text-xs font-semibold uppercase tracking-[0.14em] md:text-[13px]' %> text-fg">
+
           <%= reader_drawer ? reader_drawer_section_title(section) : chapter_list_section_title(fiction, section) %>
         </h3>
         <div class="flex shrink-0 items-center <%= reader_drawer ? 'gap-1' : 'gap-2 md:gap-3' %>">
