@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /search
 Disallow: /mcp
+Disallow: /fictions/alphabetical?*
 
 Sitemap: https://baka.in.ua/sitemap.xml
 
