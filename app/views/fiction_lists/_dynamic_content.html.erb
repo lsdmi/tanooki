@@ -35,6 +35,15 @@
           <%= render 'shared/guest_adult_notice', hidden: guest_adult_hidden?, storage_link: false %>
         </div>
       <% end %>
+      <% if local_assigns[:hidden_eighteen_search] %>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border border-line-strong border-l-[3px] border-l-brand bg-surface/65 px-4 py-3 text-xs leading-relaxed text-fg-muted backdrop-blur-[4px] sm:text-sm" role="note">
+          <span><%= t('fiction_lists.empty.hidden_eighteen_notice') %></span>
+          <%= link_to t('fiction_lists.empty.show_eighteen'),
+                      catalog_path_with(include_eighteen: '1', page: nil),
+                      class: 'font-semibold text-fg-brand underline-offset-2 hover:underline',
+                      data: { turbo_frame: 'fiction-list-page', turbo_action: 'advance' } %>
+        </div>
+      <% end %>
       <% if local_assigns[:explicit_hidden_genre] %>
         <p role="status" class="px-3 pt-4 text-sm font-medium text-fg-muted">
           <%= t('content_filters.genre_hidden') %>

@@ -17,8 +17,7 @@ class FictionListsController < ApplicationController
   def alphabetical
     return if serve_fresh_guest_alphabetical?
 
-    @pagy, @fictions = paginated_fictions
-    @explicit_hidden_genre = explicit_hidden_genre?
+    load_alphabetical_list
 
     if turbo_frame_request_id == 'fiction-list-page'
       return render partial: 'fiction_lists/dynamic_content', locals: list_locals
@@ -32,6 +31,12 @@ class FictionListsController < ApplicationController
 
   private
 
+  def load_alphabetical_list
+    @pagy, @fictions = paginated_fictions
+    @explicit_hidden_genre = explicit_hidden_genre?
+    @hidden_eighteen_search = hidden_eighteen_search_matches?
+  end
+
   def catalog_query_params
     q = params[:q].is_a?(String) ? params[:q] : nil
     has_query = q.to_s.strip.length >= Fictions::Search::MIN_QUERY_LENGTH
@@ -42,12 +47,19 @@ class FictionListsController < ApplicationController
   end
 
   def paginated_fictions
-    pagy_obj, records = pagy(
-      FictionListQueryBuilder.new(catalog_scope, catalog_query_params, catalog_explicit_tags?)
-                             .call(includes: [{ cover_attachment: :blob }]),
-      limit: 24
-    )
+    builder = FictionListQueryBuilder.new(catalog_scope, catalog_query_params, catalog_explicit_tags?)
+    pagy_obj, records = pagy(builder.call(includes: [{ cover_attachment: :blob }]), limit: 24)
+    @search_matched_ids = builder.search_matched_ids
     [pagy_obj, records.load]
+  end
+
+  def hidden_eighteen_search_matches?
+    return false if catalog_include_eighteen? || current_content_filter.hides_eighteen?
+
+    query = params[:q].to_s.strip
+    return false if query.length < Fictions::Search::MIN_QUERY_LENGTH
+
+    Fictions::Search.hidden_eighteen_matches?(@search_matched_ids, query)
   end
 
   def catalog_scope
@@ -75,6 +87,7 @@ class FictionListsController < ApplicationController
       fictions: @fictions,
       pagy: @pagy,
       explicit_hidden_genre: @explicit_hidden_genre,
+      hidden_eighteen_search: @hidden_eighteen_search,
       content_filter_notice: true
     }
   end

@@ -75,7 +75,7 @@ class FictionListsControllerTest < ActionDispatch::IntegrationTest
     get alphabetical_fictions_url, params: { filters_applied: '1', include_eighteen: '1' }
     get alphabetical_fictions_url, params: { filters_applied: '1' }
 
-    assert_nil session[:catalog_include_eighteen]
+    assert_not session[:catalog_include_eighteen]
     assert_select 'a[href=?]', fiction_path(fictions(:eighteen)), count: 0
   end
 

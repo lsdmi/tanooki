@@ -27,7 +27,7 @@ module Users
     def update_guest
       write_guest_cookie
       @current_content_filter = nil
-      @catalog_include_eighteen = session[Fictions::CatalogIncludeEighteenPreference::SESSION_KEY].present?
+      @catalog_include_eighteen = catalog_include_eighteen_preference?
       render turbo_stream: [
         *turbo_stream_notice(t('content_filters.saved')),
         *replace_guest_toggles,

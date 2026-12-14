@@ -175,6 +175,17 @@
     </div>
   <% end %>
 
+  <% if @result.hidden_eighteen? %>
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border border-line-strong border-l-[3px] border-l-brand bg-surface/65 px-3 py-2 text-xs text-fg-muted" role="note">
+      <span><%= t('fiction_lists.empty.hidden_eighteen_notice') %></span>
+      <%= link_to t('fiction_lists.empty.show_eighteen_in_storage'),
+                  alphabetical_fictions_path(q: @result.query, include_eighteen: 1),
+                  role: 'option',
+                  data: { search_option: true, result_type: 'storage_eighteen', turbo_frame: '_top' },
+                  class: 'font-semibold text-fg-brand underline-offset-2 hover:underline aria-selected:underline' %>
+    </div>
+  <% end %>
+
   <div class="mt-4 border-t border-line/70 pt-3">
     <%= link_to alphabetical_fictions_path(q: @result.query),
                 role: 'option',

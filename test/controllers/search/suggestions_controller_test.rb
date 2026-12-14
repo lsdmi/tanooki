@@ -67,5 +67,30 @@ module Search
       assert_equal 'zzzznonexistent999', logged
       assert_includes response.body, 'Нічого не знайдено'
     end
+
+    test 'shows hidden 18+ notice when 18+ fiction matches and 18+ is off' do
+      adult = fictions(:one)
+      adult.update!(content_rating: :eighteen)
+
+      Fictions::Search.stub(:ids, ->(_q, **) { [adult.id] }) do
+        get search_suggestions_path(q: 'вино')
+      end
+
+      assert_response :success
+      assert_includes response.body, I18n.t('fiction_lists.empty.hidden_eighteen_notice')
+      assert_includes response.body, 'include_eighteen=1'
+    end
+
+    test 'hides 18+ notice when 18+ is enabled' do
+      adult = fictions(:one)
+      adult.update!(content_rating: :eighteen)
+
+      Fictions::Search.stub(:ids, ->(_q, **) { [adult.id] }) do
+        get search_suggestions_path(q: 'вино', include_eighteen: '1')
+      end
+
+      assert_response :success
+      assert_not_includes response.body, I18n.t('fiction_lists.empty.hidden_eighteen_notice')
+    end
   end
 end

@@ -26,43 +26,40 @@ module Search
 
     Result = Struct.new(
       :query, :fictions, :chapter_counts, :authors, :scanlators,
-      :taxonomy, :site_features, :tales,
-      keyword_init: true
+      :taxonomy, :site_features, :tales, :hidden_eighteen, keyword_init: true
     ) do
-      def total_count
-        fictions.size + authors.size + scanlators.size + taxonomy.size + site_features.size + tales.size
-      end
-
-      def empty?
-        total_count.zero?
-      end
+      def total_count = fictions.size + authors.size + scanlators.size + taxonomy.size + site_features.size + tales.size
+      def empty? = total_count.zero?
+      def hidden_eighteen? = hidden_eighteen == true
     end
 
-    def self.call(query:, fiction_scope:, explicit_tags: false)
-      new(query:, fiction_scope:, explicit_tags:).call
+    def self.call(query:, fiction_scope:, explicit_tags: false, check_hidden_eighteen: false)
+      new(query:, fiction_scope:, explicit_tags:, check_hidden_eighteen:).call
     end
 
-    def initialize(query:, fiction_scope:, explicit_tags: false)
+    def initialize(query:, fiction_scope:, explicit_tags: false, check_hidden_eighteen: false)
       @query = query.to_s.strip
       @fiction_scope = fiction_scope
       @explicit_tags = explicit_tags == true
+      @check_hidden_eighteen = check_hidden_eighteen == true
     end
 
     def call
-      fictions = find_fictions
+      ids = Fictions::Search.ids(query, limit: 30)
+      fictions = find_fictions(ids)
       Result.new(
         query:, fictions:, chapter_counts: released_chapter_counts(fictions),
         authors: find_authors, scanlators: find_scanlators,
-        taxonomy: find_taxonomy, site_features: find_site_features, tales: find_tales
+        taxonomy: find_taxonomy, site_features: find_site_features, tales: find_tales,
+        hidden_eighteen: check_hidden_eighteen && Fictions::Search.hidden_eighteen_matches?(ids, query)
       )
     end
 
     private
 
-    attr_reader :query, :fiction_scope, :explicit_tags
+    attr_reader :query, :fiction_scope, :explicit_tags, :check_hidden_eighteen
 
-    def find_fictions
-      ids = Fictions::Search.ids(query, limit: 30)
+    def find_fictions(ids)
       scope = if ids.nil?
                 Fictions::Search.like_scope(fiction_scope, query).order(:title)
               elsif ids.any?

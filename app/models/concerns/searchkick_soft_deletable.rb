@@ -41,7 +41,7 @@ module SearchkickSoftDeletable
 
   def safely_remove_from_search_index
     self.class.searchkick_index.remove(self)
-  rescue Faraday::ConnectionFailed, Faraday::TimeoutError, Errno::ECONNREFUSED => e
+  rescue Faraday::ConnectionFailed, Faraday::TimeoutError, Errno::ECONNREFUSED, Searchkick::Error => e
     Rails.logger.warn("[searchkick] failed to remove #{self.class.name} #{id} from index: #{e.message}")
   end
 end

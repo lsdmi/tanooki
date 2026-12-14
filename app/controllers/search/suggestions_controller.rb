@@ -26,7 +26,10 @@ module Search
 
     def build_result_html
       @result = Search::OverlaySuggestions.call(
-        query: @query, fiction_scope: overlay_fiction_scope, explicit_tags: catalog_explicit_tags?
+        query: @query,
+        fiction_scope: overlay_fiction_scope,
+        explicit_tags: catalog_explicit_tags?,
+        check_hidden_eighteen: show_hidden_eighteen_hint?
       )
       Search::EmptyQueryLog.record(@query) if @result.empty?
       render_to_string(:index, layout: false)
@@ -59,6 +62,10 @@ module Search
 
     def catalog_explicit_tags?
       catalog_include_eighteen? && !current_content_filter.hides_eighteen?
+    end
+
+    def show_hidden_eighteen_hint?
+      !catalog_include_eighteen? && !current_content_filter.hides_eighteen?
     end
   end
 end

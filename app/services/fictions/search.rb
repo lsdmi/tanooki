@@ -42,6 +42,13 @@ module Fictions
       new(query, **).records
     end
 
+    def self.hidden_eighteen_matches?(ids, query)
+      return like_scope(Fiction.content_rating_eighteen, query).exists? if ids.nil?
+      return false if ids.empty?
+
+      Fiction.where(id: ids).content_rating_eighteen.exists?
+    end
+
     def self.like_scope(scope, query)
       like = "%#{ActiveRecord::Base.sanitize_sql_like(query)}%"
       scope.where(

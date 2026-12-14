@@ -11,6 +11,31 @@ class FictionListsContentFilterTest < ActionDispatch::IntegrationTest
     @eighteen = fictions(:eighteen)
   end
 
+  test 'a signed-in reader without a rating cap sees 18+ by default' do
+    sign_in users(:user_two)
+
+    get alphabetical_fictions_url
+
+    assert_select 'a[href=?]', fiction_path(@eighteen)
+    assert_select 'input[name=include_eighteen][checked]'
+  end
+
+  test 'an explicit off switch overrides the signed-in 18+ default' do
+    sign_in users(:user_two)
+    get alphabetical_fictions_url, params: { filters_applied: '1' }
+
+    get alphabetical_fictions_url
+
+    assert_select 'a[href=?]', fiction_path(@eighteen), count: 0
+    assert_select 'input[name=include_eighteen][checked]', count: 0
+  end
+
+  test 'a guest does not get 18+ by default' do
+    get alphabetical_fictions_url
+
+    assert_select 'a[href=?]', fiction_path(@eighteen), count: 0
+  end
+
   test 'a rating cap hides 18+ even when the session checkbox is on' do
     sign_in users(:user_one)
 
@@ -88,5 +113,15 @@ class FictionListsContentFilterTest < ActionDispatch::IntegrationTest
     get alphabetical_fictions_url
 
     assert_select '#fiction-list-page a[href=?]', fiction_path(@everyone), count: 0
+  end
+
+  test 'search with hidden 18+ matches shows a notice with link to enable 18+' do
+    Fictions::Search.stub(:ids, ->(_q, **) { [@eighteen.id] }) do
+      get alphabetical_fictions_url, params: { q: 'вино' }
+    end
+
+    assert_response :success
+    assert_includes response.body, I18n.t('fiction_lists.empty.hidden_eighteen_notice')
+    assert_select '#fiction-list-page a', text: I18n.t('fiction_lists.empty.show_eighteen')
   end
 end

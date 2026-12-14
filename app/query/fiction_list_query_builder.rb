@@ -23,6 +23,8 @@ class FictionListQueryBuilder
 
   DEFAULT_INCLUDES = [{ cover_attachment: :blob }, :genres, :fiction_ratings].freeze
 
+  attr_reader :search_matched_ids
+
   def call(includes: DEFAULT_INCLUDES)
     scope = FILTER_STEPS.reduce(@relation) { |results, step| send(step, results) }
     apply_sort(scope).includes(*includes)

@@ -12,7 +12,7 @@
 
       <%= render partial: 'fiction_lists/dynamic_content',
                  locals: { fictions: @fictions, pagy: @pagy, explicit_hidden_genre: @explicit_hidden_genre,
-                           content_filter_notice: true } %>
+                           hidden_eighteen_search: @hidden_eighteen_search, content_filter_notice: true } %>
     </div>
   </div>
 
