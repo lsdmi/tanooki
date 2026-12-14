@@ -17,12 +17,24 @@ export default class extends Controller {
 
     try {
       const data = await this.requestCatch(form)
+      this.trackAnalytics(data)
       await this.play(data.caught ? "success" : "failure")
       showFlashToast(data.message, data.caught ? "notice" : "alert")
       this.removeCatchUi()
     } catch {
       this.busy = false
       this.clearCatchState()
+    }
+  }
+
+  trackAnalytics(data) {
+    const analytics = window.bakaPokemonAnalytics
+    if (!analytics) return
+
+    if (Array.isArray(data.analytics)) {
+      data.analytics.forEach((item) => {
+        if (item?.event) analytics.track(item.event, item.params || {})
+      })
     }
   }
 

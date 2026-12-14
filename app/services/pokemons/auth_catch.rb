@@ -19,12 +19,17 @@ module Pokemons
       encounter = guest_encounter(session) if session[:pokemon_guest_caught].present?
       return unless encounter&.claim!
 
-      GUEST_SESSION_KEYS.each { |key| session.delete(key) }
-      CollectionUpdater.new(pokemon_id: encounter.pokemon_id, user_id: user.id, shiny: encounter.shiny?).trap
-
-      DailyQuests::Progress.call(user, event: :catch, types: encounter.pokemon.types.map(&:key))
+      apply_guest_catch!(user, session, encounter)
       encounter
     end
+
+    def self.apply_guest_catch!(user, session, encounter)
+      GUEST_SESSION_KEYS.each { |key| session.delete(key) }
+      CollectionUpdater.new(pokemon_id: encounter.pokemon_id, user_id: user.id, shiny: encounter.shiny?).trap
+      DailyQuests::Progress.call(user, event: :catch, types: encounter.pokemon.types.map(&:key))
+      Analytics.record('pokemon_guest_signup', shiny: encounter.shiny?)
+    end
+    private_class_method :apply_guest_catch!
 
     def self.assign_on_signup!(user:, session:)
       SignupCatchAssigner.new(user, session).perform

@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Phase 7 weekly Pokémon numbers (players, battles, readers who play, chapters, retention).
+#
+# Usage:
+#   bin/pokemon-weekly                 # local DB, week ending today
+#   bin/pokemon-weekly 2026-12-14      # week ending that date
+#   bin/prod-db runner 'puts Pokemons::WeeklyReport.new(as_of: Date.parse("2026-12-14")).to_markdown'
+
+require_relative '../config/environment'
+
+as_of = ARGV[0] ? Date.parse(ARGV[0]) : Time.zone.today
+puts Pokemons::WeeklyReport.new(as_of:).to_markdown

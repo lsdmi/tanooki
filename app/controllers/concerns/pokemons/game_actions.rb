@@ -30,5 +30,12 @@ module Pokemons
       { dex_leaderboard:, cooldown:, has_party: user.user_pokemons.exists?,
         opponent: (matchmaker.opponent unless cooldown), can_reroll: matchmaker.reroll_available? }
     end
+
+    def pokemon_analytics_streams
+      events = Pokemons::Analytics.drain
+      return [] if events.empty?
+
+      [turbo_stream.append('pokemon-analytics', partial: 'shared/pokemon_analytics', locals: { events: })]
+    end
   end
 end

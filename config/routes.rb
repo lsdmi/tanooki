@@ -228,6 +228,9 @@ Rails.application.routes.draw do
   resource :notification_settings, only: :update
   resource :telegram_link, only: %i[create destroy]
   post 'telegram/webhook', to: 'telegram_webhooks#create', as: :telegram_webhook
+  namespace :webhooks do
+    post 'buymeacoffee', to: 'buymeacoffee#create', as: :buymeacoffee
+  end
   resources :tales, only: %i[index show]
   resources :users, only: :update
   resource :content_filter, only: :update, controller: 'users/content_filters'

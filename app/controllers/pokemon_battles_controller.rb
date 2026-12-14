@@ -14,8 +14,9 @@ class PokemonBattlesController < ApplicationController
   def start
     if Pokemons::BattleStart.new(current_user).call == :fought
       current_user.reload
-      render turbo_stream: turbo_stream_with_cleared_flash(refresh_leaderboard_card, refresh_history, remove_call,
-                                                           refresh_top)
+      render turbo_stream: turbo_stream_with_cleared_flash(
+        refresh_leaderboard_card, refresh_history, remove_call, refresh_top, *pokemon_analytics_streams
+      )
     else
       render turbo_stream: turbo_stream_alert(t('pokemons.alerts.battle_unavailable'))
     end

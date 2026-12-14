@@ -42,6 +42,7 @@ module Pokemons
       [@attacker, defender].each { |user| user.trainer_profile.update!(last_battle_at: battle.created_at) }
       Matchmaker.new(@attacker).release!
       record_quest_win(result, teams, defender, battle)
+      Analytics.record('pokemon_battle_started', ranked: battle.ranked?)
     end
 
     def x_attack_bonus

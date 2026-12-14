@@ -17,14 +17,25 @@ class UserPokemonsCatchJsonTest < ActionDispatch::IntegrationTest
     post catch_pokemon_path(format: :json), params: { encounter: @encounter.catch_token }
 
     assert_response :success
-    assert response.parsed_body['caught']
-    assert_equal I18n.t('pokemons.catch.success'), response.parsed_body['message']
+    body = response.parsed_body
+
+    assert body['caught']
+    assert_equal I18n.t('pokemons.catch.success'), body['message']
+  end
+
+  test 'a successful catch JSON includes pokemon_caught analytics' do
+    post catch_pokemon_path(format: :json), params: { encounter: @encounter.catch_token }
+
+    events = response.parsed_body.fetch('analytics').pluck('event')
+
+    assert_includes events, 'pokemon_caught'
   end
 
   test 'a rejected catch as JSON reports failure without catching' do
     assert_no_difference('UserPokemon.count') do
       post catch_pokemon_path(format: :json), params: { encounter: 'forged' }
     end
+
     assert_not response.parsed_body['caught']
     assert_equal I18n.t('pokemons.catch.failure'), response.parsed_body['message']
   end

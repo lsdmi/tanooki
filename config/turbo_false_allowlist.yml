@@ -37,4 +37,4 @@ allowed:
   # Category F — EPUB / special
   - app/views/studio/tabs/_epub_exports.html.erb:36
   # Catch POST is handled by Stimulus (JSON + ring animation); Turbo Stream would race it.
-  - app/views/shared/_pokemon.html.erb:11
+  - app/views/shared/_pokemon.html.erb:19

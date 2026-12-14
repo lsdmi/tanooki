@@ -47,6 +47,7 @@ module Pokemons
       def finish!(row, profile)
         grant_rewards!(row, profile)
         WeeklyStreak.claim_if_eligible!(@user, profile:)
+        Analytics.record('pokemon_quest_completed', quest_key: row.quest_key)
       end
 
       def grant_rewards!(row, profile)

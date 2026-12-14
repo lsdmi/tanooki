@@ -1,6 +1,14 @@
 <% pokemon = encounter.pokemon %>
 <% shiny = encounter.shiny? %>
 <% label = t(shiny ? 'pokemons.wild.catch_shiny' : 'pokemons.wild.catch', name: pokemon.name) %>
+<%= tag.div hidden: true,
+            data: {
+              pokemon_analytics_event: 'pokemon_encounter_shown',
+              pokemon_analytics_params: {
+                audience: current_user.present? ? 'user' : 'guest',
+                shiny: shiny
+              }.to_json
+            } %>
 <%# Hidden anywhere on the page (top is a share of the body's height), so the reader has to find it; capped so the button (sprite at most 6rem plus padding) stays inside the page. Temporary so a back navigation does not restore a used token. %>
 <%= tag.div class: "#{Pokemons::CatchUiHelper::SHELL} absolute z-50",
             data: { controller: ('pokemon-catch' if current_user.present?), turbo_temporary: true },

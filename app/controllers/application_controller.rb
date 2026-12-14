@@ -19,6 +19,8 @@ class ApplicationController < ActionController::Base
 
   helper Adsense::PlacementsHelper
 
+  after_action :stash_pokemon_analytics
+
   def handle_error(error)
     raise error unless Rails.env.production?
 
@@ -124,5 +126,9 @@ class ApplicationController < ActionController::Base
     Rails.cache.fetch('popular_videos', expires_in: 1.hour) do
       YoutubeVideo.last_month.order(views: :desc).limit(2)
     end
+  end
+
+  def stash_pokemon_analytics
+    Pokemons::Analytics.stash!(session)
   end
 end

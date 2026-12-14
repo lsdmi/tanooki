@@ -15,12 +15,10 @@ class UserPokemonsController < ApplicationController
 
   def create
     encounter = Pokemons::Catch.new(current_user, params[:encounter]).call
-    caught = encounter.present?
-    message = catch_notice(encounter)
-
+    Pokemons::Analytics.record('pokemon_caught', shiny: encounter.shiny?) if encounter
     respond_to do |format|
-      format.json { render json: { caught:, shiny: encounter&.shiny? || false, message: } }
-      format.turbo_stream { render turbo_stream: [remove_pokemon, *update_notice(message)] }
+      format.json { render json: catch_json(encounter) }
+      format.turbo_stream { render turbo_stream: catch_streams(encounter) }
     end
   end
 
@@ -43,6 +41,19 @@ class UserPokemonsController < ApplicationController
   end
 
   private
+
+  def catch_json(encounter)
+    {
+      caught: encounter.present?,
+      shiny: encounter&.shiny? || false,
+      message: catch_notice(encounter),
+      analytics: Pokemons::Analytics.drain
+    }
+  end
+
+  def catch_streams(encounter)
+    [remove_pokemon, *update_notice(catch_notice(encounter)), *pokemon_analytics_streams]
+  end
 
   def catch_notice(encounter)
     return t('pokemons.catch.failure') if encounter.blank?

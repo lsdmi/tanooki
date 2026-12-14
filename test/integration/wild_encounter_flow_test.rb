@@ -47,6 +47,12 @@ class WildEncounterFlowTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'the pop-up emits a GA4 encounter marker' do
+    with_guaranteed_encounter(@pokemon) { get root_path }
+
+    assert_select '[data-pokemon-analytics-event=pokemon_encounter_shown]'
+  end
+
   test 'the guest pop-up opens sign-up outside the frame' do
     sign_out :user
     with_guaranteed_encounter(@pokemon) { get root_path }

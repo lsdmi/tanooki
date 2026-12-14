@@ -11,6 +11,8 @@ namespace :pokemons do
     puts "#{rows.size} overdue; #{apply ? 'evolved' : 'dry run, nothing written (APPLY=1 to evolve)'}"
   end
 
+  # Phase 7: re-run after every balance change (and print the trait win-rate table).
+  # Example: bin/rails 'pokemons:simulate[2000]'
   desc 'Simulate N battles per measure for one engine version, or every version side by side: the balance gates, ' \
        'then the last version in detail'
   task :simulate, %i[battles seed version] => :environment do |_task, args|

@@ -43,6 +43,7 @@ pin 'adblock_detect', preload: false
 pin 'adblock_early', preload: true
 pin 'cookie_consent', preload: false
 pin 'search_analytics', preload: false
+pin 'pokemon_analytics', preload: false
 pin 'adsense_turbo', preload: false
 # Chapter schedule date (UA calendar; native type=date is OS-locale bound)
 pin 'flatpickr', to: 'https://esm.sh/flatpickr@4.6.13', preload: false

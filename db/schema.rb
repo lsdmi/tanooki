@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_100200) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -101,6 +101,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_bookshelves_on_user_id"
+  end
+
+  create_table "buymeacoffee_events", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "external_event_id", null: false
+    t.string "event_type", null: false
+    t.string "supporter_email"
+    t.integer "amount_cents", default: 0, null: false
+    t.string "currency", default: "", null: false
+    t.bigint "user_id"
+    t.string "status", default: "ignored", null: false
+    t.json "payload"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_event_id"], name: "index_buymeacoffee_events_on_external_event_id", unique: true
+    t.index ["user_id"], name: "index_buymeacoffee_events_on_user_id"
   end
 
   create_table "candy_transactions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -373,6 +388,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
     t.integer "rss_after_mb", null: false
     t.float "seconds", null: false
     t.datetime "created_at", null: false
+  end
+
+  create_table "feature_requests", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "buymeacoffee_event_id"
+    t.string "title", limit: 120, null: false
+    t.text "description", null: false
+    t.string "status", default: "submitted", null: false
+    t.text "admin_note"
+    t.datetime "decided_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["buymeacoffee_event_id"], name: "index_feature_requests_on_buymeacoffee_event_id"
+    t.index ["user_id"], name: "index_feature_requests_on_user_id"
   end
 
   create_table "fiction_covers", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -1095,6 +1124,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
     t.datetime "confirmation_sent_at"
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
+    t.integer "feature_request_credits", default: 0, null: false
+    t.string "buymeacoffee_tier"
     t.index ["avatar_id"], name: "index_users_on_avatar_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
@@ -1138,6 +1169,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
   add_foreign_key "bookshelf_fictions", "bookshelves"
   add_foreign_key "bookshelf_fictions", "fictions"
   add_foreign_key "bookshelves", "users"
+  add_foreign_key "buymeacoffee_events", "users"
   add_foreign_key "candy_transactions", "users", on_delete: :cascade
   add_foreign_key "chapter_revisions", "api_tokens", on_delete: :nullify
   add_foreign_key "chapter_revisions", "chapters"
@@ -1170,6 +1202,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
   add_foreign_key "contests", "contests", column: "source_contest_id", on_delete: :nullify
   add_foreign_key "contests", "genres", column: "required_genre_id", on_delete: :nullify
   add_foreign_key "epub_export_requests", "users"
+  add_foreign_key "feature_requests", "buymeacoffee_events"
+  add_foreign_key "feature_requests", "users"
   add_foreign_key "fiction_covers", "fictions", on_delete: :cascade
   add_foreign_key "fiction_duplicate_dismissals", "fictions", column: "other_fiction_id", on_delete: :cascade
   add_foreign_key "fiction_duplicate_dismissals", "fictions", on_delete: :cascade
