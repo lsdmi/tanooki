@@ -64,61 +64,50 @@ module Buymeacoffee
       event.update!(user:, status: user ? :matched : :unmatched)
       return event.status.to_sym if user.nil?
 
-      if active
-        tier = tier_for(membership_level_id)
-        user.update!(buymeacoffee_tier: tier) if tier
-      else
-        user.update!(buymeacoffee_tier: nil)
-      end
+      active ? apply_active_membership(user) : user.update!(buymeacoffee_tier: nil)
       event.status.to_sym
     end
 
+    def apply_active_membership(user)
+      tier = membership_tier
+      user.update!(buymeacoffee_tier: tier) if tier
+      credits = MembershipCredits.count_for(tier:, duration_type: @data['duration_type'])
+      return if credits.zero?
+      return if MembershipCredits.already_granted?(user:, period_start: @data['current_period_start'],
+                                                   external_event_id:)
+
+      grant_credits(user, credits)
+    end
+
     def record_event
-      BuymeacoffeeEvent.create!(event_attributes)
+      BuymeacoffeeEvent.create!(
+        external_event_id:, event_type: @type, status: :ignored, payload: @payload, amount_cents:,
+        supporter_email: @data['supporter_email'].to_s.strip.downcase.presence,
+        currency: @data['currency'].to_s.upcase
+      )
     rescue ActiveRecord::RecordNotUnique
       nil
     end
 
-    def event_attributes
-      { external_event_id:, event_type: @type, supporter_email: @data['supporter_email'].to_s.strip.downcase.presence,
-        amount_cents:, currency: @data['currency'].to_s.upcase, status: :ignored, payload: @payload }
-    end
+    def external_event_id = @payload['event_id'].to_s
 
-    def external_event_id
-      @payload['event_id'].to_s
-    end
-
-    # The amount field is unverified against real BuyMeACoffee payloads; confirm with a test event before launch.
+    # Verified against donation.created test payload (2026-12-14): data.amount is a number, not cents.
     def amount_cents
       amount = BigDecimal(@data['amount'].to_s, exception: false) || 0
       (amount * 100).round.to_i
     end
 
+    # Live currency is CAD. BMC test fixtures use USD + john@example.com — those stay unmatched.
     def eligible_amount?(event)
-      event.currency == CURRENCY && event.amount_cents >= min_amount_cents
+      currency = ENV.fetch('BUYMEACOFFEE_CURRENCY', CURRENCY).upcase
+      min = ENV.fetch('BUYMEACOFFEE_FEATURE_REQUEST_MIN_CAD', DEFAULT_MIN_AMOUNT).to_i * 100
+      event.currency == currency && event.amount_cents >= min
     end
 
-    def min_amount_cents
-      ENV.fetch('BUYMEACOFFEE_FEATURE_REQUEST_MIN_CAD', DEFAULT_MIN_AMOUNT).to_i * 100
-    end
+    def user_for(email) = email.present? ? User.find_by(email:) : nil
 
-    # Matching is by email; MySQL's case-insensitive collation on users.email makes this case-insensitive.
-    def user_for(email)
-      return nil if email.blank?
-
-      User.find_by(email:)
-    end
-
-    def membership_level_id
-      @data['membership_level_id'].to_s
-    end
-
-    def tier_for(level_id)
-      return nil if level_id.blank?
-      return 'patron' if level_id == ENV['BUYMEACOFFEE_TIER_PATRON_ID']
-      return 'supporter' if level_id == ENV['BUYMEACOFFEE_TIER_SUPPORTER_ID']
-
-      nil
+    def membership_tier
+      MembershipCredits.tier_for_name(@data['membership_level_name'])
     end
 
     def grant_credits(user, count)

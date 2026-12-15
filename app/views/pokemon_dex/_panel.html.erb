@@ -1,4 +1,5 @@
-<%# locals: (dex:) %>
+<%# locals: (dex:, named: false) %>
+<% named = local_assigns.fetch(:named, false) %>
 <div class="flex flex-col gap-2">
   <p class="text-xs/4 text-fg-muted">
     <%= t('pokemons.dex.completion', caught: dex.caught_count, total: dex.total_count) %>
@@ -33,10 +34,10 @@
   <% if dex.entries.empty? %>
     <p class="text-xs/4 text-fg-muted"><%= t('pokemons.dex.empty_type') %></p>
   <% else %>
-    <ol class="grid grid-cols-5 gap-x-1 gap-y-2 sm:grid-cols-6 md:grid-cols-8"
+    <ol class="<%= named ? 'grid grid-cols-5 gap-x-1 gap-y-2 sm:grid-cols-6 md:grid-cols-8' : 'grid grid-cols-6 gap-1 sm:grid-cols-8 md:grid-cols-10' %>"
         aria-label="<%= t('pokemons.dex.title') %>">
       <% dex.entries.each do |entry| %>
-        <li><%= render 'pokemon_dex/entry', entry: %></li>
+        <li><%= render 'pokemon_dex/entry', entry:, named: %></li>
       <% end %>
     </ol>
   <% end %>

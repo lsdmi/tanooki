@@ -7,11 +7,17 @@ module Pokemons
       CONFIG_PATH = Rails.root.join('config/pokemon_items.yml')
 
       def self.config
-        @config ||= YAML.safe_load_file(CONFIG_PATH).to_h
+        mtime = CONFIG_PATH.mtime
+        if @config_mtime != mtime
+          @config = YAML.safe_load_file(CONFIG_PATH).to_h
+          @config_mtime = mtime
+        end
+        @config
       end
 
       def self.reload!
-        @config = YAML.safe_load_file(CONFIG_PATH).to_h
+        @config_mtime = nil
+        config
       end
 
       def self.quest_candy_reward

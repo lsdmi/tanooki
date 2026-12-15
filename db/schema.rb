@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_100200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_180000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -688,6 +688,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_100200) do
     t.index ["to_id"], name: "index_pokemon_evolutions_on_to_id"
   end
 
+  create_table "pokemon_line_releases", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "line_root_id", null: false
+    t.bigint "pokemon_season_id", null: false
+    t.integer "candies", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.index ["line_root_id"], name: "fk_rails_8b405cb2c5"
+    t.index ["pokemon_season_id"], name: "index_pokemon_line_releases_on_pokemon_season_id"
+    t.index ["user_id", "line_root_id", "pokemon_season_id"], name: "index_pokemon_line_releases_on_user_line_season", unique: true
+    t.index ["user_id"], name: "index_pokemon_line_releases_on_user_id"
+  end
+
   create_table "pokemon_seasons", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.integer "number", null: false
     t.date "starts_on", null: false
@@ -1240,6 +1252,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_100200) do
   add_foreign_key "pokemon_encounters", "users", on_delete: :cascade
   add_foreign_key "pokemon_evolutions", "pokemons", column: "from_id"
   add_foreign_key "pokemon_evolutions", "pokemons", column: "to_id"
+  add_foreign_key "pokemon_line_releases", "pokemon_seasons", on_delete: :cascade
+  add_foreign_key "pokemon_line_releases", "pokemons", column: "line_root_id", on_delete: :cascade
+  add_foreign_key "pokemon_line_releases", "users", on_delete: :cascade
   add_foreign_key "pokemon_type_relations", "pokemon_types"
   add_foreign_key "pokemon_type_relations", "pokemons"
   add_foreign_key "pokemons", "pokemons", column: "line_root_id"

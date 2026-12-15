@@ -1,6 +1,7 @@
 <%# locals: (candies:) %>
-<span class="inline-flex h-5 items-center gap-1 text-fg-subtle"
+<span class="inline-flex items-center gap-1.5 text-sm/5 text-fg-muted"
       title="<%= t('pokemons.items.candies', count: candies) %>">
   <%= pokemon_candy_icon %>
-  <span><%= candies %></span>
+  <span class="tabular-nums font-medium text-fg"><%= candies %></span>
+  <span class="text-fg-subtle"><%= t('pokemons.items.candies_label') %></span>
 </span>

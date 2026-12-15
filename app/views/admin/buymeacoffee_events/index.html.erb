@@ -1,0 +1,72 @@
+<section class="mx-auto max-w-4xl px-4 py-10">
+  <h1 class="text-2xl font-normal text-fg"><%= t('admin.buymeacoffee_events.title') %></h1>
+  <p class="mt-2 text-sm/6 text-fg-muted"><%= t('admin.buymeacoffee_events.intro') %></p>
+
+  <nav class="mt-6 flex flex-wrap gap-2" aria-label="<%= t('admin.buymeacoffee_events.filters') %>">
+    <% Admin::BuymeacoffeeEventsController::FILTERS.each do |status| %>
+      <%= link_to admin_buymeacoffee_events_path(filter: status),
+                  class: [
+                    'rounded-sm border px-3 py-1.5 text-sm transition-colors',
+                    @filter == status ? 'border-brand bg-brand-subtle text-fg-brand' : 'border-line text-fg-secondary hover:bg-surface-strong'
+                  ].join(' ') do %>
+        <%= t("admin.buymeacoffee_events.statuses.#{status}") %>
+        <span class="tabular-nums text-fg-muted">(<%= @counts[status] %>)</span>
+      <% end %>
+    <% end %>
+  </nav>
+
+  <% if @events.empty? %>
+    <p class="mt-8 rounded-xl border border-line bg-main px-4 py-10 text-center text-sm/5 text-fg-muted">
+      <%= t('admin.buymeacoffee_events.empty') %>
+    </p>
+  <% else %>
+    <div class="mt-8 flex flex-col gap-4">
+      <% @events.each do |event| %>
+        <article class="rounded-xl border border-line bg-main p-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="text-base/6 font-medium text-fg"><%= event.event_type %></h2>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+              <%= t("admin.buymeacoffee_events.statuses.#{event.status}") %>
+            </span>
+          </div>
+          <dl class="mt-3 grid gap-1 text-sm text-fg-secondary sm:grid-cols-2">
+            <div>
+              <dt class="inline text-fg-muted"><%= t('admin.buymeacoffee_events.email') %>:</dt>
+              <dd class="inline"><%= event.supporter_email.presence || '—' %></dd>
+            </div>
+            <div>
+              <dt class="inline text-fg-muted"><%= t('admin.buymeacoffee_events.amount') %>:</dt>
+              <dd class="inline tabular-nums">
+                <%= format('%.2f', event.amount_cents / 100.0) %> <%= event.currency %>
+              </dd>
+            </div>
+            <div>
+              <dt class="inline text-fg-muted"><%= t('admin.buymeacoffee_events.event_id') %>:</dt>
+              <dd class="inline font-mono text-xs"><%= event.external_event_id %></dd>
+            </div>
+            <div>
+              <dt class="inline text-fg-muted"><%= t('admin.buymeacoffee_events.user') %>:</dt>
+              <dd class="inline"><%= event.user&.name || '—' %></dd>
+            </div>
+          </dl>
+
+          <% if event.unmatched? %>
+            <%= form_with url: admin_buymeacoffee_event_path(event), method: :patch, class: 'mt-4 flex flex-wrap items-end gap-2' do |f| %>
+              <div class="min-w-[16rem] flex-1">
+                <%= label_tag 'buymeacoffee_event_user_email', t('admin.buymeacoffee_events.bind_email'),
+                              class: 'mb-1 block text-sm text-fg-secondary' %>
+                <%= email_field_tag 'buymeacoffee_event[user_email]', event.supporter_email,
+                                    required: true,
+                                    autocomplete: 'off',
+                                    class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-sm text-fg' %>
+              </div>
+              <%= f.submit t('admin.buymeacoffee_events.bind'),
+                           class: 'cursor-pointer rounded-sm bg-brand px-3 py-2 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand/90' %>
+            <% end %>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+    <%= ui_pagination(@pagy, custom_params: { filter: @filter }, html: { class: 'pt-8' }) %>
+  <% end %>
+</section>

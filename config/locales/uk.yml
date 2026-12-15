@@ -426,6 +426,8 @@ uk:
       few: "%{count} розділи"
       many: "%{count} розділів"
       other: "%{count} розділів"
+  feature_requests:
+    created: Ідею надіслано. Дякуємо!
   bookshelves:
     notices:
       create_success: Полицю дадано
@@ -1849,9 +1851,17 @@ uk:
         few: "%{count} поразки"
         many: "%{count} поразок"
         other: "%{count} поразки"
+    panes:
+      nav: Розділи покемонів
+      arena: Арена
+      party: Команда
+      inventory: Інвентар
+      dex: Декс
+      progress: Прогрес
     dex:
       title: Покедекс
       back: До студії
+      open_full: Відкрити повний декс
       all: Усі
       loading: Завантаження…
       filters: Фільтр за типом
@@ -1866,6 +1876,7 @@ uk:
 
     daily_quests:
       headline: Місії
+      empty: Сьогодні місій немає.
       done: виконано
       weekly_streak: "Тиждень (%{required} з 7 днів)"
 
@@ -1917,13 +1928,52 @@ uk:
         few: Прочитайте %{count} розділи пригод
         many: Прочитайте %{count} розділів пригод
         other: Прочитайте %{count} розділи пригод
+    shop:
+      title: Крамниця
+      buy:
+        one: "Купити · %{count} цукерка"
+        few: "Купити · %{count} цукерки"
+        many: "Купити · %{count} цукерок"
+        other: "Купити · %{count} цукерки"
+      price:
+        one: "%{count} цукерка"
+        few: "%{count} цукерки"
+        many: "%{count} цукерок"
+        other: "%{count} цукерки"
+      bought:
+        one: "Куплено «%{name}» за %{count} цукерку."
+        few: "Куплено «%{name}» за %{count} цукерки."
+        many: "Куплено «%{name}» за %{count} цукерок."
+        other: "Куплено «%{name}» за %{count} цукерки."
+      unavailable: Недостатньо цукерок або товар недоступний.
+      need_more: Замало цукерок
+    release:
+      action: Відпустити
+      confirm:
+        one: "Відпустити %{name}? Лінія зникне з команди й дексу спійманих; знову спіймаєте з 1 рівня. Отримаєте %{count} цукерку."
+        few: "Відпустити %{name}? Лінія зникне з команди й дексу спійманих; знову спіймаєте з 1 рівня. Отримаєте %{count} цукерки."
+        many: "Відпустити %{name}? Лінія зникне з команди й дексу спійманих; знову спіймаєте з 1 рівня. Отримаєте %{count} цукерок."
+        other: "Відпустити %{name}? Лінія зникне з команди й дексу спійманих; знову спіймаєте з 1 рівня. Отримаєте %{count} цукерки."
+      done:
+        one: "%{name} відпущено. +%{count} цукерка."
+        few: "%{name} відпущено. +%{count} цукерки."
+        many: "%{name} відпущено. +%{count} цукерок."
+        other: "%{name} відпущено. +%{count} цукерки."
+      done_free: "%{name} відпущено."
+      missing: Цього покемона вже немає в команді.
+      last: Не можна відпустити останнього покемона.
+      already: Цю лінію вже відпускали в цьому сезоні.
     items:
       bag: Сумка
+      bag_empty: Сумка порожня — купи щось у крамниці або виконай завдання.
+      candies_label: цукерки
       candies:
         one: "%{count} цукерка"
         few: "%{count} цукерки"
         many: "%{count} цукерок"
         other: "%{count} цукерки"
+      pick_pokemon: Обери покемона
+      pick_habitat: Обери місцевість
       use: Застосувати
       unavailable: Цей предмет зараз не можна використати.
       names:
@@ -2194,6 +2244,36 @@ uk:
     revoked: Програму відключено.
     confirm_revoke: Відключити цю програму? Вона більше не зможе заходити, доки ви знову не дозволите.
   admin:
+    feature_requests:
+      nav: Ідеї
+      title: Пропозиції ідей
+      intro: Розгляд ідей від прихильників. Відхилення з причиною повертає один кредит на баланс користувача.
+      filters: Статуси
+      empty: Тут поки немає заявок.
+      note: Коментар
+      decline: Відхилити
+      decline_reason: Причина відмови
+      decline_placeholder: Чому не беремо в роботу
+      decline_confirm: Відхилити ідею і повернути кредит автору?
+      updated: Статус оновлено.
+    buymeacoffee_events:
+      nav: BuyMeACoffee
+      title: Події BuyMeACoffee
+      intro: Вебхуки донатів і підписок. Неприв’язані можна з’єднати з акаунтом на Баці за email.
+      filters: Статуси
+      empty: Подій у цьому фільтрі немає.
+      email: Email
+      amount: Сума
+      event_id: Event ID
+      user: Користувач
+      bind_email: Email акаунта на Баці
+      bind: Прив’язати
+      bound: Подію прив’язано, кредити нараховано за правилами.
+      statuses:
+        unmatched: Без акаунта
+        matched: Прив’язані
+        refunded: Рефанди
+        ignored: Ігнор
     api_limits:
       nav: Ліміти API
       title: Ліміти API

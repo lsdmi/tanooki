@@ -6,6 +6,7 @@ class StudioController < ApplicationController
          Pokemons::ItemsHelper,
          Pokemons::StatsHelper,
          Pokemons::SpriteHelper,
+         Pokemons::StudioPanesHelper,
          Publications::FormHelper,
          Studio::MenuHelper
 

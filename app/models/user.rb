@@ -21,6 +21,8 @@ class User < ApplicationRecord
   belongs_to :latest_read_paragraph_report, class_name: 'ParagraphReport', optional: true,
                                             inverse_of: :readers_who_last_saw
   has_many :comments, dependent: :destroy
+  has_many :feature_requests, dependent: :destroy
+  has_many :buymeacoffee_events, dependent: :nullify
   has_many :epub_export_requests, dependent: :destroy
   has_many :publications, dependent: :destroy
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy

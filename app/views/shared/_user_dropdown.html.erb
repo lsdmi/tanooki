@@ -18,6 +18,8 @@
                     { path: admin_contests_path, label: t('admin.contests.nav') },
                     { path: admin_fiction_duplicates_path, label: 'Дублікати' },
                     { path: admin_fiction_tags_path, label: t('admin.fiction_tags.nav') },
+                    { path: admin_feature_requests_path, label: t('admin.feature_requests.nav') },
+                    { path: admin_buymeacoffee_events_path, label: t('admin.buymeacoffee_events.nav') },
                     { path: admin_api_limits_path, label: t('admin.api_limits.nav') },
                     { path: admin_api_rollbacks_path, label: t('admin.api_rollbacks.nav') }
                   ]
@@ -47,6 +49,9 @@
       <%= link_to 'Моя Сторінка', profile_path(current_user.sqid), class: 'px-4 py-2.5 text-[13px] font-medium text-fg transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand' %>
       <%= link_to 'Читальня', library_path, class: 'px-4 py-2.5 text-[13px] font-medium text-fg transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand' %>
     </div>
+
+    <%= link_to 'Запропонувати ідею', feature_requests_path,
+                class: 'block border-b border-line/60 px-4 py-2.5 text-[13px] font-medium text-fg transition-colors hover:bg-brand-subtle/50 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand' %>
 
     <div class="pb-2.5">
       <p class="px-4 pb-1.5 pt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">Студія</p>

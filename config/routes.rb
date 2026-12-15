@@ -52,6 +52,8 @@ Rails.application.routes.draw do
     end
     resources :api_limits, only: :index
     resources :api_rollbacks, only: %i[index create]
+    resources :feature_requests, only: %i[index update]
+    resources :buymeacoffee_events, only: %i[index update]
     resources :fiction_duplicates, only: :index do
       collection do
         post :merge
@@ -231,6 +233,7 @@ Rails.application.routes.draw do
   namespace :webhooks do
     post 'buymeacoffee', to: 'buymeacoffee#create', as: :buymeacoffee
   end
+  resources :feature_requests, only: %i[index create]
   resources :tales, only: %i[index show]
   resources :users, only: :update
   resource :content_filter, only: :update, controller: 'users/content_filters'
@@ -291,6 +294,8 @@ Rails.application.routes.draw do
   get '/pokemon/wild', to: 'wild_encounters#show', as: :wild_encounter
   get '/pokemon/dex', to: 'pokemon_dex#show', as: :pokemon_dex
   get '/pokemon/bag', to: 'pokemon_bag#show', as: :pokemon_bag
+  get '/pokemon/shop', to: 'pokemon_shop#show', as: :pokemon_shop
+  post '/pokemon/shop', to: 'pokemon_shop#create'
   get '/pokemon/top_trainers', to: 'pokemon_top_trainers#show', as: :pokemon_top_trainers
   post '/pokemon/catch', to: 'user_pokemons#create', as: :catch_pokemon
   post '/pokemon/training', to: 'user_pokemons#training', as: :training_pokemon
@@ -298,6 +303,7 @@ Rails.application.routes.draw do
 
   post '/pokemon/opponent/regenerate', to: 'user_pokemons#regenerate_opponent', as: :regenerate_pokemon_opponent
   post '/pokemon/items', to: 'pokemon_items#create', as: :pokemon_items
+  post '/pokemon/releases', to: 'pokemon_releases#create', as: :pokemon_releases
 
   post :battle_start, to: 'pokemon_battles#start', as: :battle_start
   get '/pokemon/battles/:id/og.png', to: 'pokemon_battles#og', as: :pokemon_battle_og, defaults: { format: :png }

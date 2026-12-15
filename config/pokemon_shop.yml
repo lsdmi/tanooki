@@ -1,0 +1,15 @@
+# Studio shop prices in candies. Keys must exist in config/pokemon_items.yml.
+# Same catalog as quest rewards — shop is the candy sink; quests are the random drop.
+# Tuned so a regular player (quests + a few ranked wins) can buy one useful item every few days.
+
+prices:
+  incense: 15
+  training_tonic: 16
+  battle_tonic: 18
+  lure: 20
+  reroll_ticket: 22
+  protein: 25
+  x_attack: 28
+  lucky_egg: 30
+  profile_frame: 40
+  card_background: 40

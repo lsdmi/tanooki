@@ -6,8 +6,8 @@ import { Controller } from "@hotwired/stimulus";
 // Studio's tab list also uses this controller with server-rendered links and no targets; then it does nothing.
 // The sticky tab bar's height is published as `--fiction-tabs-h` for what sticks under it (chapter group headers).
 export default class extends Controller {
-  static targets = ["tab", "panel", "list"];
-  static values = { activeTab: String };
+  static targets = ["tab", "panel", "list", "lazyFrame"];
+  static values = { activeTab: String, syncPane: Boolean };
 
   connect() {
     if (!this.hasTabTarget) return;
@@ -18,6 +18,8 @@ export default class extends Controller {
     if (fromHash && fromHash !== this.activeTabValue) {
       this.activate(fromHash);
       this.revealList();
+    } else {
+      this.loadLazyFrames(this.activeTabValue);
     }
   }
 
@@ -75,7 +77,11 @@ export default class extends Controller {
 
   show(id) {
     this.activate(id);
-    history.replaceState(history.state, "", `#${id}`);
+    const url = new URL(window.location.href);
+    url.hash = id;
+    // Pokémon studio panes: keep ?pane= so redirects/refresh land on the same panel (hash alone is unreliable).
+    if (this.syncPaneValue) url.searchParams.set("pane", id);
+    history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
   activate(id) {
@@ -88,7 +94,20 @@ export default class extends Controller {
     this.panelTargets.forEach((panel) => {
       panel.hidden = panel.dataset.tabId !== id;
     });
+    this.loadLazyFrames(id);
     this.dispatch("activated", { detail: { id } });
+  }
+
+  // Turbo frames for Pokémon panes: set +src+ only when that pane is shown (hidden+lazy never intersects).
+  loadLazyFrames(id) {
+    this.lazyFrameTargets.forEach((frame) => {
+      if (frame.dataset.pane !== id || frame.getAttribute("src")) return;
+
+      const src = frame.dataset.lazySrc;
+      if (!src) return;
+
+      frame.setAttribute("src", src);
+    });
   }
 
   tabIdFromHash() {

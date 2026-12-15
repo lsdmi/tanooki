@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Lazy-loaded trainer item bag for the Studio Pokémons tab.
+# Lazy-loaded trainer bag for the Studio inventory pane.
 class PokemonBagController < ApplicationController
   helper Pokemons::ItemsHelper, Pokemons::SpriteHelper
 

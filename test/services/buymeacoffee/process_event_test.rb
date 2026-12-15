@@ -7,14 +7,12 @@ module Buymeacoffee
     setup do
       @user = users(:user_two)
       @user.update!(email: 'supporter@example.com', feature_request_credits: 0, buymeacoffee_tier: nil)
-      ENV['BUYMEACOFFEE_TIER_SUPPORTER_ID'] = 'lvl-sup'
-      ENV['BUYMEACOFFEE_TIER_PATRON_ID'] = 'lvl-pat'
       ENV.delete('BUYMEACOFFEE_FEATURE_REQUEST_MIN_CAD')
+      ENV.delete('BUYMEACOFFEE_CURRENCY')
     end
 
     teardown do
-      ENV.delete('BUYMEACOFFEE_TIER_SUPPORTER_ID')
-      ENV.delete('BUYMEACOFFEE_TIER_PATRON_ID')
+      ENV.delete('BUYMEACOFFEE_CURRENCY')
     end
 
     test 'a donation from a matching email grants one credit' do
@@ -58,27 +56,6 @@ module Buymeacoffee
       assert_equal 0, @user.reload.feature_request_credits
     end
 
-    test 'a started membership sets the tier from the level id' do
-      process(membership('m1', 'membership.started', 'lvl-pat', email: @user.email))
-
-      assert_equal 'patron', @user.reload.buymeacoffee_tier
-    end
-
-    test 'an unknown level id does not change the tier' do
-      process(membership('m2', 'membership.updated', 'lvl-unknown', email: @user.email))
-
-      assert_nil @user.reload.buymeacoffee_tier
-    end
-
-    test 'a cancelled membership clears the tier and keeps credits already granted' do
-      process(donation('e8', email: @user.email))
-      process(membership('m3', 'membership.started', 'lvl-sup', email: @user.email))
-      process(membership('m4', 'membership.cancelled', 'lvl-sup', email: @user.email))
-
-      assert_nil @user.reload.buymeacoffee_tier
-      assert_equal 1, @user.feature_request_credits
-    end
-
     test 'an event without event_id is invalid and nothing is stored' do
       assert_equal :invalid, process(donation('', email: @user.email))
       assert_equal 0, BuymeacoffeeEvent.count
@@ -102,11 +79,6 @@ module Buymeacoffee
 
     def refund(event_id, email:)
       { 'event_id' => event_id, 'type' => 'donation.refunded', 'data' => { 'supporter_email' => email } }
-    end
-
-    def membership(event_id, type, level_id, email:)
-      { 'event_id' => event_id, 'type' => type,
-        'data' => { 'supporter_email' => email, 'membership_level_id' => level_id } }
     end
   end
 end

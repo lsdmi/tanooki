@@ -42,7 +42,13 @@ module Pokemons
       [@attacker, defender].each { |user| user.trainer_profile.update!(last_battle_at: battle.created_at) }
       Matchmaker.new(@attacker).release!
       record_quest_win(result, teams, defender, battle)
+      award_ranked_candies!(result, battle, defender)
       Analytics.record('pokemon_battle_started', ranked: battle.ranked?)
+    end
+
+    def award_ranked_candies!(result, battle, defender)
+      winner = result.attacker_won? ? @attacker : defender
+      Candies::RankedWin.call(winner, battle:, profile: winner.trainer_profile)
     end
 
     def x_attack_bonus

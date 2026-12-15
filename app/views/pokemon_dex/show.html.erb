@@ -15,7 +15,9 @@
     </p>
 
     <%= render(Ui::EditorialCardComponent.new(tag: :section, rule: :brand_top, padding: 'p-4 sm:p-6')) do %>
-      <%= render 'pokemon_dex/panel', dex: @dex %>
+      <%= turbo_frame_tag 'pokemon-dex' do %>
+        <%= render 'pokemon_dex/panel', dex: @dex, named: true %>
+      <% end %>
     <% end %>
   </div>
 </div>

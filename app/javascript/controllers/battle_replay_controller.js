@@ -32,6 +32,7 @@ export default class extends Controller {
     }
 
     this.resetStage()
+    this.primeOpening()
   }
 
   disconnect() {
@@ -72,9 +73,10 @@ export default class extends Controller {
   stepBack(event) {
     event?.preventDefault()
     this.pause()
-    if (this.index <= 0) return
+    const floor = this.openingFloor
+    if (this.index <= floor) return
 
-    this.index = this.previousBeatIndex(this.index)
+    this.index = Math.max(floor, this.previousBeatIndex(this.index))
     this.rebuildTo(this.index)
     this.done = false
     this.syncPlayLabel()
@@ -138,7 +140,23 @@ export default class extends Controller {
     this.hp = {}
     this.active = { attacker: null, defender: null }
     this.resetStage()
+    this.primeOpening()
     this.play()
+  }
+
+  // Skip the empty stage: start with the first round's fighters already mounted.
+  primeOpening() {
+    if (this.events[0]?.type !== "round_started") {
+      this.syncStepButtons()
+      return
+    }
+
+    this.apply(this.events[this.index++])
+    this.syncStepButtons()
+  }
+
+  get openingFloor() {
+    return this.events[0]?.type === "round_started" ? 1 : 0
   }
 
   finish() {
@@ -400,7 +418,7 @@ export default class extends Controller {
   }
 
   syncStepButtons() {
-    if (this.hasStepBackTarget) this.stepBackTarget.disabled = this.index <= 0
+    if (this.hasStepBackTarget) this.stepBackTarget.disabled = this.index <= this.openingFloor
     if (this.hasStepForwardTarget) this.stepForwardTarget.disabled = this.done
   }
 

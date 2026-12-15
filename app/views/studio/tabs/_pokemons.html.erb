@@ -1,53 +1,156 @@
-<div id="section" class="flex w-full flex-col gap-5">
+<%# Studio Pokémon: season status + labeled panes (arena / party / inventory / dex / progress). %>
+<%# Prefer ?pane= over #hash: redirect Location fragments are dropped by browsers. %>
+<% pane_ids = %w[arena party inventory dex progress] %>
+<% pane = params[:pane].to_s.presence_in(pane_ids) ||
+          local_assigns[:pokemon_pane].to_s.presence_in(pane_ids) ||
+          'arena' %>
+<% chip = 'inline-flex items-center gap-1.5 border border-line/70 bg-main/70 px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-selected:border-brand aria-selected:bg-brand-subtle/40 aria-selected:font-semibold aria-selected:text-fg' %>
+<% panes = pane_ids.map { |id| [id, t("pokemons.panes.#{id}")] } %>
+
+<div id="section"
+     class="flex w-full flex-col gap-5"
+     data-controller="tabs"
+     data-tabs-active-tab-value="<%= pane %>"
+     data-tabs-sync-pane-value="true"
+     data-action="hashchange@window->tabs#hashChanged">
   <%= tag.div hidden: true, data: { pokemon_analytics_event: 'pokemon_studio_opened' } %>
+
   <div class="border border-line border-t-2 border-t-brand bg-surface/65 px-4 py-3 sm:px-5">
-    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
       <div class="min-w-0 flex-1">
         <% if (season = PokemonSeason.current) %>
           <%= render 'users/pokemons/season_banner', season:, dex_leaderboard: pokemon_show.dex_leaderboard %>
         <% end %>
         <%= render 'users/pokemons/defense_away', report: pokemon_show.defense_away %>
       </div>
-
-      <div class="flex flex-wrap items-start gap-x-3 gap-y-1 text-xs/5 text-fg-muted"
-           data-controller="exclusive-details">
-        <%= render 'users/pokemons/dex' %>
-        <%= render 'users/pokemons/daily_quests', quests: pokemon_show.daily_quests,
-                                                 weekly_streak: pokemon_show.weekly_streak %>
-        <%= render 'users/pokemons/candies', candies: pokemon_show.candies %>
-        <%= render 'users/pokemons/bag' %>
-      </div>
+      <%= render 'users/pokemons/candies', candies: pokemon_show.candies %>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-    <div class="flex min-w-0 flex-col gap-5 lg:col-span-7">
-      <%= turbo_frame_tag "pokemon-leaderboard-screen", class: 'block min-w-0 border border-line bg-surface/65 p-4 sm:p-5', style: 'view-transition-name: pokemon-challenge; view-transition-class: pokemon-panel' do %>
-        <%= render 'users/pokemons/dex_leaderboard', dex_leaderboard: pokemon_show.dex_leaderboard, opponent: pokemon_show.opponent,
-                                                    cooldown: pokemon_show.leaderboard_cooldown?,
-                                                    can_reroll: pokemon_show.reroll_available?,
-                                                    has_party: pokemon_show.pokemons.any? %>
-      <% end %>
+  <nav aria-label="<%= t('pokemons.panes.nav') %>"
+       class="flex flex-wrap gap-2"
+       data-tabs-target="list"
+       role="tablist">
+    <% panes.each do |id, label| %>
+      <% active = pane == id %>
+      <button type="button"
+              role="tab"
+              id="pokemon-tab-<%= id %>"
+              aria-controls="pokemon-pane-<%= id %>"
+              aria-selected="<%= active %>"
+              tabindex="<%= active ? 0 : -1 %>"
+              class="<%= chip %>"
+              data-tabs-target="tab"
+              data-tab-id="<%= id %>"
+              data-action="tabs#select keydown->tabs#navigate">
+        <%= label %>
+      </button>
+    <% end %>
+  </nav>
 
-      <%= turbo_frame_tag "pokemon-data-screen", class: 'block min-w-0 w-full border border-line bg-surface/65 p-4 sm:p-5' do %>
-        <%= render 'users/pokemons/list', pokemons: pokemon_show.pokemons, selected_pokemon: pokemon_show.selected_pokemon,
-                                          evolution: pokemon_show.evolution, attack_team: pokemon_show.attack_team,
-                                          defense_team: pokemon_show.defense_team %>
-      <% end %>
-    </div>
+  <div role="tabpanel"
+       id="pokemon-pane-arena"
+       aria-labelledby="pokemon-tab-arena"
+       data-tabs-target="panel"
+       data-tab-id="arena"
+       class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12"
+       <%= 'hidden' unless pane == 'arena' %>>
+    <%= turbo_frame_tag 'pokemon-leaderboard-screen',
+                        class: 'block min-w-0 border border-line bg-surface/65 p-4 sm:p-5 lg:col-span-7',
+                        style: 'view-transition-name: pokemon-challenge; view-transition-class: pokemon-panel' do %>
+      <%= render 'users/pokemons/dex_leaderboard', dex_leaderboard: pokemon_show.dex_leaderboard,
+                                                  opponent: pokemon_show.opponent,
+                                                  cooldown: pokemon_show.leaderboard_cooldown?,
+                                                  can_reroll: pokemon_show.reroll_available?,
+                                                  has_party: pokemon_show.pokemons.any? %>
+    <% end %>
 
-    <aside class="flex min-w-0 flex-col gap-5 lg:col-span-5">
-      <div class="border border-line bg-surface/65 p-4 sm:p-5">
-        <h2 class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">Останній бій</h2>
-        <%= render 'users/pokemons/battle_history', battle_history: pokemon_show.battle_history %>
-      </div>
-
-      <div class="border border-line bg-surface/65 p-4 sm:p-5">
-        <h2 class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">Топ тренерів</h2>
-        <%= turbo_frame_tag 'pokemon-top-trainers-frame', src: pokemon_top_trainers_path, loading: :lazy do %>
-          <p class="text-xs/4 text-fg-subtle"><%= t('pokemons.dex.loading') %></p>
-        <% end %>
-      </div>
+    <aside class="border border-line bg-surface/65 p-4 sm:p-5 lg:col-span-5">
+      <h2 class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        Останній бій
+      </h2>
+      <%= render 'users/pokemons/battle_history', battle_history: pokemon_show.battle_history %>
     </aside>
+  </div>
+
+  <div role="tabpanel"
+       id="pokemon-pane-party"
+       aria-labelledby="pokemon-tab-party"
+       data-tabs-target="panel"
+       data-tab-id="party"
+       <%= 'hidden' unless pane == 'party' %>>
+    <%= turbo_frame_tag 'pokemon-data-screen', class: 'block min-w-0 w-full border border-line bg-surface/65 p-4 sm:p-5' do %>
+      <%= render 'users/pokemons/list', pokemons: pokemon_show.pokemons,
+                                        selected_pokemon: pokemon_show.selected_pokemon,
+                                        evolution: pokemon_show.evolution,
+                                        attack_team: pokemon_show.attack_team,
+                                        defense_team: pokemon_show.defense_team %>
+    <% end %>
+  </div>
+
+  <div role="tabpanel"
+       id="pokemon-pane-inventory"
+       aria-labelledby="pokemon-tab-inventory"
+       data-tabs-target="panel"
+       data-tab-id="inventory"
+       class="grid grid-cols-1 items-start gap-5 lg:grid-cols-2"
+       <%= 'hidden' unless pane == 'inventory' %>>
+    <section class="border border-line bg-surface/65 p-4 sm:p-5" aria-labelledby="pokemon-shop-heading">
+      <h2 id="pokemon-shop-heading" class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        <%= t('pokemons.shop.title') %>
+      </h2>
+      <%= pokemon_pane_frame 'pokemon-shop', src: pokemon_shop_path, pane:, pane_id: 'inventory' %>
+    </section>
+
+    <section class="border border-line bg-surface/65 p-4 sm:p-5" aria-labelledby="pokemon-bag-heading">
+      <h2 id="pokemon-bag-heading" class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        <%= t('pokemons.items.bag') %>
+      </h2>
+      <%= pokemon_pane_frame 'pokemon-bag', src: pokemon_bag_path, pane:, pane_id: 'inventory' %>
+    </section>
+  </div>
+
+  <div role="tabpanel"
+       id="pokemon-pane-dex"
+       aria-labelledby="pokemon-tab-dex"
+       data-tabs-target="panel"
+       data-tab-id="dex"
+       class="border border-line bg-surface/65 p-4 sm:p-5"
+       <%= 'hidden' unless pane == 'dex' %>>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        <%= t('pokemons.dex.title') %>
+      </h2>
+      <%= link_to t('pokemons.dex.open_full'), pokemon_dex_path,
+                  data: { turbo_frame: '_top' },
+                  class: 'text-xs/4 text-fg-subtle underline-offset-4 hover:text-fg hover:underline' %>
+    </div>
+    <%= pokemon_pane_frame 'pokemon-dex', src: pokemon_dex_path, pane:, pane_id: 'dex',
+                                         html_class: 'block min-w-0' %>
+  </div>
+
+  <div role="tabpanel"
+       id="pokemon-pane-progress"
+       aria-labelledby="pokemon-tab-progress"
+       data-tabs-target="panel"
+       data-tab-id="progress"
+       class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12"
+       <%= 'hidden' unless pane == 'progress' %>>
+    <section class="border border-line bg-surface/65 p-4 sm:p-5 lg:col-span-5"
+             aria-labelledby="pokemon-quests-heading">
+      <h2 id="pokemon-quests-heading" class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        <%= t('pokemons.daily_quests.headline') %>
+      </h2>
+      <%= render 'users/pokemons/daily_quests', quests: pokemon_show.daily_quests,
+                                               weekly_streak: pokemon_show.weekly_streak %>
+    </section>
+
+    <section class="border border-line bg-surface/65 p-4 sm:p-5 lg:col-span-7"
+             aria-labelledby="pokemon-top-heading">
+      <h2 id="pokemon-top-heading" class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        Топ тренерів
+      </h2>
+      <%= pokemon_pane_frame 'pokemon-top-trainers-frame', src: pokemon_top_trainers_path, pane:, pane_id: 'progress' %>
+    </section>
   </div>
 </div>

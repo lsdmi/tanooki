@@ -1,0 +1,105 @@
+<% content_for :title, 'Запропонувати ідею' %>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 8)) %>
+
+  <div class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-12">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Підтримка', title: 'Запропонувати', accent: 'ідею', watermark: 'ІДЕЯ') do %>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
+        Донат або підписка на BuyMeACoffee дає пріоритетний розгляд вашої ідеї для розвитку Баки.
+      </p>
+    <% end %>
+
+    <div class="space-y-6">
+      <%= render Ui::EditorialCardComponent.new do %>
+        <%= render(Ui::KickerComponent.new) { '01 · Як це працює' } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Три рівні підтримки</h2>
+        <ul class="space-y-3 text-fg-secondary">
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
+            <span><strong class="text-fg">Разовий донат CA$5</strong> — 1 пропозиція ідеї.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
+            <span><strong class="text-fg">Прихильник CA$5/міс</strong> — 1 ідея щомісяця.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
+            <span><strong class="text-fg">Меценат CA$10/міс</strong> — 2 ідеї щомісяця.</span>
+          </li>
+        </ul>
+        <p class="mt-5 text-sm leading-relaxed text-fg-muted">
+          Вкажіть на BuyMeACoffee той самий email, що й на Баці — інакше кредит не прив’яжеться автоматично.
+        </p>
+        <p class="mt-4 rounded-sm border border-line/70 bg-surface-strong/40 px-4 py-3 text-sm leading-relaxed text-fg-secondary">
+          Донат дає пріоритетний розгляд. Команда може відмовитись, якщо ідея занадто складна, дорога або не відповідає напряму сайту.
+        </p>
+        <div class="mt-6">
+          <%= link_to 'Підтримати на BuyMeACoffee', buymeacoffee_site_url,
+                      class: 'inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+                      rel: 'noopener noreferrer', target: '_blank' %>
+        </div>
+      <% end %>
+
+      <%= render Ui::EditorialCardComponent.new do %>
+        <%= render(Ui::KickerComponent.new) { '02 · Ваш баланс' } %>
+        <h2 class="mb-2 text-xl font-medium tracking-tight text-fg sm:text-2xl">Доступні пропозиції</h2>
+        <p class="text-3xl font-normal tabular-nums text-fg"><%= @credits %></p>
+
+        <% if @credits.positive? %>
+          <div class="mt-6">
+            <h3 class="mb-3 text-base font-medium text-fg">Нова ідея</h3>
+            <%= form_with model: @feature_request, url: feature_requests_path, class: 'space-y-4' do |f| %>
+              <% if @feature_request.errors.any? %>
+                <div class="rounded-sm border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
+                  <%= @feature_request.errors.full_messages.to_sentence %>
+                </div>
+              <% end %>
+              <div>
+                <%= f.label :title, 'Назва', class: 'mb-1 block text-sm text-fg-secondary' %>
+                <%= f.text_field :title, maxlength: FeatureRequest::TITLE_MAX, required: true,
+                                        class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+              </div>
+              <div>
+                <%= f.label :description, 'Опис', class: 'mb-1 block text-sm text-fg-secondary' %>
+                <%= f.text_area :description, maxlength: FeatureRequest::DESCRIPTION_MAX, required: true, rows: 5,
+                                             class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+              </div>
+              <%= f.submit 'Надіслати ідею',
+                           class: 'inline-flex cursor-pointer items-center justify-center rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+                           data: { turbo_submits_with: 'Надсилаємо…' } %>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="mt-4 text-sm text-fg-muted">
+            Немає кредитів. Підтримайте проєкт на BuyMeACoffee з тим самим email, що на Баці.
+          </p>
+        <% end %>
+      <% end %>
+
+      <% if @feature_requests.any? %>
+        <%= render Ui::EditorialCardComponent.new do %>
+          <%= render(Ui::KickerComponent.new) { '03 · Ваші ідеї' } %>
+          <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Історія пропозицій</h2>
+          <ul class="divide-y divide-line/60">
+            <% @feature_requests.each do |idea| %>
+              <li class="py-4 first:pt-0 last:pb-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-base font-medium text-fg"><%= idea.title %></h3>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+                    <%= feature_request_status_label(idea.status) %>
+                  </span>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-fg-secondary"><%= idea.description %></p>
+                <% if idea.declined? && idea.admin_note.present? %>
+                  <p class="mt-3 rounded-sm border border-line/70 bg-surface-strong/40 px-3 py-2 text-sm text-fg-secondary">
+                    Причина відмови: <%= idea.admin_note %>.
+                  </p>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

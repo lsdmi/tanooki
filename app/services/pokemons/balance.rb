@@ -28,5 +28,12 @@ module Pokemons
     SHINY_ODDS = 256
     # Shiny combatants fight a little harder: both HP and attack use this multiplier in engine v2.
     SHINY_STAT_BONUS = 1.1
+    # Ranked win candy (unranked rematches earn nothing). Cap is the max ledger total for reason ranked_win per day.
+    RANKED_WIN_CANDIES = 2
+    RANKED_WIN_CANDY_DAILY_CAP = 10
+    # Release: once per line per season. payout = RELEASE_BASE + rarity_rank × level, capped.
+    # Catch-and-release is not a farm: the season lock blocks a second payout for that line.
+    RELEASE_BASE = 5
+    RELEASE_CANDY_CAP = 50
   end
 end

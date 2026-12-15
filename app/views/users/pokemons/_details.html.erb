@@ -39,6 +39,15 @@
       <span data-panel-fold-target="closed">ще</span>
       <span data-panel-fold-target="open" hidden>менше</span>
     <% end %>
+    <% release_payout = Pokemons::Release.payout_for(selected_pokemon) %>
+    <%= button_to pokemon_releases_path(user_pokemon_id: selected_pokemon.id), method: :post,
+                  form: { data: {
+                    turbo_confirm: t('pokemons.release.confirm', name: selected_pokemon.pokemon_name, count: release_payout)
+                  } },
+                  class: 'text-sm/5 text-fg-subtle underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
+                  title: t('pokemons.release.action') do %>
+      <%= t('pokemons.release.action') %>
+    <% end %>
   </div>
 
   <%# Folded peek: bare might tier, then value-first stamina/strike (expanded list keeps labels). %>

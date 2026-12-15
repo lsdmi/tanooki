@@ -11,9 +11,11 @@ module ApplicationHelper
   include Contests::PagesHelper
   include Notifications::NavBadgeHelper
   include Pokemons::AnalyticsHelper
+  include Pokemons::StudioPanesHelper
   include Studio::InboxTimelineHelper
   include Studio::MenuHelper
   include ExternalUrls::UrlsHelper
+  include FeatureRequests::StatusHelper
   include Fictions::FormattingHelper
   include Fictions::HotNoveltyHelper
   include Fictions::IndexNavigationHubHelper

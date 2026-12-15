@@ -76,5 +76,16 @@ module Pokemons
       assert_equal 2, completion.caught
       assert_equal Dex.new(@user).total_count, completion.total
     end
+
+    test 'catalog ids are cached across builds' do
+      Rails.cache = ActiveSupport::Cache.lookup_store(:memory_store)
+      Rails.cache.clear
+      ids = Dex.cached_catalog_ids
+
+      assert_equal ids, Rails.cache.read(Dex.catalog_ids_cache_key)
+      Rails.cache.write(Dex.catalog_ids_cache_key, [pokemons(:one).id])
+
+      assert_equal [pokemons(:one).id], Dex.cached_catalog_ids
+    end
   end
 end

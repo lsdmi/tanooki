@@ -1,0 +1,26 @@
+<%# locals: (listings:, candies:) %>
+<ul class="flex flex-col gap-2 text-sm/5 text-fg-muted">
+  <% listings.each do |listing| %>
+    <% key = listing.fetch(:item_key) %>
+    <% price = listing.fetch(:price) %>
+    <% affordable = candies >= price %>
+    <li class="flex items-center gap-2 border-b border-line/50 pb-2 last:border-0 last:pb-0">
+      <span class="shrink-0" title="<%= pokemon_item_flavor(key) %>"><%= pokemon_item_icon(key, size: 'size-4') %></span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-medium text-fg" title="<%= pokemon_item_flavor(key) %>">
+          <%= pokemon_item_name(key) %>
+        </p>
+        <p class="truncate text-xs/4 text-fg-subtle"><%= pokemon_item_flavor(key) %></p>
+      </div>
+      <% if affordable %>
+        <%= button_to t('pokemons.shop.buy', count: price), pokemon_shop_path(item_key: key), method: :post,
+                      form: { data: { turbo_frame: '_top' } },
+                      class: 'shrink-0 cursor-pointer bg-brand px-2.5 py-1.5 text-xs/4 font-medium text-fg-on-brand hover:bg-brand-hover focus:outline-none focus-visible:ring-1 focus-visible:ring-brand' %>
+      <% else %>
+        <span class="shrink-0 tabular-nums text-fg-subtle" title="<%= t('pokemons.shop.need_more') %>">
+          <%= t('pokemons.shop.price', count: price) %>
+        </span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
