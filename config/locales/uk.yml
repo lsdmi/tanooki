@@ -31,6 +31,12 @@
 
 uk:
   activerecord:
+    models:
+      site_announcement:
+        one: новину сайту
+        few: новини сайту
+        many: новин сайту
+        other: новини сайту
     attributes:
       fiction_cover:
         fiction: Твір
@@ -52,6 +58,16 @@ uk:
       fiction:
         license_publisher: "Видавництво"
         license_url: "Посилання на офіційне видання"
+      site_announcement:
+        slug: Код (slug)
+        title: Заголовок
+        body: Текст
+        cta_label: Текст кнопки
+        cta_path: Посилання
+        starts_at: Початок показу
+        ends_at: Кінець показу
+        priority: Пріоритет
+        audience: Аудиторія
     enum:
       rarity:
         common: Поширений
@@ -270,6 +286,9 @@ uk:
       create: Створити %{model}
       submit: Зберегти %{model}
       update: Зберегти %{model}
+      site_announcement:
+        create: Створити новину
+        update: Зберегти новину
   meta:
     cover_alt: "Обкладинка: %{title}"
     description:
@@ -426,6 +445,13 @@ uk:
       few: "%{count} розділи"
       many: "%{count} розділів"
       other: "%{count} розділів"
+  site_announcements:
+    kicker: Новина
+    dismiss: Закрити новину
+    audiences:
+      everyone: Усі
+      signed_in: Лише залогінені
+      trainers: Тренери Pokémon
   feature_requests:
     created: Ідею надіслано. Дякуємо!
   bookshelves:
@@ -2244,6 +2270,24 @@ uk:
     revoked: Програму відключено.
     confirm_revoke: Відключити цю програму? Вона більше не зможе заходити, доки ви знову не дозволите.
   admin:
+    site_announcements:
+      nav: Новини сайту
+      title: Новини на головній
+      intro: Одна активна смуга на головній. Закриття запам’ятовується; для гостей — у cookie.
+      empty: Кампаній ще немає.
+      new: Нова кампанія
+      edit: Редагувати
+      destroy: Видалити
+      destroy_confirm: Видалити цю новину?
+      created: Кампанію створено.
+      updated: Кампанію збережено.
+      destroyed: Кампанію видалено.
+      active: Активна
+      inactive: Поза вікном
+      audiences:
+        everyone: Усі
+        signed_in: Лише залогінені
+        trainers: Тренери Pokémon
     feature_requests:
       nav: Ідеї
       title: Пропозиції ідей

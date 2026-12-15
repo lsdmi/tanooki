@@ -23,6 +23,7 @@ class User < ApplicationRecord
   has_many :comments, dependent: :destroy
   has_many :feature_requests, dependent: :destroy
   has_many :buymeacoffee_events, dependent: :nullify
+  has_many :site_announcement_dismissals, dependent: :delete_all
   has_many :epub_export_requests, dependent: :destroy
   has_many :publications, dependent: :destroy
   has_many :readings, class_name: 'ReadingProgress', dependent: :destroy

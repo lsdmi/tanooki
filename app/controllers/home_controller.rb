@@ -6,6 +6,7 @@ class HomeController < ApplicationController
 
   def index
     @hero_banner = Root::HeroBanner.current(preview_key: params[:banner])
+    @site_announcement = current_site_announcement
     @top_fictions = top_fictions
     assign_recently_updated
     @videos = videos
@@ -17,6 +18,13 @@ class HomeController < ApplicationController
   end
 
   private
+
+  def current_site_announcement
+    SiteAnnouncements::Current.call(
+      user: current_user,
+      dismissed_ids: SiteAnnouncements::GuestCookie.read(cookies)
+    )
+  end
 
   def tales
     scope = Publication.published

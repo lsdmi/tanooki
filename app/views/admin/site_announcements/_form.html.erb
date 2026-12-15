@@ -1,0 +1,62 @@
+<%= form_with model: [:admin, announcement], class: 'mt-8 space-y-4' do |f| %>
+  <% if announcement.errors.any? %>
+    <div class="rounded-sm border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
+      <%= announcement.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :slug, class: 'mb-1 block text-sm text-fg-secondary' %>
+    <%= f.text_field :slug, required: true, class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+  </div>
+  <div>
+    <%= f.label :title, class: 'mb-1 block text-sm text-fg-secondary' %>
+    <%= f.text_field :title, required: true, maxlength: SiteAnnouncement::TITLE_MAX,
+                            class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+  </div>
+  <div>
+    <%= f.label :body, class: 'mb-1 block text-sm text-fg-secondary' %>
+    <%= f.text_field :body, maxlength: SiteAnnouncement::BODY_MAX,
+                            class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :cta_label, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.text_field :cta_label, required: true, maxlength: SiteAnnouncement::CTA_MAX,
+                                  class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
+    <div>
+      <%= f.label :cta_path, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.text_field :cta_path, required: true, placeholder: '/awards/2026',
+                                 class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :starts_at, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.datetime_local_field :starts_at, required: true,
+                                            class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
+    <div>
+      <%= f.label :ends_at, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.datetime_local_field :ends_at, required: true,
+                                          class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= f.label :priority, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.number_field :priority, required: true,
+                                    class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
+    <div>
+      <%= f.label :audience, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.select :audience,
+                   SiteAnnouncement::AUDIENCES.map { |key| [t("admin.site_announcements.audiences.#{key}"), key] },
+                   {},
+                   class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
+  </div>
+
+  <%= f.submit class: 'cursor-pointer rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand hover:bg-brand/90' %>
+<% end %>

@@ -1,0 +1,29 @@
+<%= tag.aside id: banner_dom_id,
+              role: 'region',
+              aria: { label: announcement.title },
+              class: 'relative border-b border-line/60 bg-page' do %>
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-0.5 bg-brand" aria-hidden="true"></div>
+  <div class="mx-auto flex max-w-[1300px] flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:px-6 lg:px-4">
+    <div class="min-w-0 sm:pr-2">
+      <%= render(Ui::KickerComponent.new(size: :section, tone: :brand, margin: 'mb-1')) { t('site_announcements.kicker') } %>
+      <p class="text-base font-medium tracking-tight text-fg"><%= announcement.title %></p>
+      <% if announcement.body.present? %>
+        <p class="mt-1 max-w-2xl text-sm leading-relaxed text-pretty text-fg-secondary"><%= announcement.body %></p>
+      <% end %>
+    </div>
+    <div class="flex shrink-0 items-center gap-3 self-start sm:self-center">
+      <%= link_to announcement.cta_path,
+                  class: 'group inline-flex items-center gap-1.5 text-sm font-medium text-fg-brand transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' do %>
+        <span><%= announcement.cta_label %></span>
+        <span aria-hidden="true" class="translate-x-0 transition-transform group-hover:translate-x-0.5">→</span>
+      <% end %>
+      <%= button_to site_announcement_dismissal_path(announcement),
+                    method: :post,
+                    form: { class: 'inline' },
+                    class: 'inline-flex size-9 cursor-pointer items-center justify-center rounded-sm text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+                    aria: { label: t('site_announcements.dismiss') } do %>
+        <span aria-hidden="true" class="text-lg leading-none">×</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

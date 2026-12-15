@@ -3,6 +3,12 @@
 <div class="home-theme relative isolate overflow-x-clip">
   <%= render(Ui::EditorialBackdropComponent.new(position: :fixed, sparks: 28)) %>
 
+  <% if @site_announcement %>
+    <div class="relative z-10">
+      <%= render SiteAnnouncements::BannerComponent.new(announcement: @site_announcement) %>
+    </div>
+  <% end %>
+
   <div class="relative z-10 w-full home-hero-bleed">
     <%= render 'root/hero' %>
   </div>
