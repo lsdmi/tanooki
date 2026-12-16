@@ -36,8 +36,8 @@ class FictionsChaptersTabHeaderTest < ActionDispatch::IntegrationTest
   test 'section EPUB download is an icon button with a screen-reader label' do
     get fiction_url(@fiction)
 
-    assert_select '#sort-chapters [data-epub-download-target="button"][title="Завантажити EPUB"] .sr-only',
-                  text: 'Завантажити EPUB'
+    assert_select '#sort-chapters [data-epub-download-target="button"][title="Завантажити цей том в EPUB"] .sr-only',
+                  text: 'Завантажити цей том в EPUB'
   end
 
   test 'a finished fiction shows the whole-fiction EPUB button with its version note' do

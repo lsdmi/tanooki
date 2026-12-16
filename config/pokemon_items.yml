@@ -6,7 +6,7 @@ quest_candy_reward: 5
 quest_rewards:
   protein: 3
   lure: 2
-  incense: 2
+  incense: 1
   lucky_egg: 3
   training_tonic: 3
   battle_tonic: 3

@@ -61,7 +61,21 @@ module Chapters
 
     def redirect_blob_id(url)
       signed_id = url[REDIRECT_PATH, 1]
-      signed_id && ActiveStorage::Blob.find_signed(signed_id)&.id
+      return unless signed_id
+
+      ActiveStorage::Blob.find_signed(signed_id)&.id || legacy_redirect_blob_id(signed_id)
+    end
+
+    # DB dumps / rotated secret_key_base invalidate the digest while the payload still
+    # carries the numeric blob id. EPUB packaging (and chapter image sync) only need the id.
+    def legacy_redirect_blob_id(signed_id)
+      payload = Base64.decode64(signed_id.split('--', 2).first)
+      id = JSON.parse(payload).dig('_rails', 'data')
+      return unless id.present? && ActiveStorage::Blob.exists?(id: id)
+
+      id.to_i
+    rescue ArgumentError, JSON::ParserError
+      nil
     end
   end
 end

@@ -12,6 +12,7 @@ module ApplicationHelper
   include Notifications::NavBadgeHelper
   include Pokemons::AnalyticsHelper
   include Pokemons::StudioPanesHelper
+  include Studio::EpubExportsHelper
   include Studio::InboxTimelineHelper
   include Studio::MenuHelper
   include ExternalUrls::UrlsHelper

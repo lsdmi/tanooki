@@ -1,20 +1,33 @@
-/* General styles */
+/* General styles — reader-owned body type; editorial headings. */
 .epub-content {
   font-family: Georgia, serif;
   line-height: 1.5;
   margin: 0;
-  padding: 0 20px;
+  padding: 0 1.25em;
 }
 
-.epub-content h1, .epub-content  h2, .epub-content h3, .epub-content h4, .epub-content h5, .epub-content h6 {
-  font-family: Arial, sans-serif;
-  line-height: 1.2;
+.epub-content h1,
+.epub-content h2,
+.epub-content h3,
+.epub-content h4,
+.epub-content h5,
+.epub-content h6 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  line-height: 1.25;
 }
 
 /* Paragraphs */
 .epub-content p {
-  margin: 0 0 1em 0;
-  text-indent: 1.5em;
+  margin: 0 0 0.85em 0;
+  text-indent: 1.25em;
+}
+
+.epub-content .chapter-title + .chapter-rule + p,
+.epub-content .chapter-title + p,
+.epub-content h1 + p,
+.epub-content h2 + p,
+.epub-content h3 + p {
+  text-indent: 0;
 }
 
 /* Word character frames paste as nowrap plus a red background. */
@@ -33,46 +46,73 @@
 
 /* Images */
 .epub-content img {
+  display: block;
   max-width: 100%;
   height: auto;
-}
-
-.epub-content iframe {
-  display: block !important;
-  width: 100% !important;
-  max-width: 48rem;
-  height: auto !important;
-  aspect-ratio: 16 / 9;
   margin: 1em auto;
-  border: 0;
 }
 
-/* Tables */
+.epub-content .epub-missing-image,
+.epub-content .epub-media-placeholder {
+  display: block;
+  text-indent: 0;
+  text-align: center;
+  font-style: italic;
+  opacity: 0.75;
+  margin: 1em 0;
+}
+
+/* Tables — currentColor so night mode does not force a light gray. */
 .epub-content table {
   border-collapse: collapse;
   margin: 1em 0;
 }
 
-.epub-content th, .epub-content td {
-  border: 1px solid #ccc;
+.epub-content th,
+.epub-content td {
+  border: 1px solid currentColor;
   padding: 0.5em;
 }
 
+.epub-content th {
+  opacity: 0.92;
+}
+
 /* Lists */
-.epub-content ul, .epub-content ol {
+.epub-content ul,
+.epub-content ol {
   margin: 1em 0 1em 2em;
+}
+
+.epub-content li p {
+  text-indent: 0;
 }
 
 /* Blockquotes */
 .epub-content blockquote {
-  margin: 1em 2em;
+  margin: 1em 0 1em 0.5em;
+  padding-left: 0.85em;
+  border-left: 0.15em solid currentColor;
   font-style: italic;
+  opacity: 0.95;
 }
 
-/* Links */
+.epub-content blockquote p {
+  text-indent: 0;
+}
+
+/* Horizontal rules */
+.epub-content hr {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.35;
+  margin: 1.5em 15%;
+}
+
+/* Links — inherit so night mode stays readable */
 .epub-content a {
-  color: #0000FF;
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* EPUB 3 footnotes. The word is the popup trigger. Asides stay visible for readers
@@ -92,14 +132,28 @@
   margin: 0;
 }
 
-/* Translator notes. Inline color is stripped; this gray is the book color. */
+/* Translator notes. Prefer opacity over a fixed gray that fails in night mode. */
 .epub-content .explanation {
-  color: #4b5563;
+  color: inherit;
+  opacity: 0.72;
+  font-size: 0.95em;
 }
 
-/* Chapter titles */
+/* Chapter titles — editorial, with a thin rule under the heading. */
 .epub-content .chapter-title {
-  font-size: 2em;
+  font-size: 1.45em;
+  font-weight: 500;
   text-align: center;
-  margin: 2em 0 1em;
+  margin: 2.25em 0 0;
+  text-indent: 0;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.epub-content .chapter-rule {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.35;
+  width: 3.75em;
+  margin: 0.55em auto 1.5em;
 }

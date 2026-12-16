@@ -77,6 +77,24 @@ module Pokemons
       assert_nil roll(user: @user)
     end
 
+    test 'incense forces a roll even during catch cooldown and the encounter gap' do
+      @user.trainer_profile.update!(last_catch_at: 1.hour.ago, item_effects: { 'incense' => true })
+      @session[:pokemon_catch_last_seen] = 1.hour.ago
+
+      ticket = roll(user: @user, dice: 1.0)
+
+      assert ticket
+      assert WildCatch.verifier.verified(ticket)['i']
+    end
+
+    test 'showing an incense pop-up spends incense' do
+      @user.trainer_profile.update!(item_effects: { 'incense' => true })
+
+      show(user: @user)
+
+      assert_nil @user.trainer_profile.reload.item_effect('incense')
+    end
+
     test 'the chance is 2%' do
       assert_nil roll(user: @user, dice: WildCatch::ENCOUNTER_CHANCE + 0.01)
       assert roll(user: @user, dice: WildCatch::ENCOUNTER_CHANCE - 0.001)

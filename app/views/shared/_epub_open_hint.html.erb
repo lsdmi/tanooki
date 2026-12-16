@@ -1,0 +1,15 @@
+<%# Collapse: how to open an EPUB (fiction About + Studio exports). %>
+<details class="group border border-line/70 border-l-2 border-l-brand/50 bg-surface/55 backdrop-blur-sm">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-brand-subtle/20 [&::-webkit-details-marker]:hidden">
+    <span class="text-[11px]/4 font-semibold uppercase tracking-[0.14em] text-fg-brand"><%= t('books.epub_open.title') %></span>
+    <svg class="size-3.5 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+    </svg>
+  </summary>
+  <ul class="space-y-2 border-t border-line/60 px-4 py-3 text-xs/5 text-fg-muted">
+    <li><span class="font-medium text-fg-secondary"><%= t('books.epub_open.apple_label') %></span> — <%= t('books.epub_open.apple') %></li>
+    <li><span class="font-medium text-fg-secondary"><%= t('books.epub_open.kindle_label') %></span> — <%= t('books.epub_open.kindle') %></li>
+    <li><span class="font-medium text-fg-secondary"><%= t('books.epub_open.android_label') %></span> — <%= t('books.epub_open.android') %></li>
+    <li><span class="font-medium text-fg-secondary"><%= t('books.epub_open.studio_label') %></span> — <%= t('books.epub_open.studio') %></li>
+  </ul>
+</details>

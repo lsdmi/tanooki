@@ -1,68 +1,141 @@
+/* Front matter — title page, contents, volume breaks, colophon. Night-safe. */
 .epub-cover {
-  font-family: 'Roboto', sans-serif;
-  text-align: center;
-  background-color: #f0f0f0;
-  color: #333;
-  line-height: 1.6;
-  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color: inherit;
+  line-height: 1.45;
+  margin: 0;
+  padding: 0.85em 1.25em 1.75em;
+  text-align: start;
+  background: transparent;
 }
-.epub-cover .container {
-  max-width: 800px;
-  margin: 0 auto;
-  background-color: white;
-  padding: 30px;
-  border-radius: 10px;
+
+.epub-cover .kicker {
+  margin: 0;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.72;
 }
-.epub-cover .cover-image {
-  max-width: 100%;
-  height: auto;
-  border-radius: 10px;
-  object-fit: cover;
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
-  margin-bottom: 20px;
+
+.epub-cover .rule {
+  border: 0;
+  border-top: 1px solid #b45309;
+  opacity: 0.55;
+  margin: 0.45em 0 0.85em;
+  width: 3.75em;
 }
-.epub-cover .fiction-title {
-  font-size: 32px;
-  font-weight: 700;
-  margin: 20px 0 10px;
-  color: #2c3e50;
+
+.epub-cover .title {
+  font-family: "Times New Roman", Times, "Noto Serif", "DejaVu Serif", serif;
+  font-size: 1.85em;
+  font-weight: 500;
+  line-height: 1.22;
+  margin: 0 0 0.3em;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
 }
-.epub-cover .display-title {
-  font-size: 24px;
+
+.epub-cover .subtitle {
+  font-family: "Times New Roman", Times, "Noto Serif", "DejaVu Serif", serif;
+  font-size: 1.15em;
+  font-weight: 400;
   font-style: italic;
-  margin: 0 0 30px;
-  color: #34495e;
+  line-height: 1.35;
+  margin: 0 0 0.95em;
+  opacity: 0.88;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
-.epub-cover .author, .epub-cover .translator {
-  font-size: 18px;
-  margin: 15px 0;
-  color: #7f8c8d;
+
+.epub-cover .meta {
+  font-size: 0.92em;
+  margin: 0 0 0.35em;
+  opacity: 0.85;
+  line-height: 1.4;
 }
+
+.epub-cover .meta-sep {
+  opacity: 0.45;
+}
+
 .epub-cover .version {
-  font-size: 14px;
-  margin: 15px 0;
-  color: #95a5a6;
+  font-size: 0.82em;
+  margin: 0 0 0.85em;
+  opacity: 0.68;
 }
+
 .epub-cover .source {
-  font-size: 16px;
-  margin: 30px 0;
+  font-size: 0.88em;
+  margin: 0.85em 0 0;
 }
-.epub-cover .source a {
-  color: #3498db;
-  text-decoration: none;
-  font-weight: bold;
-}
-.epub-cover .source a:hover {
+
+.epub-cover .source a,
+.epub-cover .source a:link,
+.epub-cover .source a:visited {
+  color: inherit;
+  font-weight: inherit;
   text-decoration: underline;
 }
-.epub-cover .disclaimer {
-  font-size: 14px;
+
+.epub-cover .legal {
+  font-size: 0.82em;
   font-style: italic;
-  margin-top: 30px;
-  color: #95a5a6;
-  text-align: justify;
-  padding: 20px;
-  border: 1px solid #ecf0f1;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+  line-height: 1.45;
+  text-align: start;
+  margin: 1.5em 0 0;
+  opacity: 0.68;
+}
+
+/* Volume break: slightly larger breathing room around the volume title. */
+.epub-cover.epub-volume {
+  padding-top: 2.5em;
+}
+
+.epub-cover.epub-volume .title {
+  font-size: 1.55em;
+}
+
+/* HTML contents list. */
+.epub-cover .contents-nav {
+  margin: 1.25em 0 0;
+  padding: 0;
+}
+
+.epub-cover .contents-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.epub-cover .contents-nav > ol > li {
+  margin: 0 0 0.65em;
+}
+
+.epub-cover .contents-nav ol ol {
+  margin: 0.35em 0 0.15em 0.85em;
+}
+
+.epub-cover .contents-nav li {
+  font-size: 0.95em;
+  line-height: 1.4;
+  margin: 0 0 0.35em;
+}
+
+.epub-cover .contents-nav a,
+.epub-cover .contents-nav a:link,
+.epub-cover .contents-nav a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.epub-cover .contents-volume {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.epub-cover .contents-chapter {
+  opacity: 0.85;
 }

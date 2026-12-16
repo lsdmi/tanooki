@@ -23,14 +23,26 @@ module PropshaftDevManifest
   end
 
   def refresh!(manifest_path = Rails.application.config.assets.manifest_path)
+    attempts = 0
+    begin
+      write_manifest!(manifest_path)
+    rescue Errno::ENOENT
+      # Parallel tests may delete a sibling worker's temp build between scan and open.
+      attempts += 1
+      raise if attempts > 2
+
+      retry
+    end
+    reset_resolver!(manifest_path)
+    manifest_path
+  end
+
+  def write_manifest!(manifest_path)
     load_path = Rails.application.assets.load_path
     load_path.cache_sweeper.execute_if_updated
 
     manifest_path.dirname.mkpath
     File.write(manifest_path, load_path.manifest.to_json)
-    reset_resolver!(manifest_path)
-
-    manifest_path
   end
 
   # Another process (tests, rails runner, rake) may have rewritten the manifest, which makes it fresh

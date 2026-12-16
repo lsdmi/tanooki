@@ -1,31 +1,21 @@
 # frozen_string_literal: true
 
 module Books
-  # Renders a complete EPUB cover XHTML document for a chapter.
+  # Renders the text title page for an EPUB (cover art lives on EpubCoverImagePage).
   class EpubCoverPage
-    def self.generate(chapter, volume_title = nil, cover_href: nil, version_date: nil)
-      new(chapter, volume_title, cover_href:, version_date:).generate
+    def self.generate(chapter, volume_title = nil)
+      new(chapter, volume_title).generate
     end
 
-    def initialize(chapter, volume_title = nil, cover_href: nil, version_date: nil)
+    def initialize(chapter, volume_title = nil)
       @chapter = chapter
       @volume_title = volume_title
-      @cover_href = cover_href
-      @version_date = version_date
     end
 
     def generate
-      render_html
-    end
-
-    private
-
-    attr_reader :chapter, :volume_title
-
-    def render_html
       <<-HTML
       <!DOCTYPE html>
-      <html xmlns="http://www.w3.org/1999/xhtml">
+      <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
       <head>
         <title>#{title}</title>
         <style>
@@ -33,24 +23,26 @@ module Books
         </style>
       </head>
       <body class="epub-cover">
-        <div class="container">
-          #{cover_content}
-        </div>
+        #{cover_content}
       </body>
       </html>
       HTML
     end
+
+    private
+
+    attr_reader :chapter, :volume_title
 
     def title
       volume_title || chapter.title
     end
 
     def cover_styles
-      @cover_styles ||= Rails.root.join('app/assets/stylesheets/epub_cover.css').read
+      EpubFrontMatterCss.read
     end
 
     def cover_content
-      EpubCoverContent.new(chapter, volume_title:, cover_href: @cover_href, version_date: @version_date).build
+      EpubCoverContent.new(chapter, volume_title:).build
     end
   end
 end

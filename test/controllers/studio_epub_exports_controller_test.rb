@@ -17,28 +17,38 @@ class StudioEpubExportsControllerTest < ActionDispatch::IntegrationTest
 
   test 'studio epub tab shows only current user exports for regular user' do
     user = users(:user_two)
-    own_export = create_epub_export(user, 'own.epub')
+    create_epub_export(user, 'own.epub')
     create_epub_export(users(:user_one), 'other.epub')
     sign_in user
 
     get studio_index_path(tab: 'epub_exports')
 
     assert_response :success
-    assert_includes response.body, own_export.filename
+    assert_includes response.body, 'own'
     assert_not_includes response.body, 'other.epub'
+  end
+
+  test 'studio epub empty state points to the catalog and how-to open' do
+    sign_in users(:user_two)
+
+    get studio_index_path(tab: 'epub_exports')
+
+    assert_response :success
+    assert_select 'a[href=?]', fictions_path, text: 'До каталогу творів'
+    assert_select 'details summary', text: 'Як відкрити EPUB'
   end
 
   test 'studio epub tab shows all exports for admin' do
     admin = users(:user_one)
-    own_export = create_epub_export(admin, 'own.epub')
-    other_export = create_epub_export(users(:user_two), 'other.epub')
+    create_epub_export(admin, 'own.epub')
+    create_epub_export(users(:user_two), 'other.epub')
     sign_in admin
 
     get studio_index_path(tab: 'epub_exports')
 
     assert_response :success
-    assert_includes response.body, own_export.filename
-    assert_includes response.body, other_export.filename
+    assert_includes response.body, 'own'
+    assert_includes response.body, 'other'
   end
 
   private

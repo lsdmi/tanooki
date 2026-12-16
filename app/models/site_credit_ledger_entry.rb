@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # One balance change for users.site_credits. Append-only; sum(delta) should match balance
-# for entries created after PB-54 (legacy balances have no historical rows).
+# for entries created after the ledger existed (legacy balances have no historical rows).
 class SiteCreditLedgerEntry < ApplicationRecord
   REASONS = %w[
     bmc_grant

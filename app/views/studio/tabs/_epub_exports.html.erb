@@ -6,10 +6,12 @@
      data-controller="epub-exports-poll"
      data-epub-exports-poll-active-value="<%= has_pending %>"
      data-epub-exports-poll-url-value="<%= studio_section_path(section: 'exports', page: pagy&.page) %>">
-  <div class="flex flex-wrap items-baseline justify-between gap-2">
+  <div class="flex flex-col gap-3">
     <p class="text-xs text-fg-muted">
-      Останні згенеровані EPUB-файли доступні протягом <span class="font-medium text-fg-secondary">24 годин</span>.
+      <%= t('studio.epub_exports.ttl_before') %>
+      <span class="font-medium text-fg-secondary"><%= t('studio.epub_exports.ttl_emphasis', hours: 24) %></span><%= t('studio.epub_exports.ttl_after') %>
     </p>
+    <%= render 'shared/epub_open_hint' %>
   </div>
 
   <% if epub_export_requests.any? %>
@@ -18,12 +20,14 @@
         <article class="flex items-center justify-between gap-3 px-3.5 py-3 transition-colors hover:bg-brand-subtle/20 sm:px-4">
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-medium text-fg">
-              <%= export_request.filename.presence || export_request.volume_title.presence || "EPUB ##{export_request.id}" %>
+              <%= epub_export_heading(export_request) %>
             </p>
             <p class="mt-0.5 text-xs tabular-nums text-fg-subtle">
+              <%= epub_export_kind_label(export_request) %>
+              <span aria-hidden="true" class="text-line-strong">·</span>
               <%= l(export_request.created_at, format: :short_datetime) %>
               <span aria-hidden="true" class="text-line-strong">·</span>
-              <%= export_request.status_label %>
+              <%= epub_export_status_text(export_request) %>
             </p>
           </div>
 
@@ -32,14 +36,14 @@
               <%= ui_button(corners: :square, as: :link,
                             href: url_for(controller: :downloads, action: :epub_export_file, token: export_request.token, only_path: true),
                             size: :sm,
-                            label: 'Завантажити',
+                            label: t('studio.epub_exports.download'),
                             html: { data: { turbo: false } }) %>
             <% elsif export_request.failed? %>
-              <span class="text-xs text-status-danger-solid"><%= export_request.error_message.presence || t('downloads.alerts.error') %></span>
+              <span class="text-xs text-status-danger-solid"><%= epub_export_error_text(export_request) %></span>
             <% else %>
               <span class="inline-flex items-center gap-1.5 text-xs text-fg-muted">
                 <span class="size-1.5 animate-pulse bg-brand" aria-hidden="true"></span>
-                Готується...
+                <%= epub_export_status_text(export_request) %>
               </span>
             <% end %>
           </div>
@@ -57,8 +61,12 @@
     <% end %>
   <% else %>
     <div class="border border-line/70 bg-surface/55 p-6 backdrop-blur-sm sm:p-8">
-      <h3 class="text-base font-semibold text-fg">У вас ще немає EPUB-завантажень</h3>
-      <p class="mt-1.5 text-sm text-fg-muted">Коли ви створите EPUB, він з'явиться тут.</p>
+      <h3 class="text-base font-semibold text-fg"><%= t('studio.epub_exports.empty_title') %></h3>
+      <p class="mt-1.5 text-sm text-fg-muted"><%= t('studio.epub_exports.empty_body') %></p>
+      <p class="mt-3 text-sm">
+        <%= link_to t('studio.epub_exports.empty_catalog'), fictions_path,
+                    class: 'font-medium text-fg-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:decoration-brand' %>
+      </p>
     </div>
   <% end %>
 </div>

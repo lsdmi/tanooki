@@ -22,6 +22,21 @@ module Admin
       assert_match I18n.t('site_credits.reasons.spend_feature_request'), response.body
     end
 
+    test 'shows none when membership tier is blank' do
+      get admin_user_path(@member)
+
+      assert_response :success
+      assert_match I18n.t('admin.users.tiers.none'), response.body
+    end
+
+    test 'shows membership tier when set' do
+      @member.update!(buymeacoffee_tier: 'patron')
+      get admin_user_path(@member)
+
+      assert_response :success
+      assert_match I18n.t('admin.users.tiers.patron'), response.body
+    end
+
     test 'non-admin is redirected' do
       sign_in @member
       get admin_user_path(@member)

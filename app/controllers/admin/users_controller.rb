@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Admin
-  # Shows a member's Baka credits balance and recent ledger (PB-54).
+  # Shows a member's Baka credits balance and recent ledger.
   class UsersController < ApplicationController
     LEDGER_LIMIT = 40
 

@@ -43,13 +43,21 @@ module Pokemons
       def apply_simple!(effect)
         return clear_cooldown!(:training) if effect == 'clear_training_cooldown'
         return clear_cooldown!(:battle) if effect == 'clear_battle_cooldown'
+        return arm_incense! if effect == 'incense'
 
         flag_effects = {
-          'incense' => 'incense', 'lucky_egg' => 'lucky_egg',
-          'reroll_ticket' => 'reroll_ticket', 'x_attack' => 'x_attack'
+          'lucky_egg' => 'lucky_egg', 'reroll_ticket' => 'reroll_ticket', 'x_attack' => 'x_attack'
         }
         flag = flag_effects[effect]
         set_flag!(flag, true, "pokemons.items.used.#{flag}") if flag
+      end
+
+      # Forces the next wild pop-up and clears catch cooldown so that encounter is claimable.
+      def arm_incense!
+        effects = @profile.item_effects.is_a?(Hash) ? @profile.item_effects.dup : {}
+        effects['incense'] = true
+        @profile.update!(item_effects: effects, last_catch_at: nil)
+        I18n.t('pokemons.items.used.incense')
       end
 
       def clear_cooldown!(kind)

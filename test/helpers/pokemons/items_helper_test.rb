@@ -14,7 +14,7 @@ module Pokemons
     end
 
     test 'flavor copy is pokemon-styled ukrainian' do
-      assert_includes pokemon_item_flavor('incense'), 'Дикі покемони'
+      assert_includes pokemon_item_flavor('incense'), 'диким покемоном'
       assert_equal 'Протеїн', pokemon_item_name('protein')
     end
   end

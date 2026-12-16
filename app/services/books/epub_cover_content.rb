@@ -1,49 +1,46 @@
 # frozen_string_literal: true
 
 module Books
-  # Builds inner HTML for an EPUB cover page.
+  # Builds inner HTML for an EPUB title page (text only — cover art is a separate spine item).
   class EpubCoverContent
-    def initialize(chapter, volume_title: nil, cover_href: nil, version_date: nil)
+    def initialize(chapter, volume_title: nil)
       @chapter = chapter
       @volume_title = volume_title
-      @cover_href = cover_href
-      @version_date = version_date
     end
 
     def build
-      <<-HTML
-      #{cover_image_tag}
-      <div class="fiction-title">#{@chapter.fiction_title}</div>
-      #{display_title_tag}
-      <div class="author">Автор: <b>#{@chapter.author}</b></div>
-      <div class="translator">Переклад: <b>#{translators}</b></div>
-      #{version_tag}
-      <div class="source">Джерело: <a href="https://baka.in.ua/fictions" target="_blank" rel="noopener noreferrer">Бака</a></div>
-      <div class="disclaimer">#{disclaimer_text}</div>
-      HTML
+      (heading_block + [meta_tag, source_tag]).join("\n")
     end
 
     private
 
-    def cover_image_tag
-      return '' if @cover_href.blank?
-
-      alt = ERB::Util.html_escape(@chapter.fiction_title)
-      %(<img src="#{@cover_href}" alt="#{alt}" class="cover-image"/>)
+    def heading_block
+      [
+        %(<p class="kicker">#{I18n.t('books.epub_cover.kicker')}</p>),
+        '<hr class="rule" />',
+        %(<h1 class="title">#{@chapter.fiction_title}</h1>),
+        subtitle_tag
+      ]
     end
 
-    # A whole-fiction cover is titled by the fiction itself, so the second line would only repeat it.
-    def display_title_tag
-      return '' if chapter_title == @chapter.fiction_title
+    # Volume / section line. Whole-fiction covers keep only the fiction title.
+    def subtitle_tag
+      return '' if chapter_title.blank? || chapter_title == @chapter.fiction_title
 
-      %(<div class="display-title">#{chapter_title}</div>)
+      %(<p class="subtitle">#{chapter_title}</p>)
     end
 
-    def version_tag
-      return '' unless @version_date
+    def meta_tag
+      parts = [@chapter.author.presence, translators.presence].compact
+      return '' if parts.empty?
 
-      date = I18n.l(@version_date, format: '%-d %B %Y')
-      %(<div class="version">#{I18n.t('books.epub_cover.version', date:)}</div>)
+      %(<p class="meta">#{parts.join(%(<span class="meta-sep"> · </span>))}</p>)
+    end
+
+    def source_tag
+      href = ERB::Util.html_escape("#{EpubOrigin::HOST}/fictions/#{@chapter.fiction_slug}")
+      label = ERB::Util.html_escape(I18n.t('books.epub_cover.source_label'))
+      %(<p class="source"><a href="#{href}">#{label}</a></p>)
     end
 
     def chapter_title
@@ -52,10 +49,6 @@ module Books
 
     def translators
       @chapter.scanlators.map(&:title).to_sentence
-    end
-
-    def disclaimer_text
-      I18n.t('books.epub_cover.disclaimer')
     end
   end
 end

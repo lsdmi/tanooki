@@ -15,6 +15,7 @@ module Fictions
 
       assert_selector 'a[href="#chapters"][data-action="tabs#jump"][data-tabs-tab-param="chapters"]',
                       text: /Завантаження EPUB.*По томах у вкладці «Розділи»/m
+      assert_selector 'details summary', text: 'Як відкрити EPUB'
     end
 
     test 'a reader is told the whole fiction is available when it can be downloaded as one file' do

@@ -1,7 +1,7 @@
 <%# locals: (dex_leaderboard:, opponent:, cooldown:, can_reroll:, has_party: true) %>
 <section class="flex flex-col gap-4" aria-label="Арена" style="view-transition-name: pokemon-arena">
   <div class="flex items-center justify-between gap-2">
-    <h2 class="border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">Арена</h2>
+    <h2 class="border-l-2 border-brand pl-2.5 text-xs font-semibold uppercase tracking-wider text-fg-muted">Арена</h2>
     <% if can_reroll && opponent %>
       <%= form_with url: regenerate_pokemon_opponent_path, data: { turbo_stream: true } do %>
         <%= button_tag type: 'submit', title: 'Обрати іншого суперника',

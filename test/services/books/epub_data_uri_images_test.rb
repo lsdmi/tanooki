@@ -5,6 +5,7 @@ require 'test_helper'
 module Books
   class EpubDataUriImagesTest < ActiveSupport::TestCase
     TINY_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+    TINY_PNG_BYTES = Base64.decode64(TINY_PNG)
 
     test 'extract replaces data uri src with epub image path and adds manifest item' do
       book = GEPUB::Book.new
@@ -16,14 +17,50 @@ module Books
       assert manifest_item_for(book, 'chapter_1', 0)
     end
 
-    test 'leaves non-data-uri images unchanged' do
+    test 'packages remote https images when the fetcher returns bytes' do
       book = GEPUB::Book.new
-      html = %(<p><img src="https://example.com/a.png"></p>)
+      html = %(<p><img src="https://example.test/a.png" alt="art"></p>)
+
+      EpubRemoteImageFetcher.stub(:fetch, ->(*) { [TINY_PNG_BYTES, 'png'] }) do
+        result = EpubDataUriImages.extract!(html, book: book, chapter_key: 'chapter_1')
+
+        assert_includes result, '../images/chapter_1_0'
+        assert_not_includes result, 'https://example.test/a.png'
+      end
+    end
+
+    test 'replaces failed remote images with a placeholder link' do
+      book = GEPUB::Book.new
+      html = %(<p><img src="https://example.test/missing.png" alt="cover art"></p>)
+
+      EpubRemoteImageFetcher.stub(:fetch, ->(*) { [nil, nil] }) do
+        result = EpubDataUriImages.extract!(html, book: book, chapter_key: 'chapter_1')
+
+        assert_includes result, 'epub-missing-image'
+        assert_includes result, 'href="https://example.test/missing.png"'
+        assert_not_includes result, '<img'
+      end
+    end
+
+    test 'packages active storage redirect paths from chapter HTML' do
+      book = GEPUB::Book.new
+      blob = store_chapter_image
+      redirect = "/rails/active_storage/blobs/redirect/#{blob.signed_id}/image.png"
+      html = %(<p><img src="#{redirect}"></p>)
 
       result = EpubDataUriImages.extract!(html, book: book, chapter_key: 'chapter_1')
 
-      assert_includes result, 'https://example.com/a.png'
-      assert_empty book.manifest.items
+      assert_includes result, '../images/chapter_1_0'
+      assert_not_includes result, '/rails/active_storage'
+    end
+
+    test 'removes empty image tags' do
+      book = GEPUB::Book.new
+      html = %(<p><img /><img src=""></p>)
+
+      result = EpubDataUriImages.extract!(html, book: book, chapter_key: 'chapter_1')
+
+      assert_equal '<p></p>', result
     end
 
     test 'embeds stored chapter images linked by URL' do

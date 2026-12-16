@@ -3,11 +3,11 @@
 # Tuned so a regular player (quests + a few ranked wins) can buy one useful item every few days.
 
 prices:
-  incense: 15
   training_tonic: 16
   battle_tonic: 18
   lure: 20
   reroll_ticket: 22
   protein: 25
+  incense: 26
   x_attack: 28
   lucky_egg: 30

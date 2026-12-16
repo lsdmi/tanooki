@@ -7,11 +7,6 @@ module Books
 
     module_function
 
-    def write_string(encoded, io)
-      encoded = encoded.delete("\n\r")
-      write_range(encoded, 0, encoded.length, io)
-    end
-
     def write_range(source, start, finish, io)
       pos = start
       while pos < finish

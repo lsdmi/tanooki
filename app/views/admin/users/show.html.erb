@@ -6,6 +6,12 @@
   </p>
   <h1 class="mt-2 text-2xl font-normal text-fg"><%= @user.name %></h1>
   <p class="mt-1 text-sm text-fg-muted"><%= @user.email %></p>
+  <p class="mt-2 text-sm text-fg-secondary">
+    <%= t('admin.users.membership_tier') %>:
+    <span class="font-medium text-fg">
+      <%= @user.buymeacoffee_tier.present? ? t("admin.users.tiers.#{@user.buymeacoffee_tier}") : t('admin.users.tiers.none') %>
+    </span>
+  </p>
 
   <div class="mt-8 rounded-xl border border-line bg-main p-4">
     <h2 class="text-base font-medium text-fg"><%= t('admin.users.balance') %></h2>

@@ -46,6 +46,20 @@ module Fictions
       assert_equal 'Файл буде зібрано при завантаженні', whole_epub_version_label(eligibility)
     end
 
+    test 'prebuild hint shows when there is no ready shared file' do
+      eligibility = Books::FictionEpubEligibility.new(@fiction)
+
+      assert_equal 'Якщо не завантажите зараз — популярні твори можуть зібратися вночі.',
+                   whole_epub_prebuild_hint(eligibility)
+    end
+
+    test 'prebuild hint is hidden when a ready file exists' do
+      eligibility = Books::FictionEpubEligibility.new(@fiction)
+      ready_shared_export(eligibility, built_at: Time.zone.local(2026, 9, 20, 12))
+
+      assert_nil whole_epub_prebuild_hint(eligibility)
+    end
+
     private
 
     def user_signed_in?

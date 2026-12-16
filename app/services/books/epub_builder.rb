@@ -17,28 +17,74 @@ module Books
     end
 
     def build
-      record_processing_step('cover')
+      chapters = chapters_scope.includes(:fiction, :scanlators).to_a
       book = GEPUB::Book.new
-      book.ordered do
-        add_cover(book)
-        add_chapters(book)
-      end
-      book
+      EpubMetadata.apply!(book, chapters:, volume_title: @volume_title, fiction_version_at: @fiction_version_at)
+      finish_book(book, chapters)
     end
 
     private
 
-    def chapters_scope
-      self.class.chapters_scope(@rich_text_ids)
+    def finish_book(book, chapters)
+      chapter_hrefs = chapter_href_map(chapters)
+      volume_hrefs = volume_href_map(chapters)
+      add_spine(book, chapters, chapter_hrefs, volume_hrefs)
+      EpubToc.apply!(book, chapters:, chapter_hrefs:, volume_hrefs:)
+      book.generate_nav_doc(I18n.t('books.epub.toc_title'))
+      book
     end
 
-    def add_cover(book)
-      chapter = chapters_scope.first
-      cover_href = attach_cover_image(book, chapter)
-      cover_page = EpubCoverPage.generate(chapter, cover_title(chapter), cover_href:, version_date:)
-      book.add_item('text/cover.xhtml', content: StringIO.new(cover_page))
-          .landmark(type: 'cover', title: 'Обкладинка')
-      GC.start(full_mark: false)
+    def add_spine(book, chapters, chapter_hrefs, volume_hrefs)
+      book.ordered do
+        add_front_matter(book, chapters.first)
+        record_processing_step('contents')
+        EpubCoverSpine.add_contents!(book, chapters:, chapter_hrefs:, volume_hrefs:)
+        add_body(book, chapters, chapter_hrefs, volume_hrefs)
+        record_processing_step('colophon')
+        EpubCoverSpine.add_colophon!(book, chapters.first, version_date:)
+      end
+    end
+
+    def add_front_matter(book, chapter)
+      record_processing_step('cover')
+      EpubCoverSpine.add_cover!(book, chapter, volume_title: cover_title(chapter))
+    end
+
+    def add_body(book, chapters, chapter_hrefs, volume_hrefs)
+      inserted_volumes = {}
+      chapters.each_with_index do |chapter, index|
+        maybe_add_volume_page!(book, chapter, volume_hrefs, inserted_volumes)
+        add_chapter(book, chapter, index, chapters.size, chapter_hrefs.fetch(chapter.id))
+      end
+    end
+
+    def maybe_add_volume_page!(book, chapter, volume_hrefs, inserted_volumes)
+      volume = EpubToc.volume_key(chapter.volume_number)
+      return unless volume
+      return unless volume_hrefs.key?(volume)
+      return if inserted_volumes[volume]
+
+      record_processing_step("volume #{volume}")
+      href = volume_hrefs.fetch(volume)
+      book.add_item(href, content: StringIO.new(EpubVolumePage.generate(volume)))
+      inserted_volumes[volume] = true
+    end
+
+    def chapter_href_map(chapters)
+      total = chapters.size
+      chapters.each_with_index.to_h { |chapter, index| [chapter.id, chapter_href(index, total)] }
+    end
+
+    def volume_href_map(chapters)
+      return {} unless EpubToc.nested?(chapters)
+
+      EpubToc.normalize_volume_hrefs(
+        EpubToc.nonzero_volumes(chapters).index_with { |volume| EpubVolumePage.href(volume) }
+      )
+    end
+
+    def chapters_scope
+      self.class.chapters_scope(@rich_text_ids)
     end
 
     # A whole-fiction file is titled by the fiction, not by whichever chapter happens to come first.
@@ -53,54 +99,19 @@ module Books
       @fiction_version_at&.in_time_zone&.to_date
     end
 
-    def attach_cover_image(book, chapter)
-      record_processing_step('cover_image')
-      attachment = EpubCoverAttachment.smallest_for(chapter.fiction)
-      binary, extension = EpubDataUriImageOptimizer.optimize_attachment(attachment)
-      return nil if binary.blank?
-
-      href = "images/cover.#{extension}"
-      book.add_item(href, content: StringIO.new(binary))
-      "../#{href}"
-    rescue ActiveStorage::FileNotFoundError, ActiveStorage::IntegrityError
-      nil
-    end
-
-    def add_chapters(book)
-      chapter_ids = chapters_scope.pluck(:id)
-      if chapter_ids.size == 1
-        add_single_chapter(book, Chapter.find(chapter_ids.first))
-      else
-        add_multiple_chapters(book, chapter_ids)
-      end
-    end
-
-    def add_single_chapter(book, chapter)
-      record_processing_step('chapter 1/1')
-      html = chapter_html(book, chapter, 'chapter_1')
-      book.add_item('text/content.xhtml')
-          .add_content(StringIO.new(html))
-          .toc_text(EpubChapterHtml.title(chapter))
-          .landmark(type: 'bodymatter', title: EpubChapterHtml.title(chapter))
-      GC.start(full_mark: false)
-    end
-
-    def add_multiple_chapters(book, chapter_ids)
-      chapter_ids.each_with_index do |chapter_id, index|
-        add_numbered_chapter(book, chapter_id, index, chapter_ids.size)
-      end
-    end
-
-    def add_numbered_chapter(book, chapter_id, index, total)
+    def add_chapter(book, chapter, index, total, href)
       record_processing_step("chapter #{index + 1}/#{total}")
-      chapter = Chapter.find(chapter_id)
-      chapter_key = "chapter_#{index + 1}"
+      chapter_key = total == 1 ? 'chapter_1' : "chapter_#{index + 1}"
       html = chapter_html(book, chapter, chapter_key)
-      book.add_item("text/chapter_#{index + 1}.xhtml")
-          .add_content(StringIO.new(html))
-          .toc_text(EpubChapterHtml.title(chapter))
-          .landmark(type: 'bodymatter', title: EpubChapterHtml.title(chapter))
+      item = book.add_item(href, content: StringIO.new(html))
+      # One bodymatter landmark: readers use it as "start reading", not a TOC duplicate.
+      item.landmark(type: 'bodymatter', title: EpubChapterHtml.title(chapter)) if index.zero?
       GC.start(full_mark: false)
+      href
+    end
+
+    def chapter_href(index, total)
+      total == 1 ? 'text/content.xhtml' : "text/chapter_#{index + 1}.xhtml"
     end
 
     def chapter_html(book, chapter, chapter_key)

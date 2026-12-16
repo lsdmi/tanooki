@@ -42,6 +42,13 @@ module Chapters
       assert_empty Images.blobs_in(html)
     end
 
+    test 'resolves redirect urls whose signature no longer verifies' do
+      payload = Base64.strict_encode64({ _rails: { data: @blob.id, pur: 'blob_id' } }.to_json)
+      url = "/rails/active_storage/blobs/redirect/#{payload}--deadbeef/#{@blob.filename}"
+
+      assert_equal @blob, Images.blob_for_url(url)
+    end
+
     private
 
     def with_cdn_host(host)

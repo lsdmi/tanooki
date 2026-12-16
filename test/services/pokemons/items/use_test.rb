@@ -32,6 +32,17 @@ module Pokemons
         assert_nil @profile.reload.last_training_at
       end
 
+      test 'incense arms the next wild pop-up and clears catch cooldown' do
+        @profile.update!(last_catch_at: 1.hour.ago)
+        Grant.call(@user, item_key: 'incense')
+
+        assert Use.call(@user, item_key: 'incense')
+        @profile.reload
+
+        assert @profile.item_effect('incense')
+        assert_nil @profile.last_catch_at
+      end
+
       test 'lure stores a pokemon type key' do
         Grant.call(@user, item_key: 'lure')
 

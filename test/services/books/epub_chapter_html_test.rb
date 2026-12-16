@@ -67,18 +67,29 @@ module Books
       assert_not_includes body, 'background'
     end
 
-    test 'keeps weight and indent next to a Word frame' do
+    test 'keeps weight and padding next to a Word frame' do
       body = word_frame_epub_body
 
       assert_includes body, 'font-weight: 700'
       assert_includes body, 'padding-left: 2em'
     end
 
-    test 'keeps the book stylesheet line-height and link color' do
+    test 'drops pasted text-indent and margin so the book stylesheet owns spacing' do
+      body = epub_html_for_body(
+        '<p style="text-indent: 14px; margin: 0; font-weight: 700">Рядок</p>'
+      ).split('<body', 2).last
+
+      assert_not_includes body, 'text-indent'
+      assert_not_includes body, 'margin: 0'
+      assert_includes body, 'font-weight: 700'
+    end
+
+    test 'keeps the book stylesheet line-height and inherited link color' do
       html = reader_style_html
 
       assert_includes html, 'line-height: 1.5'
-      assert_includes html, 'color: #0000FF'
+      assert_includes html, 'color: inherit'
+      assert_not_includes html, 'color: #0000FF'
     end
 
     test 'skips regexp normalization for very large chapter bodies' do

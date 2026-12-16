@@ -98,7 +98,10 @@ module Studio
     def epub_exports_content_loader
       EpubExportRequest.sync_processing_for(user)
       scope = user.admin? ? EpubExportRequest.all : user.epub_export_requests
-      @pagy, @epub_export_requests = pagy(scope.includes(:file_attachment).order(created_at: :desc), limit: 10)
+      @pagy, @epub_export_requests = pagy(
+        scope.includes(:file_attachment, :fiction).order(created_at: :desc),
+        limit: 10
+      )
     end
 
     def fiction_base_scope

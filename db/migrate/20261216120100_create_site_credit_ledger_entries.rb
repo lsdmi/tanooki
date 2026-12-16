@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Append-only ledger for users.site_credits (PB-54).
+# Append-only ledger for users.site_credits.
 class CreateSiteCreditLedgerEntries < ActiveRecord::Migration[8.0]
   def change
     create_table :site_credit_ledger_entries do |t|

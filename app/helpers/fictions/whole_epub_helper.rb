@@ -19,5 +19,14 @@ module Fictions
 
       t('fictions.chapters_tab.whole_epub.version', date: l(built_at.to_date, format: '%-d %B %Y'))
     end
+
+    # Nightly PrebuildFictionEpubsJob may queue a missing whole-fiction file for popular finished works.
+    def whole_epub_prebuild_hint(eligibility)
+      return unless eligibility
+      return if Books::FictionEpubEligibility.disabled?
+      return if EpubExportRequest.ready_shared_built_at(eligibility)
+
+      t('fictions.chapters_tab.whole_epub.prebuild_hint')
+    end
   end
 end
