@@ -8,7 +8,13 @@ module Fictions
       Rails.cache.delete(IndexShowcase::CACHE_KEY)
       @fiction = fictions(:one)
       @fiction.scanlator_ids = @fiction.scanlators.ids
-      @fiction.update!(short_description: 'Коротко про твір для слайда вітрини')
+      @fiction.update!(
+        short_description: 'Коротко про твір для слайда вітрини',
+        chapter_count: 3,
+        last_chapter_at: 1.day.ago,
+        completed_at: nil,
+        paused_at: nil
+      )
     end
 
     test 'samples a fiction with a banner and a short description' do
@@ -27,6 +33,27 @@ module Fictions
     test 'drops a work licensed after its id was cached' do
       with_pool { IndexShowcase.for_index.load }
       license!
+      showcase = with_pool { IndexShowcase.for_index }
+
+      assert_empty showcase
+    end
+
+    test 'never samples a stale unfinished work' do
+      @fiction.update!(last_chapter_at: 91.days.ago, completed_at: nil)
+      showcase = with_pool { IndexShowcase.for_index }
+
+      assert_empty showcase
+    end
+
+    test 'still samples a finished work without recent chapters' do
+      @fiction.update!(last_chapter_at: 200.days.ago, completed_at: Time.current, paused_at: nil)
+      ids = with_pool { IndexShowcase.for_index.map(&:id) }
+
+      assert_equal [@fiction.id], ids
+    end
+
+    test 'never samples a paused work' do
+      @fiction.update!(paused_at: Time.current, last_chapter_at: 1.day.ago, completed_at: nil)
       showcase = with_pool { IndexShowcase.for_index }
 
       assert_empty showcase

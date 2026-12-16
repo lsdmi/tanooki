@@ -31,6 +31,33 @@ class SiteAnnouncementTest < ActiveSupport::TestCase
     assert row.errors.of_kind?(:cta_path, :invalid)
   end
 
+  test 'schedule_state is active inside the window' do
+    assert_equal :active, build_announcement.schedule_state
+  end
+
+  test 'schedule_state is upcoming before starts_at' do
+    row = build_announcement(starts_at: 1.day.from_now, ends_at: 2.days.from_now)
+
+    assert_equal :upcoming, row.schedule_state
+  end
+
+  test 'schedule_state is past after ends_at' do
+    row = build_announcement(starts_at: 2.days.ago, ends_at: 1.day.ago)
+
+    assert_equal :past, row.schedule_state
+  end
+
+  test 'kind defaults to news' do
+    assert_equal 'news', build_announcement.kind
+  end
+
+  test 'kind must be a known value' do
+    row = build_announcement(kind: 'promo')
+
+    assert_not row.valid?
+    assert row.errors.of_kind?(:kind, :inclusion)
+  end
+
   private
 
   def build_announcement(**attrs)

@@ -68,6 +68,7 @@ uk:
         ends_at: Кінець показу
         priority: Пріоритет
         audience: Аудиторія
+        kind: Тип
     enum:
       rarity:
         common: Поширений
@@ -465,7 +466,11 @@ uk:
       many: "%{count} розділів"
       other: "%{count} розділів"
   site_announcements:
-    kicker: Новина
+    kickers:
+      news: Новина
+      hit: Хіт
+      holiday: Свято
+      awards: Підсумки
     dismiss: Закрити новину
     audiences:
       everyone: Усі
@@ -2356,8 +2361,12 @@ uk:
       created: Кампанію створено.
       updated: Кампанію збережено.
       destroyed: Кампанію видалено.
-      active: Активна
+      active: Зараз на сайті
       inactive: Поза вікном
+      schedule:
+        past: Минула
+        active: Зараз
+        upcoming: Запланована
       audiences:
         everyone: Усі
         signed_in: Лише залогінені

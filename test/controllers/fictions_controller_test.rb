@@ -4,11 +4,13 @@ require 'test_helper'
 
 class FictionsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
+  include FictionPromoRailsHelper
 
   setup do
     sign_in users(:user_one)
     @fiction = fictions(:one)
     @fiction_two = fictions(:two)
+    refresh_fictions_for_promo_rails
   end
 
   test 'should get show' do

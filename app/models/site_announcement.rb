@@ -7,6 +7,7 @@ class SiteAnnouncement < ApplicationRecord
   CTA_MAX = 40
   # "everyone" not "all" — ActiveRecord already defines `.all`.
   AUDIENCES = %w[everyone signed_in trainers].freeze
+  KINDS = %w[news hit holiday awards].freeze
 
   has_many :site_announcement_dismissals, dependent: :delete_all
 
@@ -19,6 +20,7 @@ class SiteAnnouncement < ApplicationRecord
   validates :cta_path, format: { with: %r{\A/(?!/).*\z} }
   validates :priority, numericality: { only_integer: true }
   validates :audience, inclusion: { in: AUDIENCES }
+  validates :kind, inclusion: { in: KINDS }
   validate :ends_after_starts
 
   scope :scheduled, lambda { |at = Time.current|
@@ -27,6 +29,13 @@ class SiteAnnouncement < ApplicationRecord
 
   def active?(at = Time.current)
     at.between?(starts_at, ends_at)
+  end
+
+  def schedule_state(at = Time.current)
+    return :upcoming if at < starts_at
+    return :past if at > ends_at
+
+    :active
   end
 
   private

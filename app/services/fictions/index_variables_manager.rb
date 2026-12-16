@@ -33,7 +33,7 @@ module Fictions
     end
 
     def self.most_reads_ids_cache_key
-      ['most_reads_ids', MOST_READS_INDEX_CARDS, CANDIDATE_POOL]
+      ['most_reads_ids', 'fresh_for_promo_v1', MOST_READS_INDEX_CARDS, CANDIDATE_POOL]
     end
 
     def self.originals_ids_cache_key
@@ -82,23 +82,28 @@ module Fictions
     end
 
     def self.cache_hit_snapshot
-      featured_id = Array(Rails.cache.read(POPULAR_NOVELTY_IDS_CACHE_KEY)).first
-
       {
         showcase: Rails.cache.exist?(IndexShowcase::CACHE_KEY),
         latest_updates: Rails.cache.exist?(LATEST_UPDATES_IDS_CACHE_KEY),
-        most_reads: Rails.cache.exist?(['most_reads_ids', MOST_READS_INDEX_CARDS, CANDIDATE_POOL]),
+        most_reads: Rails.cache.exist?(most_reads_ids_cache_key),
         popular_novelty: Rails.cache.exist?(POPULAR_NOVELTY_IDS_CACHE_KEY),
-        featured_chapter_count: featured_id.present? &&
-          Rails.cache.exist?(popular_novelty_featured_chapter_count_cache_key(featured_id))
+        featured_chapter_count: featured_chapter_count_cached?
       }
     end
+
+    def self.featured_chapter_count_cached?
+      featured_id = Array(Rails.cache.read(POPULAR_NOVELTY_IDS_CACHE_KEY)).first
+      return false if featured_id.blank?
+
+      Rails.cache.exist?(popular_novelty_featured_chapter_count_cache_key(featured_id))
+    end
+    private_class_method :featured_chapter_count_cached?
 
     def self.http_cache_fingerprint
       [
         Rails.cache.read(POPULAR_NOVELTY_IDS_CACHE_KEY),
         Rails.cache.read(LATEST_UPDATES_IDS_CACHE_KEY),
-        Rails.cache.read(['most_reads_ids', MOST_READS_INDEX_CARDS, CANDIDATE_POOL]),
+        Rails.cache.read(most_reads_ids_cache_key),
         Rails.cache.read(IndexShowcase::CACHE_KEY),
         Rails.cache.read(['fiction_index/originals_ids', ORIGINALS_INDEX_CARDS, CANDIDATE_POOL]),
         Rails.cache.read(['fiction_index/fanfiction_ids', FANFICTION_INDEX_CARDS, CANDIDATE_POOL]),

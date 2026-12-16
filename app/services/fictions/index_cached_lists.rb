@@ -99,7 +99,7 @@ module Fictions
       end
 
       def most_reads_scope
-        Fiction.most_reads.limit(IndexVariablesManager.pool_size)
+        Fiction.most_reads.fresh_for_promo.limit(IndexVariablesManager.pool_size)
       end
 
       def cached_most_reads_ids

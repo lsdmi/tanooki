@@ -43,7 +43,14 @@
                                           class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
     </div>
   </div>
-  <div class="grid gap-4 sm:grid-cols-2">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div>
+      <%= f.label :kind, class: 'mb-1 block text-sm text-fg-secondary' %>
+      <%= f.select :kind,
+                   SiteAnnouncement::KINDS.map { |key| [t("site_announcements.kickers.#{key}"), key] },
+                   {},
+                   class: 'w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg' %>
+    </div>
     <div>
       <%= f.label :priority, class: 'mb-1 block text-sm text-fg-secondary' %>
       <%= f.number_field :priority, required: true,

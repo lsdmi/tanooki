@@ -3,6 +3,13 @@
 require 'test_helper'
 
 class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
+  include FictionPromoRailsHelper
+
+  setup do
+    refresh_fictions_for_promo_rails
+    Rails.cache.delete(Fictions::IndexShowcase::CACHE_KEY)
+  end
+
   test 'renders the most-read list as a horizontal strip' do
     expected = Fictions::IndexVariablesManager.most_reads.to_a
 

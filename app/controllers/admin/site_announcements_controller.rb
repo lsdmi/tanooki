@@ -7,12 +7,12 @@ module Admin
     before_action :set_announcement, only: %i[edit update destroy]
 
     def index
-      @announcements = SiteAnnouncement.order(priority: :desc, starts_at: :desc)
+      @announcements = SiteAnnouncement.order(starts_at: :asc, ends_at: :asc, id: :asc)
     end
 
     def new
       @announcement = SiteAnnouncement.new(
-        starts_at: Time.current, ends_at: 2.weeks.from_now, audience: 'everyone', priority: 0
+        starts_at: Time.current, ends_at: 2.weeks.from_now, audience: 'everyone', priority: 0, kind: 'news'
       )
     end
 
@@ -47,7 +47,7 @@ module Admin
     end
 
     def announcement_params
-      params.expect(site_announcement: %i[slug title body cta_label cta_path starts_at ends_at priority audience])
+      params.expect(site_announcement: %i[slug title body cta_label cta_path starts_at ends_at priority audience kind])
     end
   end
 end

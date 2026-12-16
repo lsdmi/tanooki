@@ -5,7 +5,7 @@ module Fictions
   # Licensed works never get a slide: the carousel promotes reading here, and the cached ids can outlive a
   # license, so the load filters again.
   class IndexShowcase
-    CACHE_KEY = 'fiction_showcase_ids'
+    CACHE_KEY = 'fiction_showcase_ids/fresh_for_promo_v1'
     INDEX_CACHE_EXPIRY = 1.hour
     GENRE_CACHE_EXPIRY = 12.hours
     CARD_LIMIT = 5
@@ -17,7 +17,8 @@ module Fictions
     end
 
     def self.for_genre(genre, filter: ContentFilters::Preference.open)
-      ids = Rails.cache.fetch(['fiction_showcase_genre', genre.id], expires_in: GENRE_CACHE_EXPIRY) do
+      ids = Rails.cache.fetch(['fiction_showcase_genre', 'fresh_for_promo_v1', genre.id],
+                              expires_in: GENRE_CACHE_EXPIRY) do
         random_sample_for_genre(genre)
       end
       load_fictions(ids, filter)
@@ -37,6 +38,7 @@ module Fictions
       def random_sample_index
         Fiction
           .not_licensed
+          .fresh_for_promo
           .where(id: id_pool)
           .where.not(short_description: [nil, ''])
           .joins(:banner_attachment)
@@ -48,6 +50,7 @@ module Fictions
       def random_sample_for_genre(genre)
         Fiction
           .not_licensed
+          .fresh_for_promo
           .where(id: id_pool)
           .where.not(short_description: [nil, ''])
           .joins(:genres, :banner_attachment)
@@ -62,6 +65,7 @@ module Fictions
 
         filter.apply(
           Fiction.not_licensed
+                 .fresh_for_promo
                  .where(id: ids)
                  .includes(:fiction_ratings, :banner_attachment, :cover_attachment)
                  .in_order_of(:id, ids)

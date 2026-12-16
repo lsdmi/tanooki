@@ -16,6 +16,34 @@ class HomeSiteAnnouncementTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'aside', text: /Підсумки 2026/
+    assert_select 'aside', text: /Новина/
+  end
+
+  test 'home shows hit kicker for hit campaigns' do
+    @row.update!(kind: 'hit')
+
+    get root_url
+
+    assert_response :success
+    assert_select 'aside', text: /Хіт/
+  end
+
+  test 'home shows holiday kicker for holiday campaigns' do
+    @row.update!(kind: 'holiday')
+
+    get root_url
+
+    assert_response :success
+    assert_select 'aside', text: /Свято/
+  end
+
+  test 'home shows awards kicker for awards campaigns' do
+    @row.update!(kind: 'awards')
+
+    get root_url
+
+    assert_response :success
+    assert_select 'aside', text: /Підсумки/
   end
 
   test 'home hides a dismissed announcement for a guest' do

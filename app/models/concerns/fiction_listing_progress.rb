@@ -42,6 +42,7 @@ module FictionListingProgress
         .where.not(chapter_count: 0)
         .where(arel_table[:last_chapter_at].lt(STALE_AFTER.ago))
     }
+    scope :fresh_for_promo, -> { finished.or(live) }
   end
 
   def listing_state

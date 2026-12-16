@@ -54,6 +54,27 @@ class FictionListingScopesTest < ActiveSupport::TestCase
     assert_not_includes Fiction.finished, @fiction
   end
 
+  test 'fresh_for_promo keeps finished and live, drops stale' do
+    @fiction.update!(chapter_count: 3, last_chapter_at: 1.day.ago, completed_at: nil, paused_at: nil)
+    @other.update!(
+      chapter_count: 5, last_chapter_at: 200.days.ago, completed_at: Time.current, paused_at: nil
+    )
+    stale = fictions(:eighteen)
+    stale.update_columns(
+      chapter_count: 3, last_chapter_at: 91.days.ago, completed_at: nil, paused_at: nil
+    )
+
+    assert_includes Fiction.fresh_for_promo, @fiction
+    assert_includes Fiction.fresh_for_promo, @other
+    assert_not_includes Fiction.fresh_for_promo, stale
+  end
+
+  test 'fresh_for_promo drops paused works' do
+    @fiction.update!(chapter_count: 3, last_chapter_at: 1.day.ago, paused_at: Time.current, completed_at: nil)
+
+    assert_not_includes Fiction.fresh_for_promo, @fiction
+  end
+
   test 'digest_window includes the start and excludes the end of the range' do
     range = Time.zone.parse('2026-09-15 14:00')...Time.zone.parse('2026-09-17 14:00')
 

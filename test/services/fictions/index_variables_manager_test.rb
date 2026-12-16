@@ -22,10 +22,16 @@ module Fictions
 
     test 'most_reads preserves cached id order' do
       with_memory_cache do
+        fiction = fictions(:one)
+        fiction.scanlator_ids = fiction.scanlators.ids
+        fiction.update!(chapter_count: 3, last_chapter_at: 1.day.ago, completed_at: nil, paused_at: nil)
+        Rails.cache.write(IndexVariablesManager.most_reads_ids_cache_key, [fiction.id], expires_in: 1.hour)
+
         result = IndexVariablesManager.most_reads
         ids = IndexVariablesManager.send(:cached_most_reads_ids)
 
-        assert_equal ids.first(10), result.limit(10).ids if ids.any?
+        assert_predicate ids, :any?
+        assert_equal ids.first(10), result.limit(10).ids
       end
     end
 
