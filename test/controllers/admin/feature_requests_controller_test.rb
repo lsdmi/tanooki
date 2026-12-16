@@ -9,7 +9,7 @@ module Admin
     setup do
       @admin = users(:user_one)
       @member = users(:user_two)
-      @member.update!(feature_request_credits: 0)
+      @member.update!(site_credits: 0)
       @idea = FeatureRequest.create!(
         user: @member, title: 'Темна тема', description: 'Для нічного читання'
       )
@@ -39,7 +39,7 @@ module Admin
 
       assert_redirected_to admin_feature_requests_path
       assert_predicate @idea.reload, :accepted?
-      assert_equal 0, @member.reload.feature_request_credits
+      assert_equal 0, @member.reload.site_credits
     end
 
     test 'decline without a reason fails and keeps the credit' do
@@ -50,7 +50,7 @@ module Admin
 
       assert_redirected_to admin_feature_requests_path
       assert_predicate @idea.reload, :submitted?
-      assert_equal 0, @member.reload.feature_request_credits
+      assert_equal 0, @member.reload.site_credits
     end
 
     test 'decline with a reason refunds one credit' do
@@ -61,7 +61,7 @@ module Admin
 
       assert_redirected_to admin_feature_requests_path
       assert_predicate @idea.reload, :declined?
-      assert_equal 1, @member.reload.feature_request_credits
+      assert_equal 1, @member.reload.site_credits
     end
   end
 end

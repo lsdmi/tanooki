@@ -16,6 +16,8 @@ module ApplicationHelper
   include Studio::MenuHelper
   include ExternalUrls::UrlsHelper
   include FeatureRequests::StatusHelper
+  include SiteCredits::DisplayHelper
+
   include Fictions::FormattingHelper
   include Fictions::HotNoveltyHelper
   include Fictions::IndexNavigationHubHelper

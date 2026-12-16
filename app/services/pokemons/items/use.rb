@@ -36,14 +36,8 @@ module Pokemons
         effect = definition.fetch('effect')
         return level_up!(user_pokemon_id) if effect == 'level_up'
         return set_lure!(habitat) if effect == 'lure'
-        return apply_cosmetic!(definition) if effect == 'cosmetic'
 
         apply_simple!(effect)
-      end
-
-      def apply_cosmetic!(definition)
-        flag = definition.fetch('flag')
-        set_flag!(flag, true, "pokemons.items.used.#{flag}")
       end
 
       def apply_simple!(effect)

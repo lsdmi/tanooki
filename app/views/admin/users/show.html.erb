@@ -1,0 +1,41 @@
+<section class="mx-auto max-w-3xl px-4 py-10">
+  <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+    <%= link_to t('admin.feature_requests.nav'), admin_feature_requests_path, class: 'hover:text-fg-brand' %>
+    ·
+    <%= t('admin.users.credits_nav') %>
+  </p>
+  <h1 class="mt-2 text-2xl font-normal text-fg"><%= @user.name %></h1>
+  <p class="mt-1 text-sm text-fg-muted"><%= @user.email %></p>
+
+  <div class="mt-8 rounded-xl border border-line bg-main p-4">
+    <h2 class="text-base font-medium text-fg"><%= t('admin.users.balance') %></h2>
+    <p class="mt-2 text-3xl tabular-nums text-fg"><%= @user.site_credits %></p>
+    <p class="mt-2 text-sm text-fg-muted"><%= site_credits_rate_blurb %></p>
+  </div>
+
+  <div class="mt-8">
+    <h2 class="text-base font-medium text-fg"><%= t('admin.users.ledger') %></h2>
+    <% if @ledger_entries.empty? %>
+      <p class="mt-4 rounded-xl border border-line bg-main px-4 py-8 text-center text-sm text-fg-muted">
+        <%= t('admin.users.ledger_empty') %>
+      </p>
+    <% else %>
+      <ul class="mt-4 divide-y divide-line/60 rounded-xl border border-line bg-main">
+        <% @ledger_entries.each do |entry| %>
+          <li class="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-sm">
+            <div>
+              <span class="font-medium tabular-nums text-fg"><%= entry.delta.positive? ? "+#{entry.delta}" : entry.delta %></span>
+              <span class="text-fg-secondary"> · <%= t("site_credits.reasons.#{entry.reason}") %></span>
+              <% if entry.reference %>
+                <span class="text-fg-muted"> · <%= entry.reference_type %>#<%= entry.reference_id %></span>
+              <% end %>
+            </div>
+            <time class="text-fg-muted" datetime="<%= entry.created_at.iso8601 %>">
+              <%= l(entry.created_at, format: :short) %>
+            </time>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</section>

@@ -25,7 +25,7 @@ class FeatureRequestsController < ApplicationController
   private
 
   def load_index(feature_request = FeatureRequest.new)
-    @credits = current_user.reload.feature_request_credits
+    @credits = current_user.reload.site_credits
     @feature_request = feature_request
     @feature_requests = current_user.feature_requests.order(created_at: :desc)
   end

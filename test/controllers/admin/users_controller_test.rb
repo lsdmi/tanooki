@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+require 'test_helper'
+
+module Admin
+  class UsersControllerTest < ActionDispatch::IntegrationTest
+    include Devise::Test::IntegrationHelpers
+
+    setup do
+      @admin = users(:user_one)
+      @member = users(:user_two)
+      @member.update!(site_credits: 3)
+      sign_in @admin
+    end
+
+    test 'shows balance and ledger for a user' do
+      SiteCredits::Apply.call(user: @member, delta: -1, reason: 'spend_feature_request')
+      get admin_user_path(@member)
+
+      assert_response :success
+      assert_select 'h1', text: @member.name
+      assert_match I18n.t('site_credits.reasons.spend_feature_request'), response.body
+    end
+
+    test 'non-admin is redirected' do
+      sign_in @member
+      get admin_user_path(@member)
+
+      assert_redirected_to root_path
+    end
+  end
+end

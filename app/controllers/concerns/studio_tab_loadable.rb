@@ -11,6 +11,7 @@ module StudioTabLoadable
 
   STUDIO_TAB_COLLECTION_DEFAULTS = (%i[
     fictions publications avatars scanlators bookshelves epub_export_requests api_tokens
+    site_credit_ledger_entries
     inbox_entries inbox_review_comment_ids inbox_review_ratings
     inbox_last_read_comment_id inbox_last_read_report_id works_filter
   ] + STUDIO_TAB_HASH_DEFAULTS).freeze

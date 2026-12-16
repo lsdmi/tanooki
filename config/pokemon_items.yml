@@ -12,8 +12,6 @@ quest_rewards:
   battle_tonic: 3
   reroll_ticket: 3
   x_attack: 2
-  profile_frame: 1
-  card_background: 1
 
 items:
   protein:
@@ -32,9 +30,3 @@ items:
     effect: reroll_ticket
   x_attack:
     effect: x_attack
-  profile_frame:
-    effect: cosmetic
-    flag: profile_frame
-  card_background:
-    effect: cosmetic
-    flag: card_background

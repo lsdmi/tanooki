@@ -3,51 +3,54 @@
   <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 8)) %>
 
   <div class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-12">
-    <%= render Ui::PageHeroComponent.new(kicker: 'Підтримка', title: 'Запропонувати', accent: 'ідею', watermark: 'ІДЕЯ') do %>
+    <%= render Ui::PageHeroComponent.new(kicker: 'Кредити Баки', title: 'Запропонувати', accent: 'ідею', watermark: 'ІДЕЯ') do %>
       <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
-        Донат або підписка на BuyMeACoffee дає пріоритетний розгляд вашої ідеї для розвитку Баки.
+        Одна з речей, на які можна витратити кредити Баки — пріоритетний розгляд ідеї для розвитку сайту.
       </p>
     <% end %>
 
     <div class="space-y-6">
       <%= render Ui::EditorialCardComponent.new do %>
-        <%= render(Ui::KickerComponent.new) { '01 · Як це працює' } %>
-        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">Три рівні підтримки</h2>
+        <%= render(Ui::KickerComponent.new) { '01 · Як отримати кредити' } %>
+        <h2 class="mb-4 text-xl font-medium tracking-tight text-fg sm:text-2xl">BuyMeACoffee → кредити Баки</h2>
         <ul class="space-y-3 text-fg-secondary">
           <li class="flex items-start gap-3">
             <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
-            <span><strong class="text-fg">Разовий донат CA$5</strong> — 1 пропозиція ідеї.</span>
+            <span><strong class="text-fg">Разовий донат ≈ 150 грн</strong> — 1 кредит.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
-            <span><strong class="text-fg">Прихильник CA$5/міс</strong> — 1 ідея щомісяця.</span>
+            <span><strong class="text-fg">Прихильник ≈ 150 грн/міс</strong> — 1 кредит щомісяця.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
-            <span><strong class="text-fg">Меценат CA$10/міс</strong> — 2 ідеї щомісяця.</span>
+            <span><strong class="text-fg">Меценат ≈ 300 грн/міс</strong> — 2 кредити щомісяця.</span>
           </li>
         </ul>
         <p class="mt-5 text-sm leading-relaxed text-fg-muted">
-          Вкажіть на BuyMeACoffee той самий email, що й на Баці — інакше кредит не прив’яжеться автоматично.
+          <%= site_credits_rate_blurb %> Вкажіть на BuyMeACoffee той самий email, що й на Баці.
         </p>
         <p class="mt-4 rounded-sm border border-line/70 bg-surface-strong/40 px-4 py-3 text-sm leading-relaxed text-fg-secondary">
-          Донат дає пріоритетний розгляд. Команда може відмовитись, якщо ідея занадто складна, дорога або не відповідає напряму сайту.
+          Донат дає пріоритетний розгляд. Команда може відмовитись, якщо ідея занадто складна, дорога або не відповідає напряму сайту — тоді кредит повертається.
         </p>
-        <div class="mt-6">
+        <div class="mt-6 flex flex-wrap gap-3">
           <%= link_to 'Підтримати на BuyMeACoffee', buymeacoffee_site_url,
                       class: 'inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
                       rel: 'noopener noreferrer', target: '_blank' %>
+          <%= link_to 'Магазин у Студії', studio_section_path(section: 'shop'),
+                      class: 'inline-flex items-center justify-center rounded-sm border border-line px-4 py-2.5 text-sm font-medium text-fg-secondary transition-colors hover:bg-surface-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
         </div>
       <% end %>
 
       <%= render Ui::EditorialCardComponent.new do %>
         <%= render(Ui::KickerComponent.new) { '02 · Ваш баланс' } %>
-        <h2 class="mb-2 text-xl font-medium tracking-tight text-fg sm:text-2xl">Доступні пропозиції</h2>
+        <h2 class="mb-2 text-xl font-medium tracking-tight text-fg sm:text-2xl">Кредити Баки</h2>
         <p class="text-3xl font-normal tabular-nums text-fg"><%= @credits %></p>
+        <p class="mt-2 text-sm text-fg-muted"><%= site_credits_rate_blurb %></p>
 
         <% if @credits.positive? %>
           <div class="mt-6">
-            <h3 class="mb-3 text-base font-medium text-fg">Нова ідея</h3>
+            <h3 class="mb-3 text-base font-medium text-fg">Нова ідея (1 кредит)</h3>
             <%= form_with model: @feature_request, url: feature_requests_path, class: 'space-y-4' do |f| %>
               <% if @feature_request.errors.any? %>
                 <div class="rounded-sm border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
@@ -71,7 +74,7 @@
           </div>
         <% else %>
           <p class="mt-4 text-sm text-fg-muted">
-            Немає кредитів. Підтримайте проєкт на BuyMeACoffee з тим самим email, що на Баці.
+            Немає кредитів. Підтримайте проєкт на BuyMeACoffee з тим самим email, що на Баці, або відкрийте Магазин у Студії.
           </p>
         <% end %>
       <% end %>

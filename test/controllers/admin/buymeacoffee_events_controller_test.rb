@@ -9,7 +9,7 @@ module Admin
     setup do
       @admin = users(:user_one)
       @member = users(:user_two)
-      @member.update!(feature_request_credits: 0)
+      @member.update!(site_credits: 0)
       @event = BuymeacoffeeEvent.create!(
         external_event_id: 'admin-bind-1',
         event_type: 'donation.created',
@@ -46,7 +46,7 @@ module Admin
 
       assert_redirected_to admin_buymeacoffee_events_path
       assert_predicate @event.reload, :matched?
-      assert_equal 1, @member.reload.feature_request_credits
+      assert_equal 1, @member.reload.site_credits
     end
 
     test 'bound event stores the user id' do

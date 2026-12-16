@@ -43,7 +43,7 @@ module Pokemons
       end
 
       def self.usable_keys
-        items.keys.reject { |key| fetch(key)['effect'].to_s == 'cosmetic' }
+        items.keys
       end
     end
   end

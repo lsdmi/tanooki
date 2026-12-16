@@ -54,6 +54,7 @@ Rails.application.routes.draw do
     resources :api_rollbacks, only: %i[index create]
     resources :feature_requests, only: %i[index update]
     resources :buymeacoffee_events, only: %i[index update]
+    resources :users, only: [:show]
     resources :site_announcements, except: %i[show]
     resources :fiction_duplicates, only: :index do
       collection do
@@ -216,7 +217,7 @@ Rails.application.routes.draw do
   # Section URLs (/studio/works). Slugs must match Studio::TabCatalog::SECTION_TABS.
   get 'studio/:section', to: 'studio#index', as: :studio_section,
                          constraints: {
-                           section: /works|posts|shelves|exports|teams|inbox|profile|settings|access|pokemons/
+                           section: /works|posts|shelves|exports|teams|inbox|profile|shop|settings|access|pokemons/
                          }
   namespace :studio do
     resources :paragraph_reports, only: :update

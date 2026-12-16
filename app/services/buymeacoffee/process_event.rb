@@ -46,7 +46,7 @@ module Buymeacoffee
     def handle_donation(event)
       user = user_for(event.supporter_email)
       matched = user.present? && eligible_amount?(event)
-      grant_credits(user, 1) if matched
+      grant_credits(user, 1, event:) if matched
       event.update!(user:, status: matched ? :matched : :unmatched)
       event.status.to_sym
     end
@@ -54,7 +54,7 @@ module Buymeacoffee
     # Simplification: a refund takes one credit back even if that credit was already spent on an idea.
     def handle_refund(event)
       user = user_for(event.supporter_email)
-      revoke_credit(user) if user
+      revoke_credit(user, event:) if user
       event.update!(user:, status: :refunded)
       :refunded
     end
@@ -64,11 +64,11 @@ module Buymeacoffee
       event.update!(user:, status: user ? :matched : :unmatched)
       return event.status.to_sym if user.nil?
 
-      active ? apply_active_membership(user) : user.update!(buymeacoffee_tier: nil)
+      active ? apply_active_membership(user, event) : user.update!(buymeacoffee_tier: nil)
       event.status.to_sym
     end
 
-    def apply_active_membership(user)
+    def apply_active_membership(user, event)
       tier = membership_tier
       user.update!(buymeacoffee_tier: tier) if tier
       credits = MembershipCredits.count_for(tier:, duration_type: @data['duration_type'])
@@ -76,7 +76,7 @@ module Buymeacoffee
       return if MembershipCredits.already_granted?(user:, period_start: @data['current_period_start'],
                                                    external_event_id:)
 
-      grant_credits(user, credits)
+      grant_credits(user, credits, event:)
     end
 
     def record_event
@@ -110,12 +110,18 @@ module Buymeacoffee
       MembershipCredits.tier_for_name(@data['membership_level_name'])
     end
 
-    def grant_credits(user, count)
-      user.with_lock { user.update!(feature_request_credits: user.feature_request_credits + count) }
+    def grant_credits(user, count, event:)
+      SiteCredits::Apply.call(user:, delta: count, reason: 'bmc_grant', buymeacoffee_event: event)
     end
 
-    def revoke_credit(user)
-      user.with_lock { user.update!(feature_request_credits: [user.feature_request_credits - 1, 0].max) }
+    def revoke_credit(user, event:)
+      SiteCredits::Apply.call(
+        user:,
+        delta: -1,
+        reason: 'bmc_refund',
+        buymeacoffee_event: event,
+        clamp_at_zero: true
+      )
     end
   end
 end

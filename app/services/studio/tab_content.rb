@@ -11,6 +11,8 @@ module Studio
     ASSIGNMENT_KEYS = %i[
       pagy publications pokemon_show scanlators fictions avatars bookshelves epub_export_requests
       api_tokens
+      site_credits
+      site_credit_ledger_entries
       cover_quality_flags
       listing_nudge_flags
       fiction_open_report_counts
@@ -58,6 +60,11 @@ module Studio
 
     def access_content_loader
       @api_tokens = user.api_tokens.active.order(created_at: :desc)
+    end
+
+    def shop_content_loader
+      @site_credits = user.reload.site_credits
+      @site_credit_ledger_entries = user.site_credit_ledger_entries.order(created_at: :desc).limit(3)
     end
 
     # The settings page reads its state from the content filter and notification helpers in its partials.

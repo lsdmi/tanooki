@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_120100) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -904,11 +904,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
     t.datetime "starts_at", null: false
     t.datetime "ends_at", null: false
     t.integer "priority", default: 0, null: false
-    t.string "audience", default: "all", null: false
+    t.string "audience", default: "everyone", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_site_announcements_on_slug", unique: true
     t.index ["starts_at", "ends_at", "priority"], name: "index_site_announcements_on_starts_at_and_ends_at_and_priority"
+  end
+
+  create_table "site_credit_ledger_entries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.integer "delta", null: false
+    t.string "reason", null: false
+    t.string "reference_type"
+    t.bigint "reference_id"
+    t.bigint "buymeacoffee_event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["buymeacoffee_event_id"], name: "index_site_credit_ledger_entries_on_buymeacoffee_event_id"
+    t.index ["reference_type", "reference_id"], name: "index_site_credit_ledger_on_reference"
+    t.index ["user_id", "created_at"], name: "index_site_credit_ledger_on_user_and_created"
+    t.index ["user_id"], name: "index_site_credit_ledger_entries_on_user_id"
   end
 
   create_table "solid_cache_entries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -1162,7 +1177,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
     t.datetime "confirmation_sent_at"
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
-    t.integer "feature_request_credits", default: 0, null: false
+    t.integer "site_credits", default: 0, null: false
     t.string "buymeacoffee_tier"
     t.index ["avatar_id"], name: "index_users_on_avatar_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
@@ -1300,6 +1315,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
   add_foreign_key "season_results", "users", on_delete: :cascade
   add_foreign_key "site_announcement_dismissals", "site_announcements"
   add_foreign_key "site_announcement_dismissals", "users"
+  add_foreign_key "site_credit_ledger_entries", "buymeacoffee_events"
+  add_foreign_key "site_credit_ledger_entries", "users"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

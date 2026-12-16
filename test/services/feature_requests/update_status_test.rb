@@ -6,7 +6,7 @@ module FeatureRequests
   class UpdateStatusTest < ActiveSupport::TestCase
     setup do
       @user = users(:user_two)
-      @user.update!(feature_request_credits: 0)
+      @user.update!(site_credits: 0)
       @idea = FeatureRequest.create!(user: @user, title: 'Темна тема', description: 'Для нічного читання')
     end
 
@@ -15,7 +15,7 @@ module FeatureRequests
 
       assert result.ok
       assert_predicate @idea.reload, :accepted?
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'accept sets decided_at' do
@@ -29,7 +29,7 @@ module FeatureRequests
 
       assert_not result.ok
       assert_predicate @idea.reload, :submitted?
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'decline refunds one credit' do
@@ -39,7 +39,7 @@ module FeatureRequests
 
       assert result.ok
       assert_predicate @idea.reload, :declined?
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
     end
 
     test 'decline stores the admin note' do
@@ -52,7 +52,7 @@ module FeatureRequests
       UpdateStatus.call(feature_request: @idea, status: :declined, admin_note: 'Ні')
       UpdateStatus.call(feature_request: @idea.reload, status: :declined, admin_note: 'Ні, інша причина')
 
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
       assert_equal 'Ні, інша причина', @idea.reload.admin_note
     end
 

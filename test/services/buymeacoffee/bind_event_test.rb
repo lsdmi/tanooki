@@ -6,7 +6,7 @@ module Buymeacoffee
   class BindEventTest < ActiveSupport::TestCase
     setup do
       @user = users(:user_two)
-      @user.update!(feature_request_credits: 0, buymeacoffee_tier: nil)
+      @user.update!(site_credits: 0, buymeacoffee_tier: nil)
     end
 
     test 'binds an unmatched CAD donation and grants one credit' do
@@ -16,7 +16,7 @@ module Buymeacoffee
 
       assert result.ok
       assert_predicate event.reload, :matched?
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
     end
 
     test 'bound event points at the user' do
@@ -34,7 +34,7 @@ module Buymeacoffee
 
       assert result.ok
       assert_predicate event.reload, :matched?
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'refuses to bind a matched event' do
@@ -44,7 +44,7 @@ module Buymeacoffee
       result = BindEvent.call(event:, user: @user)
 
       assert_not result.ok
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'binds unmatched membership and grants period credits' do
@@ -53,7 +53,7 @@ module Buymeacoffee
       result = BindEvent.call(event:, user: @user)
 
       assert result.ok
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
       assert_equal 'supporter', @user.buymeacoffee_tier
     end
 

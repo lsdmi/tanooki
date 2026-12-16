@@ -15,8 +15,10 @@ module Studio
       { id: 'epub_exports', slug: 'exports', label: 'EPUB', icon: :epub_exports, group: 'Робота' },
       { id: 'teams', slug: 'teams', label: 'Команди', icon: :teams, group: 'Спільнота' },
       { id: 'profile', slug: 'profile', label: 'Профіль', icon: :profile, group: 'Особисте' },
+      { id: 'shop', slug: 'shop', label: 'Магазин', icon: :shop, group: 'Особисте' },
       { id: 'settings', slug: 'settings', label: 'Налаштування', icon: :settings, group: 'Особисте' },
       { id: 'access', slug: 'access', label: 'Доступ', icon: :access, group: 'Особисте' },
+
       { id: 'pokemons', slug: 'pokemons', label: 'Покемони', icon: :pokemons, group: 'Гра' }
     ].freeze
 

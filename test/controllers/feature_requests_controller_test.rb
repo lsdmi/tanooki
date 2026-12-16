@@ -7,7 +7,7 @@ class FeatureRequestsControllerTest < ActionDispatch::IntegrationTest
 
   setup do
     @user = users(:user_two)
-    @user.update!(feature_request_credits: 1)
+    @user.update!(site_credits: 1)
     sign_in @user
   end
 
@@ -28,7 +28,7 @@ class FeatureRequestsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'index hides the form when there are no credits' do
-    @user.update!(feature_request_credits: 0)
+    @user.update!(site_credits: 0)
 
     get feature_requests_path
 
@@ -42,11 +42,11 @@ class FeatureRequestsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to feature_requests_path
-    assert_equal 0, @user.reload.feature_request_credits
+    assert_equal 0, @user.reload.site_credits
   end
 
   test 'create without credits does not create a row' do
-    @user.update!(feature_request_credits: 0)
+    @user.update!(site_credits: 0)
 
     assert_no_difference -> { FeatureRequest.count } do
       post feature_requests_path, params: { feature_request: { title: 'Ідея', description: 'Опис' } }

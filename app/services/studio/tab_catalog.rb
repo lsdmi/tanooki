@@ -10,6 +10,7 @@ module Studio
       'writings' => 'studio/tabs/writings',
       'notifications' => 'studio/tabs/notifications',
       'profile' => 'studio/tabs/profile',
+      'shop' => 'studio/tabs/shop',
       'bookshelves' => 'studio/tabs/bookshelves',
       'epub_exports' => 'studio/tabs/epub_exports',
       'settings' => 'studio/tabs/settings',
@@ -25,6 +26,7 @@ module Studio
       'teams' => 'teams',
       'inbox' => 'notifications',
       'profile' => 'profile',
+      'shop' => 'shop',
       'settings' => 'settings',
       'access' => 'access',
       'pokemons' => 'pokemons'

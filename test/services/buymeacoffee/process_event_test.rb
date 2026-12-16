@@ -6,7 +6,7 @@ module Buymeacoffee
   class ProcessEventTest < ActiveSupport::TestCase
     setup do
       @user = users(:user_two)
-      @user.update!(email: 'supporter@example.com', feature_request_credits: 0, buymeacoffee_tier: nil)
+      @user.update!(email: 'supporter@example.com', site_credits: 0, buymeacoffee_tier: nil)
       ENV.delete('BUYMEACOFFEE_FEATURE_REQUEST_MIN_CAD')
       ENV.delete('BUYMEACOFFEE_CURRENCY')
     end
@@ -19,7 +19,7 @@ module Buymeacoffee
       outcome = process(donation('e1', email: 'SUPPORTER@example.com'))
 
       assert_equal :matched, outcome
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
       assert_equal 'matched', BuymeacoffeeEvent.find_by!(external_event_id: 'e1').status
     end
 
@@ -27,13 +27,13 @@ module Buymeacoffee
       process(donation('e1', email: @user.email))
 
       assert_equal :duplicate, process(donation('e1', email: @user.email))
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
     end
 
     test 'a donation from an unknown email is stored as unmatched' do
       assert_equal :unmatched, process(donation('e2', email: 'nobody@example.com'))
 
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
       assert_nil BuymeacoffeeEvent.find_by!(external_event_id: 'e2').user_id
     end
 
@@ -41,19 +41,19 @@ module Buymeacoffee
       assert_equal :unmatched, process(donation('e3', email: @user.email, amount: '4.99'))
       assert_equal :unmatched, process(donation('e4', email: @user.email, currency: 'USD'))
 
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'a refund takes one credit back' do
       process(donation('e5', email: @user.email))
 
       assert_equal :refunded, process(refund('e6', email: @user.email))
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'a refund never takes the balance below zero' do
       assert_equal :refunded, process(refund('e7', email: @user.email))
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
     end
 
     test 'an event without event_id is invalid and nothing is stored' do

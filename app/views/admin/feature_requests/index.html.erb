@@ -30,7 +30,9 @@
             </span>
           </div>
           <p class="mt-1 text-sm text-fg-muted">
-            <%= idea.user.name %> · <%= l(idea.created_at, format: :short) %>
+            <%= link_to idea.user.name, admin_user_path(idea.user), class: 'hover:text-fg-brand' %>
+            · <%= t('admin.users.credits_short', count: idea.user.site_credits) %>
+            · <%= l(idea.created_at, format: :short) %>
           </p>
           <p class="mt-3 text-sm/6 text-fg-secondary"><%= idea.description %></p>
           <% if idea.admin_note.present? %>

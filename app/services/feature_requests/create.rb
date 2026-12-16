@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 module FeatureRequests
-  # Spends one feature_request_credit and opens a FeatureRequest in one locked transaction.
+  # Spends one site credit and opens a FeatureRequest in one locked transaction.
   class Create
     Result = Data.define(:ok, :feature_request, :error)
-    NO_CREDIT = 'Немає доступних пропозицій. Підтримайте Баку на BuyMeACoffee.'
+    NO_CREDIT = 'Немає кредитів Баки. Підтримайте проєкт на BuyMeACoffee або відкрийте Магазин у Студії.'
 
     def self.call(...) = new(...).call
 
@@ -29,15 +29,28 @@ module FeatureRequests
     attr_reader :user, :title, :description
 
     def spend_and_build
-      user.with_lock do
-        return :no_credit if user.feature_request_credits < 1
+      user.with_lock { create_under_lock }
+    end
 
-        request = build_request
-        return request.errors.full_messages.to_sentence unless request.valid?
+    def create_under_lock
+      return :no_credit if user.site_credits < 1
 
-        user.update!(feature_request_credits: user.feature_request_credits - 1)
-        request.tap(&:save!)
-      end
+      request = build_request
+      return request.errors.full_messages.to_sentence unless request.valid?
+
+      request.save!
+      spend_or_rollback!(request)
+    end
+
+    def spend_or_rollback!(request)
+      spent = SiteCredits::Apply.call(
+        user:, delta: -1, reason: 'spend_feature_request',
+        reference: request, already_locked: true
+      )
+      return request if spent.ok
+
+      request.destroy!
+      :no_credit
     end
 
     def build_request

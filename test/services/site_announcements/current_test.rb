@@ -29,12 +29,20 @@ module SiteAnnouncements
       assert_nil Current.call(user: nil, dismissed_ids: [@high.id, @low.id])
     end
 
+    test 'signed_in audience is hidden from guests' do
+      SiteAnnouncement.delete_all
+      create_row(slug: 'studio-covers', priority: 5, audience: 'signed_in')
+
+      assert_nil Current.call(user: nil, dismissed_ids: [])
+      assert_equal 'studio-covers', Current.call(user: @user, dismissed_ids: []).slug
+    end
+
     private
 
-    def create_row(slug:, priority:)
+    def create_row(slug:, priority:, audience: 'everyone')
       SiteAnnouncement.create!(
         slug:, title: slug, cta_label: 'Ок', cta_path: '/awards/2026',
-        starts_at: 1.hour.ago, ends_at: 1.week.from_now, priority:, audience: 'everyone'
+        starts_at: 1.hour.ago, ends_at: 1.week.from_now, priority:, audience:
       )
     end
   end

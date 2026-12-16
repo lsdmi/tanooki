@@ -50,8 +50,13 @@ module FeatureRequests
     end
 
     def refund_credit
-      user = feature_request.user
-      user.update!(feature_request_credits: user.feature_request_credits + 1)
+      SiteCredits::Apply.call(
+        user: feature_request.user,
+        delta: 1,
+        reason: 'refund_feature_request_decline',
+        reference: feature_request,
+        already_locked: true
+      )
     end
 
     def failure(message)

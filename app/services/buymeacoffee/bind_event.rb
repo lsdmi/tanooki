@@ -72,7 +72,12 @@ module Buymeacoffee
     end
 
     def grant_credits(count)
-      user.with_lock { user.update!(feature_request_credits: user.feature_request_credits + count) }
+      SiteCredits::Apply.call(
+        user:,
+        delta: count,
+        reason: 'bmc_grant',
+        buymeacoffee_event: event
+      )
     end
 
     def payload_data

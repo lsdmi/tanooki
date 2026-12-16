@@ -1,0 +1,110 @@
+<%# Studio «Магазин»: Baka credits balance, live SKUs, and coming-soon placeholders (PB-54). %>
+<% credits = local_assigns.fetch(:site_credits, current_user.site_credits).to_i %>
+<% ledger = local_assigns.fetch(:site_credit_ledger_entries, []) %>
+<% ideas_live = credits.positive? %>
+<% ideas_href = ideas_live ? feature_requests_path : buymeacoffee_site_url %>
+<% ideas_link_opts = if ideas_live
+                       turbo_drive_visit_data
+                     else
+                       { target: '_blank', rel: 'noopener noreferrer' }
+                     end %>
+<div class="space-y-8">
+  <%= render(Ui::EditorialCardComponent.new(tag: :section, rule: :brand_top, padding: 'p-4 sm:p-6',
+                                            id: 'studio-shop-balance', 'aria-labelledby': 'studio-shop-balance-title')) do %>
+    <%= render(Ui::KickerComponent.new) { t('studio.shop.balance_kicker') } %>
+    <div class="mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 id="studio-shop-balance-title" class="text-xl font-medium tracking-tight text-fg">
+          <%= t('studio.shop.balance_title') %>
+        </h2>
+        <div class="mt-4 inline-flex items-end gap-2.5 bg-brand px-5 py-3.5 text-fg-on-brand sm:px-6 sm:py-4">
+          <span class="text-6xl font-medium leading-none tracking-tighter tabular-nums sm:text-7xl"><%= credits %></span>
+          <span class="pb-1 text-sm font-medium uppercase tracking-normal"><%= t('studio.shop.credits_abbr') %></span>
+        </div>
+        <p class="mt-3 text-sm text-fg-secondary">
+          <%= site_credits_uah_equivalent(credits) %>
+          <span class="text-fg-muted"> · <%= site_credits_rate_blurb %></span>
+        </p>
+        <% if ideas_live %>
+          <p class="mt-3 text-sm text-fg-secondary">
+            <%= t('studio.shop.can_spend_before') %>
+            <%= link_to t('studio.shop.can_spend_ideas'), feature_requests_path,
+                        turbo_drive_visit_data.merge(class: 'font-medium text-fg-brand transition-colors hover:text-fg') %><%= t('studio.shop.can_spend_after') %>
+          </p>
+        <% else %>
+          <p class="mt-3 text-sm text-fg-muted"><%= t('studio.shop.empty_balance') %></p>
+        <% end %>
+      </div>
+      <div class="shrink-0 sm:max-w-xs sm:text-right">
+        <%= link_to t('studio.shop.bmc_cta'), buymeacoffee_site_url,
+                    class: 'inline-flex w-full items-center justify-center rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto',
+                    rel: 'noopener noreferrer', target: '_blank' %>
+        <p class="mt-2 text-xs leading-relaxed text-fg-secondary"><%= t('studio.shop.email_hint') %></p>
+      </div>
+    </div>
+
+    <% if ledger.any? %>
+      <div class="mt-6 border-t border-line/60 pt-4">
+        <h3 class="text-[11px] font-semibold uppercase tracking-normal text-fg-muted">
+          <%= t('studio.shop.recent_title') %>
+        </h3>
+        <ul class="mt-3 space-y-2">
+          <% ledger.each do |entry| %>
+            <li class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span class="text-fg-secondary">
+                <span class="font-medium tabular-nums text-fg"><%= entry.delta.positive? ? "+#{entry.delta}" : entry.delta %></span>
+                · <%= t("site_credits.reasons.#{entry.reason}") %>
+              </span>
+              <time class="tabular-nums text-fg-muted" datetime="<%= entry.created_at.iso8601 %>">
+                <%= l(entry.created_at, format: :short) %>
+              </time>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  <% end %>
+
+  <section aria-labelledby="studio-shop-catalog">
+    <%= render(Ui::KickerComponent.new) { t('studio.shop.catalog_kicker') } %>
+    <h2 id="studio-shop-catalog" class="mt-2 text-xl font-medium tracking-tight text-fg">
+      <%= t('studio.shop.catalog_title') %>
+    </h2>
+
+    <ul class="mt-4 overflow-hidden rounded-xl border border-line bg-main">
+      <li>
+        <%= link_to ideas_href,
+                    ideas_link_opts.merge(
+                      class: [
+                        'group flex flex-wrap items-center justify-between gap-3 border-l-2 border-brand',
+                        'bg-brand-subtle/50 px-4 py-4 transition-colors hover:bg-brand-subtle',
+                        'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand'
+                      ].join(' ')
+                    ) do %>
+          <div class="flex min-w-0 items-start gap-3">
+            <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center bg-brand text-fg-on-brand" aria-hidden="true">
+              <%= stroke_icon(:pencil, 'size-4') %>
+            </span>
+            <div class="min-w-0">
+              <p class="font-medium text-fg"><%= t('studio.shop.items.ideas.title') %></p>
+              <p class="mt-1 text-sm text-fg-secondary"><%= t('studio.shop.items.ideas.body') %></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pl-12 sm:pl-0">
+            <span class="text-sm tabular-nums text-fg-secondary">
+              <%= t('studio.shop.price_credits', count: 1) %>
+              <span class="text-fg-muted"> · <%= site_credits_uah_equivalent(1) %></span>
+            </span>
+            <span class="inline-flex rounded-sm border border-line bg-main px-3 py-1.5 text-sm font-medium text-fg transition-colors group-hover:border-brand/50 group-hover:text-fg-brand">
+              <%= ideas_live ? t('studio.shop.items.ideas.cta') : t('studio.shop.items.ideas.cta_need_credits') %>
+            </span>
+          </div>
+        <% end %>
+      </li>
+    </ul>
+
+    <p class="mt-3 border-l-2 border-brand/35 pl-3 text-sm leading-relaxed text-fg-secondary">
+      <%= t('studio.shop.coming_soon_footer') %>
+    </p>
+  </section>
+</div>

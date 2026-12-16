@@ -8,7 +8,7 @@ module Webhooks
 
     setup do
       @user = users(:user_two)
-      @user.update!(email: 'supporter@example.com', feature_request_credits: 0)
+      @user.update!(email: 'supporter@example.com', site_credits: 0)
       ENV['BUYMEACOFFEE_WEBHOOK_SECRET'] = SECRET
     end
 
@@ -26,7 +26,7 @@ module Webhooks
       post_event(donation('c2'), signature: 'deadbeef')
 
       assert_response :unauthorized
-      assert_equal 0, @user.reload.feature_request_credits
+      assert_equal 0, @user.reload.site_credits
       assert_equal 0, BuymeacoffeeEvent.count
     end
 
@@ -34,14 +34,14 @@ module Webhooks
       post_event(donation('c3'), signature: sign(donation('c3')))
 
       assert_response :ok
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
     end
 
     test 'a redelivered signed donation is acknowledged without a second credit' do
       2.times { post_event(donation('c4'), signature: sign(donation('c4'))) }
 
       assert_response :ok
-      assert_equal 1, @user.reload.feature_request_credits
+      assert_equal 1, @user.reload.site_credits
     end
 
     test 'a signed body that is not JSON is a bad request' do
