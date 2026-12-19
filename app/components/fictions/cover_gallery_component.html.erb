@@ -6,8 +6,12 @@
        class="focus:outline-none"
        data-controller="cover-gallery"
        data-action="keydown.left->cover-gallery#prev keydown.right->cover-gallery#next">
-    <div class="<%= COVER_CELL %> relative aspect-[2/3] w-full cursor-zoom-in touch-pan-y select-none"
-         data-action="click->cover-gallery#openLightbox touchstart->cover-gallery#touchStart touchend->cover-gallery#touchEnd touchcancel->cover-gallery#touchCancel">
+    <%= render Ui::BookObjectComponent.new(
+          cover_class: "#{COVER_CELL} relative aspect-[2/3] cursor-zoom-in touch-pan-y select-none",
+          data: {
+            action: 'click->cover-gallery#openLightbox touchstart->cover-gallery#touchStart touchend->cover-gallery#touchEnd touchcancel->cover-gallery#touchCancel'
+          }
+        ) do %>
       <% slides.each_with_index do |slide, index| %>
         <div class="absolute inset-0 transition-opacity duration-300 <%= index.zero? ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0' %>"
              aria-hidden="<%= index.zero? ? 'false' : 'true' %>"
@@ -19,9 +23,9 @@
       <% end %>
 
       <div class="pointer-events-none relative z-20">
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md, variant: :ribbon) %>
+        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md) %>
       </div>
-    </div>
+    <% end %>
 
     <div class="mt-3 flex flex-wrap items-center justify-center gap-0.5 md:mt-4">
       <% slides.each_with_index do |_slide, index| %>
@@ -100,12 +104,12 @@
     </dialog>
   </div>
 <% else %>
-  <div class="<%= COVER_CELL %>">
+  <%= render Ui::BookObjectComponent.new(cover_class: COVER_CELL) do %>
     <% if slides.any? %>
       <%= slide_tag(slides.first, 0) %>
     <% else %>
       <div class="<%= COVER_PLACEHOLDER %>"></div>
     <% end %>
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md, variant: :ribbon) %>
-  </div>
+    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md) %>
+  <% end %>
 <% end %>

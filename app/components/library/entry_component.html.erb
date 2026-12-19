@@ -1,6 +1,13 @@
 <%= tag.li id: "reading-progress-#{reading.id}", class: row_class, data: row_data do %>
   <div class="<%= COVER_CELL %>">
-    <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: COVER_LINK, tabindex: -1, aria: { hidden: true }) do %>
+    <%= render Ui::BookObjectComponent.new(
+          href: fiction_path(fiction),
+          slim: true,
+          cover_class: COVER_LINK,
+          tabindex: -1,
+          aria: { hidden: true },
+          **helpers.turbo_drive_visit_data
+        ) do %>
       <%= helpers.cover_card_picture_tag(fiction.cover, alt: '', class: COVER, loading: 'lazy', data: cover_data) %>
     <% end %>
     <% if unread %>

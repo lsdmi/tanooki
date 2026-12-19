@@ -46,7 +46,7 @@ module Fictions
 
     def guest_alphabetical_etag_parts
       [
-        'fiction_lists/alphabetical/v3',
+        'fiction_lists/alphabetical/v13',
         I18n.locale,
         cookies[:color_theme].presence || 'light',
         catalog_include_eighteen? ? '18' : 'no18',

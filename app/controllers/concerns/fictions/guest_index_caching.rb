@@ -51,10 +51,11 @@ module Fictions
 
     def guest_fiction_index_etag
       etag = [
-        'fictions/index/v5',
+        'fictions/index/v89',
         I18n.locale,
         cookies[:color_theme].presence || 'light',
-        Fictions::IndexVariablesManager.http_cache_fingerprint
+        Fictions::IndexVariablesManager.http_cache_fingerprint,
+        Fictions::ShowcaseCursor.index(session)
       ]
       etag << current_content_filter.fingerprint if current_content_filter.active?
       etag

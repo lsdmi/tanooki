@@ -8,16 +8,18 @@ module Fictions
 
     POPULAR_NOVELTY_CACHE_EXPIRY = 24.hours
     CANDIDATE_POOL = 50
-    POPULAR_NOVELTY_IDS_CACHE_KEY = "popular_novelty_ids/#{CANDIDATE_POOL}".freeze
+    # Newest titles often have no readings yet. Look further back than the badge pool so the 18-card rail can fill.
+    POPULAR_NOVELTY_RECENT_POOL = 100
+    POPULAR_NOVELTY_IDS_CACHE_KEY = "popular_novelty_ids/#{POPULAR_NOVELTY_RECENT_POOL}".freeze
     RECENT_FICTION_IDS_CACHE_KEY = "recent_fiction_ids/#{CANDIDATE_POOL}".freeze
     POPULAR_NOVELTY_FEATURED_CHAPTER_COUNT_CACHE_KEY = 'popular_novelty_featured_chapter_count'
     MOST_READS_CACHE_EXPIRY = 24.hours
     LATEST_UPDATES_CACHE_EXPIRY = 10.minutes
     LATEST_UPDATES_IDS_CACHE_KEY = "latest_updates_ids/#{CANDIDATE_POOL}".freeze
-    LATEST_UPDATES_INDEX_CARDS = 6
+    LATEST_UPDATES_INDEX_CARDS = 8
     LATEST_UPDATES_HOME_LIMIT = 16
     MOST_READS_INDEX_CARDS = 10
-    POPULAR_NOVELTY_INDEX_CARDS = 13
+    POPULAR_NOVELTY_INDEX_CARDS = 19
     ORIGINALS_CACHE_EXPIRY = 30.minutes
     ORIGINALS_INDEX_CARDS = 8
     FANFICTION_CACHE_EXPIRY = 30.minutes

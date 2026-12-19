@@ -11,14 +11,18 @@
    }[rank] %>
 <% accent_border = { 1 => 'border-amber-500', 2 => 'border-amber-500/35', 3 => 'border-amber-500/35' }[rank] %>
 <% accent_title = rank == 1 ? 'font-semibold text-amber-700 dark:text-amber-300' : nil %>
-
 <article class="group">
-  <%= link_to href, link_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand hover:brightness-105') do %>
+  <%= render Ui::BookObjectComponent.new(
+        href: href,
+        slim: true,
+        cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand hover:brightness-105',
+        **link_data
+      ) do %>
     <% if fiction&.cover&.attached? %>
       <%= cover_card_picture_tag(fiction.cover,
                     preset: :thumb,
                     alt: fiction.title,
-                    class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                    class: 'absolute inset-0 h-full w-full object-cover object-center',
                     loading: 'lazy') %>
     <% else %>
       <div class="absolute inset-0 flex items-end bg-surface-strong p-3">
@@ -31,7 +35,7 @@
       </span>
     <% end %>
     <% if fiction %>
-      <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+      <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
     <% end %>
   <% end %>
 

@@ -32,7 +32,8 @@ class CalendarGridViewTest < ActionView::TestCase
     render partial: 'chapters_calendar/calendar_grid',
            locals: { fictions: [day_with(cover: fiction.cover)], subscriptions_filter_active: false }
 
-    assert_select "a[href='#{fiction_path(fiction.slug)}'][aria-hidden='true'][tabindex='-1'] picture"
+    assert_select "a[href='#{fiction_path(fiction.slug)}'][aria-hidden='true'][tabindex='-1'].w-16 picture"
+    assert_select '.book-object', count: 0
   end
 
   test 'no thumbnail without a cover' do

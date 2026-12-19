@@ -7,17 +7,21 @@
   <% fictions.each do |fiction| %>
     <% rating = popular_fiction_card_stats(fiction)[:rating] %>
     <article class="group w-[calc((100%-24px)/2.5)] shrink-0 snap-start sm:w-[calc((100%-12px)/2.15)] md:w-[calc((100%-48px)/3.2)] lg:w-[256px]">
-      <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: 'tactile-book group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
+      <%= render Ui::BookObjectComponent.new(
+            href: fiction_path(fiction),
+            cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400',
+            **turbo_drive_visit_data
+          ) do %>
         <%= cover_card_picture_tag(fiction.cover,
                       alt: fiction.title,
-                      class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                      class: 'absolute inset-0 h-full w-full object-cover object-center',
                       loading: 'lazy') %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, variant: :ribbon) %>
+        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
       <% end %>
       <div class="mt-2.5 flex items-start justify-between gap-2">
         <%= link_to fiction.title,
                     fiction_path(fiction),
-                    turbo_drive_visit_data.merge(class: 'home-card-title min-w-0 line-clamp-2 rounded-sm text-xs font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:text-sm') %>
+                    turbo_drive_visit_data.merge(class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] min-w-0 line-clamp-2 rounded-sm text-xs font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:text-sm') %>
         <% if rating.present? && rating != '—' %>
           <span class="mt-0.5 inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium leading-none tabular-nums text-fg-muted" aria-label="Оцінка <%= rating %>">
             <svg class="size-2.5 shrink-0 fill-amber-600 dark:fill-amber-400" viewBox="0 0 24 24" aria-hidden="true">

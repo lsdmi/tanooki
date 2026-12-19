@@ -74,11 +74,13 @@ module Fictions
       private
 
       def popular_novelty_scope
+        recent_ids = Fiction.order(id: :desc).limit(IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL).pluck(:id)
+
         Fiction.joins(:readings)
                .group(:id)
-               .where(id: cached_recent_fiction_ids)
+               .where(id: recent_ids)
                .order('COUNT(reading_progresses.fiction_id) DESC')
-               .limit(IndexVariablesManager.pool_size)
+               .limit(IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL)
       end
 
       def cached_popular_novelty_ids

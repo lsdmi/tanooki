@@ -38,9 +38,26 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
   test 'renders a 6-card row without rank pills' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] [aria-label="Фанфіки"] article',
-                  count: 2
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] article > a > span', text: '1', count: 0
+    grid = '[aria-labelledby="fictions-index-fanfictions"] [aria-label="Фанфіки"]'
+    auto_fit = 'lg\\:grid-cols-\\[repeat\\(auto-fit\\,minmax\\(8\\.5rem\\,1fr\\)\\)\\]'
+
+    assert_select "#{grid} article", count: 2
+    assert_select "#{grid}.#{auto_fit}", count: 1
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] article span', text: '1', count: 0
+  end
+
+  test 'fanfiction cards stay flat covers' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] .book-object', count: 0
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] a.rounded-sm', minimum: 2
+  end
+
+  test 'section lead names the fanfiction idea' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] p',
+                  text: 'Улюблені всесвіти — інші ракурси, нові пари та сміливі «а що як»'
   end
 
   test 'cards credit the scanlator under the title and show no genre pills' do

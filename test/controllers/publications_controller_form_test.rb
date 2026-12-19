@@ -74,6 +74,27 @@ class PublicationsControllerFormTest < ActionDispatch::IntegrationTest
     assert_select 'select[data-controller="slim"]'
   end
 
+  test 'unprocessable publish with uploaded cover re-renders the form' do
+    post publications_url, params: {
+      intent: 'publish',
+      publication: {
+        type: 'Tale',
+        title: 'A valid publication title',
+        description: 'short',
+        cover: Rack::Test::UploadedFile.new(
+          Rails.root.join('app/assets/images/logo-default.svg'),
+          'image/svg'
+        )
+      }
+    }
+
+    preview = css_select('img[data-dropzone-target=preview]').sole
+
+    assert_response :unprocessable_content
+    assert_includes preview['class'].to_s.split, 'hidden'
+    assert_select '[data-dropzone-target=placeholder]:not(.hidden)'
+  end
+
   test 'edit published publication offers unpublish with confirm' do
     get edit_publication_path(@publication)
 

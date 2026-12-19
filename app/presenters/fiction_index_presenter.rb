@@ -2,8 +2,9 @@
 
 # View-model for the fictions index carousels and sections.
 class FictionIndexPresenter
-  def initialize(filter: ContentFilters::Preference.open)
+  def initialize(filter: ContentFilters::Preference.open, showcase_index: 0)
     @filter = filter
+    @showcase_index = showcase_index
   end
 
   def popular_novelty
@@ -34,7 +35,15 @@ class FictionIndexPresenter
     @latest_update_chapters ||= Fictions::LatestReleasedChapters.for_fiction_ids(latest_updates.map(&:id))
   end
 
+  def showcase_pool
+    @showcase_pool ||= Fictions::IndexVariablesManager.showcase(filter: @filter).to_a
+  end
+
   def showcase
-    @showcase ||= Fictions::IndexVariablesManager.showcase(filter: @filter)
+    @showcase ||= Fictions::IndexShowcase.pick(showcase_pool, @showcase_index)
+  end
+
+  def showcase_rotatable?
+    showcase_pool.size > 1
   end
 end

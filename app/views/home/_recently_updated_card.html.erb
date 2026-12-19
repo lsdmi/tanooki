@@ -1,18 +1,22 @@
 <%# locals: (fiction:, chapter:, width_class: 'w-full') %>
 <%# «Нові релізи» cover card shared by home and /fictions. width_class caps the card (and its cover) width. %>
 <article class="group mx-auto <%= width_class %>">
-  <%= link_to fiction_path(fiction),
-              turbo_drive_visit_data.merge(class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400') do %>
+  <%= render Ui::BookObjectComponent.new(
+        href: fiction_path(fiction),
+        slim: true,
+        cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 hover:brightness-105 dark:focus-visible:ring-violet-400',
+        **turbo_drive_visit_data
+      ) do %>
     <%= cover_card_picture_tag(fiction.cover,
                   alt: fiction.title,
-                  class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                  class: 'absolute inset-0 h-full w-full object-cover object-center',
                   loading: 'lazy') %>
 
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
   <% end %>
   <%= link_to fiction.title,
               fiction_path(fiction),
-              turbo_drive_visit_data.merge(class: 'home-card-title mt-2 line-clamp-2 rounded-sm text-[11px] font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:text-xs') %>
+              turbo_drive_visit_data.merge(class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] mt-2 line-clamp-2 rounded-sm text-[11px] font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:text-xs') %>
   <%= link_to recently_updated_chapter_label(chapter),
               chapter_path(chapter),
               turbo_drive_visit_data.merge(class: 'mt-1 block text-[11px] font-medium tabular-nums text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500') %>

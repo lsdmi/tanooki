@@ -21,11 +21,18 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
                     response.body.index('fictions-index-popular-ranobe')
   end
 
-  test 'section is a full-width stitched band aligned with the content rail' do
+  test 'section sits on the content rail like the other catalog blocks' do
     get fictions_path
 
-    assert_select 'section.home-stitched-band[aria-labelledby="fictions-index-originals"].w-full', count: 1
-    assert_select '[aria-labelledby="fictions-index-originals"] .max-w-\\[1300px\\]', count: 1
+    assert_select 'section.mb-8[aria-labelledby="fictions-index-originals"]', count: 1
+    assert_select 'section.home-stitched-band[aria-labelledby="fictions-index-originals"]', count: 0
+    assert_select '[aria-labelledby="fictions-index-originals"] [style*="59 130 246"]', count: 0
+  end
+
+  test 'originals drop the old amber wash' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-originals"] [style*="250 204 21"]', count: 0
   end
 
   test 'header copy names Ukrainian authors' do
@@ -44,19 +51,20 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
                   text: /Більше/
   end
 
-  test 'lists every original and shows the Ukrainian flag in the section header' do
+  test 'lists every original under a quiet section header' do
     get fictions_path
 
     assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"] article',
                   count: 2
-    assert_select '[aria-labelledby="fictions-index-originals"] header svg[aria-label="Українське"]', count: 1
-    assert_select '[aria-labelledby="fictions-index-originals"] article svg[aria-label="Українське"]', count: 0
+    assert_select '[aria-labelledby="fictions-index-originals"] header svg[aria-label="Українське"]', count: 0
+    assert_select '[aria-labelledby="fictions-index-originals"] h2#fictions-index-originals', text: 'Українські автори'
   end
 
   test 'each card renders a tactile book cover thumbnail' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-originals"] article a.tactile-book', count: 2
+    assert_select '[aria-labelledby="fictions-index-originals"] article .book-object a.book-object-cover', count: 2
+    assert_select '[aria-labelledby="fictions-index-originals"] article.group', count: 2
     assert_select '[aria-labelledby="fictions-index-originals"] article img[alt=?]', @newer.title
   end
 
@@ -101,5 +109,14 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
 
     assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"] article',
                   maximum: Fictions::IndexVariablesManager::ORIGINALS_INDEX_CARDS
+  end
+
+  test 'cards fill a cover grid across the section' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"].sm\\:grid-cols-4',
+                  count: 1
+    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"].overflow-x-auto',
+                  count: 0
   end
 end

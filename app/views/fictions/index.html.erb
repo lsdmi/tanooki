@@ -1,18 +1,28 @@
-<div class="home-theme min-h-screen">
-  <%= render(Ui::EditorialBackdropComponent.new(position: :fixed, sparks: 28)) %>
+<% content_for :head do %>
+  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('annual_awards_background.webp'), type: 'image/webp' %>
+<% end %>
+<div class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
+  <%= tag.div **eager_decoration_background(
+        'annual_awards_background.webp',
+        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat',
+        aria: { hidden: true }
+      ) %>
+  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
+  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 28)) %>
   <h1 class="sr-only"><%= t('meta.title.fictions.index') %></h1>
-  <div class="relative z-10">
-    <%= render 'showcase_carousel', showcase: @index_presenter.showcase %>
-  </div>
+  <div class="relative z-10 py-6 md:py-8">
+    <%= render 'showcase_carousel',
+               showcase: @index_presenter.showcase,
+               prev_path: (@index_presenter.showcase_rotatable? ? prev_fiction_showcase_fictions_path : nil),
+               another_path: (@index_presenter.showcase_rotatable? ? next_fiction_showcase_fictions_path : nil),
+               rail_class: 'mx-auto max-w-screen-xl px-4 2xl:px-0' %>
 
-  <div class="max-w-[1300px] mx-auto px-4 z-10 relative">
-    <div class="px-2 xl:px-0">
+    <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
     <% if current_content_filter.active? %>
       <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
     <% end %>
-    <!-- New releases and hot novelty -->
-    <div class="flex flex-col gap-8 lg:flex-row mb-8 mt-4 lg:mb-14 lg:mt-8">
-      <div class="w-full lg:w-2/4 lg:mb-0">
+    <div class="mb-8 mt-6 flex flex-col gap-6 lg:flex-row lg:gap-8">
+      <div class="w-full lg:w-2/4">
         <%= render 'hot_updates',
                    fictions: @index_presenter.latest_updates,
                    latest_chapters_by_fiction: @index_presenter.latest_update_chapters %>
@@ -23,21 +33,17 @@
       </div>
     </div>
 
-    <%= render 'shared/adsense_fictions_index_banners', wrapper_class: 'mb-8 lg:mb-14' %>
+    <%= render 'shared/adsense_fictions_index_banners', wrapper_class: 'mb-8' %>
 
     <%= render 'popular_ranobe', fictions: @index_presenter.most_reads %>
-    </div>
-  </div>
 
-  <%= render 'originals', fictions: @index_presenter.originals %>
+    <%= render 'originals', fictions: @index_presenter.originals %>
 
-  <div class="max-w-[1300px] mx-auto px-4 z-10 relative">
-    <div class="px-2 xl:px-0">
     <%= render 'fanfictions', fictions: @index_presenter.fanfictions %>
 
     <%= render 'genre_spotlight', entries: @index_presenter.genre_spotlight %>
 
-    <%= render 'navigation_hub' %>
+    <%= render 'navigation_hub', wrapper_class: 'mt-2 mb-4' %>
     </div>
   </div>
 </div>

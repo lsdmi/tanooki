@@ -2,11 +2,11 @@
 <% cards = recently_updated_cards(fictions, latest_chapters_by_fiction) %>
 
 <section aria-labelledby="fictions-index-new-releases">
-  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'fictions-index-new-releases') do %>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'fictions-index-new-releases', variant: :quiet) do %>
     <%= render 'home/section_more_link', path: calendar_fictions_path, label: 'Календар' %>
   <% end %>
 
-  <%# Below sm: horizontal snap strip of vertical cover cards; sm+: 3x2 grid matching home. %>
+  <%# Below sm: horizontal snap strip of vertical cover cards; sm+: 4x2 grid of smaller books. %>
   <div
     class="-mr-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] sm:hidden"
     role="group"
@@ -18,10 +18,10 @@
     <% end %>
   </div>
 
-  <ul class="hidden list-none gap-4 sm:grid sm:grid-cols-3 lg:gap-5" aria-label="Нові релізи">
+  <ul class="hidden list-none gap-x-3 gap-y-4 sm:grid sm:grid-cols-4 lg:gap-x-3.5 lg:gap-y-5" aria-label="Нові релізи">
     <% cards.each do |card| %>
       <li>
-        <%= render 'home/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter], width_class: 'w-[80%]' %>
+        <%= render 'home/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter], width_class: 'w-[86%]' %>
       </li>
     <% end %>
   </ul>

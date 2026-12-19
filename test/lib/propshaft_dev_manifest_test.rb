@@ -88,6 +88,16 @@ class PropshaftDevManifestTest < ActiveSupport::TestCase
     assert_not_same resolver, assets.resolver
   end
 
+  test 'stale? is true when a build digest changed without a newer mtime' do
+    manifest = JSON.parse(@manifest_path.read)
+    manifest['tailwind.css']['digested_path'] = 'tailwind-deadbeef.css'
+    @manifest_path.write(manifest.to_json)
+
+    assert PropshaftDevManifest.stale?(@manifest_path)
+  ensure
+    PropshaftDevManifest.refresh!(@manifest_path)
+  end
+
   test 'stale? is true when tailwind build is newer than manifest' do
     tailwind_path = Rails.root.join('app/assets/builds/tailwind.css')
     PropshaftDevManifest.refresh!(@manifest_path)

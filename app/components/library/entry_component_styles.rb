@@ -7,12 +7,11 @@ module Library
     ROW_UNREAD = ROW
 
     COVER_CELL = 'relative w-full'
-    COVER_LINK = 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] w-full overflow-hidden ' \
+    COVER_LINK = 'group/cover relative block aspect-[2/3] overflow-hidden ' \
                  'rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out ' \
                  'hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ' \
                  'focus-visible:ring-brand'
-    COVER = 'absolute inset-0 size-full object-cover transition-transform duration-300 ease-out ' \
-            'group-hover/cover:scale-[1.03]'
+    COVER = 'absolute inset-0 size-full object-cover'
 
     UNREAD_DOT = 'absolute left-2 top-2 z-10 size-3 rounded-full bg-brand ring-2 ring-surface ' \
                  'group-data-[read=true]:hidden'
@@ -23,7 +22,9 @@ module Library
     PROGRESS_FILL = 'h-full bg-amber-500 dark:bg-amber-400'
 
     INFO_CELL = 'mt-2 flex min-w-0 flex-col gap-0.5'
-    TITLE_LINK = 'home-card-title line-clamp-2 text-xs font-semibold leading-snug text-fg transition-colors ' \
+    TITLE_LINK = '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] ' \
+                 'dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] ' \
+                 'line-clamp-2 text-xs font-semibold leading-snug text-fg transition-colors ' \
                  'duration-200 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ' \
                  'sm:text-sm'
     META = 'line-clamp-1 text-xs/5 text-fg-muted'

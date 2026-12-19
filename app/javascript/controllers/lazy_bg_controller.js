@@ -29,6 +29,7 @@ export default class extends Controller {
     const bgDiv = this.element;
 
     if (!bgUrl || !bgDiv) {
+      bgDiv?.dispatchEvent(new CustomEvent("lazy-bg:error", { bubbles: true }));
       return;
     }
 

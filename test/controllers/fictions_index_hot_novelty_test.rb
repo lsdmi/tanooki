@@ -5,12 +5,36 @@ require 'test_helper'
 class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'hot novelty section shows a 3-column grid on desktop and a slider below sm' do
+  test 'hot novelty section shows a 6-column grid on desktop and a slider below sm' do
     get fictions_path
 
     assert_select '#fictions-index-hot-novelty', text: 'Гарячі новинки'
-    assert_select 'ul[aria-label="Гарячі новинки"].sm\\:grid-cols-4 li article', minimum: 1
-    assert_select '[aria-label="Гарячі новинки"].snap-x .snap-start', minimum: 1
+    assert_select 'ul[aria-label="Гарячі новинки"].sm\\:grid-cols-6.gap-x-2\\.5 li article.w-full', minimum: 1
+    assert_select 'ul[aria-label="Гарячі новинки"].sm\\:grid-cols-4', count: 0
+  end
+
+  test 'hot novelty keeps the compact slider cards' do
+    get fictions_path
+
+    assert_select '[aria-label="Гарячі новинки"].snap-x.gap-4 .snap-start.w-\[34\%\]', minimum: 1
+    assert_select '[aria-label="Гарячі новинки"].snap-x.gap-5', count: 0
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] a.min-h-\[2lh\]', minimum: 1
+  end
+
+  test 'hot novelty cards keep the status badge' do
+    get fictions_path
+
+    badge = 'section[aria-labelledby="fictions-index-hot-novelty"] span'
+
+    assert_select "#{badge}.from-rose-600\\/80, #{badge}.from-amber-600\\/80", minimum: 1
+  end
+
+  test 'hot novelty stays on flat covers without image roles' do
+    get fictions_path
+
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] .book-object', count: 0
+    assert_select 'section[aria-labelledby="fictions-index-new-releases"] .book-object', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] span[role="img"]', count: 0
   end
 
   test 'an empty showcase and hot novelty say the filter removed them' do
@@ -23,7 +47,7 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
       end
     end
 
-    assert_select '[data-controller="custom-carousel"]', count: 0
+    assert_select 'section[aria-label="Вітрина творів"] .book-object', count: 0
     assert_select '[aria-label="Вітрина творів"] p.xl\:px-0', text: I18n.t('content_filters.empty')
     assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] p', text: I18n.t('content_filters.empty')
   end
@@ -47,10 +71,17 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_select 'section[aria-labelledby="fictions-index-popular-ranobe"] p', text: I18n.t('content_filters.empty')
   end
 
-  test 'hot novelty section is capped at twelve cards' do
+  test 'hot novelty section is capped at eighteen cards' do
     get fictions_path
 
-    assert_select 'ul[aria-label="Гарячі новинки"] > li', maximum: 12
+    assert_select 'ul[aria-label="Гарячі новинки"] > li', maximum: 18
+  end
+
+  test 'hot novelty looks past the badge pool so the eighteen-card rail can fill' do
+    assert_operator Fictions::IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL, :>,
+                    Fictions::IndexVariablesManager::CANDIDATE_POOL
+    assert_includes Fictions::IndexVariablesManager::POPULAR_NOVELTY_IDS_CACHE_KEY,
+                    Fictions::IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL.to_s
   end
 
   test 'cover strip does not preload genres or ratings it never renders' do
@@ -65,10 +96,11 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_equal [], loaded.uniq - [false]
   end
 
-  test 'hot novelty header links to the alphabetical catalog' do
+  test 'hot novelty header links to the catalog without a query' do
     get fictions_path
 
-    assert_select "a[href='#{alphabetical_fictions_path}']", text: /Сховище/
+    assert_select "section[aria-labelledby='fictions-index-hot-novelty'] a[href='#{alphabetical_fictions_path}']",
+                  text: /Сховище/
   end
 
   test 'picker variant keeps the featured card partial on turbo stream replace' do

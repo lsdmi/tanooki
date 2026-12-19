@@ -104,6 +104,7 @@
   --animate-writings-banner-lg: writings-banner-pan-lg 26s ease-in-out infinite;
   --animate-writings-banner-xl: writings-banner-pan-xl 24s ease-in-out infinite;
   --animate-contest-hero-drift: contest-hero-drift 32s ease-in-out infinite;
+  --animate-home-hero-ken-burns: home-hero-ken-burns 26s ease-in-out infinite alternate;
   --animate-pokemon-catch-pulse: pokemon-catch-pulse 0.45s ease-in-out infinite;
   --animate-pokemon-catch-sprite-in: pokemon-catch-sprite-in 0.85s ease-out forwards;
   --animate-pokemon-catch-sprite-out: pokemon-catch-sprite-out 0.75s ease-out forwards;
@@ -159,6 +160,16 @@
     100% {
       transform: scale(1.05) translateY(-6px);
       opacity: 0;
+    }
+  }
+
+  @keyframes home-hero-ken-burns {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    100% {
+      transform: scale(1.04) translate3d(-0.8%, 0, 0);
     }
   }
 
@@ -321,7 +332,7 @@ html:not(.dark) .contests-page {
   background-color: --alpha(var(--color-zinc-900) / 80%);
 }
 
-/* Shared visual-benchmark primitives (Stage 0): tactile books, volumetric & display headings. */
+/* Shared visual-benchmark primitives (Stage 0): volumetric and display headings. */
 .volumetric-heading {
   text-shadow:
     0 1px 0 rgb(255 255 255 / 0.8),
@@ -374,7 +385,7 @@ html:not(.dark) .contests-page {
     0 8px 18px rgb(0 0 0 / 0.45);
 }
 
-.hub-hero-title > span {
+.hub-hero-title span {
   text-shadow: none;
 }
 
@@ -392,101 +403,5 @@ html:not(.dark) .contests-page {
     0 1px 0 rgb(255 255 255 / 0.18),
     0 3px 2px rgb(0 0 0 / 0.4),
     0 8px 18px rgb(0 0 0 / 0.45);
-}
-
-.tactile-book {
-  --tactile-book-pages:
-    1px 0 0 0 rgb(246 242 234),
-    2px 0 0 0 rgb(214 206 190),
-    3px 0.5px 0 0 rgb(248 244 236),
-    4px 0.5px 0 0 rgb(212 204 188),
-    5px 1px 0 0 rgb(246 242 234),
-    6px 1px 0 0 rgb(210 202 186),
-    7px 1.5px 0 0 rgb(246 242 234),
-    8px 1.5px 0 0 rgb(206 198 182),
-    9px 2px 0 0 rgb(244 239 230),
-    10px 2px 0 0 rgb(188 179 162);
-  box-shadow:
-    var(--tactile-book-pages),
-    0 10px 22px -6px rgb(15 23 42 / 0.22),
-    0 2px 6px -1px rgb(15 23 42 / 0.12);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
-
-.dark .tactile-book {
-  box-shadow:
-    var(--tactile-book-pages),
-    0 12px 26px -6px rgb(0 0 0 / 0.55),
-    0 2px 6px -1px rgb(0 0 0 / 0.35);
-}
-
-.tactile-book-slim {
-  --tactile-book-pages:
-    1px 0 0 0 rgb(246 242 234),
-    2px 0 0 0 rgb(214 206 190),
-    3px 0.5px 0 0 rgb(248 244 236),
-    4px 0.5px 0 0 rgb(212 204 188),
-    5px 1px 0 0 rgb(246 242 234),
-    6px 1px 0 0 rgb(210 202 186),
-    7px 1.5px 0 0 rgb(246 242 234),
-    8px 1.5px 0 0 rgb(206 198 182),
-    9px 2px 0 0 rgb(244 239 230),
-    10px 2px 0 0 rgb(188 179 162);
-}
-
-@media (max-width: 639px) {
-  .tactile-book-slim {
-    --tactile-book-pages:
-      1px 0 0 0 rgb(246 242 234),
-      2px 0 0 0 rgb(214 206 190),
-      3px 0.5px 0 0 rgb(248 244 236),
-      4px 0.5px 0 0 rgb(212 204 188),
-      5px 1px 0 0 rgb(244 239 230),
-      6px 1px 0 0 rgb(188 179 162);
-  }
-}
-
-.tactile-book::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.26) 0%,
-    rgb(255 255 255 / 0.18) 2.5%,
-    rgb(0 0 0 / 0.1) 5%,
-    transparent 11%
-  );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tactile-book:hover {
-    transform: perspective(800px) rotateY(-4deg) translateY(-3px);
-    box-shadow:
-      var(--tactile-book-pages),
-      0 18px 32px -8px rgb(15 23 42 / 0.3),
-      0 6px 12px -2px rgb(15 23 42 / 0.15);
-  }
-
-  .dark .tactile-book:hover {
-    box-shadow:
-      var(--tactile-book-pages),
-      0 18px 34px -8px rgb(0 0 0 / 0.7),
-      0 6px 12px -2px rgb(0 0 0 / 0.45);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tactile-book {
-    transition: none;
-  }
-
-  .tactile-book:hover {
-    transform: none;
-  }
 }
 

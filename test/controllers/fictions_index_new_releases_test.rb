@@ -11,16 +11,18 @@ class FictionsIndexNewReleasesTest < ActionDispatch::IntegrationTest
     assert_select '[aria-label="Нові релізи"] a[href*="chapters"]', minimum: 1
   end
 
-  test 'new releases section uses three columns on desktop and a slider below sm' do
+  test 'new releases section uses four columns on desktop and a slider below sm' do
     get fictions_path
 
-    assert_select 'ul[aria-label="Нові релізи"].sm\\:grid-cols-3', 1
+    assert_select 'ul[aria-label="Нові релізи"].sm\\:grid-cols-4', 1
+    assert_select 'ul[aria-label="Нові релізи"].sm\\:grid-cols-3', 0
     assert_select '[aria-label="Нові релізи"].snap-x .snap-start', minimum: 1
   end
 
-  test 'new releases section is capped at six cards' do
+  test 'new releases section is capped at eight cards' do
     get fictions_path
 
     assert_select 'ul[aria-label="Нові релізи"] > li', maximum: Fictions::IndexVariablesManager::LATEST_UPDATES_INDEX_CARDS
+    assert_equal 8, Fictions::IndexVariablesManager::LATEST_UPDATES_INDEX_CARDS
   end
 end

@@ -4,14 +4,15 @@
   <% if @genre_showcase.any? %>
     <h1 class="sr-only"><%= @skeleton.genre.name %></h1>
     <div class="relative z-10">
-      <div class="pointer-events-none absolute inset-x-0 top-0 z-30">
-        <div class="mx-auto max-w-[1300px] px-4 pt-4 sm:pt-6">
-          <div class="pointer-events-auto inline-block px-2 xl:px-0">
-            <%= render 'fictions/genres/breadcrumbs', skeleton: @skeleton, over_hero: true %>
-          </div>
+      <div class="mx-auto max-w-[1300px] px-4 pt-4 sm:pt-6">
+        <div class="px-2 xl:px-0">
+          <%= render 'fictions/genres/breadcrumbs', skeleton: @skeleton %>
         </div>
       </div>
-      <%= render 'fictions/showcase_carousel', showcase: @genre_showcase %>
+      <%= render 'fictions/showcase_carousel',
+                 showcase: @genre_showcase,
+                 prev_path: (@genre_showcase_rotatable ? prev_fiction_genre_showcase_fictions_path(@genre) : nil),
+                 another_path: (@genre_showcase_rotatable ? next_fiction_genre_showcase_fictions_path(@genre) : nil) %>
     </div>
     <% if @hidden_genre_page || @page_filter.active? %>
       <div class="relative z-10 mx-auto max-w-[1300px] px-4 pt-4">

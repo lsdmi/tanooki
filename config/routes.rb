@@ -148,12 +148,16 @@ Rails.application.routes.draw do
     collection do
       get :alphabetical, to: 'fiction_lists#alphabetical'
       get :calendar, to: 'chapters_calendar#index'
+      post 'showcase/next', to: 'fictions#showcase_next', as: :next_fiction_showcase
+      post 'showcase/prev', to: 'fictions#showcase_prev', as: :prev_fiction_showcase
     end
   end
   resources :fictions, only: [] do
     collection do
       scope :genres do
         get ':slug', to: 'fictions/genres#show', as: :fiction_genre
+        post ':slug/showcase/next', to: 'fictions/genres#showcase_next', as: :next_fiction_genre_showcase
+        post ':slug/showcase/prev', to: 'fictions/genres#showcase_prev', as: :prev_fiction_genre_showcase
       end
     end
   end

@@ -9,6 +9,9 @@ class FictionsController < ApplicationController
          Library::ReadingStateHelper,
          Scanlators::SelectOptionsHelper,
          Ui::StrokeIconHelper
+  GUEST_SHOW_ACTIONS = %i[comments sidebar_stats similar_fictions].freeze
+  CHAPTER_LIST_ACTIONS = %i[toggle_order chapter_filter chapter_team chapter_section chapter_jump].freeze
+
   include FictionQuery
   include Fictions::ChapterJumpRendering
   include Fictions::ChapterSectionRendering
@@ -18,16 +21,13 @@ class FictionsController < ApplicationController
   include Fictions::ContestSubmission
   include Fictions::GuestIndexCaching
   include Fictions::GuestShowCaching
+  include Fictions::ShowcaseRotation
   include Fictions::TurboStreamResponses
 
   AD_EXCLUDED_SLUGS = %w[
     lehendarnyi-skulptor-misiachnoho-svitla
   ].freeze
 
-  GUEST_SHOW_ACTIONS = %i[comments sidebar_stats similar_fictions].freeze
-  CHAPTER_LIST_ACTIONS = %i[toggle_order chapter_filter chapter_team chapter_section chapter_jump].freeze
-
-  before_action :authenticate_user!, except: %i[index show details] + CHAPTER_LIST_ACTIONS + GUEST_SHOW_ACTIONS
   before_action :set_fiction, only: %i[show edit update destroy] + CHAPTER_LIST_ACTIONS + GUEST_SHOW_ACTIONS
   before_action :set_genres, only: %i[new create edit update]
   before_action :track_fiction_visit, only: :show
@@ -39,7 +39,10 @@ class FictionsController < ApplicationController
   def index
     return if serve_fresh_guest_fiction_index?
 
-    @index_presenter = FictionIndexPresenter.new(filter: current_content_filter)
+    @index_presenter = FictionIndexPresenter.new(
+      filter: current_content_filter,
+      showcase_index: Fictions::ShowcaseCursor.index(session)
+    )
   end
 
   def show

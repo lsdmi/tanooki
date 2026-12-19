@@ -51,7 +51,12 @@
             <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <% @recent_readings.joins(:chapter).each do |reading| %>
                 <li class="group flex items-center gap-3.5 border border-line/70 border-l-2 border-l-transparent bg-surface/50 p-3 backdrop-blur-sm transition hover:border-l-amber-500/70">
-                  <%= link_to fiction_path(reading.fiction), class: 'tactile-book-slim relative block aspect-[2/3] w-12 shrink-0 overflow-hidden bg-surface-strong' do %>
+                  <%= render Ui::BookObjectComponent.new(
+                        href: fiction_path(reading.fiction),
+                        slim: true,
+                        fit: true,
+                        cover_class: 'relative block aspect-[2/3] w-12 shrink-0 overflow-hidden bg-surface-strong'
+                      ) do %>
                     <%= cover_card_picture_tag(reading.fiction.cover,
                           alt: reading.fiction.title,
                           class: 'size-full object-cover',

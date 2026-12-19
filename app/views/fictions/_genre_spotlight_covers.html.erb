@@ -1,26 +1,34 @@
-<%# locals: (fictions:, cover_preset: :thumb, eager_first: false, srcset: false, sizes: nil, decorative: true, age_badge: true) %>
+<%# locals: (fictions:, cover_preset: :thumb, eager_first: false, srcset: false, sizes: nil, decorative: true, age_badge: true, proportional: false) %>
 <% covers = fictions %>
-<% cover_preset = local_assigns.fetch(:cover_preset, :thumb) %>
-<% eager_first = local_assigns.fetch(:eager_first, false) %>
-<% srcset = local_assigns.fetch(:srcset, false) %>
-<% decorative = local_assigns.fetch(:decorative, true) %>
-<% age_badge = local_assigns.fetch(:age_badge, true) %>
-<% sizes = local_assigns[:sizes] %>
 <% slots = %w[front left right] %>
-<% face_class = [
-     'tactile-book tactile-book-slim token-raw absolute overflow-hidden rounded-none bg-stone-200',
-     'shadow-[0_0_0_1px_rgb(0_0_0/0.1),0_1px_2px_rgb(0_0_0/0.06)]',
-     'token-raw dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_1px_2px_rgb(0_0_0/0.2)]',
-     'data-[slot=front]:inset-y-0 data-[slot=front]:left-[14%] data-[slot=front]:right-[14%] data-[slot=front]:z-10',
-     'data-[slot=front]:shadow-[0_0_0_1px_rgb(0_0_0/0.1),0_4px_6px_rgb(0_0_0/0.1)]',
-     'dark:data-[slot=front]:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_4px_6px_rgb(0_0_0/0.35)]',
-     'data-[slot=left]:bottom-0 data-[slot=left]:left-0 data-[slot=left]:right-[28%] data-[slot=left]:top-[16%] data-[slot=left]:z-[1]',
-     'data-[slot=right]:bottom-0 data-[slot=right]:left-[28%] data-[slot=right]:right-0 data-[slot=right]:top-[16%] data-[slot=right]:z-[1]',
-     'data-[slot=solo]:inset-0 data-[slot=solo]:z-10',
-     'desktop-fine-hover:transition-[left,right,top,bottom,box-shadow] desktop-fine-hover:duration-[550ms]',
-     'desktop-fine-hover:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none'
-   ].join(' ') %>
-<div class="h-full min-h-0 w-full desktop-fine-hover:origin-center desktop-fine-hover:transition-transform desktop-fine-hover:duration-300 desktop-fine-hover:group-hover:scale-105 desktop-fine-hover:group-focus-visible:scale-105 motion-reduce:!transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100">
+<% face_class = if proportional
+                  [
+                    'genre-cover-slot token-raw absolute bottom-0 h-[86%] w-auto rounded-none',
+                    'data-[slot=front]:left-1/2 data-[slot=front]:z-10 data-[slot=front]:h-full data-[slot=front]:-translate-x-1/2',
+                    'data-[slot=solo]:left-1/2 data-[slot=solo]:z-10 data-[slot=solo]:h-full data-[slot=solo]:-translate-x-1/2',
+                    'data-[slot=left]:left-0 data-[slot=left]:z-[1]',
+                    'data-[slot=right]:right-0 data-[slot=right]:z-[1]',
+                    'desktop-fine-hover:transition-[left,right,height,transform] desktop-fine-hover:duration-[550ms]',
+                    'desktop-fine-hover:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none'
+                  ].join(' ')
+                else
+                  [
+                    'token-raw absolute rounded-none',
+                    'data-[slot=front]:inset-y-0 data-[slot=front]:left-[14%] data-[slot=front]:right-[14%] data-[slot=front]:z-10',
+                    'data-[slot=left]:bottom-0 data-[slot=left]:left-0 data-[slot=left]:right-[28%] data-[slot=left]:top-[16%] data-[slot=left]:z-[1]',
+                    'data-[slot=right]:bottom-0 data-[slot=right]:left-[28%] data-[slot=right]:right-0 data-[slot=right]:top-[16%] data-[slot=right]:z-[1]',
+                    'data-[slot=solo]:inset-0 data-[slot=solo]:z-10',
+                    'desktop-fine-hover:transition-[left,right,top,bottom] desktop-fine-hover:duration-[550ms]',
+                    'desktop-fine-hover:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none'
+                  ].join(' ')
+                end %>
+<% cover_face_class = if proportional
+                       'token-raw relative block aspect-[2/3] h-full w-auto flex-none overflow-hidden rounded-none bg-stone-200 dark:bg-zinc-800'
+                     else
+                       'token-raw relative block h-full overflow-hidden rounded-none bg-stone-200 dark:bg-zinc-800'
+                     end %>
+<% stack_class = proportional ? 'h-full w-full [&_.book-object]:h-full [&_.book-object]:w-auto' : 'h-full min-h-0 w-full' %>
+<div class="<%= stack_class %> desktop-fine-hover:origin-center desktop-fine-hover:transition-transform desktop-fine-hover:duration-300 desktop-fine-hover:group-hover:scale-105 desktop-fine-hover:group-focus-visible:scale-105 motion-reduce:!transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100">
   <div class="relative h-full w-full">
     <% covers.each_with_index do |fiction, index| %>
       <% slot = covers.one? ? 'solo' : slots.fetch(index) %>
@@ -28,18 +36,21 @@
       <div class="<%= face_class %>"
            data-genre-cover-stack-target="cover"
            data-slot="<%= slot %>">
-        <%= cover_card_picture_tag(fiction.cover,
-                      preset: cover_preset,
-                      alt: (decorative ? '' : t('meta.cover_alt', title: fiction.title)),
-                      aria: (decorative ? { hidden: true } : nil),
-                      class: 'h-full w-full object-cover object-center',
-                      loading: (lcp_cover ? 'eager' : 'lazy'),
-                      decoding: 'async',
-                      fetchpriority: (lcp_cover ? 'high' : nil),
-                      srcset:,
-                      sizes:) %>
-        <% if age_badge %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, decorative:) %>
+        <%= render Ui::BookObjectComponent.new(cover_class: cover_face_class, slim: true, flush: true) do %>
+          <%= cover_card_picture_tag(fiction.cover,
+                        preset: cover_preset,
+                        alt: (decorative ? '' : t('meta.cover_alt', title: fiction.title)),
+                        aria: (decorative ? { hidden: true } : nil),
+                        class: 'h-full w-full object-cover object-center',
+                        picture_html: ({ class: 'block h-full w-full' } if proportional),
+                        loading: (lcp_cover ? 'eager' : 'lazy'),
+                        decoding: 'async',
+                        fetchpriority: (lcp_cover ? 'high' : nil),
+                        srcset:,
+                        sizes:) %>
+          <% if age_badge %>
+            <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, decorative:) %>
+          <% end %>
         <% end %>
       </div>
     <% end %>

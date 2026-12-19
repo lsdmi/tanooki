@@ -2,7 +2,7 @@
 <% feed_items = home_mixed_media_feed(top_tale, tales, videos) %>
 <% return if feed_items.empty? %>
 
-<section class="home-stitched-band relative z-10 mt-8 w-full border-y border-line/60 bg-surface/45 py-8 backdrop-blur-[2px] lg:mt-14 lg:py-12" aria-labelledby="home-tales">
+<section class="home-stitched-band relative z-10 mt-8 w-full bg-surface/45 py-8 backdrop-blur-[2px] lg:mt-14 lg:py-12" aria-labelledby="home-tales">
   <div class="mx-auto w-full max-w-[1300px] px-5 md:px-6 lg:px-4">
   <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Блоги та', accent: 'відео', id: 'home-tales') do %>
     <div class="flex shrink-0 items-stretch">
@@ -31,12 +31,13 @@
       <li class="<%= 'col-span-2 lg:row-span-2' if featured %>">
         <% if featured && is_video %>
           <article class="group flex h-full flex-col">
-            <div class="home-tale-cover relative aspect-video overflow-hidden rounded-none border border-line/70 bg-surface [&>div]:rounded-none">
+            <div class="relative aspect-video overflow-hidden rounded-none border border-line/70 bg-surface shadow-[inset_0_1px_0_rgb(255_255_255_/_0.22),0_12px_24px_-10px_rgb(0_0_0_/_0.65),0_2px_6px_-1px_rgb(0_0_0_/_0.4)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-[3px] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.3),0_18px_32px_-12px_rgb(0_0_0_/_0.75),0_4px_10px_-2px_rgb(0_0_0_/_0.5)] [&>div]:rounded-none">
               <%= render 'root/videos_featured_player', video: record %>
+              <span class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/14 from-0% via-transparent via-28% to-black/35" aria-hidden="true"></span>
             </div>
             <%= link_to record.title,
                         href,
-                        turbo_drive_visit_data.merge(class: 'home-card-title mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 lg:mt-3 lg:text-lg') %>
+                        turbo_drive_visit_data.merge(class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 lg:mt-3 lg:text-lg') %>
             <% if item[:timestamp].present? %>
               <span class="mt-1.5 text-[11px] font-medium tabular-nums text-fg-muted lg:text-xs">
                 <%= l(item[:timestamp].to_date, format: :short) %>
@@ -47,7 +48,7 @@
           <article class="group flex h-full flex-col">
             <%= link_to href,
                         turbo_drive_visit_data.merge(class: [
-                          'home-tale-cover group/cover relative block overflow-hidden rounded-none border border-line/70 bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                          'group/cover relative block overflow-hidden rounded-none border border-line/70 bg-surface shadow-[inset_0_1px_0_rgb(255_255_255_/_0.22),0_12px_24px_-10px_rgb(0_0_0_/_0.65),0_2px_6px_-1px_rgb(0_0_0_/_0.4)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-[3px] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.3),0_18px_32px_-12px_rgb(0_0_0_/_0.75),0_4px_10px_-2px_rgb(0_0_0_/_0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
                           featured ? 'aspect-video' : 'aspect-video sm:aspect-[5/3] lg:aspect-[2/1]'
                         ].join(' ')) do %>
               <% if is_video %>
@@ -58,6 +59,7 @@
               <% else %>
                 <%= home_tales_cover_picture(record, preset: featured ? :featured : :wide) %>
               <% end %>
+              <span class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/14 via-transparent to-black/35" aria-hidden="true"></span>
 
               <span class="token-raw pointer-events-none absolute bottom-2.5 left-0 z-10 inline-flex items-center gap-1 border border-l-0 border-white/45 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] leading-none text-white shadow-md backdrop-blur-sm <%= is_video ? 'bg-gradient-to-b from-red-600/95 to-red-800/95' : 'bg-gradient-to-b from-cyan-600/95 to-cyan-800/95' %>">
                 <% if is_video %>
@@ -75,7 +77,7 @@
             <%= link_to record.title,
                         href,
                         turbo_drive_visit_data.merge(class: [
-                          'home-card-title mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                          '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
                           featured ? 'lg:mt-3 lg:text-lg' : 'sm:text-sm'
                         ].join(' ')) %>
 

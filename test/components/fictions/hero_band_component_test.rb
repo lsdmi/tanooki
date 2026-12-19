@@ -56,7 +56,7 @@ module Fictions
       @fiction.update!(content_rating: :eighteen)
       render_hero
 
-      assert_selector '.tactile-book span', text: '18+'
+      assert_selector '.book-object-cover span', text: '18+'
       assert_no_selector 'span.max-md\:hidden', text: '18+'
     end
 
@@ -64,15 +64,15 @@ module Fictions
       @fiction.update!(content_rating: :sixteen)
       render_hero
 
-      assert_selector '.tactile-book span', text: '16+'
+      assert_selector '.book-object-cover span', text: '16+'
     end
 
     test 'no age tag for works without an age rating' do
       @fiction.update!(content_rating: :everyone)
       render_hero
 
-      assert_no_selector '.tactile-book span', text: '18+'
-      assert_no_selector '.tactile-book span', text: '16+'
+      assert_no_selector '.book-object-cover span', text: '18+'
+      assert_no_selector '.book-object-cover span', text: '16+'
     end
 
     test 'stats line pluralizes and compacts large view counts' do

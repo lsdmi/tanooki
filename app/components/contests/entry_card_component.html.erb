@@ -1,7 +1,10 @@
 <article class="group min-w-0">
-  <%= link_to href,
-        class: 'tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
-        data: { turbo_frame: '_top' } do %>
+  <%= render Ui::BookObjectComponent.new(
+        href: href,
+        slim: true,
+        cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+        data: { turbo_frame: '_top' }
+      ) do %>
     <% if fiction.cover.attached? %>
       <%= cover_card_picture_tag(
             fiction.cover,
@@ -14,7 +17,7 @@
             decoding: 'async'
           ) %>
     <% end %>
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
     <% unless plain? %>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10">
         <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: helpers.format_view_count(fiction.views)) %>

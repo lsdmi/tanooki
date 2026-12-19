@@ -8,10 +8,6 @@ module Meta
 
     PUBLICATION_HEADER_TRANSFORMATIONS = { resize_to_limit: [1600, 600], format: :webp }.freeze
     BACKGROUND_TRANSFORMATIONS = { resize_to_limit: [1280, 1920], format: :webp }.freeze
-    SHOWCASE_SIZE = [1600, 540].freeze
-    SHOWCASE_MOBILE_SIZE = [768, 320].freeze
-    SHOWCASE_TRANSFORMATIONS = { resize_to_limit: SHOWCASE_SIZE, format: :webp }.freeze
-    SHOWCASE_MOBILE_TRANSFORMATIONS = { resize_to_limit: SHOWCASE_MOBILE_SIZE, format: :webp }.freeze
     AVATAR_TRANSFORMATIONS = { resize_to_limit: [128, 128], format: :webp }.freeze
     SCANLATOR_AVATAR_TRANSFORMATIONS = { resize_to_limit: [256, 256], format: :webp }.freeze
     VIDEO_THUMB_TRANSFORMATIONS = { resize_to_limit: [640, 360], format: :webp }.freeze
@@ -21,24 +17,12 @@ module Meta
       urls[:webp] || urls[:fallback]
     end
 
-    def cover_card_avif_url(attachment)
-      cover_card_variant_urls(attachment)[:avif]
-    end
-
     def cover_thumbnail_url(attachment)
       variant_image_url(attachment, CoverCardPresets::THUMB_TRANSFORMATIONS)
     end
 
     def cover_background_url(attachment)
       variant_image_url(attachment, BACKGROUND_TRANSFORMATIONS)
-    end
-
-    def banner_showcase_url(attachment, size: :desktop)
-      variant_image_url(attachment, showcase_transformations_for(size))
-    end
-
-    def banner_showcase_mobile_dimensions
-      SHOWCASE_MOBILE_SIZE
     end
 
     def avatar_image_url(attachment)
@@ -65,7 +49,7 @@ module Meta
 
     def cover_card_variant_urls(attachment, preset: :card)
       return {} unless attachment&.attached?
-      return { fallback: url_for(attachment) } unless variable_cover?(attachment)
+      return { fallback: url_for(attachment) } unless variable_cover?(attachment, preset:)
 
       cover_card_processed_urls(attachment, preset:)
     rescue ActiveStorage::Error
@@ -75,46 +59,59 @@ module Meta
     def cover_card_processed_urls(attachment, preset:)
       avif_transform, webp_transform = CoverCardPresets.transformations_for(preset)
       urls = {
-        avif: url_for(attachment.variant(avif_transform)),
-        webp: url_for(attachment.variant(webp_transform))
+        avif: resized_cover_url(attachment, avif_transform),
+        webp: resized_cover_url(attachment, webp_transform)
       }
+      return { fallback: url_for(attachment) } if urls[:webp].blank?
       return urls unless cover_card_srcset_preset?(preset)
 
       urls.merge(cover_card_srcset_urls(attachment, preset:))
     end
 
     def cover_card_srcset_urls(attachment, preset:)
-      {
-        avif_srcset: cover_card_format_srcset(attachment, format: :avif, preset:),
-        webp_srcset: cover_card_format_srcset(attachment, format: :webp, preset:)
-      }
+      avif_srcset = cover_card_format_srcset(attachment, format: :avif, preset:)
+      webp_srcset = cover_card_format_srcset(attachment, format: :webp, preset:)
+      return {} if avif_srcset.blank? || webp_srcset.blank?
+
+      { avif_srcset:, webp_srcset: }
     end
 
     def cover_card_format_srcset(attachment, format:, preset: :card)
-      CoverCardPresets.srcset_widths_for(preset).map do |width|
+      widths = CoverCardPresets.srcset_widths_for(preset)
+      entries = widths.filter_map do |width|
         transform = CoverCardPresets.srcset_transformations_for_width(preset, width, format:)
-        "#{url_for(attachment.variant(transform))} #{width}w"
-      end.join(', ')
+        url = resized_cover_url(attachment, transform)
+        "#{url} #{width}w" if url.present?
+      end
+      return if entries.size != widths.size
+
+      entries.join(', ')
     end
 
-    def showcase_transformations_for(size)
-      size.to_sym == :mobile ? SHOWCASE_MOBILE_TRANSFORMATIONS : SHOWCASE_TRANSFORMATIONS
-    end
+    def variable_cover?(attachment, preset: :card)
+      return false unless attachment&.attached?
 
-    def variable_cover?(attachment)
-      Attachments::VariantProcessing.processable?(attachment.blob)
+      blob = attachment.blob
+      return true if Attachments::VariantProcessing.processable?(blob)
+
+      _avif, webp = CoverCardPresets.transformations_for(preset)
+      Attachments::StoredVariant.image(blob, webp).present?
     end
 
     def variant_image_url(attachment, transformations)
       return unless attachment&.attached?
 
-      if Attachments::VariantProcessing.processable?(attachment.blob)
-        url_for(attachment.variant(transformations))
-      else
-        url_for(attachment)
-      end
+      resized_cover_url(attachment, transformations) || url_for(attachment)
     rescue ActiveStorage::Error
       url_for(attachment)
+    end
+
+    def resized_cover_url(attachment, transformations)
+      blob = attachment.blob
+      return url_for(attachment.variant(transformations)) if Attachments::VariantProcessing.processable?(blob)
+
+      stored = Attachments::StoredVariant.image(blob, transformations)
+      url_for(stored) if stored
     end
   end
 end

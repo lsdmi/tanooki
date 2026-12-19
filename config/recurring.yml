@@ -25,7 +25,7 @@ production:
     class: Pokemons::CloseSeasonJob
     schedule: "5 0 * * * Europe/Kyiv"
 
-  # Freezes last year's awards once it has closed (PB-19). Pages also take the snapshot on first request.
+  # Freezes last year's awards once it has closed. Pages also take the snapshot on first request.
   annual_awards_snapshot:
     class: AnnualAwards::SnapshotJob
     schedule: "5 0 1 1 * Europe/Kyiv"

@@ -1,71 +1,86 @@
 <div class="<%= wrapper_classes %>">
-  <div class="<%= stack_classes %>">
-    <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-amber-200/90 drop-shadow-[0_1px_6px_rgb(0_0_0/0.85)] sm:text-xs">
-      <% if slide_counter_label.present? %>
-        <span class="tabular-nums font-semibold text-amber-300"><%= slide_counter_label %></span>
-        <span class="h-px w-5 bg-amber-300/50" aria-hidden="true"></span>
-      <% end %>
-      <% unless mobile_minimal? %>
-        <span class="max-w-[14rem] truncate text-white/80 sm:max-w-[20rem]"><%= fiction.author %></span>
-      <% end %>
-    </div>
-
-    <% title_lead, title_accent = title_parts %>
-    <%= tag.h2 class: title_classes do %>
-      <%= link_to fiction_href, class: title_link_classes do %>
-        <% if title_lead.present? %><%= title_lead %> <% end %><span class="<%= title_accent_classes %>"><%= title_accent %></span>
-      <% end %>
-    <% end %>
-
-    <% unless mobile_minimal? %>
-      <% if showcase_blurb.present? %>
-        <p class="<%= description_classes %>"><%= showcase_blurb %></p>
-      <% end %>
-
-      <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <div class="flex items-stretch">
-          <%= link_to read_href,
-                      class: read_link_classes,
-                      **turbo_drive_visit_data(preload: eager_link_preload) do %>
-            Читати
-            <span class="transition-transform duration-150 group-hover/hero-cta:translate-x-0.5" aria-hidden="true">→</span>
-          <% end %>
-          <%= link_to 'Про твір',
-                      fiction_href,
-                      class: details_link_classes,
-                      **turbo_drive_visit_data %>
-        </div>
-
-        <div class="<%= metadata_classes %>">
-          <span class="hidden h-5 w-px bg-white/20 sm:block" aria-hidden="true"></span>
-          <span class="<%= meta_rating_classes %>" title="Середня оцінка">
-            <span aria-hidden="true">★</span>
-            <span class="tabular-nums"><%= rating_label %></span>
-          </span>
-          <span class="text-white/25" aria-hidden="true">·</span>
-          <span class="<%= meta_muted_classes %>" title="Перегляди">
-            <span class="tabular-nums"><%= format_view_count(fiction.views) %></span>
-            <span class="text-white/50">переглядів</span>
-          </span>
-        </div>
-      </div>
-    <% end %>
-  </div>
-
-  <% if !mobile_minimal? && fiction.respond_to?(:cover) %>
-    <div class="pointer-events-auto relative hidden shrink-0 md:block md:pr-4 lg:pr-8">
-      <div class="pointer-events-none absolute -inset-8 rounded-full bg-amber-400/20 blur-3xl" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-5 left-1/2 h-4 w-[82%] -translate-x-1/2 rounded-full bg-black/70 blur-md" aria-hidden="true"></div>
-      <%= link_to fiction_href,
-                  turbo_drive_visit_data.merge(class: 'tactile-book group/cover relative block aspect-[2/3] w-[166px] overflow-hidden rounded-none bg-surface ring-1 ring-amber-200/25 shadow-2xl transition-[filter,transform] duration-500 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 lg:w-[204px]') do %>
+  <div class="<%= layout_classes %>">
+    <% if cover_attached? %>
+      <%= render Ui::BookObjectComponent.new(href: fiction_href, cover_class: cover_link_classes, fit: true) do %>
         <%= helpers.cover_card_picture_tag(
               fiction.cover,
               alt: fiction.title,
-              class: 'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover/cover:scale-[1.03]',
-              loading: 'lazy'
+              class: 'absolute inset-0 h-full w-full object-cover',
+              picture_html: { class: 'absolute inset-0 block h-full w-full' },
+              srcset: true,
+              sizes: '(max-width: 639px) 9rem, (max-width: 1023px) 12rem, 16rem',
+              loading: 'eager',
+              decoding: 'async',
+              fetchpriority: 'high'
             ) %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm, variant: :ribbon) %>
+        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md) %>
+      <% end %>
+    <% end %>
+
+    <div class="<%= stack_classes %>">
+      <%= render(Ui::KickerComponent.new(size: :hero, margin: 'mb-1')) { t('fictions.showcase.kicker') } %>
+
+      <%= tag.h2 class: title_classes do %>
+        <%= link_to fiction_href, class: title_link_classes do %>
+          <%= title_lead %><% if title_accent.present? %> <span class="<%= title_accent_classes %>"><%= title_accent %></span><% end %>
+        <% end %>
+      <% end %>
+
+      <% unless mobile_minimal? %>
+        <p class="<%= author_classes %>"><%= fiction.author %></p>
+
+        <% if showcase_genres.any? || showcase_meta_items.any? %>
+          <p class="<%= details_classes %>">
+            <% showcase_genres.each_with_index do |genre, index| %>
+              <% if index.positive? %>
+                <span aria-hidden="true">·</span>
+              <% end %>
+              <%= link_to genre.name, helpers.fiction_genre_fictions_path(genre), class: genre_link_classes %>
+            <% end %>
+            <% showcase_meta_items.each_with_index do |item, index| %>
+              <% if showcase_genres.any? || index.positive? %>
+                <span aria-hidden="true">·</span>
+              <% end %>
+              <% if index.zero? %>
+                <span class="<%= meta_rating_classes %>" title="Середня оцінка">
+                  <span aria-hidden="true">★</span>
+                  <span class="tabular-nums"><%= item %></span>
+                </span>
+              <% else %>
+                <span><%= item %></span>
+              <% end %>
+            <% end %>
+          </p>
+        <% end %>
+
+        <% if showcase_blurb.present? %>
+          <p class="<%= description_classes %>"><%= showcase_blurb %></p>
+        <% end %>
+
+        <div class="<%= actions_classes %>">
+          <div class="<%= action_row_classes %>">
+            <%= link_to read_href,
+                        class: read_link_classes,
+                        **turbo_drive_visit_data(preload: eager_link_preload) do %>
+              <%= read_label %>
+              <span class="transition-transform duration-150 group-hover/hero-cta:translate-x-0.5" aria-hidden="true">→</span>
+            <% end %>
+
+            <%= link_to t('fictions.showcase.about'), fiction_href, class: about_link_classes %>
+
+            <% if another_path.present? %>
+              <%= button_to t('fictions.showcase.another'), another_path,
+                            method: :post,
+                            class: another_link_classes,
+                            form: { class: 'inline-flex items-center', data: { showcase_rotate_target: 'next' } } %>
+            <% end %>
+          </div>
+
+          <% if continue_note.present? %>
+            <p class="<%= continue_note_classes %>"><%= continue_note %></p>
+          <% end %>
+        </div>
       <% end %>
     </div>
-  <% end %>
+  </div>
 </div>

@@ -1,11 +1,11 @@
 <%# locals: (fictions:) %>
-<section class="mb-8 lg:mb-14" aria-labelledby="fictions-index-popular-ranobe">
-  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'fictions-index-popular-ranobe') do %>
+<section class="mb-8" aria-labelledby="fictions-index-popular-ranobe">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'fictions-index-popular-ranobe', variant: :quiet) do %>
     <%= render 'home/section_more_link', path: alphabetical_fictions_path %>
   <% end %>
 
   <% if fictions.present? %>
-    <%= render 'home/fictions', fictions: %>
+    <%= render 'popular_ranobe_board', fictions: %>
   <% elsif current_content_filter.active? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% end %>

@@ -1,10 +1,10 @@
 <section class="<%= HONORS_CARD %>" aria-labelledby="fiction-honors-title">
   <h2 id="fiction-honors-title" class="relative <%= TITLE %>"><%= t('fictions.about.honors.title') %></h2>
-  <ul class="relative flex flex-col divide-y divide-line/50">
+  <ul class="relative flex flex-col divide-y divide-line-strong/70">
     <% badges.each do |badge| %>
-      <li class="min-w-0">
+      <li class="min-w-0 py-2 first:pt-0 last:pb-0">
         <%= link_to badge.href,
-                    turbo_drive_visit_data.merge(class: 'group flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand') do %>
+                    turbo_drive_visit_data.merge(class: 'group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand') do %>
           <span class="relative block size-10 shrink-0 overflow-hidden rounded-full border border-line-strong/80 bg-surface-strong transition-colors duration-200 group-hover:border-brand/70">
             <%= image_tag asset_path("badges/thumbs/#{badge.slug}.webp"), alt: '', loading: 'lazy',
                                                               width: 40, height: 40,

@@ -1,27 +1,30 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Homepage / genre carousel: cache sampled fiction ids, then load rows with banner + ratings preloads.
-  # Licensed works never get a slide: the carousel promotes reading here, and the cached ids can outlive a
+  # Homepage / genre showcase: cache sampled fiction ids, then load rows with cover, genres, and ratings.
+  # Licensed works never get a slide: the showcase promotes reading here, and the cached ids can outlive a
   # license, so the load filters again.
   class IndexShowcase
-    CACHE_KEY = 'fiction_showcase_ids/fresh_for_promo_v1'
+    CACHE_KEY = 'fiction_showcase_ids/fresh_for_promo_v5'
     INDEX_CACHE_EXPIRY = 1.hour
     GENRE_CACHE_EXPIRY = 12.hours
-    CARD_LIMIT = 5
-    SAMPLE_SIZE = CARD_LIMIT * 2
+    POOL_LIMIT = 24
+    SAMPLE_SIZE = POOL_LIMIT + 8
 
     def self.for_index(filter: ContentFilters::Preference.open)
-      ids = Rails.cache.fetch(CACHE_KEY, expires_in: INDEX_CACHE_EXPIRY) { random_sample_index }
-      load_fictions(ids, filter)
+      load_cached(CACHE_KEY, INDEX_CACHE_EXPIRY, filter) { random_sample_index }
     end
 
     def self.for_genre(genre, filter: ContentFilters::Preference.open)
-      ids = Rails.cache.fetch(['fiction_showcase_genre', 'fresh_for_promo_v1', genre.id],
-                              expires_in: GENRE_CACHE_EXPIRY) do
-        random_sample_for_genre(genre)
-      end
-      load_fictions(ids, filter)
+      key = ['fiction_showcase_genre', 'fresh_for_promo_v5', genre.id]
+      load_cached(key, GENRE_CACHE_EXPIRY, filter) { random_sample_for_genre(genre) }
+    end
+
+    def self.pick(records, index)
+      pool = Array(records)
+      return [] if pool.empty?
+
+      [pool[index.to_i % pool.size]]
     end
 
     class << self
@@ -41,7 +44,7 @@ module Fictions
           .fresh_for_promo
           .where(id: id_pool)
           .where.not(short_description: [nil, ''])
-          .joins(:banner_attachment)
+          .joins(:cover_attachment)
           .distinct
           .pluck(:id)
           .sample(SAMPLE_SIZE)
@@ -53,11 +56,21 @@ module Fictions
           .fresh_for_promo
           .where(id: id_pool)
           .where.not(short_description: [nil, ''])
-          .joins(:genres, :banner_attachment)
+          .joins(:genres, :cover_attachment)
           .where(genres: { id: genre.id })
           .distinct
           .pluck(:id)
           .sample(SAMPLE_SIZE)
+      end
+
+      def load_cached(key, expiry, filter, &)
+        ids = Rails.cache.fetch(key, expires_in: expiry, &)
+        records = load_fictions(ids, filter)
+        return records if records.any? || ids.blank?
+
+        Rails.cache.delete(key)
+        ids = Rails.cache.fetch(key, expires_in: expiry, &)
+        load_fictions(ids, filter)
       end
 
       def load_fictions(ids, filter)
@@ -67,9 +80,10 @@ module Fictions
           Fiction.not_licensed
                  .fresh_for_promo
                  .where(id: ids)
-                 .includes(:fiction_ratings, :banner_attachment, :cover_attachment)
+                 .joins(:cover_attachment)
+                 .includes(:fiction_ratings, :cover_attachment, :banner_attachment, :genres)
                  .in_order_of(:id, ids)
-        ).limit(CARD_LIMIT)
+        ).limit(POOL_LIMIT)
       end
     end
   end

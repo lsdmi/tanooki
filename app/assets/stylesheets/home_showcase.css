@@ -1,21 +1,7 @@
 /* Home page ambient atmosphere, tactile book covers, and section dividers. */
 
 .home-theme {
-  --color-brand: var(--color-amber-400);
-  --color-brand-hover: var(--color-amber-500);
   --color-brand-subtle: rgb(251 191 36 / 0.14);
-  --color-fg-brand: var(--color-amber-600);
-  --color-fg-brand-hover: var(--color-amber-700);
-  --color-fg-on-brand: var(--color-zinc-950);
-}
-
-.dark .home-theme {
-  --color-brand: var(--color-amber-300);
-  --color-brand-hover: var(--color-yellow-400);
-  --color-brand-subtle: rgb(252 211 77 / 0.14);
-  --color-fg-brand: var(--color-amber-300);
-  --color-fg-brand-hover: var(--color-amber-200);
-  --color-fg-on-brand: var(--color-zinc-950);
 }
 
 .home-backdrop {
@@ -109,96 +95,168 @@
 .home-sparks > span:nth-child(27) { top: 92%; left: 68%; animation-duration: 6.1s; animation-delay: 2.3s; }
 .home-sparks > span:nth-child(28) { top: 95%; left: 91%; animation-duration: 6.6s; animation-delay: 1.0s; }
 
-.home-card-title {
-  text-shadow:
-    0 1px 0 rgb(255 255 255 / 0.85),
-    0 2px 6px rgb(15 23 42 / 0.12);
-}
-
-.dark .home-card-title {
-  text-shadow:
-    0 1px 0 rgb(0 0 0 / 0.75),
-    0 2px 8px rgb(0 0 0 / 0.45);
-}
-
-/* Full-bleed hero depth and subtle Ken Burns art motion */
-.home-hero-bleed {
-  box-shadow:
-    0 20px 44px -16px rgb(15 23 42 / 0.35),
-    0 6px 16px -6px rgb(15 23 42 / 0.2);
-}
-
-.dark .home-hero-bleed {
-  box-shadow:
-    0 24px 52px -14px rgb(0 0 0 / 0.75),
-    0 8px 20px -6px rgb(0 0 0 / 0.55);
-}
-
-@keyframes home-hero-ken-burns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: scale(1.04) translate3d(-0.8%, 0, 0);
-  }
-}
-
-.home-hero-art {
-  transform-origin: right top;
-  will-change: transform;
-  animation: home-hero-ken-burns 26s ease-in-out infinite alternate;
-}
-
-/* "Новини та відео": tactile covers with a glossy top edge. */
-.home-tale-cover {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    0 12px 24px -10px rgb(0 0 0 / 0.65),
-    0 2px 6px -1px rgb(0 0 0 / 0.4);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-}
-
-.home-tale-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
+.fictions-showcase-banner-veil {
   background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.14) 0%,
-    transparent 28%,
-    transparent 70%,
-    rgb(0 0 0 / 0.35) 100%
+    90deg,
+    color-mix(in oklab, var(--color-page) 95%, transparent) 0%,
+    color-mix(in oklab, var(--color-page) 92%, transparent) 46%,
+    color-mix(in oklab, var(--color-page) 74%, transparent) 64%,
+    color-mix(in oklab, var(--color-page) 30%, transparent) 100%
   );
 }
 
+.dark .fictions-showcase-banner-veil {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--color-page) 94%, transparent) 0%,
+    color-mix(in oklab, var(--color-page) 90%, transparent) 46%,
+    color-mix(in oklab, var(--color-page) 72%, transparent) 64%,
+    color-mix(in oklab, var(--color-page) 38%, transparent) 100%
+  );
+}
+
+@media (max-width: 639px) {
+  .fictions-showcase-banner-veil,
+  .dark .fictions-showcase-banner-veil {
+    background: color-mix(in oklab, var(--color-page) 90%, transparent);
+  }
+}
+
+/* Standing book: spine, boards, curved fore-edge, contact shadow. */
+.book-object-spine {
+  width: 0.48rem;
+  flex-shrink: 0;
+  border-radius: 3px 0 0 3px;
+  background:
+    linear-gradient(
+      90deg,
+      #2c2824 0%,
+      #5c5348 26%,
+      #8d8070 48%,
+      #6a5f52 72%,
+      #3a342e 100%
+    );
+  box-shadow:
+    inset 1px 0 0 rgb(255 255 255 / 0.2),
+    inset -2px 0 4px rgb(0 0 0 / 0.35);
+}
+
+.book-object-fit .book-object-cover {
+  flex: 0 0 auto;
+}
+
+.book-object-cover {
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 1px rgb(36 30 24 / 0.22),
+    1px 0 0 #4a433c;
+}
+
+.book-object-pages {
+  width: 0.55rem;
+  flex-shrink: 0;
+  margin-block: 0.18rem;
+  background-color: #f3eee4;
+  background-image:
+    linear-gradient(90deg, rgb(62 48 34 / 0.22), transparent 42%),
+    repeating-linear-gradient(
+      90deg,
+      #fbf7f0 0 1px,
+      #ddd4c6 1px 2px
+    );
+  clip-path: polygon(0 0, 68% 1.2%, 100% 8%, 100% 92%, 68% 98.8%, 0 100%);
+  box-shadow: inset -1px 0 0 rgb(120 106 88 / 0.35);
+}
+
+.book-object-cast {
+  position: absolute;
+  right: 4%;
+  bottom: 0.1rem;
+  left: 10%;
+  height: 0.62rem;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgb(42 34 26 / 0.28), transparent 72%);
+  pointer-events: none;
+}
+
+.book-object-slim .book-object-spine { width: 0.34rem; }
+.book-object-slim .book-object-pages { width: 0.4rem; margin-block: 0.12rem; }
+.book-object-slim .book-object-cast { height: 0.46rem; }
+
+.dark .book-object-spine {
+  background:
+    linear-gradient(
+      90deg,
+      #1c1916 0%,
+      #3f3830 28%,
+      #6d6256 50%,
+      #4a433b 74%,
+      #241f1b 100%
+    );
+}
+
+.dark .book-object-pages {
+  background-color: #e7e0d4;
+  background-image:
+    linear-gradient(90deg, rgb(20 16 12 / 0.28), transparent 42%),
+    repeating-linear-gradient(
+      90deg,
+      #f4efe6 0 1px,
+      #cfc5b6 1px 2px
+    );
+}
+
+.dark .book-object-cast {
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.58), transparent 72%);
+}
+
+@media (min-width: 640px) {
+  .book-object-spine { width: 0.58rem; }
+  .book-object-pages { width: 0.66rem; margin-block: 0.22rem; }
+  .book-object-slim .book-object-spine { width: 0.4rem; }
+  .book-object-slim .book-object-pages { width: 0.46rem; margin-block: 0.14rem; }
+}
+
+@media (min-width: 1024px) {
+  .book-object-spine { width: 0.72rem; }
+  .book-object-pages { width: 0.84rem; margin-block: 0.28rem; }
+  .book-object-slim .book-object-spine { width: 0.46rem; }
+  .book-object-slim .book-object-pages { width: 0.54rem; margin-block: 0.16rem; }
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .home-tale-cover:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      0 18px 32px -12px rgb(0 0 0 / 0.75),
-      0 4px 10px -2px rgb(0 0 0 / 0.5);
+  .book-object:hover {
+    transform: perspective(900px) rotateY(-8deg) translateY(-3px);
+  }
+
+  .book-object-slim:hover {
+    transform: perspective(700px) rotateY(-6deg) translateY(-2px);
+  }
+
+  .book-object:hover .book-object-cast {
+    opacity: 0.72;
+    transform: scaleX(0.94);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-tale-cover,
-  .home-tale-cover:hover {
+  .book-object,
+  .book-object-cast {
     transition: none;
+  }
+
+  .book-object:hover,
+  .book-object-slim:hover {
     transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-sparks > span,
-  .home-hero-art {
-    animation: none;
-  }
-
   .home-sparks > span {
+    animation: none;
     opacity: 0.35;
   }
 }

@@ -1,0 +1,16 @@
+<div class="<%= object_class %>">
+  <span class="book-object-spine" aria-hidden="true"></span>
+  <% if href.present? %>
+    <%= link_to href, class: face_class, **options do %>
+      <%= content %>
+    <% end %>
+  <% else %>
+    <%= content_tag tag, class: face_class, **options do %>
+      <%= content %>
+    <% end %>
+  <% end %>
+  <span class="book-object-pages" aria-hidden="true"></span>
+  <% unless flush %>
+    <span class="book-object-cast" aria-hidden="true"></span>
+  <% end %>
+</div>

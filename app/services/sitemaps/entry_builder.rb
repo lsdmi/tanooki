@@ -77,7 +77,7 @@ module Sitemaps
       contest_url_entries(Contests::PublicAccess.discoverable_contests)
     end
 
-    # Closed years only: an open year has no page yet (PB-19). A year joins the sitemap on its first day closed.
+    # Closed years only: an open year has no page yet. A year joins the sitemap on its first day closed.
     def award_entries
       AnnualAwards::Period.closed_years.map { |year| entry(:annual_awards_url, year:) }
     end

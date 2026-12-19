@@ -12,25 +12,28 @@
                 'focus-visible:ring-offset-main',
                 'lg:transition-[z-index] lg:hover:z-20 lg:focus-visible:z-20',
                 if featured
-                  'h-full w-[340px] max-w-full shrink-0 border border-line/70 bg-surface/45 p-5 backdrop-blur-[2px] transition-colors duration-200 hover:border-brand/70'
+                  'h-full w-[300px] max-w-full shrink-0 border border-line-strong bg-surface/45 p-4 backdrop-blur-[2px] transition-colors duration-200 hover:border-brand/70 xl:w-[320px]'
                 elsif fill
-                  'h-full min-h-0 w-full'
+                  'min-h-0 w-full'
                 else
-                  'h-[184px] w-[124px] shrink-0 sm:h-[205px] sm:w-[144px]'
+                  'w-[140px] shrink-0 sm:w-[152px]'
                 end
               ].join(' ')
             } do %>
   <%# Featured frame: inset the covers so the desktop hover scale-105 stays inside the border. %>
-  <div class="relative min-h-0 flex-1 <%= 'px-6 py-4' if featured %>">
+  <div class="relative flex min-h-0 flex-1 items-end justify-center <%= 'px-4 py-3' if featured %>">
     <% if featured %>
       <div class="pointer-events-none absolute inset-4 rounded-full bg-amber-400/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
     <% end %>
-    <%= render 'genre_spotlight_covers',
-               fictions: entry.fictions,
-               cover_preset: featured ? :card : :thumb,
-               age_badge: false %>
+    <div class="relative <%= featured ? 'h-[228px] w-[248px] sm:h-[248px] sm:w-[268px]' : 'h-[120px] w-full max-w-[140px] sm:h-[128px] sm:max-w-[148px]' %>">
+      <%= render 'genre_spotlight_covers',
+                 fictions: entry.fictions,
+                 cover_preset: featured ? :card : :thumb,
+                 age_badge: false,
+                 proportional: true %>
+    </div>
   </div>
-  <div class="shrink-0 <%= featured ? 'mt-5 border-t border-line/50 pt-3.5' : 'mt-2.5' %>">
+  <div class="shrink-0 <%= featured ? 'mt-5 border-t border-line-strong pt-3.5' : 'mt-2.5' %>">
     <% if featured %>
       <div class="flex items-baseline justify-between gap-3">
         <p class="volumetric-heading truncate text-lg font-bold uppercase tracking-[0.06em] text-fg transition-colors group-hover:text-fg-brand">

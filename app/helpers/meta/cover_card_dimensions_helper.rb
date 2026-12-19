@@ -9,7 +9,7 @@ module Meta
       source = Attachments::ImageDimensions.from_blob(attachment.blob)
       return unless source
 
-      if variable_cover?(attachment)
+      if variable_cover?(attachment, preset:)
         resize_to_limit_dimensions(*source, *cover_card_limit_for_preset(preset))
       else
         source

@@ -20,7 +20,9 @@ module ApplicationHelper
   include SiteCredits::DisplayHelper
 
   include Fictions::FormattingHelper
+
   include Fictions::HotNoveltyHelper
+  include Fictions::ShowcaseHelper
   include Fictions::IndexNavigationHubHelper
   include Fictions::TagFieldHelper
   include Fictions::WholeEpubHelper

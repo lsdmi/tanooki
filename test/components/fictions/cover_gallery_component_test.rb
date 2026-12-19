@@ -13,7 +13,7 @@ module Fictions
     test 'renders a plain portrait without dots or region when there are no extra covers' do
       render_inline(CoverGalleryComponent.new(fiction: @fiction))
 
-      assert_selector '.tactile-book img[loading="eager"][fetchpriority="high"]'
+      assert_selector '.book-object-cover img[loading="eager"][fetchpriority="high"]'
       assert_no_selector '[role="region"]'
       assert_no_selector '[data-cover-gallery-target="dot"]'
     end
@@ -54,7 +54,7 @@ module Fictions
 
       render_inline(CoverGalleryComponent.new(fiction: @fiction))
 
-      assert_selector '.tactile-book span', text: '18+'
+      assert_selector '.book-object-cover span', text: '18+'
     end
 
     test 'hides a volume cover when its volume no longer has chapters' do

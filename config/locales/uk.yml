@@ -633,6 +633,14 @@ uk:
       apply: Застосувати
       clear: Очистити фільтри
   fictions:
+    showcase:
+      kicker: Вітрина
+      read: Читати
+      continue: Продовжити
+      about: Про твір
+      another: Інший твір
+      stopped_at: Зупинились на %{chapter}
+      prev: Попередній твір
     reviews:
       flash:
         marked: Відгук позначено. Дякуємо, що поділилися враженнями.

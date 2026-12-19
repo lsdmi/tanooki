@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Per-genre hub: hero, showcase carousel, new releases, and paginated “recommended” list.
+  # Per-genre hub: showcase, new releases, and paginated “recommended” list.
   class GenresController < ApplicationController
     helper Library::ChapterCatalogHelper
 
@@ -16,6 +16,14 @@ module Fictions
       assign_genre_showcase_carousel
       assign_genre_recent_releases
       render_genre_recent_releases_frame? && return
+    end
+
+    def showcase_next
+      rotate_genre_showcase(:advance_genre!)
+    end
+
+    def showcase_prev
+      rotate_genre_showcase(:retreat_genre!)
     end
 
     private
@@ -37,9 +45,20 @@ module Fictions
       raise ActiveRecord::RecordNotFound unless @genre
     end
 
-    # Same partial as fictions#index; carousel uses IndexVariablesManager.showcase_for_genre (aligned with showcase).
+    def rotate_genre_showcase(cursor_method)
+      pool = Fictions::IndexVariablesManager.showcase_for_genre(
+        @genre, filter: current_content_filter.except_genre(@genre.id)
+      )
+      Fictions::ShowcaseCursor.public_send(cursor_method, session, @genre.id, pool.size)
+      redirect_to fiction_genre_fictions_path(@genre)
+    end
+
+    # Same partial as fictions#index; the pool comes from IndexVariablesManager.showcase_for_genre.
     def assign_genre_showcase_carousel
-      @genre_showcase = Fictions::IndexVariablesManager.showcase_for_genre(@genre, filter: @page_filter)
+      pool = Fictions::IndexVariablesManager.showcase_for_genre(@genre, filter: @page_filter).to_a
+      index = Fictions::ShowcaseCursor.genre_index(session, @genre.id)
+      @genre_showcase = Fictions::IndexShowcase.pick(pool, index)
+      @genre_showcase_rotatable = pool.size > 1
     end
 
     def assign_genre_recent_releases

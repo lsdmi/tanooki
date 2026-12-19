@@ -46,6 +46,13 @@ class FictionsIndexGenreSpotlightTest < ActionDispatch::IntegrationTest
                   text: /#{@fantasy.name}/
     assert_select '[aria-labelledby="fictions-index-genres"]',
                   text: /творів/
+    assert_select '[aria-labelledby="fictions-index-genres"] .genre-cover-slot', minimum: 1
+  end
+
+  test 'a single genre cover uses the solo slot' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-genres"] .genre-cover-slot[data-slot="solo"]', minimum: 1
   end
 
   test 'hides the section when no ranked genres exist' do

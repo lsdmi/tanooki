@@ -6,6 +6,30 @@ module Fictions
   class GenresControllerTest < ActionDispatch::IntegrationTest
     include Devise::Test::IntegrationHelpers
 
+    test 'another genre showcase work redirects without a query param' do
+      genre = genres(:one)
+
+      post next_fiction_genre_showcase_fictions_path(genre)
+
+      assert_redirected_to fiction_genre_fictions_path(genre)
+      follow_redirect!
+
+      assert_response :success
+      assert_no_match(/showcase=/, path)
+    end
+
+    test 'previous genre showcase work redirects without a query param' do
+      genre = genres(:one)
+
+      post prev_fiction_genre_showcase_fictions_path(genre)
+
+      assert_redirected_to fiction_genre_fictions_path(genre)
+      follow_redirect!
+
+      assert_response :success
+      assert_no_match(/showcase=/, path)
+    end
+
     test 'should get show for valid genre slug' do
       genre = genres(:one)
 

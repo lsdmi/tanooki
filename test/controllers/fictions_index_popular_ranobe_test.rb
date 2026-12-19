@@ -10,7 +10,7 @@ class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
     Rails.cache.delete(Fictions::IndexShowcase::CACHE_KEY)
   end
 
-  test 'renders the most-read list as a horizontal strip' do
+  test 'renders the most-read list as a ranked board' do
     expected = Fictions::IndexVariablesManager.most_reads.to_a
 
     get fictions_path
@@ -18,6 +18,8 @@ class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
     assert_select '#fictions-index-popular-ranobe', text: /Популярне\s+ранобе/
     assert_select '[aria-labelledby="fictions-index-popular-ranobe"] [aria-label="Популярне ранобе"] article',
                   count: expected.size
+    assert_select '[aria-labelledby="fictions-index-popular-ranobe"] [aria-label="Популярне ранобе"].overflow-x-auto',
+                  count: 1
   end
 
   test 'ranked strip is capped at the configured most-read count' do

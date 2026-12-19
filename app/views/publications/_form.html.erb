@@ -43,15 +43,15 @@
           <span class="block text-xs font-medium text-fg-muted">Обкладинка</span>
           <span class="text-[11px] text-fg-subtle">16:10 · обов'язкова для публікації</span>
         </div>
-        <% cover_attached = publication.cover.attached? %>
+        <% cover_previewable = publication.cover.persisted? %>
         <div class="relative flex aspect-[16/10] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border border-dashed border-line-strong/70 bg-main transition-colors hover:border-brand/60 <%= 'border-status-danger-solid' if publication.errors[:cover].any? %>"
              data-controller="dropzone"
              data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
-          <%= tag.img src: (url_for(publication.cover) if cover_attached),
+          <%= tag.img src: (url_for(publication.cover) if cover_previewable),
                       alt: '',
-                      class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless cover_attached}",
+                      class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless cover_previewable}",
                       data: { dropzone_target: 'preview' } %>
-          <div class="pointer-events-none flex flex-col items-center justify-center px-4 text-center <%= 'hidden' if cover_attached %>"
+          <div class="pointer-events-none flex flex-col items-center justify-center px-4 text-center <%= 'hidden' if cover_previewable %>"
                data-dropzone-target="placeholder">
             <svg aria-hidden="true" class="mb-2 size-7 text-fg-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
             <p class="text-xs text-fg-muted"><span class="font-medium text-fg">Натисніть</span> або перетягніть файл</p>
@@ -59,7 +59,7 @@
           </div>
           <%= tag.div publication.cover.blob&.filename,
                       id: 'image_name',
-                      class: "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-black/55 px-2 py-1 text-center text-xs text-white #{'hidden' unless cover_attached}",
+                      class: "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-black/55 px-2 py-1 text-center text-xs text-white #{'hidden' unless cover_previewable}",
                       data: { dropzone_target: 'name' } %>
           <%= f.file_field :cover,
                            class: 'absolute inset-0 z-20 block h-full w-full cursor-pointer opacity-0',

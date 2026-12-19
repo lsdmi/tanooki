@@ -53,8 +53,7 @@ module Contests
 
     def cover_class
       [
-        'absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-out',
-        'group-hover/cover:scale-[1.02]',
+        'absolute inset-0 h-full w-full object-cover',
         ('blur-md scale-105' if blur?)
       ].compact.join(' ')
     end

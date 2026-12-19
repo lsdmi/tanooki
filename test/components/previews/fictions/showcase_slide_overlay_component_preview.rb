@@ -16,7 +16,7 @@ module Fictions
     def full
       render_with_template(
         template: 'fictions/showcase_slide_overlay_component_preview/full',
-        locals: { slide: sample_slide(layout: :full) }
+        locals: { slide: sample_slide(layout: :responsive) }
       )
     end
 
@@ -26,7 +26,7 @@ module Fictions
         template: 'fictions/showcase_slide_overlay_component_preview/comparison',
         locals: {
           mobile_slide: sample_slide(layout: :mobile_minimal),
-          full_slide: sample_slide(layout: :full)
+          full_slide: sample_slide(layout: :responsive)
         }
       )
     end

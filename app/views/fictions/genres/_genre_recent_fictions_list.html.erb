@@ -3,13 +3,18 @@
   <% fictions.each_with_index do |fiction, i| %>
     <% card = skeleton.genre_thumb_card_locals(fiction, accent_index: pagy.offset + i) %>
     <article class="group min-w-0">
-      <%= link_to fiction_path(fiction), turbo_drive_visit_data.merge(class: "tactile-book tactile-book-slim group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand") do %>
-        <%= cover_card_picture_tag(fiction.cover, alt: fiction.title, class: "absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]", loading: "lazy" ) %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, variant: :ribbon, size: :sm) %>
+      <%= render Ui::BookObjectComponent.new(
+            href: fiction_path(fiction),
+            slim: true,
+            cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+            **turbo_drive_visit_data
+          ) do %>
+        <%= cover_card_picture_tag(fiction.cover, alt: fiction.title, class: "absolute inset-0 h-full w-full object-cover", loading: "lazy" ) %>
+        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
       <% end %>
       <div class="pt-2.5">
         <p class="min-h-[1.25rem] text-xs font-semibold leading-snug text-fg sm:text-sm">
-          <%= link_to card[:title], fiction_path(fiction), turbo_drive_visit_data.merge(class: "home-card-title line-clamp-2 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand") %>
+          <%= link_to card[:title], fiction_path(fiction), turbo_drive_visit_data.merge(class: "[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] line-clamp-2 rounded-sm transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand") %>
         </p>
       </div>
     </article>

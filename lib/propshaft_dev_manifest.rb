@@ -38,8 +38,7 @@ module PropshaftDevManifest
   end
 
   def write_manifest!(manifest_path)
-    load_path = Rails.application.assets.load_path
-    load_path.cache_sweeper.execute_if_updated
+    load_path = fresh_load_path
 
     manifest_path.dirname.mkpath
     File.write(manifest_path, load_path.manifest.to_json)
@@ -64,7 +63,8 @@ module PropshaftDevManifest
     # A new or updated gem can bring its own assets (engines such as mission_control-jobs).
     return true if Rails.root.join('Gemfile.lock').mtime > manifest_mtime
 
-    WATCHED_TREES.any? { |tree| stale_tree?(Rails.root.join(tree), manifest_mtime) }
+    WATCHED_TREES.any? { |tree| stale_tree?(Rails.root.join(tree), manifest_mtime) } ||
+      tailwind_digest_stale?(manifest_path)
   end
 
   def manifest_missing_assets?(manifest_path)
@@ -89,5 +89,24 @@ module PropshaftDevManifest
     return false unless root.directory?
 
     root.glob('**/*').any? { |path| path.file? && path.mtime > manifest_mtime }
+  end
+
+  # Tailwind can finish writing while the manifest is rebuilt from a cached digest.
+  # The CSS is then older than the manifest, so mtime checks miss it and pages keep
+  # a digested URL that 404s.
+  def tailwind_digest_stale?(manifest_path)
+    asset = fresh_load_path.find('tailwind.css')
+    return false unless asset
+
+    JSON.parse(manifest_path.read).dig('tailwind.css', 'digested_path') != asset.digested_path
+  rescue JSON::ParserError
+    true
+  end
+
+  def fresh_load_path
+    load_path = Rails.application.assets.load_path
+    load_path.cache_sweeper.execute_if_updated
+    load_path.send(:clear_cache)
+    load_path
   end
 end

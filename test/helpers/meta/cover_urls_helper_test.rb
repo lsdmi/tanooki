@@ -19,12 +19,6 @@ module Meta
       assert_includes cover_card_url(@fiction.cover), '/rails/active_storage/representations'
     end
 
-    test 'cover_card_avif_url returns an avif representation when variants are available' do
-      skip 'libvips not installed' unless Attachments::VariantProcessing.available?
-
-      assert_includes cover_card_avif_url(@fiction.cover), '/rails/active_storage/representations'
-    end
-
     test 'cover_card_picture_tag accepts a featured preset for larger editorial tiles' do
       skip 'libvips not installed' unless Attachments::VariantProcessing.available?
 
@@ -85,27 +79,6 @@ module Meta
       assert_includes cover_background_url(@fiction.cover), '/rails/active_storage/representations'
     end
 
-    test 'banner_showcase_url returns a representation url for raster banners when variants are available' do
-      skip 'libvips not installed' unless Attachments::VariantProcessing.available?
-      skip 'fiction fixture has no banner' unless @fiction.banner.attached?
-
-      assert_predicate @fiction.banner.blob, :variable?
-
-      assert_includes banner_showcase_url(@fiction.banner), '/rails/active_storage/representations'
-    end
-
-    test 'banner_showcase_url mobile size uses a narrower variant than desktop' do
-      skip 'libvips not installed' unless Attachments::VariantProcessing.available?
-      skip 'fiction fixture has no banner' unless @fiction.banner.attached?
-
-      desktop = banner_showcase_url(@fiction.banner)
-      mobile = banner_showcase_url(@fiction.banner, size: :mobile)
-
-      assert_includes desktop, '/rails/active_storage/representations'
-      assert_includes mobile, '/rails/active_storage/representations'
-      assert_not_equal desktop, mobile
-    end
-
     test 'avatar_image_url returns a representation url when variants are available' do
       skip 'libvips not installed' unless Attachments::VariantProcessing.available?
 
@@ -125,6 +98,19 @@ module Meta
       end
     end
 
+    test 'cover_card_url serves a stored variant when the original cannot be processed' do
+      attach_stored_cover_variant(format: 'webp', resize_to_limit: [400, 600])
+      attach_stored_cover_variant(format: 'avif', resize_to_limit: [400, 600])
+
+      Attachments::VariantProcessing.stub(:processable?, false) do
+        html = cover_card_picture_tag(@fiction.cover, alt: 'Cover', class: 'cover-card')
+
+        assert_includes cover_card_url(@fiction.cover), '/rails/active_storage/blobs'
+        assert_match %r{<picture>.*type="image/avif".*type="image/webp".*class="cover-card"}m, html
+        assert_no_match(%r{/rails/active_storage/representations}, html)
+      end
+    end
+
     test 'cover_card_url falls back to blob url for svg covers' do
       blob = ActiveStorage::Blob.create_and_upload!(
         io: Rails.root.join('app/assets/images/logo-default.svg').open,
@@ -135,6 +121,19 @@ module Meta
 
       assert_not_predicate @fiction.cover.blob, :variable?
       assert_includes cover_card_url(@fiction.cover), '/rails/active_storage/blobs'
+    end
+
+    private
+
+    def attach_stored_cover_variant(transformations)
+      digest = ActiveStorage::Variation.wrap(transformations).digest
+      record = @fiction.cover.blob.variant_records.create!(variation_digest: digest)
+      record.image.attach(
+        io: Rails.root.join('test/fixtures/files/cover_valid.webp').open,
+        filename: 'cover_valid.webp',
+        content_type: transformations[:format].to_s == 'avif' ? 'image/avif' : 'image/webp'
+      )
+      record
     end
   end
 end

@@ -21,7 +21,7 @@ module Fictions
 
     COVER_WRAP = 'relative col-start-1 row-span-2 row-start-1 self-start md:row-span-7 md:self-center'
     COVER_GLOW = 'pointer-events-none absolute -inset-3 -z-10 bg-amber-500/20 blur-2xl dark:bg-amber-400/20'
-    COVER_CELL = 'tactile-book relative overflow-hidden rounded-none bg-surface-strong shadow-2xl'
+    COVER_CELL = 'relative overflow-hidden rounded-none bg-surface-strong'
     COVER_IMAGE = 'aspect-[2/3] w-full object-cover'
     COVER_PLACEHOLDER = 'aspect-[2/3] w-full bg-surface-strong'
 

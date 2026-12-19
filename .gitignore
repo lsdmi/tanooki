@@ -38,6 +38,8 @@
 bin/prod-db
 bin/db-local-access
 bin/prod/
+bin/analytics-sections
+bin/search-report
 coverage/*
 
 # Local performance audit notes (not for version control)
