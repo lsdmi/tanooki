@@ -1,0 +1,26 @@
+<%# locals: (entries:) %>
+<% return if entries.blank? %>
+<% chip_class = [
+     'inline-flex h-8 items-center border border-line-strong/70 bg-surface/50 px-3',
+     'text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-secondary',
+     'transition-colors hover:border-brand/60 hover:text-fg-brand',
+     'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs'
+   ].join(' ') %>
+<nav class="mb-4 flex items-center gap-3 sm:mb-8 sm:gap-4" aria-label="Жанри">
+  <span class="hidden h-px min-w-6 flex-1 bg-line-strong/70 sm:block" aria-hidden="true"></span>
+  <ul class="fictions-genre-chips mx-auto flex max-w-full list-none justify-start gap-2 overflow-x-auto pb-1 sm:justify-center">
+    <% entries.each do |genre| %>
+      <li class="shrink-0">
+        <%= link_to genre.name,
+                    fiction_genre_fictions_path(genre),
+                    turbo_drive_visit_data.merge(class: chip_class) %>
+      </li>
+    <% end %>
+    <li class="shrink-0">
+      <%= link_to t('fictions.all_genres'),
+                  alphabetical_fictions_path,
+                  turbo_drive_visit_data.merge(class: chip_class) %>
+    </li>
+  </ul>
+  <span class="hidden h-px min-w-6 flex-1 bg-line-strong/70 sm:block" aria-hidden="true"></span>
+</nav>

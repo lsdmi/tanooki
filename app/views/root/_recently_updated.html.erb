@@ -1,27 +1,28 @@
 <%# locals: fictions:, latest_chapters_by_fiction:, hidden_count: 0 %>
 <% cards = fictions.present? ? recently_updated_cards(fictions, latest_chapters_by_fiction) : [] %>
 
-<section class="mb-8 mt-8 lg:mb-14 lg:mt-14" aria-labelledby="home-recently-updated">
-  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'home-recently-updated') do %>
-    <%= render 'home/section_more_link', path: calendar_fictions_path %>
+<section class="mb-8" aria-labelledby="home-recently-updated">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'home-recently-updated', variant: :quiet, margin_class: 'mb-5') do %>
+    <%= render 'home/section_more_link', path: calendar_fictions_path, label: 'Календар' %>
   <% end %>
 
   <%= render Ui::FilteredNoticeComponent.new(count: local_assigns[:hidden_count].to_i, change_path: content_filter_change_path) %>
   <% if cards.empty? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% else %>
-    <ul
-      class="grid list-none grid-cols-6 gap-x-5 gap-y-6 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-8 md:gap-x-7 md:gap-y-9 lg:grid-cols-8 lg:gap-x-5 lg:gap-y-9"
-      aria-label="Нові релізи">
-      <% mobile_limit = 8 %>
-      <% mobile_count = [cards.size, mobile_limit].min %>
-      <% last_row_pair = mobile_count % 3 == 2 %>
-      <% cards.each_with_index do |card, index| %>
-        <% center_pair = last_row_pair && index == mobile_count - 2 %>
-        <li class="col-span-2 sm:col-span-1 <%= 'max-sm:col-start-2' if center_pair %> <%= 'max-sm:hidden' if index >= mobile_limit %>">
-          <%= render 'home/recently_updated_card', fiction: card[:fiction] %>
-        </li>
+    <%= render Ui::RailScrollComponent.new(label: 'Нові релізи') do |rail| %>
+      <% rail.with_rail do %>
+        <ul
+          class="<%= fictions_catalog_rail_scroller_class('list-none') %>"
+          aria-label="Нові релізи"
+          data-rail-scroll-target="scroller">
+          <% cards.each do |card| %>
+            <li class="<%= fictions_catalog_rail_item_class %>">
+              <%= render 'fictions/catalog_cover_card', fiction: card[:fiction], chapter: card[:chapter] %>
+            </li>
+          <% end %>
+        </ul>
       <% end %>
-    </ul>
+    <% end %>
   <% end %>
 </section>

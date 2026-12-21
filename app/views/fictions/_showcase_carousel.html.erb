@@ -7,12 +7,14 @@
 <% rotatable = next_path.present? && prev_path.present? && goto_path.present? %>
 <% if showcase.present? %>
   <% fiction = showcase.first %>
-  <section class="fictions-showcase-stage relative mb-6 w-full outline-none sm:mb-8"
+  <section class="fictions-showcase-stage relative mb-3 w-full outline-none sm:mb-8"
            aria-label="Вітрина творів"
            data-showcase-index="<%= slot %>"
            <% if rotatable %>
            data-controller="showcase-rotate"
            data-showcase-rotate-slides-value="<%= pool.map { |hit| showcase_preload_slide(hit) }.to_json %>"
+           data-showcase-rotate-origin-badge-url-value="<%= image_path('baka-origin-badge.webp') %>"
+           data-showcase-rotate-origin-badge-alt-value="<%= t('fictions.showcase.origin_badge') %>"
            data-action="pointerdown->showcase-rotate#swipeStart
                           pointerup->showcase-rotate#swipeEnd
                           pointercancel->showcase-rotate#swipeCancel
@@ -22,10 +24,57 @@
              tabindex="-1"
            <% end %>>
     <div class="fictions-showcase-frame relative">
-      <%= render Fictions::ShowcaseSlideOverlayComponent.new(fiction:, href: fiction_path(fiction)) %>
+      <div class="fictions-showcase-banner-stage relative">
+        <%= render Fictions::ShowcaseSlideOverlayComponent.new(fiction:, href: fiction_path(fiction)) %>
 
-      <div class="pointer-events-none absolute inset-x-0 bottom-2 z-30 sm:bottom-3">
-        <div class="mx-auto flex w-full justify-end px-2 lg:max-w-screen-xl lg:px-4 2xl:px-0">
+        <% if rotatable %>
+          <% showcase_arrow_class = 'fictions-showcase-arrow token-raw pointer-events-auto inline-flex size-9 items-center justify-center bg-zinc-950/70 text-white transition-colors hover:bg-zinc-950/90 hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-page/80 dark:text-fg-muted dark:hover:bg-page/80 dark:hover:text-fg-brand' %>
+          <div class="pointer-events-none absolute inset-0 z-20 hidden sm:block">
+            <div class="mx-auto flex h-full w-full items-center justify-between px-2 sm:px-5 lg:px-8">
+              <button type="button"
+                      class="<%= showcase_arrow_class %>"
+                      data-action="click->showcase-rotate#prev"
+                      aria-label="<%= t('fictions.showcase.prev') %>">
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button"
+                      class="<%= showcase_arrow_class %>"
+                      data-action="click->showcase-rotate#next"
+                      aria-label="<%= t('fictions.showcase.next') %>">
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center sm:bottom-6"
+               data-showcase-rotate-target="pager"
+               role="tablist"
+               aria-label="<%= t('fictions.showcase.pager') %>">
+            <div class="pointer-events-auto flex items-center gap-2">
+              <% pool.each_with_index do |hit, index| %>
+                <button type="button"
+                        class="fictions-showcase-pager-hit<%= ' is-active' if index == slot %>"
+                        data-action="click->showcase-rotate#goto"
+                        data-showcase-rotate-index-param="<%= index %>"
+                        aria-label="<%= hit.title %>"
+                        aria-current="<%= index == slot ? 'true' : 'false' %>"
+                        role="tab">
+                  <span class="fictions-showcase-pager-dot" aria-hidden="true">
+                    <span class="fictions-showcase-pager-fill"></span>
+                  </span>
+                </button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="pointer-events-none absolute inset-x-0 top-2 z-30 px-3 sm:top-auto sm:bottom-3 sm:px-0">
+        <div class="mx-auto flex w-full justify-start sm:justify-end sm:px-5 lg:px-8">
           <div class="group/artists pointer-events-auto relative">
             <%= link_to telegram_site_url,
                         class: 'inline-flex max-w-[calc(100vw-1.5rem)] items-center gap-1.5 bg-page/80 px-2 py-1 text-[11px] leading-tight text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs',
@@ -40,56 +89,12 @@
             <% end %>
             <p id="fictions-showcase-artists-hint"
                role="tooltip"
-               class="pointer-events-none absolute right-0 bottom-full z-40 mb-2 w-72 max-w-[calc(100vw-1.5rem)] border border-line border-t-2 border-t-brand bg-main p-3 text-left text-xs/5 text-fg-secondary opacity-0 shadow-popover transition-opacity group-hover/artists:opacity-100 group-focus-within/artists:opacity-100">
+               class="pointer-events-none absolute left-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-1.5rem)] border border-line border-t-2 border-t-brand bg-main p-3 text-left text-xs/5 text-fg-secondary opacity-0 shadow-popover transition-opacity group-hover/artists:opacity-100 group-focus-within/artists:opacity-100 sm:left-auto sm:right-0 sm:top-auto sm:bottom-full sm:mt-0 sm:mb-2">
               <%= t('fictions.showcase.artists_invite') %>
             </p>
           </div>
         </div>
       </div>
-
-      <% if rotatable %>
-        <div class="pointer-events-none absolute inset-0 z-20">
-          <div class="mx-auto flex h-full w-full items-center justify-between lg:max-w-screen-xl lg:px-4 2xl:px-0">
-            <button type="button"
-                    class="pointer-events-auto inline-flex size-9 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                    data-action="showcase-rotate#prev"
-                    aria-label="<%= t('fictions.showcase.prev') %>">
-              <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <button type="button"
-                    class="pointer-events-auto inline-flex size-9 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                    data-action="showcase-rotate#next"
-                    aria-label="<%= t('fictions.showcase.next') %>">
-              <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center sm:bottom-6"
-             data-showcase-rotate-target="pager"
-             role="tablist"
-             aria-label="<%= t('fictions.showcase.pager') %>">
-          <div class="pointer-events-auto flex items-center gap-2">
-            <% pool.each_with_index do |hit, index| %>
-              <button type="button"
-                      class="fictions-showcase-pager-hit<%= ' is-active' if index == slot %>"
-                      data-action="showcase-rotate#goto"
-                      data-showcase-rotate-index-param="<%= index %>"
-                      aria-label="<%= hit.title %>"
-                      aria-current="<%= index == slot ? 'true' : 'false' %>"
-                      role="tab">
-                <span class="fictions-showcase-pager-dot" aria-hidden="true">
-                  <span class="fictions-showcase-pager-fill"></span>
-                </span>
-              </button>
-            <% end %>
-          </div>
-        </div>
-      <% end %>
     </div>
 
     <% if rotatable %>

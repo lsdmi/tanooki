@@ -24,7 +24,6 @@ class User < ApplicationRecord
   has_many :feature_requests, dependent: :destroy
   has_many :buymeacoffee_events, dependent: :nullify
   has_many :site_credit_ledger_entries, dependent: :delete_all
-  has_many :site_announcement_dismissals, dependent: :delete_all
 
   has_many :epub_export_requests, dependent: :destroy
   has_many :publications, dependent: :destroy

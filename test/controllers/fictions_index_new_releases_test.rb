@@ -11,44 +11,43 @@ class FictionsIndexNewReleasesTest < ActionDispatch::IntegrationTest
     assert_select '[aria-label="Нові релізи"] a[href*="/fictions/"]', minimum: 1
   end
 
-  test 'new releases cards name the chapter without linking into it' do
+  test 'new releases cards show the title without the chapter' do
     get fictions_path
 
     assert_select '[aria-label="Нові релізи"] a[href*="chapters"]', count: 0
-    assert_select '[aria-label="Нові релізи"]', text: /Розділ/, minimum: 1
+    assert_select '[aria-label="Нові релізи"]', text: /Розділ/, count: 0
   end
 
-  test 'new releases section uses an update feed beside the hot novelty book wall' do
+  test 'new releases section uses a matching cover rail' do
     get fictions_path
 
-    phone_card = 'section[aria-labelledby="fictions-index-new-releases"] .lg\\:hidden ' \
-                 '[aria-label="Нові релізи"].snap-x .snap-start.w-\\[calc\\(\\(100\\%-2rem\\)\\/2\\.6\\)\\]'
+    phone_card = '[aria-label="Нові релізи"].snap-x .snap-start.w-\\[calc\\(\\(100\\%-2rem\\)\\/2\\.6\\)\\]'
 
-    assert_select 'ul[aria-label="Нові релізи"].lg\\:grid-cols-2', 1
-    assert_select 'ul[aria-label="Нові релізи"].sm\\:grid-cols-4', 0
+    assert_select 'ul[aria-label="Нові релізи"].lg\\:grid-cols-2', 0
+    assert_select '[aria-label="Нові релізи"][data-rail-scroll-target="scroller"]', 1
     assert_select phone_card, minimum: 1
   end
 
-  test 'new releases phone rail uses cover cards with relative times' do
+  test 'new releases rail uses cover cards without relative times' do
     get fictions_path
 
-    assert_select 'section[aria-labelledby="fictions-index-new-releases"] .lg\\:hidden article.flex', count: 0
-    assert_select 'ul[aria-label="Нові релізи"] time', minimum: 1
-    assert_select 'ul[aria-label="Нові релізи"]', text: /тому/, minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-new-releases"] article.flex', count: 0
+    assert_select 'ul[aria-label="Нові релізи"] time', count: 0
+    assert_select 'ul[aria-label="Нові релізи"] article a.line-clamp-2', minimum: 1
   end
 
-  test 'new releases sit beside the hot novelty wall without a top rule' do
+  test 'new releases sit above the hot novelty rail without a top rule' do
     get fictions_path
 
-    assert_select 'ul[aria-label="Нові релізи"] .lg\\:w-\\[7\\.5rem\\]', minimum: 1
-    assert_select 'ul[aria-label="Гарячі новинки"].lg\\:grid-cols-4', 1
+    assert_select 'ul[aria-label="Нові релізи"] .book-object', minimum: 1
+    assert_select 'ul[aria-label="Гарячі новинки"] .book-object', minimum: 1
     assert_select '.border-t.border-line.pt-8', count: 0
   end
 
-  test 'new releases column keeps the vertical divider' do
+  test 'new releases no longer keep the vertical divider' do
     get fictions_path
 
-    assert_select '.lg\\:border-l.lg\\:border-line', minimum: 1
+    assert_select '.lg\\:border-l.lg\\:border-line', count: 0
   end
 
   test 'new releases section is capped at eight cards' do

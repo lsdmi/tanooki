@@ -25,7 +25,6 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select 'section.mb-8[aria-labelledby="fictions-index-originals"]', count: 1
-    assert_select 'section.home-stitched-band[aria-labelledby="fictions-index-originals"]', count: 0
     assert_select '[aria-labelledby="fictions-index-originals"] [style*="59 130 246"]', count: 0
   end
 
@@ -39,7 +38,6 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select '#fictions-index-originals', text: /Українські\s+автори/
-    assert_select '#fictions-index-originals span', text: 'автори'
     assert_select '[aria-labelledby="fictions-index-originals"] p',
                   text: 'Вигадки, що зродилися тут-таки, на Баці'
   end
@@ -73,7 +71,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
 
     creator = scanlators(:one)
 
-    assert_select "[aria-labelledby='fictions-index-originals'] a[href='#{scanlator_path(creator)}']",
+    assert_select "[aria-labelledby='fictions-index-originals'] article a[href='#{scanlator_path(creator)}']",
                   text: creator.title
   end
 
@@ -118,7 +116,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
 
     assert_select "#{rail}.overflow-x-auto", count: 1
     assert_select "#{rail}.lg\\:grid", count: 0
-    assert_select "#{rail} .lg\\:w-\\[9\\.5rem\\]", minimum: 1
+    assert_select "#{rail} .xl\\:w-\\[calc\\(\\(100\\%-6rem\\)\\/6\\.6\\)\\]", minimum: 1
   end
 
   test 'originals expose rail arrows' do

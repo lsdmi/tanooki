@@ -1,4 +1,4 @@
-<div class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
+<div class="home-theme fictions-catalog relative z-10 min-h-screen overflow-x-clip bg-page">
   <h1 class="sr-only"><%= t('meta.title.fictions.index') %></h1>
   <%= render 'showcase_carousel',
              showcase: @index_presenter.showcase,
@@ -9,33 +9,30 @@
              goto_path: (@index_presenter.showcase_rotatable? ? goto_fiction_showcase_fictions_path : nil) %>
 
   <div class="relative z-10 <%= @index_presenter.showcase.present? ? 'pb-6 md:pb-8' : 'py-6 md:py-8' %>">
-    <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
+    <div class="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8">
     <% if current_content_filter.active? %>
       <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
     <% end %>
-    <div class="mb-8 mt-6 flex flex-col gap-8 lg:flex-row lg:items-stretch lg:gap-0">
-      <div class="w-full lg:w-1/2 lg:pr-10">
-        <%= render 'hot_updates',
-                   fictions: @index_presenter.latest_updates,
-                   latest_chapters_by_fiction: @index_presenter.latest_update_chapters %>
-      </div>
 
-      <div class="w-full lg:w-1/2 lg:border-l lg:border-line lg:pl-10">
-        <%= render 'new_releases', fictions: @index_presenter.popular_novelty %>
-      </div>
-    </div>
+    <%= render 'continue_reading', readings: @index_presenter.continue_readings %>
+
+    <%= render 'genre_chips', entries: @index_presenter.genre_spotlight %>
+
+    <%= render 'hot_updates',
+               fictions: @index_presenter.latest_updates,
+               latest_chapters_by_fiction: @index_presenter.latest_update_chapters %>
+
+    <%= render 'new_releases', fictions: @index_presenter.popular_novelty %>
 
     <%= render 'shared/adsense_fictions_index_banners', wrapper_class: 'mb-8' %>
 
     <%= render 'popular_ranobe', fictions: @index_presenter.most_reads %>
 
+    <%= render 'navigation_hub', wrapper_class: 'mb-8' %>
+
     <%= render 'originals', fictions: @index_presenter.originals %>
 
     <%= render 'fanfictions', fictions: @index_presenter.fanfictions %>
-
-    <%= render 'genre_spotlight', entries: @index_presenter.genre_spotlight %>
-
-    <%= render 'navigation_hub', wrapper_class: 'mt-14 mb-4' %>
     </div>
   </div>
 </div>

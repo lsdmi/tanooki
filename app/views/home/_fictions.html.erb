@@ -1,36 +1,24 @@
 <%# locals: (fictions:) %>
-<%# Home-only «Популярне ранобе» cover strip. Keeps /fictions shared partial untouched. %>
+<%# Genre-page «Популярне ранобе» cover strip. Title only: no rating and no age ribbon. %>
 <div
   class="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain py-2 pr-2 [-webkit-overflow-scrolling:touch] md:gap-8 lg:snap-proximity -mr-4 md:-mr-6 lg:mr-0"
   role="region"
   aria-label="Популярне ранобе">
   <% fictions.each do |fiction| %>
-    <% rating = popular_fiction_card_stats(fiction)[:rating] %>
     <article class="group w-[calc((100%-24px)/2.5)] shrink-0 snap-start sm:w-[calc((100%-12px)/2.15)] md:w-[calc((100%-48px)/3.2)] lg:w-[256px]">
       <%= render Ui::BookObjectComponent.new(
             href: fiction_path(fiction),
-            cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400 hover:brightness-105',
+            cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface transition-[filter,transform] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand hover:brightness-105',
             **turbo_drive_visit_data
           ) do %>
         <%= cover_card_picture_tag(fiction.cover,
                       alt: fiction.title,
                       class: 'absolute inset-0 h-full w-full object-cover object-center',
                       loading: 'lazy') %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
       <% end %>
-      <div class="mt-1.5 flex items-start justify-between gap-2">
-        <%= link_to fiction.title,
-                    fiction_path(fiction),
-                    turbo_drive_visit_data.merge(class: 'min-w-0 line-clamp-2 rounded-sm text-xs font-normal leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 sm:text-sm lg:font-semibold') %>
-        <% if rating.present? && rating != '—' %>
-          <span class="mt-0.5 inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium leading-none tabular-nums text-fg-muted" aria-label="Оцінка <%= rating %>">
-            <svg class="size-2.5 shrink-0 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-            </svg>
-            <span><%= rating %></span>
-          </span>
-        <% end %>
-      </div>
+      <%= link_to fiction.title,
+                  fiction_path(fiction),
+                  turbo_drive_visit_data.merge(class: 'mt-1.5 line-clamp-2 rounded-sm text-xs font-normal leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm lg:font-semibold') %>
     </article>
   <% end %>
 </div>

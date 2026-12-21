@@ -58,14 +58,47 @@ class LayoutFragmentCacheTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select 'nav[aria-label="Швидка навігація"] a[href=?] svg', fictions_path, count: 1
-    assert_select 'nav[aria-label="Швидка навігація"] a[href=?] span', fictions_path, text: 'Ранобе'
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?] span', root_path, text: 'Головна'
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?] svg[viewBox="30 57 203 194"]', root_path
   end
 
-  test 'mobile tab bar lists calendar and storage sections' do
+  test 'mobile tab bar lists search and login' do
     get fictions_path
 
-    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', calendar_fictions_path
-    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', alphabetical_fictions_path
+    assert_select 'nav[aria-label="Швидка навігація"] button[aria-label=?]', 'Пошук'
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', new_user_session_path, text: 'Увійти'
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', alphabetical_fictions_path, count: 0
+  end
+
+  test 'mobile tab bar follows home ranobe search chat and login' do
+    get fictions_path
+
+    labels = css_select('nav[aria-label="Швидка навігація"] li').map { |item| item.text.squish }
+
+    assert_equal %w[Головна Ранобе Пошук Чат Тема Увійти], labels
+  end
+
+  test 'mobile tab bar omits the calendar section' do
+    get fictions_path
+
+    assert_select 'nav[aria-label="Швидка навігація"] a[href=?]', calendar_fictions_path, count: 0
+    assert_select 'nav[aria-label="Швидка навігація"] button[aria-label=?]', 'Чат'
+  end
+
+  test 'signed in mobile tab bar opens a unique account menu' do
+    sign_in users(:user_one)
+
+    get fictions_path
+
+    assert_select 'nav[aria-label="Швидка навігація"] #mobile-user-dropdown #mobileAccountDropdown'
+    assert_select 'nav[aria-label="Швидка навігація"] turbo-frame#mobile-nav-avatar-dot'
+    assert_select '#user-dropdown', count: 1
+  end
+
+  test 'top navbar stays on desktop and hides on small screens' do
+    get fictions_path
+
+    assert_select 'nav.navbar-bar.hidden.md\\:block'
   end
 
   test 'mobile tab bar is absent on contest pages that already own a bottom nav' do

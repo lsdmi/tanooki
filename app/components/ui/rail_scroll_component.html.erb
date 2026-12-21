@@ -3,7 +3,7 @@
 
   <button
     type="button"
-    class="absolute top-1/2 left-0 z-10 size-9 -translate-y-1/2 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand max-md:hidden md:inline-flex"
+    class="<%= arrow_class(:left) %>"
     data-rail-scroll-target="prev"
     data-action="rail-scroll#prev"
     aria-label="Попередні: <%= label %>"
@@ -15,7 +15,7 @@
 
   <button
     type="button"
-    class="absolute top-1/2 right-0 z-10 size-9 -translate-y-1/2 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand max-md:hidden md:inline-flex"
+    class="<%= arrow_class(:right) %>"
     data-rail-scroll-target="next"
     data-action="rail-scroll#next"
     aria-label="Наступні: <%= label %>"

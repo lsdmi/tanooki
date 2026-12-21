@@ -1,6 +1,5 @@
 <%# locals: (fictions:) %>
 <% return if fictions.blank? %>
-<% cards = fictions.first(6) %>
 <section class="mb-8" aria-labelledby="fictions-index-fanfictions">
   <%= render Ui::ShowcaseSectionHeaderComponent.new(
         title: 'Фанфіки',
@@ -17,29 +16,12 @@
   <%= render Ui::RailScrollComponent.new(label: 'Фанфіки') do |rail| %>
     <% rail.with_rail do %>
       <ul
-        class="<%= fictions_catalog_rail_scroller_class('list-none lg:mr-0 lg:[&>:last-child]:me-0 lg:grid lg:snap-none lg:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:pb-0') %>"
+        class="<%= fictions_catalog_rail_scroller_class('list-none') %>"
         aria-label="Фанфіки"
         data-rail-scroll-target="scroller">
-        <% cards.each do |fiction| %>
-          <li class="<%= fictions_catalog_rail_item_class('min-w-0 lg:w-auto lg:shrink') %>">
-            <article class="group">
-              <%= render Ui::BookObjectComponent.new(
-                    href: fiction_path(fiction),
-                    slim: true,
-                    cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
-                    **turbo_drive_visit_data
-                  ) do %>
-                <%= cover_card_picture_tag(fiction.cover,
-                              alt: fiction.title,
-                              class: 'absolute inset-0 h-full w-full object-cover object-center',
-                              loading: 'lazy') %>
-              <% end %>
-              <p class="mt-1 leading-snug">
-                <%= link_to fiction.title,
-                            fiction_path(fiction),
-                            turbo_drive_visit_data.merge(class: 'line-clamp-2 rounded-sm text-xs font-normal text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm lg:font-semibold') %>
-              </p>
-            </article>
+        <% fictions.each do |fiction| %>
+          <li class="<%= fictions_catalog_rail_item_class %>">
+            <%= render 'fictions/catalog_cover_card', fiction: %>
           </li>
         <% end %>
       </ul>

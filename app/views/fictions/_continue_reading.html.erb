@@ -1,0 +1,30 @@
+<%# locals: (readings:) %>
+<% return if readings.blank? %>
+<section class="mb-8" aria-labelledby="fictions-index-continue-reading">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(
+        title: t('fictions.continue_reading'),
+        id: 'fictions-index-continue-reading',
+        variant: :quiet,
+        margin_class: 'mb-5'
+      ) do %>
+    <%= render 'home/section_more_link', path: library_path %>
+  <% end %>
+
+  <%= render Ui::RailScrollComponent.new(label: t('fictions.continue_reading')) do |rail| %>
+    <% rail.with_rail do %>
+      <ul
+        class="<%= fictions_catalog_rail_scroller_class('list-none') %>"
+        aria-label="<%= t('fictions.continue_reading') %>"
+        data-rail-scroll-target="scroller">
+        <% readings.each do |reading| %>
+          <li class="<%= fictions_catalog_rail_item_class %>">
+            <%= render 'fictions/catalog_cover_card',
+                       fiction: reading.fiction,
+                       href: chapter_path(reading.chapter),
+                       chapter: reading.chapter %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+</section>

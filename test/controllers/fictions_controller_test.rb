@@ -39,7 +39,7 @@ class FictionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select '[aria-label="Писальня, сховище і календар"]', text: /Писальня/
     assert_select '[aria-label="Писальня, сховище і календар"]', text: /Сховище/
-    assert_select '.fiction-genre-writings-banner', count: 0
+    assert_select '.fiction-index-hub-banner', count: 0
   end
 
   test 'should destroy fiction' do

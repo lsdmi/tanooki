@@ -23,10 +23,9 @@ module Fictions
     ORIGINALS_CACHE_EXPIRY = 30.minutes
     ORIGINALS_INDEX_CARDS = 8
     FANFICTION_CACHE_EXPIRY = 30.minutes
-    FANFICTION_INDEX_CARDS = 6
+    FANFICTION_INDEX_CARDS = 8
     GENRE_SPOTLIGHT_CACHE_EXPIRY = 24.hours
     GENRE_SPOTLIGHT_INDEX_CARDS = 11
-    GENRE_SPOTLIGHT_COVERS = 3
 
     # Shared caches keep this many candidates so a filtered rail can refill the visible row.
     # Display still slices to the card count.

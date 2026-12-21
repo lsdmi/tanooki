@@ -1,0 +1,37 @@
+<%# locals: (fiction:, href: nil, creator: nil, chapter: nil) %>
+<%# Shared cover card for catalog and home rails. %>
+<% href = local_assigns[:href].presence || fiction_path(fiction) %>
+<article class="fictions-catalog-cover group min-w-0">
+  <%= render Ui::BookObjectComponent.new(
+        href:,
+        slim: true,
+        cover_class: [
+          'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface',
+          'focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand'
+        ].join(' '),
+        **turbo_drive_visit_data
+      ) do %>
+    <%= cover_card_picture_tag(fiction.cover,
+                  alt: fiction.title,
+                  class: 'absolute inset-0 h-full w-full object-cover object-center',
+                  loading: 'lazy') %>
+  <% end %>
+  <% title_class = [
+       'mt-1 line-clamp-2 rounded-sm text-xs font-normal leading-snug text-fg',
+       'transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2',
+       'focus-visible:ring-brand sm:text-[13px] lg:font-semibold'
+     ].join(' ') %>
+  <%= link_to fiction.title, href, turbo_drive_visit_data.merge(class: title_class) %>
+  <% if chapter %>
+    <p class="mt-0.5 truncate text-[11px] text-fg-muted sm:text-xs">
+      <%= t('fictions.continue_chapter', number: Chapters::Formatting.format_decimal(chapter.number)) %>
+    </p>
+  <% end %>
+  <% if creator %>
+    <p class="mt-0.5 truncate text-[11px] sm:text-xs">
+      <%= link_to creator.title,
+                  scanlator_path(creator),
+                  turbo_drive_visit_data.merge(class: 'rounded-sm font-medium text-fg-brand transition-colors hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand') %>
+    </p>
+  <% end %>
+</article>

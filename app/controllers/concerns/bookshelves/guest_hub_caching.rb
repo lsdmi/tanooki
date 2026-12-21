@@ -46,8 +46,10 @@ module Bookshelves
 
     def guest_hub_etag_parts
       [
-        'bookshelves/index/v17',
+        'bookshelves/index/v25',
+
         I18n.locale,
+        cookies[:color_theme].presence_in(%w[light dark]) || 'dark',
         Bookshelf.maximum(:updated_at),
         Bookshelf.count,
         BookshelfFiction.maximum(:updated_at),

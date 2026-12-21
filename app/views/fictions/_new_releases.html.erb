@@ -1,38 +1,26 @@
 <%# locals: (fictions:) %>
 <% cards = Array(fictions).first(12) %>
 
-<section aria-labelledby="fictions-index-hot-novelty">
+<section class="mb-8" aria-labelledby="fictions-index-hot-novelty">
   <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Гарячі', accent: 'новинки', id: 'fictions-index-hot-novelty', variant: :quiet, margin_class: 'mb-5') do %>
     <%= render 'home/section_more_link', path: alphabetical_fictions_path, label: 'Сховище' %>
   <% end %>
 
   <% if cards.any? %>
-    <%# Below lg: horizontal snap strip; lg+: 4x3 grid of books beside «Нові релізи». %>
-    <div class="lg:hidden">
-      <%= render Ui::RailScrollComponent.new(label: 'Гарячі новинки') do |rail| %>
-        <% rail.with_rail do %>
-          <div
-            class="<%= fictions_catalog_rail_scroller_class %>"
-            role="group"
-            aria-label="Гарячі новинки"
-            data-rail-scroll-target="scroller">
-            <% cards.each do |fiction| %>
-              <div class="<%= fictions_catalog_rail_item_class %>">
-                <%= render 'home/recently_updated_card', fiction:, width_class: 'w-full', age_badge: false %>
-              </div>
-            <% end %>
-          </div>
-        <% end %>
+    <%= render Ui::RailScrollComponent.new(label: 'Гарячі новинки') do |rail| %>
+      <% rail.with_rail do %>
+        <ul
+          class="<%= fictions_catalog_rail_scroller_class('list-none') %>"
+          aria-label="Гарячі новинки"
+          data-rail-scroll-target="scroller">
+          <% cards.each do |fiction| %>
+            <li class="<%= fictions_catalog_rail_item_class %>">
+              <%= render 'fictions/catalog_cover_card', fiction: %>
+            </li>
+          <% end %>
+        </ul>
       <% end %>
-    </div>
-
-    <ul class="hidden list-none gap-x-3.5 gap-y-5 lg:grid lg:grid-cols-4" aria-label="Гарячі новинки">
-      <% cards.each do |fiction| %>
-        <li>
-          <%= render 'home/recently_updated_card', fiction:, width_class: 'w-[94%]', age_badge: false %>
-        </li>
-      <% end %>
-    </ul>
+    <% end %>
   <% elsif current_content_filter.active? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% end %>

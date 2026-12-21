@@ -1,6 +1,6 @@
 <%# locals: fiction:, order:, read_filter:, team: nil (optional) %>
-<%# Figma «Read filter» 10097:5413: full width above Jump + Sort on phones, left of them from md. %>
-<div class="flex h-10 w-full gap-1 rounded-none border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-sm md:w-auto" role="group" aria-label="<%= t('fictions.chapters_tab.filter.label') %>">
+<%# Phone: compact chips in the control row. md and up: left of Jump + Sort. %>
+<div class="flex h-9 w-full gap-1 rounded-none border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-sm md:h-10 md:w-auto" role="group" aria-label="<%= t('fictions.chapters_tab.filter.label') %>">
   <% [nil, 'unread', 'read'].each do |value| %>
     <% selected = read_filter.value == value %>
     <%= button_to t(value || 'all', scope: 'fictions.chapters_tab.filter'),

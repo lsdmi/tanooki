@@ -1,0 +1,18 @@
+<%# locals: (id: 'theme-toggle', tab: false) %>
+<% button_class = if tab
+                    'flex w-full flex-col items-center gap-1 whitespace-nowrap px-0.5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-fg-secondary transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand'
+                  else
+                    'inline-flex size-9 items-center justify-center border border-line-strong/70 bg-surface/60 text-fg-secondary transition-colors hover:border-brand/60 hover:bg-brand-subtle/60 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+                  end %>
+<button id="<%= id %>"
+        type="button"
+        aria-label="Змінити тему"
+        data-controller="theme-toggle"
+        data-action="click->theme-toggle#toggle"
+        class="<%= button_class %>">
+  <%= origami_nav_icon(:moon, 'inline size-5 dark:hidden') %>
+  <%= origami_nav_icon(:sun, 'hidden size-5 dark:inline') %>
+  <% if tab %>
+    <span aria-hidden="true">Тема</span>
+  <% end %>
+</button>

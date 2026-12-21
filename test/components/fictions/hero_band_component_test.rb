@@ -9,6 +9,13 @@ module Fictions
       @user = users(:user_one)
     end
 
+    test 'genres sit under the title as quiet links' do
+      render_hero
+
+      assert_selector "h1#fiction-title ~ ul[aria-label='Жанри'] a[href='/fictions/genres/genre-alpha']",
+                      text: 'Жанр Альфа'
+    end
+
     test 'title, original titles and the status pill' do
       @fiction.update!(english_title: 'English Title', alternative_title: 'Original',
                        completed_at: nil, chapter_count: 2, last_chapter_at: 1.day.ago)
@@ -52,19 +59,19 @@ module Fictions
       assert_no_selector "li[title='Мова оригіналу']"
     end
 
-    test 'age badge sits in the cover corner for 18+, not in the tag row' do
+    test 'age rating stays off the cover and out of the tag row' do
       @fiction.update!(content_rating: :eighteen)
       render_hero
 
-      assert_selector '.book-object-cover span', text: '18+'
+      assert_no_selector '.book-object-cover span', text: '18+'
       assert_no_selector 'span.max-md\:hidden', text: '18+'
     end
 
-    test 'age badge sits in the cover corner for 16+' do
+    test '16+ stays off the cover' do
       @fiction.update!(content_rating: :sixteen)
       render_hero
 
-      assert_selector '.book-object-cover span', text: '16+'
+      assert_no_selector '.book-object-cover span', text: '16+'
     end
 
     test 'no age tag for works without an age rating' do
@@ -75,40 +82,20 @@ module Fictions
       assert_no_selector '.book-object-cover span', text: '16+'
     end
 
-    test 'stats line pluralizes and compacts large view counts' do
-      @fiction.update!(views: 5100, chapter_count: 106)
-      render_hero
-
-      assert_selector 'li', text: '5.1т переглядів'
-      assert_selector 'li', text: '2 розділи'
-    end
-
-    test 'stats line without ratings and small view counts' do
-      @fiction.fiction_ratings.delete_all
-      chapters(:two).update!(status: :draft, scanlator_ids: chapters(:two).scanlators.ids)
-      @fiction.update!(views: 22, chapter_count: 99)
-      render_hero
-
-      assert_selector 'li', text: /\A\s*—\s*\z/
-      assert_selector 'li', text: '22 перегляди'
-      assert_selector 'li', text: '1 розділ'
-    end
-
-    test 'backdrop is the cover even when the fiction has a banner' do
+    test 'hero omits the washed cover backdrop' do
       @fiction.cover.attach(valid_cover_upload)
       @fiction.banner.attach(valid_cover_upload)
       render_hero
 
       assert_no_selector 'source[media]', visible: :all
-      backdrop_src, cover_src = page.all('picture img', visible: :all).pluck('src')
-
-      assert_equal cover_src, backdrop_src
+      assert_selector 'picture img', count: 1, visible: :all
     end
 
-    test 'notice slot renders above the cover' do
+    test 'notice slot renders with the cover first on a narrow screen' do
       render_inline(component(user: nil)) { |hero| hero.with_notice { 'Статус перекладу' } }
 
       assert_text 'Статус перекладу'
+      assert_selector '.max-md\\:order-first'
     end
 
     test 'logged out offers sign-in instead of the shelf picker' do

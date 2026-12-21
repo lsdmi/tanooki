@@ -5,25 +5,31 @@ class HomeController < ApplicationController
   before_action :pokemon_appearance, only: [:index]
 
   def index
-    @hero_banner = Root::HeroBanner.current(preview_key: params[:banner])
-    @site_announcement = current_site_announcement
-    @top_fictions = top_fictions
+    assign_hero
+    assign_catalog
     assign_recently_updated
-    @videos = videos
-    @video_tag_counts = search_tag_counts(
-      Search::TagCounts.labels_from_youtube_videos(@videos, limit: Search::TagCounts::HOME_YOUTUBE_TAG_LIMIT)
-    )
-    @top_tale = top_tale
-    @tales = tales
+    assign_media
   end
 
   private
 
+  def assign_hero
+    @hero_banner = Root::HeroBanner.current(preview_key: params[:banner])
+    @site_announcement = current_site_announcement
+  end
+
+  def assign_catalog
+    @top_fictions = top_fictions
+  end
+
+  def assign_media
+    @videos = videos
+    @top_tale = top_tale
+    @tales = tales
+  end
+
   def current_site_announcement
-    SiteAnnouncements::Current.call(
-      user: current_user,
-      dismissed_ids: SiteAnnouncements::GuestCookie.read(cookies)
-    )
+    SiteAnnouncements::Current.call(user: current_user)
   end
 
   def tales
@@ -36,7 +42,6 @@ class HomeController < ApplicationController
 
   def top_fictions
     shown = Fictions::IndexVariablesManager.hot_updates(filter: current_content_filter)
-                                           .includes(:fiction_ratings)
                                            .limit(10)
                                            .to_a
     @top_fictions_hidden = hidden_among(Fictions::IndexHotUpdates.head_ids(10), shown)

@@ -27,9 +27,9 @@ module Layout
     end
 
     test 'lazy_decoration_background omits missing mobile variants' do
-      attrs = lazy_decoration_background('fiction-genre-writings-promo.webp', html_class: 'promo')
+      attrs = lazy_decoration_background('baka-origin-badge.webp', html_class: 'promo')
 
-      assert_includes attrs[:data][:lazy_bg_url_value], 'fiction-genre-writings-promo'
+      assert_includes attrs[:data][:lazy_bg_url_value], 'baka-origin-badge'
       assert_nil attrs[:data][:lazy_bg_small_url_value]
     end
 

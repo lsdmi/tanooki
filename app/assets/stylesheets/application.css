@@ -459,3 +459,11 @@ html:not(.turbo-transitioning) body {
   }
 }
 
+@media (max-width: 767px) {
+  html.chat-mobile-open,
+  html.chat-mobile-open body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+

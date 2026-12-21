@@ -1,24 +1,18 @@
-<%# Dual solid_sharp CTA pair below the home news/videos section: Telegram + Buy Me a Coffee. %>
+<%# Quiet catalog links below the home news/videos section: Telegram + Buy Me a Coffee. %>
+<% promo_link_class = [
+     'inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted',
+     'transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs'
+   ].join(' ') %>
 
-<section class="home-videos-ads mt-10 mb-16 flex justify-center lg:mt-14 lg:mb-24" aria-label="Підтримка">
-  <div class="flex flex-col items-stretch sm:flex-row sm:justify-center">
-    <% home_videos_grid_promos.each_with_index do |promo, index| %>
+<section class="home-videos-ads mt-8 mb-12 flex justify-center lg:mt-10 lg:mb-16" aria-label="Підтримка">
+  <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+    <% home_videos_grid_promos.each do |promo| %>
       <% card = home_videos_grid_promo_card(promo) %>
-      <% primary = index.zero? %>
       <div class="home-videos-ads__slot flex">
         <%= link_to card[:href],
                     target: '_blank',
                     rel: 'noopener noreferrer',
-                    class: [
-                      card[:banner_class],
-                      'inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] transition sm:w-auto sm:px-6 sm:py-3.5 sm:text-sm sm:tracking-[0.14em]',
-                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
-                      if primary
-                        'bg-fg text-main hover:bg-fg/85'
-                      else
-                        'border border-t-0 border-fg/80 bg-transparent text-fg hover:bg-fg/10 sm:border-t sm:border-l-0'
-                      end
-                    ].join(' ') do %>
+                    class: [card[:banner_class], promo_link_class].join(' ') do %>
           <span class="inline-flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
             <%= render card[:button_icon] %>
           </span>

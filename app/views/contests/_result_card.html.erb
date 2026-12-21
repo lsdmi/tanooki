@@ -34,9 +34,6 @@
         <span class="mr-1 inline-block align-middle leading-none drop-shadow-sm"><%= podium[0] %></span>#<%= rank %>
       </span>
     <% end %>
-    <% if fiction %>
-      <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
-    <% end %>
   <% end %>
 
   <p class="mt-4 text-[15px] font-medium leading-5 text-fg<%= " border-l-2 pl-2 #{accent_border}" if accent_border %>">

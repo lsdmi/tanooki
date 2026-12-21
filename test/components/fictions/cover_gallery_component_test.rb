@@ -49,12 +49,13 @@ module Fictions
       assert_no_selector '[data-caption]'
     end
 
-    test 'keeps age badge on the cover frame outside slides' do
+    test 'omits the age badge from the cover frame' do
       @fiction.update!(content_rating: :eighteen)
+      attach_extra
 
       render_inline(CoverGalleryComponent.new(fiction: @fiction))
 
-      assert_selector '.book-object-cover span', text: '18+'
+      assert_no_selector '.book-object-cover span', text: '18+'
     end
 
     test 'hides a volume cover when its volume no longer has chapters' do

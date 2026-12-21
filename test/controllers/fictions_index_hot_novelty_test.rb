@@ -5,14 +5,12 @@ require 'test_helper'
 class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'hot novelty section shows a 4-column grid on desktop and a slider below lg' do
+  test 'hot novelty section shows a matching cover rail' do
     get fictions_path
 
-    phone_rail = 'section[aria-labelledby="fictions-index-hot-novelty"] .lg\\:hidden [data-controller="rail-scroll"]'
-
     assert_select '#fictions-index-hot-novelty', text: 'Гарячі новинки'
-    assert_select 'ul[aria-label="Гарячі новинки"].lg\\:grid-cols-4 li .book-object', minimum: 1
-    assert_select phone_rail, count: 1
+    assert_select 'ul[aria-label="Гарячі новинки"] li .book-object', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] [data-controller="rail-scroll"]', count: 1
   end
 
   test 'hot novelty skips the small-screen four-column grid' do
@@ -39,7 +37,7 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_select badge, count: 0
   end
 
-  test 'hot novelty stays a book wall while new releases use update rows' do
+  test 'hot novelty stays a cover rail without update times' do
     get fictions_path
 
     assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] .book-object', minimum: 1
@@ -47,12 +45,12 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_select 'ul[aria-label="Гарячі новинки"] time', count: 0
   end
 
-  test 'new releases keep covers and relative times beside the hot novelty wall' do
+  test 'new releases keep covers above the hot novelty rail' do
     get fictions_path
 
     assert_select 'section[aria-labelledby="fictions-index-new-releases"] .book-object', minimum: 1
     assert_select 'section[aria-labelledby="fictions-index-new-releases"] .aspect-\\[3\\/4\\]', minimum: 1
-    assert_select 'ul[aria-label="Нові релізи"] time', minimum: 1
+    assert_select 'ul[aria-label="Нові релізи"] time', count: 0
   end
 
   test 'hot novelty omits decorative image roles' do

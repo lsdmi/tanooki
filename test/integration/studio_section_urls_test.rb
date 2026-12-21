@@ -59,4 +59,11 @@ class StudioSectionUrlsTest < ActionDispatch::IntegrationTest
     assert_select '#default-tab p', text: 'Активність', count: 0
     assert_select '#notifications-tab'
   end
+
+  test 'the phone navigation is a single scrolling switcher' do
+    get studio_index_path
+
+    assert_select '#default-tab.overflow-x-auto'
+    assert_select '#writings-tab'
+  end
 end

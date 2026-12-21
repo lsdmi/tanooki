@@ -57,8 +57,13 @@ module Ui
     end
 
     def root_classes
-      ['flex flex-wrap items-center gap-2.5 md:flex-nowrap', STYLE_CLASSES.fetch(style), tone_classes, html[:class]]
-        .compact.join(' ')
+      [
+        'flex flex-wrap items-center gap-2.5 md:flex-nowrap',
+        ('max-md:flex-col max-md:items-center max-md:gap-2 max-md:text-center max-md:px-4 max-md:py-3' unless light?),
+        STYLE_CLASSES.fetch(style),
+        tone_classes,
+        html[:class]
+      ].compact.join(' ')
     end
 
     def tone_classes
@@ -74,7 +79,8 @@ module Ui
     end
 
     def text_classes
-      'flex min-w-0 flex-1 flex-col gap-0.5 md:flex-row md:items-baseline md:gap-2.5'
+      align = 'max-md:items-center' unless light?
+      ['flex min-w-0 flex-1 flex-col gap-0.5', align, 'md:flex-row md:items-baseline md:gap-2.5'].compact.join(' ')
     end
 
     def title_classes
@@ -89,7 +95,11 @@ module Ui
 
     # Below the text on mobile, indented past the icon; to the right on desktop.
     def action_classes
-      base = "basis-full #{light? ? 'pl-7' : 'pl-8'} md:basis-auto md:shrink-0 md:self-center md:pl-0"
+      base = if light?
+               'basis-full pl-7 md:basis-auto md:shrink-0 md:self-center md:pl-0'
+             else
+               'basis-full max-md:flex max-md:justify-center md:basis-auto md:shrink-0 md:self-center'
+             end
       action_on_mobile ? base : "#{base} max-md:hidden"
     end
   end

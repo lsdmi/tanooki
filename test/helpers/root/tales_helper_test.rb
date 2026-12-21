@@ -26,13 +26,24 @@ module Root
       assert_empty home_mixed_media_feed(nil, nil, nil)
     end
 
-    test 'home_mixed_media_feed fills all nine slots with newer tales instead of older videos' do
-      tales = (1..9).map { |i| Item.new(id: i, published_at: i.hours.ago, created_at: i.hours.ago) }
+    test 'media rail peeks the next landscape card below the large grid' do
+      assert_includes home_media_rail_item_class, 'w-[calc((100%-0.875rem)/1.35)]'
+      assert_includes home_media_rail_item_class, 'sm:w-[calc((100%-1.75rem)/2.25)]'
+      assert_includes home_media_rail_scroller_class, 'overflow-x-auto'
+    end
+
+    test 'media rail becomes a four-column grid from lg' do
+      assert_includes home_media_rail_scroller_class, 'lg:grid-cols-4'
+      assert_includes home_media_rail_item_class, 'lg:w-auto'
+    end
+
+    test 'home_mixed_media_feed fills all twelve slots with newer tales instead of older videos' do
+      tales = (1..12).map { |i| Item.new(id: i, published_at: i.hours.ago, created_at: i.hours.ago) }
       old_videos = (1..4).map { |i| Item.new(id: 100 + i, published_at: i.days.ago, created_at: i.days.ago) }
 
       feed = home_mixed_media_feed(tales.first, tales.drop(1), old_videos)
 
-      assert_equal 9, feed.size
+      assert_equal 12, feed.size
       assert_equal [:tale], feed.pluck(:kind).uniq
     end
   end

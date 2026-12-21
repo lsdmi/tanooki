@@ -9,17 +9,15 @@ module Fictions
       @user = users(:user_one)
     end
 
-    test 'backdrop stays the main cover while the gallery has extra covers' do
+    test 'gallery keeps the main cover and the extra cover without a backdrop copy' do
       @fiction.cover.attach(valid_cover_upload)
       FictionCover.create!(fiction: @fiction, position: 0, image: valid_cover_upload)
 
       render_inline(HeroBandComponent.new(fiction: @fiction, presenter: FictionShowPresenter.new(@fiction, @user),
                                           user: @user))
 
-      backdrop_src, main_src, extra_src = page.all('picture img', visible: :all).pluck('src')
-
-      assert_equal main_src, backdrop_src
-      assert_not_equal main_src, extra_src
+      assert_no_selector '[class*="blur-3xl"]', visible: :all
+      assert_selector '[data-cover-gallery-target="slide"] picture img', count: 2, visible: :all
     end
   end
 end

@@ -14,7 +14,7 @@ class CommentInboxChromeTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge[src=?]', notification_badge_path
+    assert_select 'turbo-frame#nav-notification-badge[src=?]', notification_badge_path(frame: 'nav-notification-badge')
   end
 
   test 'signed-in fiction show defers inbox collector' do
@@ -46,7 +46,7 @@ class CommentInboxChromeTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
-    assert_select 'turbo-frame#nav-notification-badge[src=?]', notification_badge_path
+    assert_select 'turbo-frame#nav-notification-badge[src=?]', notification_badge_path(frame: 'nav-notification-badge')
   end
 
   test 'guest home has no notification badge frame' do
@@ -74,6 +74,24 @@ class CommentInboxChromeTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'turbo-frame#nav-notification-badge'
+  end
+
+  test 'notification badge renders a requested mobile frame' do
+    sign_in users(:user_one)
+
+    get notification_badge_path(frame: 'mobile-nav-notification-badge')
+
+    assert_response :success
+    assert_select 'turbo-frame#mobile-nav-notification-badge'
+  end
+
+  test 'notification badge ignores an unknown frame id' do
+    sign_in users(:user_one)
+
+    get notification_badge_path(frame: 'evil-frame')
+
+    assert_select 'turbo-frame#nav-notification-badge'
+    assert_select 'turbo-frame#evil-frame', count: 0
   end
 
   test 'notification badge requires authentication' do

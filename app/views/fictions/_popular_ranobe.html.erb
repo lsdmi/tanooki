@@ -5,7 +5,20 @@
   <% end %>
 
   <% if fictions.present? %>
-    <%= render 'popular_ranobe_board', fictions: %>
+    <%= render Ui::RailScrollComponent.new(label: 'Популярне ранобе') do |rail| %>
+      <% rail.with_rail do %>
+        <ul
+          class="<%= fictions_catalog_rail_scroller_class('list-none') %>"
+          aria-label="Популярне ранобе"
+          data-rail-scroll-target="scroller">
+          <% fictions.each do |fiction| %>
+            <li class="<%= fictions_catalog_rail_item_class %>">
+              <%= render 'fictions/catalog_cover_card', fiction: %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
   <% elsif current_content_filter.active? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% end %>

@@ -61,16 +61,22 @@ class FictionsControllerShowTest < ActionDispatch::IntegrationTest
                   'img[src*="representations"][fetchpriority="high"][loading="eager"]', count: 1
   end
 
-  test 'hero backdrop reuses the cover image instead of preloading a separate background' do
+  test 'mobile hero stacks a larger cover above the title' do
+    get fiction_url(@fiction)
+
+    assert_select 'section[aria-labelledby="fiction-title"] .grid-cols-1'
+    assert_select 'section[aria-labelledby="fiction-title"] .max-md\\:text-center h1#fiction-title'
+    assert_select 'section[aria-labelledby="fiction-title"] .mx-auto.w-48'
+  end
+
+  test 'hero uses the cover image without a washed backdrop copy' do
     skip 'libvips not installed' unless Attachments::VariantProcessing.available?
 
     get fiction_url(@fiction)
 
     assert_response :success
     assert_select 'link[rel="preload"][as="image"]', count: 0
-    cover_sources = css_select('section[aria-labelledby="fiction-title"] picture img').pluck('src')
-
-    assert_equal [cover_sources.first] * 2, cover_sources
+    assert_select 'section[aria-labelledby="fiction-title"] picture img', count: 1
   end
 
   test 'show does not load reader-only google fonts' do
@@ -86,25 +92,6 @@ class FictionsControllerShowTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '[data-controller="chapters-accordion"]'
     assert_select '.accordion-header[data-action*="chapters-accordion#toggle"]'
-  end
-
-  test 'hero chapter count is the live count even when expected is larger' do
-    @fiction.update!(chapter_count: 160, expected_chapters: 2334, last_chapter_at: 3.days.ago)
-
-    get fiction_url(@fiction)
-
-    assert_response :success
-    assert_select 'section[aria-labelledby="fiction-title"] li', text: '2 розділи'
-    assert_select 'section[aria-labelledby="fiction-title"]', text: /2334|160 розділів/, count: 0
-  end
-
-  test 'hero chapter count is the live count when expected is unknown' do
-    @fiction.update!(chapter_count: 307, expected_chapters: nil, last_chapter_at: nil)
-
-    get fiction_url(@fiction)
-
-    assert_response :success
-    assert_select 'section[aria-labelledby="fiction-title"] li', text: '2 розділи'
   end
 
   test 'a finished fiction shows the finished notice instead of the add-chapter CTA' do

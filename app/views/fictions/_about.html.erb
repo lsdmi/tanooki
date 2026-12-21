@@ -1,7 +1,7 @@
 <%# locals: (fiction:, show_presenter:) %>
 <%# DOM order is the mobile order: main blocks, sidebar blocks, then the ad. From lg the ad joins the main column. %>
 <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_24rem]">
-  <div class="order-2 flex min-w-0 flex-col gap-8 lg:order-none lg:col-start-1 lg:row-start-1">
+  <div class="order-1 flex min-w-0 flex-col gap-8 lg:order-none lg:col-start-1 lg:row-start-1">
     <section class="flex flex-col items-start gap-4" aria-labelledby="fiction-description-title"
              data-controller="clamp" data-clamp-clamped-class="line-clamp-6"
              data-clamp-expand-label-value="<%= t('fictions.about.description.expand') %>"
@@ -71,7 +71,7 @@
     <% end %>
   </div>
 
-  <aside class="order-1 flex min-w-0 flex-col gap-6 border-b border-line-strong/70 pb-8 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:border-line-strong/70 lg:pb-0 lg:pl-10">
+  <aside class="order-2 flex min-w-0 flex-col gap-6 border-t border-line-strong/70 pt-8 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
     <%= render 'fictions/official_edition_card', fiction: fiction if fiction.licensed? %>
     <div class="<%= Fictions::AboutCardStyles::PANEL %>">
       <%= render Fictions::RatingCardComponent.new(fiction:, user: current_user) %>

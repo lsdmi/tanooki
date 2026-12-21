@@ -37,6 +37,12 @@
   );
 }
 
+/* Light theme: the fade reveals the pale page and washes the bottom of the art. */
+html:not(.dark) .fictions-showcase-banner {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .fictions-showcase-strip.is-outgoing,
 .fictions-showcase-strip.is-incoming {
   position: absolute;
@@ -92,6 +98,11 @@
   background: color-mix(in srgb, var(--color-fg) 72%, transparent);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55), 0 1px 6px rgb(0 0 0 / 0.5);
   transition: width 320ms ease-out;
+}
+
+/* Light theme fg is dark, so inactive pills vanish on the banner art. */
+html:not(.dark) .fictions-showcase-pager-dot {
+  background: rgb(248 250 252 / 0.86);
 }
 
 .fictions-showcase-pager-hit.is-active .fictions-showcase-pager-dot {
@@ -260,9 +271,9 @@
   .book-object-slim .book-object-pages { margin-block: 0.16rem; }
 }
 
-/* Title sits under the cover face, a hair narrower than the cover. */
+/* Title and author sit under the cover face, a hair narrower than the cover. */
 .book-object-slim:not(.book-object-fit) + :is(a, p, div, h2, h3),
-.book-object-slim:not(.book-object-fit) + p + p {
+.book-object-slim:not(.book-object-fit) + :is(a, p) + p {
   margin-inline-start: var(--book-spine-slim);
   width: calc((100% - var(--book-spine-slim) - var(--book-pages-slim)) * 0.99);
   max-width: calc((100% - var(--book-spine-slim) - var(--book-pages-slim)) * 0.99);
@@ -326,35 +337,6 @@ body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
 
 .dark body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
   background-color: var(--color-amber-400);
-}
-
-/* Clothing-stitches seam along the top and bottom edges of the blogs & videos band. */
-.home-stitched-band::before,
-.home-stitched-band::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 11px;
-  pointer-events: none;
-  background-color: color-mix(in srgb, var(--color-brand) 70%, transparent);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M7 1.5 V9.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='1.5' r='1.1' fill='black'/%3E%3Ccircle cx='7' cy='9.5' r='1.1' fill='black'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M7 1.5 V9.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='1.5' r='1.1' fill='black'/%3E%3Ccircle cx='7' cy='9.5' r='1.1' fill='black'/%3E%3C/svg%3E");
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-}
-
-.home-stitched-band::before {
-  top: -5px;
-}
-
-.home-stitched-band::after {
-  bottom: -5px;
-}
-
-.dark .home-stitched-band::before,
-.dark .home-stitched-band::after {
-  background-color: color-mix(in srgb, var(--color-brand) 60%, transparent);
 }
 
 /* Home-theme editorial pagination bar (shared by catalog, genre, and future showcase pages). */

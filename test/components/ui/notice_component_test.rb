@@ -58,6 +58,16 @@ module Ui
       assert_selector 'div', text: 'Видавництво «А»'
     end
 
+    test 'hero notice centers its text and action on a narrow screen' do
+      render_inline(NoticeComponent.new(kind: :dropped, style: :scrim, title: 'Без оновлень',
+                                        body: 'Текст')) do |notice|
+        notice.with_action { '<a href="/continue">Продовжити</a>'.html_safe }
+      end
+
+      assert_selector 'div[role="note"].max-md\\:flex-col.max-md\\:text-center'
+      assert_selector 'div.max-md\\:justify-center a[href="/continue"]'
+    end
+
     test 'can drop the action on mobile' do
       render_inline(NoticeComponent.new(kind: :licensed, title: 'Ліцензія', action_on_mobile: false)) do |notice|
         notice.with_action { '<a href="/official">Офіційне видання</a>'.html_safe }

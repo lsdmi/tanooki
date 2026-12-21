@@ -5,7 +5,7 @@
     </svg>
     <h2 id="fiction-comment-rules-title" class="<%= Fictions::AboutCardStyles::TITLE %>"><%= t('fictions.comments.rules.title') %></h2>
   </div>
-  <ul class="flex list-outside list-disc flex-col gap-2.5 pl-5 text-amber-300 marker:text-amber-300">
+  <ul class="flex list-outside list-disc flex-col gap-2.5 pl-5 text-fg marker:text-fg">
     <% %i[spoilers respect language spam].each do |rule| %>
       <li><%= t(rule, scope: 'fictions.comments.rules') %></li>
     <% end %>

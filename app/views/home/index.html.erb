@@ -1,41 +1,37 @@
-<% page_gutter = 'mx-5 md:mx-6 lg:mx-4' %>
+<div class="home-theme relative isolate min-h-screen overflow-x-clip bg-page">
 
-<div class="home-theme relative isolate overflow-x-clip">
-
-  <% if @site_announcement %>
-    <div class="relative z-10">
-      <%= render SiteAnnouncements::BannerComponent.new(announcement: @site_announcement) %>
-    </div>
-  <% end %>
-
-  <div class="relative z-10 w-full shadow-[0_24px_52px_-14px_rgb(0_0_0_/_0.75),0_8px_20px_-6px_rgb(0_0_0_/_0.55)]">
+  <div class="relative z-10 w-full">
     <%= render 'root/hero' %>
   </div>
 
-  <section class="relative z-10 mx-auto xl:w-[1300px]">
-    <div class="<%= page_gutter %>">
-      <div class="mb-8 mt-8 lg:mb-14 lg:mt-14">
-        <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе') do %>
-          <%= render 'home/section_more_link', path: fictions_path %>
-        <% end %>
-
-        <%= render Ui::FilteredNoticeComponent.new(count: @top_fictions_hidden, change_path: content_filter_change_path) %>
-        <% if @top_fictions.blank? && @top_fictions_hidden.to_i.positive? %>
-          <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
-        <% else %>
-          <%= render 'home/fictions', fictions: @top_fictions %>
-        <% end %>
-      </div>
-
-      <% if @recently_updated_fictions.any? || @recently_updated_hidden.to_i.positive? %>
-        <%= render 'root/recently_updated',
-                   fictions: @recently_updated_fictions,
-                   latest_chapters_by_fiction: @recently_updated_chapters,
-                   hidden_count: @recently_updated_hidden %>
+  <section class="relative z-10 mx-auto w-full max-w-[96rem] px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 lg:px-8 lg:pt-14">
+    <div class="mb-8">
+      <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'home-popular-ranobe', variant: :quiet, margin_class: 'mb-5') do %>
+        <%= render 'home/section_more_link', path: fictions_path %>
       <% end %>
 
-      <%= render 'shared/adsense_home_banners' %>
+      <%= render Ui::FilteredNoticeComponent.new(count: @top_fictions_hidden, change_path: content_filter_change_path) %>
+      <% if @top_fictions.blank? && @top_fictions_hidden.to_i.positive? %>
+        <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
+      <% else %>
+        <%= render 'home/popular_rail', fictions: @top_fictions %>
+      <% end %>
     </div>
+
+    <% if @site_announcement %>
+      <div class="mb-10">
+        <%= render SiteAnnouncements::BannerComponent.new(announcement: @site_announcement) %>
+      </div>
+    <% end %>
+
+    <% if @recently_updated_fictions.any? || @recently_updated_hidden.to_i.positive? %>
+      <%= render 'root/recently_updated',
+                 fictions: @recently_updated_fictions,
+                 latest_chapters_by_fiction: @recently_updated_chapters,
+                 hidden_count: @recently_updated_hidden %>
+    <% end %>
+
+    <%= render 'shared/adsense_home_banners' %>
   </section>
 
   <%= render 'root/tales',
@@ -43,9 +39,7 @@
              top_tale: @top_tale,
              videos: @videos %>
 
-  <section class="mx-auto xl:w-[1300px]">
-    <div class="<%= page_gutter %>">
-      <%= render 'shared/adsense_home_videos_grid' %>
-    </div>
+  <section class="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8">
+    <%= render 'shared/adsense_home_videos_grid' %>
   </section>
 </div>

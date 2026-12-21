@@ -29,36 +29,35 @@
   <% continue_chapter = local_assigns[:continue_chapter] %>
   <% continue_chapter = nil unless continue_chapter && read_filter.match?(continue_chapter) && team_filter.match?(continue_chapter) %>
   <% license_partial = fiction.license_chapters_state == :partial %>
-  <section class="flex flex-col gap-4 md:gap-5"
+  <section class="flex flex-col gap-2.5 md:gap-3"
            data-controller="chapter-jump"
            data-chapter-jump-url-value="<%= chapter_jump_fiction_path(fiction, order:, filter: read_filter.value, team: team_filter.value) %>"
            data-chapter-jump-failed-value="<%= t('fictions.chapters_tab.jump.failed') %>">
     <% if team_filter.show? %>
       <%= render 'fictions/chapter_team_filter', fiction:, order:, read_filter:, team_filter: %>
     <% end %>
-    <div class="flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-start md:gap-3">
-      <div class="flex min-w-0 flex-col gap-1.5 md:mr-auto">
+    <div class="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-3">
+      <div class="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 md:mr-auto">
         <% if license_partial %>
-          <p class="text-base/6 font-medium text-fg"><%= license_preview_list_title(fiction) %></p>
+          <p class="w-full text-sm/5 font-medium text-fg"><%= license_preview_list_title(fiction) %></p>
         <% end %>
         <%= render 'fictions/chapter_list_progress', fiction:, listed: scoped, total:, list_progress: %>
         <% if latest && !license_partial %>
-          <p class="text-[11px]/4 font-semibold uppercase tracking-[0.14em] text-fg-muted tabular-nums">
+          <p class="text-[11px]/4 font-medium text-fg-muted tabular-nums">
             <%= t('fictions.chapters_tab.latest', number: Chapters::Formatting.chapter_ref(latest), date: l(latest.public_at, format: :shortest)) %>
           </p>
         <% end %>
-        <%= render 'fictions/whole_epub_download', fiction: %>
       </div>
       <% if list_progress %>
         <%= render 'fictions/chapter_read_filter', fiction:, order:, read_filter:, team: team_filter.value %>
       <% else %>
         <%= render 'fictions/chapter_login_nudge', fiction: %>
       <% end %>
-      <div class="flex items-start gap-2 md:gap-3">
+      <div class="flex min-w-0 items-center gap-1.5 md:gap-2">
         <% if latest %>
           <form class="flex min-w-0 flex-1 flex-col gap-1 md:w-60 md:flex-none" role="search" data-action="submit->chapter-jump#jump">
             <label for="chapter-jump-input" class="sr-only"><%= t('fictions.chapters_tab.jump.label') %></label>
-            <div class="flex h-10 items-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 px-3 backdrop-blur-sm transition-colors hover:border-brand/60 focus-within:border-brand has-[[aria-invalid=true]]:border-status-danger-solid">
+            <div class="flex h-9 items-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 px-2.5 backdrop-blur-sm transition-colors hover:border-brand/60 focus-within:border-brand has-[[aria-invalid=true]]:border-status-danger-solid md:h-10 md:px-3">
               <span class="flex shrink-0 text-brand/75" aria-hidden="true"><%= stroke_icon(:hash) %></span>
               <input id="chapter-jump-input"
                      type="text"
@@ -88,12 +87,18 @@
                       },
                       id: toggle_btn_id,
                       title: t(newest_first ? 'fictions.chapters_tab.show_oldest' : 'fictions.chapters_tab.show_newest'),
-                      class: 'fictions-order-toggle group inline-flex h-10 shrink-0 items-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 px-4 text-xs font-semibold uppercase tracking-[0.1em] text-fg backdrop-blur-sm transition-colors hover:border-brand/60 hover:text-fg-brand' do %>
+                      class: [
+                        'fictions-order-toggle group inline-flex h-9 shrink-0 items-center gap-2 rounded-none',
+                        'border border-line-strong/80 bg-surface/65 px-2.5 text-xs font-semibold uppercase',
+                        'tracking-[0.1em] text-fg backdrop-blur-sm transition-colors',
+                        'hover:border-brand/60 hover:text-fg-brand md:h-10 md:px-4'
+                      ].join(' ') do %>
           <span class="flex transition-transform duration-300 group-hover:rotate-180" data-fictions-order-toggle-target="icon">
             <%= stroke_icon(:arrow_down_up) %>
           </span>
-          <%= t(newest_first ? 'fictions.chapters_tab.newest' : 'fictions.chapters_tab.oldest') %>
+          <span class="max-md:sr-only"><%= t(newest_first ? 'fictions.chapters_tab.newest' : 'fictions.chapters_tab.oldest') %></span>
         <% end %>
+        <%= render 'fictions/whole_epub_download', fiction: %>
       </div>
     </div>
 

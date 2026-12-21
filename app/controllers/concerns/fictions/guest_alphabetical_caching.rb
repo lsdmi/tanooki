@@ -46,8 +46,10 @@ module Fictions
 
     def guest_alphabetical_etag_parts
       [
-        'fiction_lists/alphabetical/v21',
+        'fiction_lists/alphabetical/v32',
+
         I18n.locale,
+        cookies[:color_theme].presence_in(%w[light dark]) || 'dark',
         catalog_include_eighteen? ? '18' : 'no18',
         *Fiction.pick(Arel.sql('MAX(updated_at), MAX(last_chapter_at), COUNT(*)')),
         catalog_tags_fingerprint

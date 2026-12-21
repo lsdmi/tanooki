@@ -1,21 +1,26 @@
 <%# locals: fiction: %>
-<%# Phone: full-width like the filter and search controls below, note centred under it. md and up: compact, note beside. %>
+<%# Icon on the phone, labelled button with the version note from md. %>
 <% eligibility = whole_epub_eligibility(fiction) %>
 <% if eligibility %>
   <% prebuild_hint = whole_epub_prebuild_hint(eligibility) %>
-  <div class="mt-1.5 flex flex-col gap-1.5 md:mt-2 md:flex-row md:items-center md:gap-3"
+  <div class="flex items-center gap-2"
        data-controller="epub-download"
        data-epub-download-url-value="<%= epub_fiction_downloads_path(fiction_id: fiction.to_param) %>">
     <button type="button"
             data-epub-download-target="button"
             data-action="click->epub-download#download"
             title="<%= t('fictions.chapters_tab.whole_epub.title') %>"
-            class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 px-4 text-xs font-semibold uppercase tracking-[0.1em] text-fg backdrop-blur-sm transition-colors hover:border-amber-500/60 hover:bg-amber-400/15 hover:text-fg-brand md:h-10 md:w-auto">
+            aria-label="<%= t('fictions.chapters_tab.whole_epub.button') %>"
+            class="inline-flex size-9 items-center justify-center gap-2 rounded-none border border-line-strong/80 bg-surface/65 text-fg backdrop-blur-sm transition-colors hover:border-amber-500/60 hover:bg-amber-400/15 hover:text-fg-brand md:h-9 md:w-auto md:px-3">
       <span class="flex text-amber-300" aria-hidden="true"><%= stroke_icon(:download) %></span>
-      <span><%= t('fictions.chapters_tab.whole_epub.button') %></span>
+      <span class="max-md:sr-only text-xs font-semibold uppercase tracking-[0.1em]">
+        <%= t('fictions.chapters_tab.whole_epub.button') %>
+      </span>
     </button>
-    <span class="flex min-w-0 flex-col gap-0.5 text-center md:text-left">
-      <span class="text-[11px]/4 font-medium tracking-[0.06em] text-fg-muted sm:tracking-[0.1em]"><%= whole_epub_version_label(eligibility) %></span>
+    <span class="hidden min-w-0 flex-col gap-0.5 text-center md:flex md:text-left">
+      <span class="text-[11px]/4 font-medium tracking-[0.06em] text-fg-muted sm:tracking-[0.1em]">
+        <%= whole_epub_version_label(eligibility) %>
+      </span>
       <% if prebuild_hint %>
         <span class="text-[11px]/4 text-fg-subtle"><%= prebuild_hint %></span>
       <% end %>

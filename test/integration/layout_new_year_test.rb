@@ -14,6 +14,16 @@ class LayoutNewYearTest < ActionDispatch::IntegrationTest
                   count: Ui::NewYearAtmosphereComponent::FLAKE_COUNT
   end
 
+  test 'home shows the same New Year atmosphere in season' do
+    travel_to Time.zone.local(2026, 12, 20, 12) do
+      Search::TagCounts.stub(:call, {}) { get root_path }
+    end
+
+    assert_response :success
+    assert_select 'body.new-year-atmosphere'
+    assert_select '.home-theme.min-h-screen.bg-page'
+  end
+
   test 'browse pages load the New Year stylesheet in season' do
     travel_to Time.zone.local(2026, 12, 20, 12) do
       get privacy_path

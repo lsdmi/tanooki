@@ -6,7 +6,7 @@
     <% notices = Fictions::NoticeZone.for(@fiction, age: show_age_rating_notice?(@fiction)) %>
     <% if notices.any? %>
       <% hero.with_notice do %>
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-2 max-md:w-full">
           <% continue_translation = Fictions::ContinueTranslationComponent.new(fiction: @fiction, user: current_user, placement: :notice) %>
           <% notices.each do |notice| %>
             <%= render Ui::NoticeComponent.new(style: :scrim, action_on_mobile: notice.kind != :licensed, **notice.to_h) do |component| %>
@@ -31,7 +31,7 @@
       <% end %>
 
       <%= render layout: 'tab_panel', locals: { id: :chapters, active_tab: } do %>
-        <section class="flex flex-col gap-6 md:gap-5">
+        <section class="flex flex-col gap-3">
           <% if fiction_has_listable_chapters?(@fiction, current_user) %>
             <%= turbo_frame_tag 'sort-chapters' do %>
               <%= render 'chapters', fiction: @fiction, order: @show_presenter.order, continue_chapter: @show_presenter.list_continue_chapter, team: remembered_chapter_team(@fiction) %>
@@ -63,9 +63,7 @@
       <%# Placeholder height lives inside the frame so an empty response does not leave a blank band. %>
       <%= turbo_frame_tag 'fiction_similar', src: similar_fictions_fiction_path(@fiction), loading: :lazy,
                                             class: 'mt-8 block md:mt-14' do %>
-        <div class="min-h-72 md:min-h-96" aria-hidden="true">
-          <p class="py-4 text-center text-sm text-fg-muted">Завантаження…</p>
-        </div>
+        <%= render 'similar_fictions_skeleton' %>
       <% end %>
     </main>
   </div>

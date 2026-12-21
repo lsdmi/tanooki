@@ -23,6 +23,7 @@ export default class extends Controller {
     }
 
     this.setupBasicEventListeners()
+    this.bindMobileViewport()
 
     if (this.hasResizeHandleTopLeftTarget && this.hasWindowTarget) {
       this.resizeHandleTopLeftTarget.addEventListener('mousedown', this.startResizeTopLeft)
@@ -42,6 +43,8 @@ export default class extends Controller {
 
     this.removeBasicEventListeners()
     this.removeFullEventListeners()
+    this.unbindMobileViewport()
+    this.unlockMobileChat()
 
     if (this.hasResizeHandleTopLeftTarget) {
       this.resizeHandleTopLeftTarget.removeEventListener('mousedown', this.startResizeTopLeft)
@@ -214,6 +217,9 @@ export default class extends Controller {
 
       if (this.hasInputTarget && this.inputTarget) {
         this.inputTarget.addEventListener('keypress', this.boundInputKeypress)
+        this.boundInputFocus = this.boundInputFocus || (() => this.scheduleMobileViewportSync())
+        this.inputTarget.addEventListener('focus', this.boundInputFocus)
+        this.inputTarget.addEventListener('blur', this.boundInputFocus)
       }
     } catch (error) {
       console.error("Error setting up full event listeners:", error)
@@ -228,6 +234,11 @@ export default class extends Controller {
     if (this.hasInputTarget && this.inputTarget && this.boundInputKeypress) {
       this.inputTarget.removeEventListener('keypress', this.boundInputKeypress)
     }
+
+    if (this.hasInputTarget && this.inputTarget && this.boundInputFocus) {
+      this.inputTarget.removeEventListener('focus', this.boundInputFocus)
+      this.inputTarget.removeEventListener('blur', this.boundInputFocus)
+    }
   }
 
   toggleChat() {
@@ -240,6 +251,7 @@ export default class extends Controller {
           }
           this.scrollToBottom()
         }
+        this.syncMobileChat()
       }
     } catch (error) {
       console.error("Error toggling chat:", error)
@@ -250,10 +262,103 @@ export default class extends Controller {
     return window.matchMedia("(hover: hover) and (pointer: fine)").matches
   }
 
+  bindMobileViewport() {
+    this.boundSyncMobileViewport = this.boundSyncMobileViewport || (() => this.scheduleMobileViewportSync())
+    window.visualViewport?.addEventListener("resize", this.boundSyncMobileViewport)
+    window.visualViewport?.addEventListener("scroll", this.boundSyncMobileViewport)
+    window.addEventListener("resize", this.boundSyncMobileViewport)
+  }
+
+  unbindMobileViewport() {
+    if (!this.boundSyncMobileViewport) return
+
+    window.visualViewport?.removeEventListener("resize", this.boundSyncMobileViewport)
+    window.visualViewport?.removeEventListener("scroll", this.boundSyncMobileViewport)
+    window.removeEventListener("resize", this.boundSyncMobileViewport)
+  }
+
+  mobileChat() {
+    return window.matchMedia("(max-width: 767px)").matches
+  }
+
+  chatOpen() {
+    return this.hasWindowTarget && !this.windowTarget.classList.contains("hidden")
+  }
+
+  syncMobileChat() {
+    if (!this.mobileChat() || !this.chatOpen()) {
+      this.unlockMobileChat()
+      this.clearMobileChatFrame()
+      return
+    }
+
+    this.lockMobileChat()
+    this.scheduleMobileViewportSync()
+  }
+
+  scheduleMobileViewportSync() {
+    this.syncMobileViewport()
+    requestAnimationFrame(() => this.syncMobileViewport())
+    window.clearTimeout(this.mobileViewportTimer)
+    this.mobileViewportTimer = window.setTimeout(() => this.syncMobileViewport(), 300)
+  }
+
+  syncMobileViewport() {
+    if (!this.mobileChat() || !this.chatOpen() || !this.hasWindowTarget) return
+
+    const viewport = window.visualViewport
+    const offsetTop = viewport?.offsetTop || 0
+    const visibleHeight = viewport?.height || window.innerHeight
+    const keyboardInset = Math.max(0, window.innerHeight - visibleHeight - offsetTop)
+    const keyboardOpen = keyboardInset > 80
+    const bottomGap = keyboardOpen ? keyboardInset + 8 : 80
+    const maxHeight = Math.max(220, visibleHeight - bottomGap - 12)
+
+    this.element.style.bottom = `${bottomGap}px`
+    this.element.style.transform = offsetTop ? `translateY(${offsetTop}px)` : ""
+    this.windowTarget.style.height = `${Math.min(384, maxHeight)}px`
+
+    if (this.bodyLocked) window.scrollTo(0, 0)
+  }
+
+  clearMobileChatFrame() {
+    this.element.style.bottom = ""
+    this.element.style.transform = ""
+    if (this.hasWindowTarget) this.windowTarget.style.height = ""
+  }
+
+  lockMobileChat() {
+    if (this.bodyLocked) return
+
+    this.lockedScrollY = window.scrollY
+    document.documentElement.classList.add("chat-mobile-open")
+    document.body.style.position = "fixed"
+    document.body.style.top = `-${this.lockedScrollY}px`
+    document.body.style.left = "0"
+    document.body.style.right = "0"
+    document.body.style.width = "100%"
+    this.bodyLocked = true
+  }
+
+  unlockMobileChat() {
+    if (!this.bodyLocked) return
+
+    const scrollY = this.lockedScrollY || 0
+    document.documentElement.classList.remove("chat-mobile-open")
+    document.body.style.position = ""
+    document.body.style.top = ""
+    document.body.style.left = ""
+    document.body.style.right = ""
+    document.body.style.width = ""
+    this.bodyLocked = false
+    window.scrollTo(0, scrollY)
+  }
+
   closeChat() {
     try {
       if (this.hasWindowTarget && this.windowTarget) {
         this.windowTarget.classList.add('hidden')
+        this.syncMobileChat()
       }
     } catch (error) {
       console.error("Error closing chat:", error)

@@ -51,8 +51,10 @@ module Fictions
 
     def guest_fiction_index_etag
       etag = [
-        'fictions/index/v160',
+        'fictions/index/v193',
+
         I18n.locale,
+        cookies[:color_theme].presence_in(%w[light dark]) || 'dark',
         Fictions::IndexVariablesManager.http_cache_fingerprint,
         Fictions::ShowcaseCursor.index(session)
       ]

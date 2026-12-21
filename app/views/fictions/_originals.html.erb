@@ -16,17 +16,16 @@
 
   <%= render Ui::RailScrollComponent.new(label: 'Українські автори') do |rail| %>
     <% rail.with_rail do %>
-      <div
-        class="<%= fictions_catalog_rail_scroller_class('lg:mr-0 lg:[&>:last-child]:me-0') %>"
-        role="region"
+      <ul
+        class="<%= fictions_catalog_rail_scroller_class('list-none') %>"
         aria-label="Українські автори"
         data-rail-scroll-target="scroller">
         <% fictions.each do |fiction| %>
-          <div class="<%= fictions_catalog_rail_item_class('lg:w-[9.5rem]') %>">
-            <%= render 'originals_card', fiction: %>
-          </div>
+          <li class="<%= fictions_catalog_rail_item_class %>">
+            <%= render 'fictions/catalog_cover_card', fiction:, creator: fiction.scanlators.first %>
+          </li>
         <% end %>
-      </div>
+      </ul>
     <% end %>
   <% end %>
 </section>

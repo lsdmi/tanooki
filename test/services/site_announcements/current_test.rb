@@ -12,29 +12,15 @@ module SiteAnnouncements
     end
 
     test 'returns the highest priority active campaign' do
-      assert_equal @high, Current.call(user: nil, dismissed_ids: [])
-    end
-
-    test 'skips dismissed ids from the cookie' do
-      assert_equal @low, Current.call(user: nil, dismissed_ids: [@high.id])
-    end
-
-    test 'skips campaigns the signed-in user dismissed' do
-      SiteAnnouncementDismissal.create!(user: @user, site_announcement: @high)
-
-      assert_equal @low, Current.call(user: @user, dismissed_ids: [])
-    end
-
-    test 'returns nil when everything is dismissed' do
-      assert_nil Current.call(user: nil, dismissed_ids: [@high.id, @low.id])
+      assert_equal @high, Current.call(user: nil)
     end
 
     test 'signed_in audience is hidden from guests' do
       SiteAnnouncement.delete_all
       create_row(slug: 'studio-covers', priority: 5, audience: 'signed_in')
 
-      assert_nil Current.call(user: nil, dismissed_ids: [])
-      assert_equal 'studio-covers', Current.call(user: @user, dismissed_ids: []).slug
+      assert_nil Current.call(user: nil)
+      assert_equal 'studio-covers', Current.call(user: @user).slug
     end
 
     private

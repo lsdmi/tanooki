@@ -3,17 +3,16 @@
   <head>
     <script nonce="<%= content_security_policy_nonce %>">
       (function() {
+        var readStored = function(key) {
+          try { return localStorage.getItem(key); } catch (error) { return null; }
+        };
         var applyTheme = function() {
           var reader = document.body
             ? !!document.querySelector('.immersive-reader')
             : document.documentElement.getAttribute('data-reader-theme-page') === 'true';
-          var stored = null;
-          try { stored = localStorage.getItem('reader-theme'); } catch (error) { stored = null; }
-          var isDark = true;
-          if (reader) {
-            if (stored === 'light' || stored === 'dark') isDark = stored !== 'light';
-            else isDark = document.documentElement.classList.contains('dark');
-          }
+          var stored = readStored(reader ? 'reader-theme' : 'color-theme');
+          var isDark = document.documentElement.classList.contains('dark');
+          if (stored === 'light' || stored === 'dark') isDark = stored !== 'light';
           document.documentElement.classList.toggle('dark', isDark);
           document.documentElement.setAttribute('data-reader-theme-page', reader ? 'true' : 'false');
         };
@@ -101,6 +100,11 @@
         <%= render "shared/navbar" %>
       </div>
       <%= render "shared/navbar_mobile_tabs" unless content_for?(:mobile_tabs_hidden) %>
+      <% if content_for?(:mobile_tabs_hidden) %>
+        <div class="fixed right-3 bottom-3 z-40 md:hidden">
+          <%= render "shared/theme_toggle_button", id: "theme-toggle-mobile" %>
+        </div>
+      <% end %>
     <% end %>
     <%= turbo_frame_tag 'application-notice', class: 'hidden' do %>
       <%= render "shared/notice" if notice %>

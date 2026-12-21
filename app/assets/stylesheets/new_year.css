@@ -8,8 +8,17 @@
     radial-gradient(30rem 22rem at 90% 20%, rgb(186 230 253 / 0.07), transparent 72%);
 }
 
+/* Light theme: keep the winter wash cool and quiet so it does not brighten the pale page. */
+html:not(.dark) #page-background.new-year-field {
+  background-image:
+    radial-gradient(46rem 28rem at 50% -12%, rgb(148 163 184 / 0.14), transparent 64%),
+    radial-gradient(28rem 22rem at 10% 16%, rgb(180 83 9 / 0.045), transparent 72%),
+    radial-gradient(30rem 22rem at 90% 20%, rgb(100 116 139 / 0.10), transparent 72%);
+}
+
 /* Page shells paint bg-page over the layout field; clear them so the wash and snow can show. */
-body.new-year-atmosphere .bg-page.min-h-screen {
+body.new-year-atmosphere :is(.home-theme, .contests-page, .bookshelves-hub, main).bg-page,
+body.new-year-atmosphere .min-h-screen.bg-page {
   background-color: transparent;
 }
 
@@ -41,6 +50,16 @@ body.new-year-atmosphere .bg-page.min-h-screen {
   width: 4px;
   height: 4px;
   background: rgb(248 250 252 / 0.58);
+}
+
+/* Pale flakes vanish on the light page; slate flakes stay visible without a white halo. */
+html:not(.dark) .new-year-snow > span {
+  background: rgb(71 85 105 / 0.42);
+  box-shadow: 0 0 5px rgb(100 116 139 / 0.18);
+}
+
+html:not(.dark) .new-year-snow > span:nth-child(4n) {
+  background: rgb(51 65 85 / 0.36);
 }
 
 .new-year-snow > span:nth-child(1)  { left: 4%;  animation-duration: 16s; animation-delay: -2s; }

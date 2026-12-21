@@ -9,8 +9,6 @@ class SiteAnnouncement < ApplicationRecord
   AUDIENCES = %w[everyone signed_in trainers].freeze
   KINDS = %w[news hit holiday awards].freeze
 
-  has_many :site_announcement_dismissals, dependent: :delete_all
-
   validates :slug, :title, :cta_label, :cta_path, :starts_at, :ends_at, presence: true
   validates :slug, uniqueness: true, format: { with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/ }
   validates :title, length: { maximum: TITLE_MAX }

@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Resized showcase banner and lettering URLs. Falls back to the original when variants cannot be stored.
+  # Showcase banner stays the original kit file. Lettering uses a stored variant when it can.
   module ShowcaseKitUrlsHelper
-    BANNER_TRANSFORMATIONS = { resize_to_limit: [2560, 440], format: :webp }.freeze
     LETTERING_TRANSFORMATIONS = { resize_to_limit: [960, 320], format: :webp }.freeze
 
     def showcase_banner_url(fiction)
-      showcase_kit_url(fiction.banner, BANNER_TRANSFORMATIONS)
+      url_for(fiction.banner)
     end
 
     def showcase_lettering_url(fiction)
@@ -15,7 +14,13 @@ module Fictions
     end
 
     def showcase_preload_slide(fiction)
-      { banner: showcase_banner_url(fiction), lettering: showcase_lettering_url(fiction) }
+      {
+        banner: showcase_banner_url(fiction),
+        lettering: showcase_lettering_url(fiction),
+        href: fiction_path(fiction),
+        title: fiction.title,
+        origin: fiction.ukrainian?
+      }
     end
 
     private

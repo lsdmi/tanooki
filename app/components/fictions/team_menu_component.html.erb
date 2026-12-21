@@ -1,12 +1,11 @@
-<%# Phones stack the hero buttons full width, so the label shows there; from md it is an icon so the row fits. %>
+<%# The hero keeps this control as an icon: phones put it in a compact row, and from md the actions stay one line. %>
 <%= render Ui::BottomSheetComponent.new(title: t('fictions.team_menu.title'), id: 'fiction-team-menu', align: :end,
-                                        html: { class: 'w-full md:w-auto' }) do |sheet| %>
+                                        html: { class: 'min-w-0 flex-1 md:w-auto md:flex-none' }) do |sheet| %>
   <% sheet.with_trigger do %>
     <%= render Ui::ButtonComponent.new(label: t('fictions.team_menu.label'), variant: :on_media, full_width: true,
                                        html: { class: 'md:size-10 md:px-0 !rounded-none !text-xs !font-semibold uppercase tracking-[0.1em] !border !border-line-strong/80 !bg-surface/70 backdrop-blur-sm hover:!border-brand/60 hover:!text-fg-brand', title: t('fictions.team_menu.label') }) do %>
       <%= stroke_icon(:sliders) %>
-      <span class="md:sr-only"><%= t('fictions.team_menu.label') %></span>
-      <%= stroke_icon(:chevron_down, 'size-4 shrink-0 md:hidden') %>
+      <span class="sr-only"><%= t('fictions.team_menu.label') %></span>
     <% end %>
   <% end %>
   <% unless fiction.licensed? %>

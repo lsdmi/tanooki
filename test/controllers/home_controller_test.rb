@@ -16,7 +16,6 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
-    assert_equal({}, assigns(:video_tag_counts))
   end
 
   test 'hero shows guest acquisition copy for signed out users' do
@@ -121,7 +120,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     assert_select '[aria-label="Популярне ранобе"][class*="-mr-4"]'
     assert_select '[aria-label="Популярне ранобе"] article .line-clamp-2', minimum: 1
-    assert_select '[aria-label="Популярне ранобе"] article .pb-2 a.border.text-xs', count: 0
+    assert_select '[aria-label="Популярне ранобе"] .book-object', minimum: 1
   end
 
   private

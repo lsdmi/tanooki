@@ -10,6 +10,14 @@ class ChaptersCalendarControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select '.home-theme'
+    assert_select 'header h1', text: 'Календар оновлень'
+  end
+
+  test 'index renders a mobile day switcher above the works' do
+    get calendar_fictions_path
+
+    assert_select '[data-controller="calendar-days"] [role="tablist"]'
+    assert_select '[role="tab"]', count: 3
   end
 
   test 'index omits the old page backdrop' do

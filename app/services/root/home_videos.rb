@@ -3,7 +3,7 @@
 module Root
   # Home «Блоги та відео»: latest videos so they interleave naturally with recent blogs.
   class HomeVideos
-    CACHE_KEY = 'home_videos/v4'
+    CACHE_KEY = 'home_videos/v5'
     CACHE_TTL = 12.hours
 
     def self.call

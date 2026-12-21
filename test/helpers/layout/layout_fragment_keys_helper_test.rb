@@ -7,11 +7,11 @@ module Layout
     include LayoutFragmentKeysHelper
 
     test 'navbar_fragment_cache_key uses shared namespace' do
-      assert_equal 'navbar/v27/shared', navbar_fragment_cache_key(:brand).first
+      assert_equal 'navbar/v31/shared', navbar_fragment_cache_key(:brand).first
     end
 
     test 'footer_fragment_cache_key uses versioned namespace' do
-      assert_equal 'footer/v23', footer_fragment_cache_key.first
+      assert_equal 'footer/v26', footer_fragment_cache_key.first
     end
 
     test 'navbar_fragment_cache_key includes section name' do

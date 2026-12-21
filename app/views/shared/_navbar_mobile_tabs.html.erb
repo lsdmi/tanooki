@@ -1,25 +1,39 @@
-<%# Mobile bottom tab bar: primary sections + chat toggle under md, where the top nav links and floating chat FAB are hidden. %>
+<%# Mobile bottom tab bar: home, ranobe, search, chat, theme, and account. Storage stays on the ranobe catalog and desktop nav. %>
 <% show_chat_tab = !(chapters_show_page? || requires_tinymce?) %>
+<% tab_class = 'flex w-full flex-col items-center gap-1 whitespace-nowrap px-0.5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-fg-secondary transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand aria-[current=page]:bg-brand-subtle/60 aria-[current=page]:text-fg-brand' %>
 <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-t-brand/70 border-line-strong/80 bg-surface/95 pb-[env(safe-area-inset-bottom)] antialiased backdrop-blur-xl md:hidden"
      aria-label="Швидка навігація">
-  <ul class="grid <%= show_chat_tab ? 'grid-cols-4' : 'grid-cols-3' %>">
-    <% navbar_primary_items.each do |item| %>
+  <ul class="grid <%= show_chat_tab ? 'grid-cols-6' : 'grid-cols-5' %>">
+    <% navbar_mobile_items.each do |item| %>
       <% active = current_page?(item[:path]) %>
       <li class="flex">
         <%= link_to item[:path],
-                    class: 'flex w-full flex-col items-center gap-1 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-secondary transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand aria-[current=page]:bg-brand-subtle/60 aria-[current=page]:text-fg-brand',
+                    class: tab_class,
                     aria: { label: item[:label], current: (active ? 'page' : nil) } do %>
-          <%= origami_nav_icon(item[:icon], 'size-5 shrink-0') %>
+          <% if item[:icon] == :duck %>
+            <%= render 'shared/logo_mark', img_class: 'size-5 shrink-0', decorative: true, tone_class: nil %>
+          <% else %>
+            <%= origami_nav_icon(item[:icon], 'size-5 shrink-0') %>
+          <% end %>
           <span aria-hidden="true"><%= item[:label] %></span>
         <% end %>
       </li>
     <% end %>
+    <li class="flex">
+      <button type="button"
+              aria-label="Пошук"
+              onclick="window.dispatchEvent(new CustomEvent('search-overlay:open'))"
+              class="<%= tab_class %> hover:text-fg-brand">
+        <%= origami_nav_icon(:search, 'size-5 shrink-0') %>
+        <span aria-hidden="true">Пошук</span>
+      </button>
+    </li>
     <% if show_chat_tab %>
       <li class="flex">
         <button type="button"
                 data-controller="chat-trigger"
                 data-action="click->chat-trigger#toggle"
-                class="flex w-full flex-col items-center gap-1 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-secondary transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand aria-[expanded=true]:bg-brand-subtle/60 aria-[expanded=true]:text-fg-brand"
+                class="<%= tab_class %> hover:text-fg-brand aria-[expanded=true]:bg-brand-subtle/60 aria-[expanded=true]:text-fg-brand"
                 aria-expanded="false"
                 aria-label="Чат">
           <%= origami_nav_icon(:message_circle, 'size-5 shrink-0') %>
@@ -27,5 +41,26 @@
         </button>
       </li>
     <% end %>
+    <li class="flex">
+      <%= render 'shared/theme_toggle_button', id: 'theme-toggle-mobile', tab: true %>
+    </li>
+    <li class="flex">
+      <% if current_user.present? %>
+        <%= render 'shared/user_dropdown',
+                   menu_id: 'mobileAccountDropdown',
+                   button_id: 'mobileAccountDropdownButton',
+                   wrapper_id: 'mobile-user-dropdown',
+                   avatar_frame: 'mobile-nav-avatar-dot',
+                   badge_frame: 'mobile-nav-notification-badge',
+                   tab: true %>
+      <% else %>
+        <%= link_to new_user_session_path,
+                    class: tab_class,
+                    aria: { label: 'Увійти' } do %>
+          <%= origami_nav_icon(:user, 'size-5 shrink-0') %>
+          <span aria-hidden="true">Увійти</span>
+        <% end %>
+      <% end %>
+    </li>
   </ul>
 </nav>

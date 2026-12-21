@@ -21,10 +21,6 @@
           <%= slide_tag(slide, index) %>
         </div>
       <% end %>
-
-      <div class="pointer-events-none relative z-20">
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md) %>
-      </div>
     <% end %>
 
     <div class="mt-3 flex flex-wrap items-center justify-center gap-0.5 md:mt-4">
@@ -110,6 +106,5 @@
     <% else %>
       <div class="<%= COVER_PLACEHOLDER %>"></div>
     <% end %>
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md) %>
   <% end %>
 <% end %>

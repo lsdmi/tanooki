@@ -1,20 +1,19 @@
 <% groups = studio_menu_groups %>
 <% active_slug = Studio::TabCatalog.section_for_tab(active_tab) %>
 
-<%# Rail on desktop, two-column section list on mobile. Same markup; the URL follows the active section. %>
+<%# Phone: one scrolling switcher. Desktop rail from lg. The URL follows the active section. %>
 <nav id="default-tab"
      data-controller="studio-tabs"
      data-studio-tabs-active-value="<%= active_slug %>"
      data-studio-tabs-path-value="<%= studio_index_path %>"
      aria-label="Розділи студії"
-     class="grid grid-cols-2 gap-x-4 gap-y-5 lg:block lg:space-y-4">
+     class="flex gap-1 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:block lg:space-y-4 lg:overflow-visible lg:pb-0">
   <% groups.each do |group| %>
-    <%# The game block sits under the rail behind a divider, and spans both columns on mobile. %>
-    <div class="<%= 'col-span-2 border-t border-line/70 pt-4' if group[:label] == 'Гра' %>">
+    <div class="flex shrink-0 gap-1 lg:block <%= 'lg:border-t lg:border-line/70 lg:pt-4' if group[:label] == 'Гра' %>">
       <% if group[:label].present? %>
-        <p class="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= group[:label] %></p>
+        <p class="mb-1.5 hidden px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted lg:block"><%= group[:label] %></p>
       <% end %>
-      <ul class="flex flex-col">
+      <ul class="flex gap-1 lg:flex-col lg:gap-0">
         <% group[:items].each do |item| %>
           <%= render partial: "studio/tab_item",
                      locals: { item: item, is_active: (active_tab == item[:id]) } %>

@@ -10,7 +10,6 @@
             **turbo_drive_visit_data
           ) do %>
         <%= cover_card_picture_tag(fiction.cover, alt: fiction.title, class: "absolute inset-0 h-full w-full object-cover", loading: "lazy" ) %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
       <% end %>
       <div class="pt-1.5">
         <p class="min-h-[1.25rem] text-xs font-normal leading-snug text-fg sm:text-sm lg:font-semibold">

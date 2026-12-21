@@ -35,15 +35,21 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
                   text: /Більше/
   end
 
-  test 'renders a 6-card row without rank pills' do
+  test 'renders a scrolling rail without rank pills' do
     get fictions_path
 
     grid = '[aria-labelledby="fictions-index-fanfictions"] [aria-label="Фанфіки"]'
-    auto_fit = 'lg\\:grid-cols-\\[repeat\\(auto-fit\\,minmax\\(8\\.5rem\\,1fr\\)\\)\\]'
 
     assert_select "#{grid} article", count: 2
-    assert_select "#{grid}.#{auto_fit}", count: 1
+    assert_select "#{grid}.snap-x", count: 1
     assert_select "#{grid}.overflow-x-auto", count: 1
+  end
+
+  test 'strip is capped at the configured fanfiction count' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] [aria-label="Фанфіки"] article',
+                  maximum: Fictions::IndexVariablesManager::FANFICTION_INDEX_CARDS
   end
 
   test 'fanfiction rail has arrows and no rank pills' do
@@ -58,13 +64,14 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
 
     assert_select '[aria-labelledby="fictions-index-fanfictions"] .book-object', minimum: 1
     assert_select '[aria-labelledby="fictions-index-fanfictions"] .aspect-\\[3\\/4\\]', minimum: 1
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] article > p a.line-clamp-2', minimum: 1
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] article a.line-clamp-2', minimum: 1
   end
 
-  test 'fanfiction covers omit the title gradient overlay' do
+  test 'fanfiction covers omit the title veil on the book' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] .book-object-cover .bg-gradient-to-t', count: 0
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] .fictions-catalog-cover-overlay', count: 0
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] article a.line-clamp-2', minimum: 1
   end
 
   test 'section lead names the fanfiction idea' do
@@ -87,7 +94,8 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
   test 'orders fanfictions by latest released chapter in the strip' do
     get fictions_path
 
-    titles = css_select('[aria-labelledby="fictions-index-fanfictions"] article > p a').map { |node| node.text.strip }
+    titles = css_select('[aria-labelledby="fictions-index-fanfictions"] article a.line-clamp-2')
+             .map { |node| node.text.strip }
 
     assert_equal [@newer.title, @older.title], titles
   end
@@ -99,5 +107,6 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select '#fictions-index-fanfictions', count: 0
+    assert_select '[aria-label="Далі фанфіки"]', count: 0
   end
 end

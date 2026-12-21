@@ -32,8 +32,25 @@ class CalendarGridViewTest < ActionView::TestCase
     render partial: 'chapters_calendar/calendar_grid',
            locals: { fictions: [day_with(cover: fiction.cover)], subscriptions_filter_active: false }
 
-    assert_select "a[href='#{fiction_path(fiction.slug)}'][aria-hidden='true'][tabindex='-1'].w-16 picture"
+    assert_select "a[href='#{fiction_path(fiction.slug)}'][aria-hidden='true'][tabindex='-1'].w-12 picture"
     assert_select '.book-object', count: 0
+  end
+
+  test 'mobile day switcher selects the latest day with updates' do
+    render partial: 'chapters_calendar/calendar_grid',
+           locals: { fictions: [day_with(scanlator_bank_url: nil), day_with(scanlator_bank_url: nil)],
+                     subscriptions_filter_active: false }
+
+    assert_select '[role="tab"]', count: 2
+    assert_select '[role="tab"][aria-selected="true"]', count: 1
+    assert_select '[role="tabpanel"].max-lg\\:hidden', count: 1
+  end
+
+  test 'day switcher omits the today label' do
+    render partial: 'chapters_calendar/calendar_grid',
+           locals: { fictions: [day_with(scanlator_bank_url: nil)], subscriptions_filter_active: false }
+
+    assert_select '[role="tab"]', text: /Сьогодні/, count: 0
   end
 
   test 'no thumbnail without a cover' do

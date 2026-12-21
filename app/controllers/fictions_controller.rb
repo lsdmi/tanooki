@@ -41,7 +41,8 @@ class FictionsController < ApplicationController
 
     @index_presenter = FictionIndexPresenter.new(
       filter: current_content_filter,
-      showcase_index: Fictions::ShowcaseCursor.index(session)
+      showcase_index: Fictions::ShowcaseCursor.index(session),
+      user: current_user
     )
   end
 

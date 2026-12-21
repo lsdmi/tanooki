@@ -8,7 +8,7 @@ module Ui
       render_inline(ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'home-recently-updated'))
 
       assert_selector 'header h2#home-recently-updated.volumetric-heading', text: 'Нові релізи'
-      assert_selector 'header h2 span.text-fg-brand', text: 'релізи'
+      assert_no_selector 'header h2 span.text-fg-brand'
       assert_selector 'header span.bg-brand[aria-hidden="true"]'
     end
 
@@ -25,6 +25,19 @@ module Ui
       assert_selector 'header h2#fictions-index-new-releases.volumetric-heading', text: 'Нові релізи'
       assert_includes rendered_content, 'lg:text-xl'
       assert_no_selector 'header span.bg-brand[aria-hidden="true"]'
+    end
+
+    test 'quiet variant drops the gold gradient rule' do
+      render_inline(
+        ShowcaseSectionHeaderComponent.new(
+          title: 'Нові',
+          accent: 'релізи',
+          id: 'fictions-index-new-releases',
+          variant: :quiet
+        )
+      )
+
+      assert_no_selector 'header .from-brand\\/70'
     end
 
     test 'renders optional trailing action content' do

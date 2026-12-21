@@ -24,6 +24,14 @@ module Ui
       assert_raises(ArgumentError) { PageHeroComponent.new(kicker: 'x', title: 'y', variant: :huge) }
     end
 
+    test 'renders the quiet variant without a watermark' do
+      render_inline(PageHeroComponent.new(kicker: 'Каталог', title: 'Сховище', accent: 'Баки', watermark: 'СХОВИЩЕ',
+                                          variant: :quiet))
+
+      assert_no_selector 'header span[aria-hidden="true"]', text: 'СХОВИЩЕ'
+      assert_selector 'header.mb-4 h1', text: 'Сховище Баки'
+    end
+
     test 'omits watermark and accent when not given' do
       render_inline(PageHeroComponent.new(kicker: 'Правила', title: 'Правила')) { '<p>Опис</p>'.html_safe }
 

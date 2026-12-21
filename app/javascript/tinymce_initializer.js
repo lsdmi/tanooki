@@ -190,7 +190,7 @@ const READER_FONT_SIZE = 16;
 // Keep in sync with HEADING_SCALE in reader_preferences.js.
 const HEADING_SCALE = { h1: 1.75, h2: 1.5, h3: 1.25, h4: 1.1, h5: 1.1, h6: 1.1 };
 
-const prefersDarkTheme = () => true;
+const prefersDarkTheme = () => document.documentElement.classList.contains('dark');
 
 // Content area styles copied from what the chapter reader computes (actiontext.css, chapters_reader.css,
 // application.css note styles, reader_preferences.js defaults). Font, size, and color are flattened in
@@ -1085,9 +1085,11 @@ const initializeTinymce = () => {
         const editorContainer = editor.getContainer();
         const header = editorContainer.querySelector('.tox-editor-header');
         if (header) {
-          const isDark = true;
-          
+          const isDark = prefersDarkTheme();
+
+          document.querySelectorAll('style[data-tinymce-header-theme]').forEach((style) => style.remove());
           const headerStyle = document.createElement('style');
+          headerStyle.setAttribute('data-tinymce-header-theme', 'true');
           headerStyle.textContent = `
             .tox-tinymce {
               border: 1px solid ${isDark ? '#52525b' : '#d1d5db'} !important;
@@ -1544,6 +1546,11 @@ const initializeTinymce = () => {
 
 document.addEventListener('turbo:load', initializeTinymce);
 document.addEventListener('turbo:render', initializeTinymce);
+document.addEventListener('baka:theme-change', () => {
+  if (!document.querySelector('.tinymce')) return;
+
+  initializeTinymce();
+});
 
 // Both Зберегти (intent=draft) and Надіслати (intent=publish) are type=submit,
 // so turbo:submit-start runs triggerSave for either button.

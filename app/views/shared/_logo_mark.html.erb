@@ -1,7 +1,8 @@
 <%# Origami duck mark, traced from the approved seal concept (frame removed). Inline SVG, follows theme brand color. %>
-<%# locals: (wordmark: false, img_class: 'h-7 w-auto sm:h-8', wordmark_class: 'text-fg') %>
+<%# locals: (wordmark: false, img_class: 'h-7 w-auto sm:h-8', wordmark_class: 'text-fg', decorative: false, tone_class: 'text-fg-brand') %>
 <span class="inline-flex items-center gap-3">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 57 203 194" role="img" aria-label="Бака" class="<%= img_class %> text-fg-brand">
+  <% duck_attrs = decorative ? { aria: { hidden: true } } : { role: 'img', aria: { label: 'Бака' } } %>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 57 203 194" class="<%= img_class %> <%= tone_class %>" <%= tag.attributes(duck_attrs) %>>
     <g transform="translate(0,278) scale(0.1,-0.1)" fill="currentColor" stroke="none">
       <path d="M960 2015 l-174 -175 9 -8 10 -9 80 -54 80 -53 229 -158 229 -159 6 3 6 3 103 106 102 107 0 13 0 14 -63 100 -62 100 -24 38 -23 38 38 -16 39 -17 84 -34 84 -34 23 0 23 0 21 30 21 29 -98 155 -98 156 -235 0 -235 0 -175 -175z" />
       <path d="M1769 1739 l-61 -91 7 -6 7 -7 294 -3 294 -3 0 10 0 9 -37 13 -38 12 -194 79 -194 78 -8 0 -8 0 -62 -91z" />

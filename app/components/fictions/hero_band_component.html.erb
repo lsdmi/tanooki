@@ -1,15 +1,9 @@
 <section class="<%= ROOT %>" aria-labelledby="fiction-title">
-  <div class="<%= BACKDROP %>" aria-hidden="true">
-    <%= cover_tag(classes: BACKDROP_IMAGE, alt: '') if cover? %>
-    <div class="<%= AMBIENT_GLOW %>"></div>
-  </div>
-
   <div class="<%= CONTAINER %>">
     <%= notice %>
 
     <div class="<%= GRID %>">
       <div class="<%= COVER_WRAP %>">
-        <div class="<%= COVER_GLOW %>" aria-hidden="true"></div>
         <%= render Fictions::CoverGalleryComponent.new(fiction:) %>
       </div>
 
@@ -21,30 +15,22 @@
         <% end %>
       </div>
 
-      <ul class="<%= STATS_CELL %>">
-        <li class="<%= STAT %>">
-          <%= stroke_icon(:star, 'size-3.5 shrink-0 fill-amber-500 text-amber-500') %>
-          <span class="<%= STAT_VALUE %>"><%= rating_text %></span>
-        </li>
-        <% stats.each do |_icon_name, text| %>
-          <li class="select-none text-brand/60" aria-hidden="true">·</li>
-          <li class="<%= STAT %>">
-            <span class="<%= STAT_TEXT %>"><%= text %></span>
-          </li>
-        <% end %>
-        <% if origin_language %>
-          <li class="select-none text-brand/60" aria-hidden="true">·</li>
-          <li class="<%= STAT %>" title="<%= t('fictions.hero.origin') %>">
-            <span class="sr-only"><%= t('fictions.hero.origin') %>:</span>
-            <%= origin_language %>
-          </li>
-        <% end %>
-      </ul>
-
       <div class="<%= TITLE_CELL %>">
         <h1 id="fiction-title" class="<%= TITLE %>"><%= fiction.title %></h1>
         <% if original_title %>
           <p class="<%= ORIGINAL_TITLE %>"><%= original_title %></p>
+        <% end %>
+        <% if hero_genres.any? %>
+          <ul class="<%= GENRE_ROW %>" aria-label="<%= t('fictions.hero.genres') %>">
+            <% hero_genres.each_with_index do |genre, index| %>
+              <% if index.positive? %>
+                <li class="select-none text-brand/60" aria-hidden="true">·</li>
+              <% end %>
+              <li>
+                <%= link_to genre.name, fiction_genre_fictions_path(genre), class: genre_link_class(genre) %>
+              </li>
+            <% end %>
+          </ul>
         <% end %>
       </div>
 
@@ -58,12 +44,55 @@
         <% if scanlators.any? %>
           <span class="<%= CREDIT_ITEM %>">
             <span class="<%= CREDIT_LABEL %>"><%= t('fictions.hero.translation') %>:</span>
-            <span class="flex flex-wrap gap-x-2">
+            <span class="flex flex-wrap gap-x-2 max-md:justify-center">
               <%= safe_join(scanlators.map { |scanlator| link_to(scanlator.title, scanlator_path(scanlator), class: CREDIT_LINK) }, ', ') %>
             </span>
           </span>
         <% end %>
       </p>
+
+      <div class="<%= STATS_CELL %>">
+        <ul class="<%= STATS_ROW %>">
+          <li class="<%= STAT %>">
+            <%= stroke_icon(:star, 'size-3.5 shrink-0 fill-amber-500 text-amber-500') %>
+            <span class="<%= STAT_VALUE %>"><%= rating_text %></span>
+          </li>
+          <% stats.each do |stat_key, text| %>
+            <li class="select-none text-brand/60" aria-hidden="true">·</li>
+            <li class="<%= STAT %>">
+              <% if stat_key == :chapters && chapter_progress? %>
+                <span class="relative inline-flex items-start"
+                      data-controller="hint-popover"
+                      data-action="keydown.esc@window->hint-popover#close click@window->hint-popover#closeOutside">
+                  <span class="<%= STAT_TEXT %>"><%= chapter_progress_count %></span>
+                  <button type="button"
+                          class="<%= STAT_HINT_BUTTON %>"
+                          data-hint-popover-target="button"
+                          data-action="hint-popover#toggle"
+                          aria-expanded="false"
+                          aria-controls="fiction-chapter-total-hint"
+                          aria-label="<%= t('fictions.hero.stats.chapters_of_total_hint_label') %>">?</button>
+                  <span id="fiction-chapter-total-hint"
+                        class="<%= STATS_HINT %>"
+                        data-hint-popover-target="panel"
+                        role="tooltip"
+                        hidden><%= t('fictions.hero.stats.chapters_of_total_hint') %></span>
+                </span>
+                <span class="<%= STAT_TEXT %>"><%= chapter_progress_unit %></span>
+              <% else %>
+                <span class="<%= STAT_TEXT %>"><%= text %></span>
+              <% end %>
+            </li>
+          <% end %>
+          <% if origin_language %>
+            <li class="select-none text-brand/60" aria-hidden="true">·</li>
+            <li class="<%= STAT %>" title="<%= t('fictions.hero.origin') %>">
+              <span class="sr-only"><%= t('fictions.hero.origin') %>:</span>
+              <%= origin_language %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
 
       <div class="<%= ACTIONS_CELL %>">
         <%= render Fictions::HeroActionsComponent.new(fiction:, presenter:, user:) %>

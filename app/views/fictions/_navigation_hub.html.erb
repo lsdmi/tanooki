@@ -1,12 +1,28 @@
-<%# locals: (wrapper_class: 'mt-10 mb-16 lg:mt-14 lg:mb-24') %>
-<section class="<%= wrapper_class %> flex justify-center" aria-label="Писальня, сховище і календар">
-  <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-    <% fiction_index_navigation_hub_cards.each do |card| %>
-      <%= link_to card[:button_label],
-                  card[:href],
+<%# locals: (wrapper_class: 'mb-8') %>
+<section class="<%= wrapper_class %>" aria-label="Писальня, сховище і календар">
+  <div class="grid gap-3 md:grid-cols-3 md:gap-4">
+    <% fiction_index_navigation_hub_cards.each_with_index do |card, index| %>
+      <%= link_to card[:href],
                   turbo_drive_visit_data.merge(
-                    class: 'text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs'
-                  ) %>
+                    class: [
+                      'group flex min-h-[8.5rem] flex-col justify-between',
+                      'border border-line-strong/70 bg-surface/45 p-4 sm:p-5',
+                      'transition-colors hover:border-brand/60',
+                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+                    ].join(' ')
+                  ) do %>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-muted">
+          <%= format('%02d', index + 1) %>
+        </span>
+        <span>
+          <span class="block text-sm font-semibold uppercase tracking-[0.08em] text-fg transition-colors group-hover:text-fg-brand sm:text-base">
+            <%= card[:button_label] %>
+          </span>
+          <span class="mt-1.5 block text-xs leading-snug text-fg-muted sm:text-[13px]">
+            <%= card[:description] %>
+          </span>
+        </span>
+      <% end %>
     <% end %>
   </div>
 </section>

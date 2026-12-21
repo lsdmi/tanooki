@@ -97,13 +97,8 @@ module AnnualAwards
 
     def nomination_badge_class
       tone = NOMINATION_BADGES.fetch(badge_tone, DEFAULT_NOMINATION_BADGE)
-      max_width = age_badge? ? 'max-w-[calc(100%-4.5rem)]' : 'max-w-[calc(100%-1.5rem)]'
-      "pointer-events-none absolute left-3 top-0 z-10 #{max_width} truncate px-2.5 py-1 " \
+      'pointer-events-none absolute left-3 top-0 z-10 max-w-[calc(100%-1.5rem)] truncate px-2.5 py-1 ' \
         "text-xs font-semibold shadow-md annual-awards-medal #{tone}"
-    end
-
-    def age_badge?
-      row.blur || %w[sixteen eighteen].include?(row.record&.try(:content_rating)&.to_s)
     end
 
     def caption_class

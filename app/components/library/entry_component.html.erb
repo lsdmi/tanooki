@@ -15,34 +15,36 @@
     <% end %>
   </div>
 
-  <% if progress.total.positive? %>
-    <div class="<%= PROGRESS_TRACK %>" aria-hidden="true">
-      <div class="<%= PROGRESS_FILL %>" style="width: <%= progress_percent %>%"></div>
-    </div>
-  <% end %>
-
-  <div class="<%= INFO_CELL %>">
-    <%= link_to fiction.title, fiction_path(fiction), turbo_drive_visit_data.merge(class: TITLE_LINK) %>
-    <p class="<%= unread ? UNREAD_META : META %>"><%= meta %><%= render Library::MutedMarkComponent.new(fiction:, muted: mute.present?) %></p>
-  </div>
-
-  <div class="<%= ACTION_CELL %>">
-    <% case action %>
-      <% when :official %>
-        <%= link_to fiction.license_url, target: '_blank', rel: 'noopener noreferrer', class: OFFICIAL_CTA do %>
-          <span><%= t('fictions.license.official_edition') %></span>
-          <%= helpers.stroke_icon(:external_link, 'size-3.5') %>
-        <% end %>
-    <% when :continue %>
-      <%= link_to t('library.entry.continue'), continue_href, continue_html.merge(class: PRIMARY_CTA) %>
-    <% when :start %>
-      <%= link_to t('library.entry.start'), continue_href, continue_html.merge(class: PRIMARY_CTA) %>
-    <% else %>
-      <%= link_to t('library.entry.chapters'), fiction_path(fiction, anchor: 'chapters'), turbo_drive_visit_data.merge(class: SECONDARY_CTA) %>
+  <div class="<%= BODY_CELL %>">
+    <% if progress.total.positive? %>
+      <div class="<%= PROGRESS_TRACK %>" aria-hidden="true">
+        <div class="<%= PROGRESS_FILL %>" style="width: <%= progress_percent %>%"></div>
+      </div>
     <% end %>
 
-    <div class="<%= MENU_CELL %>">
-      <%= render Library::ShelfMenuComponent.new(reading:, section:, mute:) %>
+    <div class="<%= INFO_CELL %>">
+      <%= link_to fiction.title, fiction_path(fiction), turbo_drive_visit_data.merge(class: TITLE_LINK) %>
+      <p class="<%= unread ? UNREAD_META : META %>"><%= meta %><%= render Library::MutedMarkComponent.new(fiction:, muted: mute.present?) %></p>
+    </div>
+
+    <div class="<%= ACTION_CELL %>">
+      <% case action %>
+        <% when :official %>
+          <%= link_to fiction.license_url, target: '_blank', rel: 'noopener noreferrer', class: OFFICIAL_CTA do %>
+            <span><%= t('fictions.license.official_edition') %></span>
+            <%= helpers.stroke_icon(:external_link, 'size-3.5') %>
+          <% end %>
+      <% when :continue %>
+        <%= link_to t('library.entry.continue'), continue_href, continue_html.merge(class: PRIMARY_CTA) %>
+      <% when :start %>
+        <%= link_to t('library.entry.start'), continue_href, continue_html.merge(class: PRIMARY_CTA) %>
+      <% else %>
+        <%= link_to t('library.entry.chapters'), fiction_path(fiction, anchor: 'chapters'), turbo_drive_visit_data.merge(class: SECONDARY_CTA) %>
+      <% end %>
+
+      <div class="<%= MENU_CELL %>">
+        <%= render Library::ShelfMenuComponent.new(reading:, section:, mute:) %>
+      </div>
     </div>
   </div>
 <% end %>

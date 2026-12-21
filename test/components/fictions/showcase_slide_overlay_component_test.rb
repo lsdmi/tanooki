@@ -44,7 +44,7 @@ module Fictions
       @fiction.update!(origin: :ukrainian)
       render_inline(overlay)
 
-      badge = "img[src*='baka-origin-badge'][width='648'][height='144']"
+      badge = "img[src*='baka-origin-badge'][width='648'][height='144'][data-showcase-origin-badge]"
 
       assert_selector "#{badge}[alt='#{I18n.t('fictions.showcase.origin_badge')}']"
       assert_selector 'img[loading="eager"]', count: 3

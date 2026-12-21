@@ -7,7 +7,7 @@
     <% unless current_sort == Scanlators::WorksCatalogHelper::DEFAULT_SORT %>
       <%= hidden_field_tag :sort, current_sort %>
     <% end %>
-    <label class="catalog-control flex h-11 items-center gap-2.5 px-3.5 sm:px-4">
+    <label class="catalog-control flex h-10 items-center gap-2.5 px-3.5 sm:px-4">
       <svg class="shrink-0 text-fg-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <%= text_field_tag :q, params[:q],
             placeholder: t('fiction_lists.search_placeholder'),
@@ -19,7 +19,7 @@
     <p class="hidden border-l border-line/70 pl-3 text-xs font-semibold uppercase tracking-[0.08em] tabular-nums text-fg-muted lg:block"><%= t('fiction_lists.catalog_count', count: pagy.count) %></p>
     <div class="relative min-w-0 flex-1 sm:flex-none" data-controller="flowbite">
       <button id="scanlator-sort-button" type="button" data-dropdown-toggle="scanlator-sort-menu" data-dropdown-placement="bottom-end"
-              class="catalog-control inline-flex h-11 w-full items-center justify-between gap-2.5 px-3.5 text-sm font-medium text-fg sm:w-auto"
+              class="catalog-control inline-flex h-10 w-full items-center justify-between gap-2.5 px-3.5 text-sm font-medium text-fg sm:w-auto"
               aria-haspopup="listbox" aria-label="<%= t('fiction_lists.sort.menu') %>">
         <%= catalog_sort_button_label(current_sort) %>
         <svg class="shrink-0 text-fg-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>

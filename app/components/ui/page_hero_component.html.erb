@@ -1,5 +1,5 @@
 <header class="<%= header_class %>">
-  <% if watermark.present? %>
+  <% if watermark.present? && !quiet? %>
     <span class="<%= watermark_class %>" aria-hidden="true"><%= watermark %></span>
   <% end %>
   <div class="relative z-10">

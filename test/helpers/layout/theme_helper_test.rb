@@ -16,11 +16,19 @@ module Layout
       define_singleton_method(:cookies) { @cookies }
     end
 
-    test 'site pages stay dark' do
+    test 'site pages stay dark by default' do
       assign_controller(:fictions, :index)
 
       assert_predicate self, :dark_theme?
       assert_equal ThemeHelper::DARK_THEME_COLOR, theme_color
+    end
+
+    test 'site pages follow a light theme cookie' do
+      assign_controller(:fictions, :index)
+      @cookies[:color_theme] = 'light'
+
+      assert_not_predicate self, :dark_theme?
+      assert_equal ThemeHelper::LIGHT_THEME_COLOR, theme_color
     end
 
     test 'reader defaults to dark' do
@@ -41,7 +49,6 @@ module Layout
     test 'site ignores a light reader cookie' do
       assign_controller(:fictions, :show)
       @cookies[:reader_theme] = 'light'
-      @cookies[:color_theme] = 'light'
 
       assert_predicate self, :dark_theme?
     end

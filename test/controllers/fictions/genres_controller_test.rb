@@ -47,5 +47,17 @@ module Fictions
 
       assert_response :not_found
     end
+
+    test 'genre page omits cover ratings and age badges' do
+      genre = genres(:one)
+      fiction = fictions(:one)
+      fiction.update!(content_rating: :sixteen, chapter_count: 2, views: 40)
+
+      get fiction_genre_fictions_url(genre.slug)
+
+      assert_select 'a[href=?]', fiction_path(fiction), text: fiction.title
+      assert_select '[aria-label^="Оцінка"]', count: 0
+      assert_select '.book-object-cover span', text: '16+', count: 0
+    end
   end
 end

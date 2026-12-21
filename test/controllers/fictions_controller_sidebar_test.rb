@@ -45,8 +45,8 @@ class FictionsControllerSidebarTest < ActionDispatch::IntegrationTest
     get fiction_url(@fiction)
 
     assert_select 'turbo-frame#fiction_similar[loading="lazy"][src=?]', similar_fictions_fiction_path(@fiction)
-    assert_select 'turbo-frame#fiction_similar > div.min-h-72', count: 1
-    assert_select '#fiction-similar-title', 0
+    assert_select 'turbo-frame#fiction_similar #fiction-similar-loading-title', text: 'Схожі твори'
+    assert_select 'turbo-frame#fiction_similar .book-object', count: 6
   end
 
   test 'sidebar_stats frame renders honors for ranked genres with badge artwork' do
@@ -85,6 +85,13 @@ class FictionsControllerSidebarTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'turbo-frame#fiction_similar #fiction-similar-title', text: 'Схожі твори'
+  end
+
+  test 'similar_fictions frame omits age badges on covers' do
+    fictions(:two).update!(chapter_count: 1, content_rating: :sixteen)
+    get similar_fictions_fiction_url(@fiction)
+
+    assert_select 'turbo-frame#fiction_similar .book-object-cover span', text: '16+', count: 0
   end
 
   test 'similar_fictions frame links to related titles' do

@@ -240,8 +240,6 @@ Rails.application.routes.draw do
     post 'buymeacoffee', to: 'buymeacoffee#create', as: :buymeacoffee
   end
   resources :feature_requests, only: %i[index create]
-  post '/site_announcements/:site_announcement_id/dismissal',
-       to: 'site_announcement_dismissals#create', as: :site_announcement_dismissal
   resources :tales, only: %i[index show]
   resources :users, only: :update
   resource :content_filter, only: :update, controller: 'users/content_filters'

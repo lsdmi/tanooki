@@ -44,4 +44,11 @@ class HomeAdsenseBannersTest < ActionDispatch::IntegrationTest
 
     assert_select 'section.home-videos-ads [style*="background-image"]', count: 0
   end
+
+  test 'homepage promo links stay quiet catalog text' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'section.home-videos-ads a.bg-fg', count: 0
+    assert_select 'section.home-videos-ads a.text-fg-muted', count: 2
+  end
 end

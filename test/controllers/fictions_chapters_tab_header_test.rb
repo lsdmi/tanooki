@@ -12,6 +12,12 @@ class FictionsChaptersTabHeaderTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
+  test 'the sort toggle keeps its label for a compact phone row' do
+    get fiction_url(@fiction)
+
+    assert_select '#toggle-fictions-order .max-md\\:sr-only', text: 'Новіші'
+  end
+
   test 'header shows the chapter count, the latest chapter and the current sort' do
     get fiction_url(@fiction)
 

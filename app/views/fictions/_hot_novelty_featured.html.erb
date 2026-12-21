@@ -9,7 +9,6 @@
                   alt: fiction.title,
                   class: 'h-full w-full object-cover object-center transition-transform duration-300 group-hover/cover:scale-[1.03]',
                   loading: (eager_cover ? 'eager' : 'lazy')) %>
-    <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
   <% end %>
 
   <%# Uniform gap between rows; my-auto hands the leftover height back as equal top/bottom margin. %>

@@ -87,6 +87,12 @@ class FictionListsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'button[data-action="click->catalog-filters#open"]'
   end
 
+  test 'alphabetical pagination scrolls the catalog list back into view' do
+    get alphabetical_fictions_url
+
+    assert_select '[data-controller~=catalog-pagination-scroll]'
+  end
+
   test 'alphabetical filters drawer lists filter fields' do
     get alphabetical_fictions_url
 
@@ -114,6 +120,14 @@ class FictionListsControllerTest < ActionDispatch::IntegrationTest
 
     assert_match(/"@type":"CollectionPage"/, response.body)
     assert_match(/"@type":"ItemList"/, response.body)
+  end
+
+  test 'alphabetical catalog omits cover age badges' do
+    get alphabetical_fictions_url, params: { include_eighteen: '1' }
+
+    assert_select 'article a[href=?]', fiction_path(fictions(:two))
+    assert_select 'article span', text: FictionContentRating::SIXTEEN_LABEL, count: 0
+    assert_select 'article span', text: FictionContentRating::EIGHTEEN_LABEL, count: 0
   end
 
   test 'signed-in readers also use the session preference' do

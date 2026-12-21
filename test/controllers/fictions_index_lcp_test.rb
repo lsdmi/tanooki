@@ -44,12 +44,20 @@ class FictionsIndexLcpTest < ActionDispatch::IntegrationTest
     assert_select '#fictions-showcase-artists-hint[role=tooltip]', text: /ШІ-заглушки/
   end
 
+  test 'index showcase keeps the artists invite on the banner' do
+    visit_fictions_index_with_showcase
+
+    assert_select '.fictions-showcase-frame > div.absolute.top-2 .justify-start'
+  end
+
   test 'index showcase eager-loads the banner and lettering' do
     visit_fictions_index_with_showcase
 
     assert_select 'section[aria-label="Вітрина творів"] img[fetchpriority="high"][loading="eager"]', count: 1
     assert_select 'section[aria-label="Вітрина творів"] img[loading="eager"]', count: 2
-    assert_select 'section[aria-label="Вітрина творів"] img[alt=?][loading=eager]', @fiction.title
+    banner = 'section[aria-label="Вітрина творів"] .fictions-showcase-banner img'
+
+    assert_select %(#{banner}[src*="/rails/active_storage/blobs"])
   end
 
   test 'index showcase keeps a single work without carousel chrome' do
@@ -76,11 +84,11 @@ class FictionsIndexLcpTest < ActionDispatch::IntegrationTest
     stub_showcase_pool
     visit_stubbed_showcase
 
-    arrow = '.fictions-showcase-frame .lg\\:max-w-screen-xl.lg\\:px-4 button.bg-page\\/80'
+    arrow = '.fictions-showcase-frame .lg\\:px-8 button.fictions-showcase-arrow'
 
-    assert_select '.fictions-showcase-frame'
     assert_select "#{arrow}[aria-label=?]", I18n.t('fictions.showcase.prev')
     assert_select "#{arrow}[aria-label=?]", I18n.t('fictions.showcase.next')
+    assert_select '.fictions-showcase-frame .hidden.sm\\:block button[aria-label=?]', I18n.t('fictions.showcase.next')
   end
 
   test 'showcase arrows stay inside the page column and post the next slide' do

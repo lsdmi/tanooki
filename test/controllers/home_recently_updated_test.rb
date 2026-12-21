@@ -15,7 +15,12 @@ class HomeRecentlyUpdatedTest < ActionDispatch::IntegrationTest
     Search::TagCounts.stub(:call, {}) { get root_url }
 
     assert_select '[aria-label="Нові релізи"] a[href*="chapters"]', count: 0
-    assert_select '[aria-label="Нові релізи"]', text: /Розділ/, count: 0
+  end
+
+  test 'recently updated cards show the latest chapter number' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select '[aria-label="Нові релізи"]', text: /Розд\./, minimum: 1
   end
 
   test 'section more link renders its default label as readable utf-8' do
@@ -25,17 +30,17 @@ class HomeRecentlyUpdatedTest < ActionDispatch::IntegrationTest
     assert_no_match(/\uFFFD/, response.body)
   end
 
-  test 'recently updated section uses a 6-col mobile and 8-col desktop grid' do
+  test 'recently updated section uses the catalog rail' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select 'ul[aria-label="Нові релізи"].grid.grid-cols-6.lg\\:grid-cols-8', minimum: 1
+    assert_select 'ul[aria-label="Нові релізи"][data-rail-scroll-target="scroller"]', minimum: 1
+    assert_select 'ul[aria-label="Нові релізи"] .book-object', minimum: 1
   end
 
-  test 'recently updated section hides cards past eight on mobile' do
+  test 'recently updated section keeps the home card limit' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select 'ul[aria-label="Нові релізи"] > li.max-sm\\:hidden',
-                  minimum: 0,
-                  maximum: Fictions::IndexVariablesManager::LATEST_UPDATES_HOME_LIMIT - 8
+    assert_select 'ul[aria-label="Нові релізи"] > li',
+                  maximum: Fictions::IndexVariablesManager::LATEST_UPDATES_HOME_LIMIT
   end
 end

@@ -2,9 +2,10 @@
 
 # View-model for the fictions index carousels and sections.
 class FictionIndexPresenter
-  def initialize(filter: ContentFilters::Preference.open, showcase_index: 0)
+  def initialize(filter: ContentFilters::Preference.open, showcase_index: 0, user: nil)
     @filter = filter
     @showcase_index = showcase_index
+    @user = user
   end
 
   def popular_novelty
@@ -52,5 +53,9 @@ class FictionIndexPresenter
     return 0 if size.zero?
 
     @showcase_index.to_i % size
+  end
+
+  def continue_readings
+    @continue_readings ||= Fictions::IndexContinueReading.call(user: @user, filter: @filter)
   end
 end

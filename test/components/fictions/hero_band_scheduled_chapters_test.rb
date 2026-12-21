@@ -15,7 +15,7 @@ module Fictions
 
       render_inline(HeroBandComponent.new(fiction: @fiction, presenter:, user: nil))
 
-      assert_selector 'li', text: '1 розділ'
+      assert_selector 'li', text: '1 / 5'
     end
   end
 end

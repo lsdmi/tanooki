@@ -14,7 +14,6 @@
             ) do %>
           <%= cover_card_picture_tag(similar_fiction.cover, alt: similar_fiction.title, loading: 'lazy',
                                                             class: 'absolute inset-0 size-full object-cover') %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction: similar_fiction, size: :sm) %>
         <% end %>
         <div class="pt-1.5">
           <%= link_to similar_fiction.title, fiction_path(similar_fiction),

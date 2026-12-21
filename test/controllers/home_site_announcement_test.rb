@@ -19,6 +19,13 @@ class HomeSiteAnnouncementTest < ActionDispatch::IntegrationTest
     assert_select 'aside', text: /Новина/
   end
 
+  test 'home places the announcement between popular and new releases' do
+    get root_url
+
+    assert_operator response.body.index('Підсумки 2026'), :>, response.body.index('home-popular-ranobe')
+    assert_operator response.body.index('home-recently-updated'), :>, response.body.index('Підсумки 2026')
+  end
+
   test 'home shows hit kicker for hit campaigns' do
     @row.update!(kind: 'hit')
 
@@ -46,11 +53,17 @@ class HomeSiteAnnouncementTest < ActionDispatch::IntegrationTest
     assert_select 'aside', text: /Підсумки/
   end
 
-  test 'home hides a dismissed announcement for a guest' do
-    post site_announcement_dismissal_url(@row)
+  test 'home announcement omits the dismiss control' do
     get root_url
 
-    assert_response :success
-    assert_select 'aside', text: /Підсумки 2026/, count: 0
+    assert_select 'aside form', count: 0
+    assert_select 'aside button', count: 0
+  end
+
+  test 'home announcement links only the campaign action' do
+    get root_url
+
+    assert_select 'aside a', count: 1
+    assert_select 'aside a[href=?]', @row.cta_path, text: /Дивитись/
   end
 end

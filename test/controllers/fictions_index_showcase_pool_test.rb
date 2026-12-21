@@ -56,6 +56,17 @@ class FictionsIndexShowcasePoolTest < ActionDispatch::IntegrationTest
     assert_select '[data-showcase-rotate-slides-value]'
   end
 
+  test 'pager slides carry the local rotation payload' do
+    ready_second_hit
+
+    get fictions_path
+
+    slides = JSON.parse(css_select('[data-showcase-rotate-slides-value]').first['data-showcase-rotate-slides-value'])
+
+    assert_equal [@hit.title, @outsider.title], slides.pluck('title')
+    assert_equal fiction_path(@hit), slides.first['href']
+  end
+
   test 'goto opens the chosen season hit' do
     ready_second_hit
 

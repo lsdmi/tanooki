@@ -18,6 +18,10 @@ module Ui
       variant == :quiet
     end
 
+    def heading
+      [title, accent].compact_blank.join(' ')
+    end
+
     private
 
     attr_reader :title, :accent, :id, :tag, :margin_class, :variant

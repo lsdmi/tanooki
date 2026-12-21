@@ -1,0 +1,21 @@
+<section class="flex flex-col" aria-busy="true" aria-labelledby="fiction-similar-loading-title">
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Схожі', accent: 'твори', id: 'fiction-similar-loading-title') %>
+  <p class="sr-only"><%= t('fictions.about.similar_loading') %></p>
+  <div class="-mr-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 md:mr-0 md:grid md:grid-cols-6 md:gap-5 md:overflow-visible md:pb-0"
+       aria-hidden="true">
+    <% 6.times do %>
+      <article class="flex w-36 shrink-0 snap-start flex-col md:w-auto">
+        <%= render Ui::BookObjectComponent.new(
+              slim: true,
+              cover_class: 'relative block aspect-[3/4] overflow-hidden rounded-none bg-surface-strong'
+            ) do %>
+          <div class="absolute inset-0 animate-pulse bg-surface-hover"></div>
+        <% end %>
+        <div class="flex flex-col gap-1.5 pt-1.5">
+          <span class="h-3 w-full animate-pulse bg-surface-hover"></span>
+          <span class="h-3 w-2/3 animate-pulse bg-surface-hover"></span>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

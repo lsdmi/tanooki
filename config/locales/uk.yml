@@ -460,6 +460,7 @@ uk:
     empty_catalog_link: каталог творів
     empty_day: Цього дня немає нових розділів.
     today: Сьогодні
+    days: Дні оновлень
     chapters_count:
       one: "%{count} розділ"
       few: "%{count} розділи"
@@ -641,6 +642,9 @@ uk:
       artists_note: Шукаємо художників
       artists_invite: Професійно малюєш банери та ілюстрації? Пиши нам у Telegram. Шукаємо художників для співпраці, щоб підтримати український екологічний продукт і прибрати з сайту ШІ-заглушки.
       origin_badge: Бака Origin. Український твір
+    continue_reading: Продовжити читати
+    continue_chapter: Розд. %{number}
+    all_genres: Усі жанри
     reviews:
       flash:
         marked: Відгук позначено. Дякуємо, що поділилися враженнями.
@@ -766,6 +770,7 @@ uk:
           accept: Позначити
           cancel: Скасувати
     hero:
+      genres: Жанри
       stats:
         rating: "%{average} (%{ratings})"
         ratings:
@@ -789,6 +794,13 @@ uk:
           few: "%{available} з %{count} розділів доступно"
           many: "%{available} з %{count} розділів доступно"
           other: "%{available} з %{count} розділу доступно"
+        chapters_unit:
+          one: розділ
+          few: розділи
+          many: розділів
+          other: розділу
+        chapters_of_total_hint: Загальна кількість розділів встановлюється командою. Вона може відрізнятися і не завжди оновлюється.
+        chapters_of_total_hint_label: Про загальну кількість розділів
         bookmarks:
           one: "%{count} закладинка"
           few: "%{count} закладинки"
@@ -1113,6 +1125,7 @@ uk:
         login_hint: Увійдіть, щоб завантажити
         login: Увійти
       similar: Схожі твори
+      similar_loading: Завантаження схожих творів…
       similar_views: Перегляди
       similar_rating: Рейтинг
   comments:

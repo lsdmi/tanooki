@@ -18,6 +18,7 @@ class ScanlatorsShowCatalogTest < ActionDispatch::IntegrationTest
 
     assert_select '.scanlator-show__banner', count: 0
     assert_select 'img[alt=?]', scanlator.title
+    assert_select 'header .home-medallion.size-20.md\\:size-28'
   end
 
   test 'show does not render member avatars in the header' do

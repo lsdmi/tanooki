@@ -3,109 +3,144 @@
   <%= render "chapters_calendar/calendar_empty",
              subscriptions_filter_active: subscriptions_filter_active %>
 <% else %>
-<div class="relative z-10 grid w-full max-w-7xl grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-  <% calendar_ad_insert_index = 0 %>
-  <% fictions.each_with_index do |day_update, day_index| %>
-    <% is_today = day_update.fetch(:today, day_index == fictions.size - 1) %>
-    <% chapters_total = day_update[:updates].sum { |u| u[:chapters_count].to_i } %>
-    <div class="relative overflow-hidden border <%= is_today ? 'border-brand/55 bg-surface/55' : 'border-line/70 bg-surface/45' %> p-6 backdrop-blur-[4px] sm:p-7">
-      <div class="pointer-events-none absolute inset-x-0 top-0 <%= is_today ? 'h-[3px] bg-gradient-to-r from-brand via-brand/80 to-brand/20' : 'h-[2px] bg-gradient-to-r from-brand via-brand/40 to-transparent' %>" aria-hidden="true"></div>
+<% today_index = fictions.size - 1 %>
+<% active_day_index = fictions[today_index][:updates].present? ? today_index : (fictions.rindex { |day| day[:updates].present? } || today_index) %>
+<div class="relative z-10 w-full max-w-7xl"
+     data-controller="calendar-days"
+     data-calendar-days-index-value="<%= active_day_index %>">
+  <div class="mb-4 grid grid-cols-3 gap-1 border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-[4px] lg:hidden"
+       role="tablist"
+       aria-label="<%= t('chapters_calendar.days') %>">
+    <% fictions.each_with_index do |day_update, day_index| %>
+      <button type="button"
+              role="tab"
+              id="calendar-day-tab-<%= day_index %>"
+              aria-controls="calendar-day-panel-<%= day_index %>"
+              aria-selected="<%= day_index == active_day_index ? 'true' : 'false' %>"
+              class="flex min-w-0 flex-col items-center gap-0.5 px-1 py-1.5 text-fg-muted transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand aria-selected:bg-brand aria-selected:text-fg-on-brand"
+              data-calendar-days-target="tab"
+              data-action="calendar-days#select"
+              data-calendar-days-index-param="<%= day_index %>">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.08em] tabular-nums opacity-80"><%= day_update[:date] %></span>
+        <span class="max-w-full truncate text-[11px] font-semibold leading-tight"><%= day_update[:day] %></span>
+      </button>
+    <% end %>
+  </div>
 
-      <div class="relative z-10 mb-6 flex items-end justify-between gap-3 border-b border-line/60 pb-4">
-        <div class="flex flex-col items-start gap-1.5">
-          <% if is_today %>
-            <span class="inline-block bg-brand px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-fg-on-brand">
-              <%= t('chapters_calendar.today') %>
-            </span>
-          <% end %>
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] tabular-nums text-fg-muted"><%= day_update[:date] %></p>
-        </div>
-        <div class="text-right">
-          <h2 class="volumetric-heading text-xl font-bold uppercase tracking-[0.08em] text-fg sm:text-2xl"><%= day_update[:day] %></h2>
-          <% if chapters_total.positive? %>
-            <p class="mt-0.5 text-[11px] font-medium tabular-nums text-fg-muted">
-              <%= t('chapters_calendar.chapters_count', count: chapters_total) %>
-            </p>
-          <% end %>
-        </div>
-      </div>
+  <div class="grid w-full grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+    <% calendar_ad_insert_index = 0 %>
+    <% fictions.each_with_index do |day_update, day_index| %>
+      <% is_today = day_update.fetch(:today, day_index == fictions.size - 1) %>
+      <% chapters_total = day_update[:updates].sum { |u| u[:chapters_count].to_i } %>
+      <div id="calendar-day-panel-<%= day_index %>"
+           class="relative overflow-hidden border <%= is_today ? 'border-brand/55 bg-surface/55' : 'border-line/70 bg-surface/45' %> p-3 backdrop-blur-[4px] sm:p-7 <%= 'max-lg:hidden' unless day_index == active_day_index %>"
+           role="tabpanel"
+           aria-labelledby="calendar-day-tab-<%= day_index %>"
+           data-calendar-days-target="panel">
+        <div class="pointer-events-none absolute inset-x-0 top-0 <%= is_today ? 'h-[3px] bg-gradient-to-r from-brand via-brand/80 to-brand/20' : 'h-[2px] bg-gradient-to-r from-brand via-brand/40 to-transparent' %>" aria-hidden="true"></div>
 
-      <% if day_update[:updates].present? %>
-        <div class="relative z-10 space-y-7">
-          <% day_update[:updates].each_with_index do |fiction_update, update_index| %>
-            <% item_number = update_index + 1 %>
-            <div class="event-card relative py-1 pl-6">
-              <div class="absolute top-0 left-0 h-full w-px bg-gradient-to-b from-brand/60 via-brand/25 to-transparent"></div>
-              <div class="absolute top-1.5 left-[-4px] h-2 w-2 bg-brand" aria-hidden="true"></div>
-              <div class="flex gap-3.5">
-                <% if fiction_update[:cover]&.attached? %>
-                  <%= link_to fiction_path(fiction_update[:fiction_slug]),
-                              class: 'group/cover relative block aspect-[3/4] w-16 shrink-0 self-start overflow-hidden rounded-sm bg-surface-strong ring-1 ring-line/70 shadow-md transition-[filter] duration-300 ease-out hover:brightness-105 sm:w-[4.5rem]',
-                              tabindex: -1, aria: { hidden: true }, data: { turbo_frame: '_top' } do %>
-                    <%= cover_card_picture_tag(
-                          fiction_update[:cover],
-                          preset: :thumb,
-                          alt: '',
-                          class: 'absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
-                          picture_html: { class: 'absolute inset-0 block h-full w-full' },
-                          loading: 'lazy',
-                          decoding: 'async'
-                        ) %>
-                  <% end %>
-                <% end %>
-              <div class="min-w-0 flex-1">
-                <% rating_key = fiction_update[:content_rating].to_s %>
-                <div class="mb-2 flex items-center justify-between gap-2">
-                  <div class="flex shrink-0 items-center gap-1.5">
-                    <%= render(Ui::BadgeComponent.new(size: :sm, class: 'inline-block')) do %>
-                      <%= fiction_update[:chapters_released_at] %>
+        <div class="relative z-10 mb-6 hidden items-end justify-between gap-3 border-b border-line/60 pb-4 lg:flex">
+          <div class="flex flex-col items-start gap-1.5">
+            <% if is_today %>
+              <span class="inline-block bg-brand px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-fg-on-brand">
+                <%= t('chapters_calendar.today') %>
+              </span>
+            <% end %>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] tabular-nums text-fg-muted"><%= day_update[:date] %></p>
+          </div>
+          <div class="text-right">
+            <h2 class="volumetric-heading text-xl font-bold uppercase tracking-[0.08em] text-fg sm:text-2xl"><%= day_update[:day] %></h2>
+            <% if chapters_total.positive? %>
+              <p class="mt-0.5 text-[11px] font-medium tabular-nums text-fg-muted">
+                <%= t('chapters_calendar.chapters_count', count: chapters_total) %>
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <% if chapters_total.positive? %>
+          <p class="relative z-10 mb-3 text-[11px] font-medium tabular-nums text-fg-muted lg:hidden">
+            <%= t('chapters_calendar.chapters_count', count: chapters_total) %>
+          </p>
+        <% end %>
+
+        <% if day_update[:updates].present? %>
+          <div class="relative z-10 space-y-4 lg:space-y-7">
+            <% day_update[:updates].each_with_index do |fiction_update, update_index| %>
+              <% item_number = update_index + 1 %>
+              <div class="event-card relative py-1 lg:pl-6">
+                <div class="absolute top-0 left-0 hidden h-full w-px bg-gradient-to-b from-brand/60 via-brand/25 to-transparent lg:block"></div>
+                <div class="absolute top-1.5 left-[-4px] hidden h-2 w-2 bg-brand lg:block" aria-hidden="true"></div>
+                <div class="flex gap-3 lg:gap-3.5">
+                  <% if fiction_update[:cover]&.attached? %>
+                    <%= link_to fiction_path(fiction_update[:fiction_slug]),
+                                class: 'group/cover relative block aspect-[3/4] w-12 shrink-0 self-start overflow-hidden rounded-sm bg-surface-strong ring-1 ring-line/70 shadow-md transition-[filter] duration-300 ease-out hover:brightness-105 sm:w-16 lg:w-[4.5rem]',
+                                tabindex: -1, aria: { hidden: true }, data: { turbo_frame: '_top' } do %>
+                      <%= cover_card_picture_tag(
+                            fiction_update[:cover],
+                            preset: :thumb,
+                            alt: '',
+                            class: 'absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover/cover:scale-[1.03]',
+                            picture_html: { class: 'absolute inset-0 block h-full w-full' },
+                            loading: 'lazy',
+                            decoding: 'async'
+                          ) %>
                     <% end %>
-                    <% if rating_key.in?(%w[16 18]) %>
-                      <%= render(Ui::BadgeComponent.new(variant: rating_key == '18' ? :eighteen : :sixteen, size: :sm, class: 'inline-block')) do %>
-                        <%= rating_key == '18' ? FictionContentRating::EIGHTEEN_LABEL : FictionContentRating::SIXTEEN_LABEL %>
+                  <% end %>
+                <div class="min-w-0 flex-1">
+                  <% rating_key = fiction_update[:content_rating].to_s %>
+                  <div class="mb-1 flex items-center justify-between gap-2 lg:mb-2">
+                    <div class="flex shrink-0 items-center gap-1.5">
+                      <%= render(Ui::BadgeComponent.new(size: :sm, class: 'inline-block')) do %>
+                        <%= fiction_update[:chapters_released_at] %>
+                      <% end %>
+                      <% if rating_key.in?(%w[16 18]) %>
+                        <%= render(Ui::BadgeComponent.new(variant: rating_key == '18' ? :eighteen : :sixteen, size: :sm, class: 'inline-block')) do %>
+                          <%= rating_key == '18' ? FictionContentRating::EIGHTEEN_LABEL : FictionContentRating::SIXTEEN_LABEL %>
+                        <% end %>
+                      <% end %>
+                    </div>
+                    <%= link_to fiction_update[:scanlator_title], scanlator_path(fiction_update[:scanlator_slug]),
+                                class: 'min-w-0 truncate text-xs text-fg-muted transition-colors duration-300 hover:text-fg-brand',
+                                data: { turbo_frame: '_top' } %>
+                  </div>
+                  <h3 class="mb-1 line-clamp-2 text-sm font-semibold leading-snug text-fg lg:line-clamp-3 lg:text-base">
+                    <%= link_to fiction_update[:fiction_title], fiction_path(fiction_update[:fiction_slug]),
+                                class: 'rounded-sm transition-colors duration-300 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                                data: { turbo_frame: '_top' } %>
+                  </h3>
+                  <div class="mb-1 flex items-center justify-between">
+                    <p class="text-xs text-fg-muted">
+                      <%= fiction_update[:chapters_count] %>
+                      <%= t('chapters_added', count: fiction_update[:chapters_count]) %>
+                    </p>
+                    <% if fiction_update[:scanlator_bank_url].present? %>
+                      <%= link_to fiction_update[:scanlator_bank_url],
+                                  class: 'flex items-center text-xs font-medium text-fg-brand transition-colors duration-300 hover:text-fg-brand-hover hover:underline underline-offset-2',
+                                  target: '_blank', rel: 'noopener noreferrer' do %>
+                        Підтримка
                       <% end %>
                     <% end %>
                   </div>
-                  <%= link_to fiction_update[:scanlator_title], scanlator_path(fiction_update[:scanlator_slug]),
-                              class: 'min-w-0 truncate text-xs text-fg-muted transition-colors duration-300 hover:text-fg-brand',
-                              data: { turbo_frame: '_top' } %>
                 </div>
-                <h3 class="mb-1 line-clamp-3 text-base font-semibold leading-snug text-fg">
-                  <%= link_to fiction_update[:fiction_title], fiction_path(fiction_update[:fiction_slug]),
-                              class: 'rounded-sm transition-colors duration-300 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-                              data: { turbo_frame: '_top' } %>
-                </h3>
-                <div class="mb-1 flex items-center justify-between">
-                  <p class="text-xs text-fg-muted">
-                    <%= fiction_update[:chapters_count] %>
-                    <%= t('chapters_added', count: fiction_update[:chapters_count]) %>
-                  </p>
-                  <% if fiction_update[:scanlator_bank_url].present? %>
-                    <%= link_to fiction_update[:scanlator_bank_url],
-                                class: 'flex items-center text-xs font-medium text-fg-brand transition-colors duration-300 hover:text-fg-brand-hover hover:underline underline-offset-2',
-                                target: '_blank', rel: 'noopener noreferrer' do %>
-                      Підтримка
-                    <% end %>
-                  <% end %>
                 </div>
               </div>
-              </div>
-            </div>
-            <% if calendar_adsense_renderable? && (item_number % ad_every).zero? %>
-              <%= render "shared/adsense_collapse_safe",
-                         placement: :fiction_calendar,
-                         slot_id: calendar_ad_slot_for(calendar_ad_insert_index),
-                         navigation_key: "day-#{day_index}-item-#{item_number}",
-                         measure_as: "bottom",
-                         wrapper_class: "w-full" %>
-              <% calendar_ad_insert_index += 1 %>
+              <% if calendar_adsense_renderable? && (item_number % ad_every).zero? %>
+                <%= render "shared/adsense_collapse_safe",
+                           placement: :fiction_calendar,
+                           slot_id: calendar_ad_slot_for(calendar_ad_insert_index),
+                           navigation_key: "day-#{day_index}-item-#{item_number}",
+                           measure_as: "bottom",
+                           wrapper_class: "w-full" %>
+                <% calendar_ad_insert_index += 1 %>
+              <% end %>
             <% end %>
-          <% end %>
-        </div>
-      <% else %>
-        <%= render "chapters_calendar/day_empty" %>
-      <% end %>
-    </div>
-  <% end %>
+          </div>
+        <% else %>
+          <%= render "chapters_calendar/day_empty" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
 </div>
 <% end %>

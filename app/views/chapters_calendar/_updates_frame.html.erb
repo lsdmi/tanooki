@@ -2,7 +2,7 @@
 <% if user_signed_in? %>
   <% all_active = !subscriptions_filter_active %>
   <% subs_active = subscriptions_filter_active %>
-  <div class="mb-8 flex flex-wrap items-center justify-center gap-3">
+  <div class="mb-4 flex flex-wrap items-center justify-center gap-3">
     <% segmented = "inline-flex border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-[4px]" %>
     <div class="<%= segmented %>" role="group" aria-label="<%= t('chapters_calendar.all_updates') %> / <%= t('chapters_calendar.my_subscriptions') %>">
       <%= form_with url: calendar_fictions_path, method: :get, local: true,

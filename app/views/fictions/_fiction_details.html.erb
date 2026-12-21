@@ -16,7 +16,6 @@
         class: "w-full h-full object-cover rounded-md shadow-sm#{' opacity-0' unless eager_cover}",
         loading: (eager_cover ? "eager" : "lazy"),
         lazy: !eager_cover) %>
-      <%= render Fictions::CoverAgeBadgeComponent.new(fiction:) %>
     <% end %>
   </div>
 

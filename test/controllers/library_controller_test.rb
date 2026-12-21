@@ -16,11 +16,20 @@ class LibraryControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'a phone library lists each title beside its cover' do
+    sign_in users(:user_one)
+    get library_url
+
+    assert_select 'ul.flex.flex-col.md\\:grid'
+    assert_select 'li.library-entry.flex'
+  end
+
   test 'the header links to the calendar and the storage' do
     get library_url
 
     assert_select "header a[href='#{calendar_fictions_path}']", text: 'Календар'
     assert_select "header a[href='#{alphabetical_fictions_path}']", text: 'Сховище'
+    assert_select 'header h1', text: 'Моя читальня'
   end
 
   test 'an empty library says so, and one with history does not' do

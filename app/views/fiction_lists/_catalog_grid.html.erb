@@ -26,10 +26,7 @@
               decoding: 'async',
               fetchpriority: (eager_cover ? 'high' : nil)
             ) %>
-        <% if showcase_style %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
-        <% else %>
-          <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :sm) %>
+        <% unless showcase_style %>
           <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2 pb-2 pt-10">
             <%= render Ui::GenrePageTagComponent.new(variant: :stat_views, label: format_view_count(fiction.views)) %>
             <%= render Ui::GenrePageTagComponent.new(variant: :stat_rating, label: rating_text) %>

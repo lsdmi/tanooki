@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_103000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_170000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -905,16 +905,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_103000) do
     t.index ["current"], name: "index_showcase_seasons_on_current"
   end
 
-  create_table "site_announcement_dismissals", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "site_announcement_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["site_announcement_id"], name: "index_site_announcement_dismissals_on_site_announcement_id"
-    t.index ["user_id", "site_announcement_id"], name: "index_site_announcement_dismissals_uniqueness", unique: true
-    t.index ["user_id"], name: "index_site_announcement_dismissals_on_user_id"
-  end
-
   create_table "site_announcements", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "slug", null: false
     t.string "kind", default: "news", null: false
@@ -1336,8 +1326,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_103000) do
   add_foreign_key "season_results", "users", on_delete: :cascade
   add_foreign_key "showcase_season_entries", "fictions"
   add_foreign_key "showcase_season_entries", "showcase_seasons"
-  add_foreign_key "site_announcement_dismissals", "site_announcements"
-  add_foreign_key "site_announcement_dismissals", "users"
   add_foreign_key "site_credit_ledger_entries", "buymeacoffee_events"
   add_foreign_key "site_credit_ledger_entries", "users"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

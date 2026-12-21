@@ -9,14 +9,14 @@ module Fictions
     test 'hub card order is writings, storage, calendar' do
       define_singleton_method(:user_signed_in?) { false }
 
-      assert_equal ['Твори із Бакою', 'Сховище', 'Календар'],
-                   fiction_index_navigation_hub_cards.pluck(:title)
+      assert_equal ['Увійти та почати писати', 'Сховище', 'Календар'],
+                   fiction_index_navigation_hub_cards.pluck(:button_label)
     end
 
     test 'writings card for guest points to login' do
       define_singleton_method(:user_signed_in?) { false }
 
-      writings = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Твори із Бакою' }
+      writings = fiction_index_navigation_hub_cards.first
 
       assert_equal new_user_session_path, writings[:href]
       assert_equal 'Увійти та почати писати', writings[:button_label]
@@ -25,7 +25,7 @@ module Fictions
     test 'writings card for signed-in user points to studio writings' do
       define_singleton_method(:user_signed_in?) { true }
 
-      writings = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Твори із Бакою' }
+      writings = fiction_index_navigation_hub_cards.first
 
       assert_equal studio_index_path(tab: 'writings'), writings[:href]
       assert_equal 'Писальня', writings[:button_label]
@@ -34,7 +34,7 @@ module Fictions
     test 'storage card points to the alphabetical catalog' do
       define_singleton_method(:user_signed_in?) { false }
 
-      storage = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Сховище' }
+      storage = fiction_index_navigation_hub_cards.second
 
       assert_equal alphabetical_fictions_path, storage[:href]
       assert_equal 'Сховище', storage[:button_label]
@@ -43,22 +43,10 @@ module Fictions
     test 'calendar card points to the chapters calendar' do
       define_singleton_method(:user_signed_in?) { false }
 
-      calendar = fiction_index_navigation_hub_cards.find { |card| card[:title] == 'Календар' }
+      calendar = fiction_index_navigation_hub_cards.third
 
       assert_equal calendar_fictions_path, calendar[:href]
       assert_equal 'Календар', calendar[:button_label]
-    end
-
-    test 'hub cards use dedicated background images' do
-      define_singleton_method(:user_signed_in?) { false }
-
-      images = fiction_index_navigation_hub_cards.pluck(:background_image)
-
-      assert_equal %w[
-        fiction-genre-writings-promo.webp
-        fiction-index-hub-storage.webp
-        fiction-index-hub-calendar.webp
-      ], images
     end
   end
 end

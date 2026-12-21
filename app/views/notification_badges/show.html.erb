@@ -1,13 +1,14 @@
+<% frame_id = notification_badge_frame_id %>
 <% if params[:variant] == 'dot' %>
   <%# Avatar dot for the navbar: a lazy frame that only renders when there is something unread. %>
-  <%= turbo_frame_tag 'nav-avatar-dot' do %>
+  <%= turbo_frame_tag frame_id do %>
     <% if show_nav_notification_badge? %>
       <span class="block size-2 rounded-full bg-brand ring-2 ring-main" aria-hidden="true"></span>
       <span class="sr-only">Є нові сповіщення</span>
     <% end %>
   <% end %>
 <% else %>
-  <%= turbo_frame_tag 'nav-notification-badge' do %>
+  <%= turbo_frame_tag frame_id do %>
     <% if show_nav_notification_badge? %>
       <span class="block size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
       <span class="sr-only">Є нові сповіщення</span>

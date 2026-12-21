@@ -1,8 +1,8 @@
 <div class="home-theme relative min-h-screen overflow-hidden">
 
-  <div class="relative z-10 mx-auto max-w-[1300px] px-4 pt-6 sm:pt-10 lg:pt-12">
-    <%= render(Ui::PageHeroComponent.new(kicker: 'Розділи за останні три дні', title: 'Календар', accent: 'оновлень', watermark: 'ОНОВЛЕННЯ', variant: :catalog)) do %>
-      <p class="mt-3 text-sm leading-relaxed text-fg-secondary sm:mt-4 sm:text-[0.9375rem]">
+  <div class="relative z-10 mx-auto max-w-[1300px] px-4 pt-5 sm:pt-7 lg:pt-8">
+    <%= render(Ui::PageHeroComponent.new(kicker: 'Розділи за останні три дні', title: 'Календар', accent: 'оновлень', variant: :quiet)) do %>
+      <p class="mt-2 text-sm leading-relaxed text-fg-secondary">
         <%= "#{l(Date.today - 2, format: '%d %B')} - #{l(Date.today, format: '%d %B')}, #{Date.today.year}" %>
       </p>
     <% end %>

@@ -7,6 +7,7 @@ class HomeTalesSectionTest < ActionDispatch::IntegrationTest
     Rails.cache.delete(Publications::PublicCache::TOP_TALE_KEY)
     Rails.cache.delete(Root::HomeVideos::CACHE_KEY)
     Rails.cache.delete('home_videos/v1')
+    Rails.cache.delete('home_videos/v4')
   end
 
   test 'news and videos section renders heading' do
@@ -17,6 +18,12 @@ class HomeTalesSectionTest < ActionDispatch::IntegrationTest
     assert_select 'section[aria-labelledby="home-tales"]', count: 1
   end
 
+  test 'news and videos section omits the stitched seam' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'section.home-stitched-band', count: 0
+  end
+
   test 'news and videos section renders catalog links' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
@@ -24,11 +31,26 @@ class HomeTalesSectionTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#{youtube_videos_path}']", text: /Відео/
   end
 
-  test 'mixed feed renders at most five cards in an asymmetric responsive grid' do
+  test 'mixed feed renders at most twelve equal cards in a responsive grid' do
     Search::TagCounts.stub(:call, {}) { get root_url }
 
-    assert_select 'ul[aria-label="Блоги та відео"].grid.grid-cols-2.lg\\:grid-cols-4', count: 1
-    assert_select 'ul[aria-label="Блоги та відео"] > li', maximum: 9
+    assert_select 'ul[aria-label="Блоги та відео"].overflow-x-auto.lg\\:grid-cols-4', count: 1
+    assert_select 'ul[aria-label="Блоги та відео"] > li', maximum: 12
+    assert_select 'ul[aria-label="Блоги та відео"] > li.col-span-2', count: 0
+  end
+
+  test 'mixed feed scrolls as one row below the large grid' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'section[aria-labelledby="home-tales"] [data-controller="rail-scroll"]', count: 1
+    assert_select 'ul[aria-label="Блоги та відео"] > li.shrink-0', minimum: 1
+  end
+
+  test 'news and videos section sits on the page field' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'section[aria-labelledby="home-tales"].bg-surface\\/45', count: 0
+    assert_select 'section[aria-labelledby="home-tales"].max-w-\\[96rem\\]', count: 1
   end
 
   test 'mixed feed labels each card as a blog or a video' do
@@ -36,6 +58,26 @@ class HomeTalesSectionTest < ActionDispatch::IntegrationTest
 
     assert_select 'ul[aria-label="Блоги та відео"] span', text: 'Блог', minimum: 0
     assert_select 'ul[aria-label="Блоги та відео"] article .line-clamp-2', minimum: 1
+  end
+
+  test 'mixed feed cards use catalog brand focus rings' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'ul[aria-label="Блоги та відео"] a.focus-visible\\:ring-brand', minimum: 1
+  end
+
+  test 'mixed feed cards omit lifted shadows' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'ul[aria-label="Блоги та відео"] .shadow-md', count: 0
+    assert_select 'ul[aria-label="Блоги та відео"] [class*="hover:-translate-y"]', count: 0
+  end
+
+  test 'mixed feed cards omit colored kind badges' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select 'ul[aria-label="Блоги та відео"] [class*="from-red-600"]', count: 0
+    assert_select 'ul[aria-label="Блоги та відео"] [class*="from-cyan-600"]', count: 0
   end
 
   test 'promo row sits outside the news and videos section' do

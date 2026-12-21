@@ -1,12 +1,12 @@
 <%# locals: fiction: %>
-<%# Figma «Progress login nudge» 10106:11834: below Jump + Sort on every width (10106:12715, 10120:14860). %>
-<div class="order-last flex flex-col gap-3 rounded-none border border-line/70 border-l-2 border-l-brand bg-surface/55 px-4 py-3.5 backdrop-blur-sm md:basis-full md:flex-row md:items-center">
-  <p class="flex min-w-0 flex-1 items-start gap-2.5 text-xs/5 text-fg-secondary md:items-center">
-    <span class="flex shrink-0 text-amber-300" aria-hidden="true"><%= stroke_icon(:list, 'size-4 shrink-0') %></span>
-    <span><%= t('fictions.chapters_tab.login_nudge.text') %></span>
+<%# Phone: one quiet line above the list. md and up: the bordered nudge after Jump + Sort. %>
+<div class="order-last flex items-center gap-2 md:basis-full md:gap-3 md:rounded-none md:border md:border-line/70 md:border-l-2 md:border-l-brand md:bg-surface/55 md:px-4 md:py-3.5 md:backdrop-blur-sm">
+  <p class="flex min-w-0 flex-1 items-center gap-2 text-xs/5 text-fg-secondary">
+    <span class="hidden shrink-0 text-amber-300 md:flex" aria-hidden="true"><%= stroke_icon(:list, 'size-4 shrink-0') %></span>
+    <span class="max-md:line-clamp-2"><%= t('fictions.chapters_tab.login_nudge.text') %></span>
   </p>
   <%= ui_button(size: :sm, as: :link, href: new_user_session_path(return_to: fiction_path(fiction, anchor: 'chapters')),
-                html: turbo_drive_visit_data.merge(class: "w-full md:w-auto #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}")) do %>
+                html: turbo_drive_visit_data.merge(class: "shrink-0 #{Fictions::OfficialEditionButtonComponent::EDITORIAL_CLASS}")) do %>
     <%= stroke_icon(:log_in) %>
     <span><%= t('fictions.chapters_tab.login_nudge.action') %></span>
   <% end %>

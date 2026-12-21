@@ -16,6 +16,6 @@ class FictionsControllerShareTest < ActionDispatch::IntegrationTest
     assert_select '#fiction-hero-actions [data-controller="share-link"][data-share-link-url-value=?]',
                   fiction_url(@fiction)
     assert_select '#fiction-hero-actions [data-action="share-link#share"][title=?]', 'Поділитися'
-    assert_select '#fiction-hero-actions [data-share-link-target="label"].md\\:sr-only', text: 'Поділитися'
+    assert_select '#fiction-hero-actions [data-share-link-target="label"].sr-only', text: 'Поділитися'
   end
 end

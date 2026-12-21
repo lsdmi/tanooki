@@ -23,6 +23,10 @@ module Layout
         { d: 'M2 4 H13 L22 12 V16 H10 L4 21 V16 H2 Z' },
         { d: 'M14 4 H22 V11 Z', opacity: '0.55' }
       ],
+      user: [
+        { d: 'M12 3 L16 7 L12 11 L8 7 Z' },
+        { d: 'M4 21 V16 L8 13 H16 L20 16 V21 Z', opacity: '0.78' }
+      ],
       search: [
         { d: 'M10 3 L17 10 L14 10 L10 6 Z' },
         { d: 'M17 10 L10 17 L10 14 L14 10 Z', opacity: '0.72' },
@@ -59,6 +63,13 @@ module Layout
         { path: fictions_path, label: 'Ранобе', icon: :book_open },
         { path: calendar_fictions_path, label: 'Календар', icon: :calendar },
         { path: alphabetical_fictions_path, label: 'Сховище', icon: :library }
+      ]
+    end
+
+    def navbar_mobile_items
+      [
+        { path: root_path, label: 'Головна', icon: :duck },
+        { path: fictions_path, label: 'Ранобе', icon: :book_open }
       ]
     end
 

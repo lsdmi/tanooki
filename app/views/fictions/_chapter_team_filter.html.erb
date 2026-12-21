@@ -1,6 +1,8 @@
 <%# locals: fiction:, order:, read_filter:, team_filter: %>
 <% thanks = Fictions::TeamThanks.call(fiction) %>
-<div class="flex w-full flex-wrap gap-1 rounded-none border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-sm" role="group" aria-label="<%= t('fictions.chapters_tab.team.label') %>">
+<div class="flex w-full flex-nowrap gap-1 overflow-x-auto rounded-none border border-line-strong/80 bg-surface/65 p-1 backdrop-blur-sm [-webkit-overflow-scrolling:touch] md:flex-wrap md:overflow-visible"
+     role="group"
+     aria-label="<%= t('fictions.chapters_tab.team.label') %>">
   <% choices = [[nil, t('fictions.chapters_tab.filter.all')]] + team_filter.teams.map { |team| [team.id, team.title] } %>
   <% choices.each do |value, label| %>
     <% selected = team_filter.value == value %>

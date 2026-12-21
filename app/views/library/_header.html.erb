@@ -1,24 +1,28 @@
-<%= render(Ui::PageHeroComponent.new(kicker: 'Особиста бібліотека', title: 'Моя', accent: 'читальня', watermark: 'ЧИТАЛЬНЯ')) do %>
+<header class="mb-5 flex flex-col gap-3 md:mb-6 md:flex-row md:items-end md:justify-between">
+  <div class="min-w-0">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-brand">Особиста бібліотека</p>
+    <h1 class="hub-hero-title mt-1 text-2xl font-normal tracking-tighter text-fg md:text-4xl">Моя читальня</h1>
     <% if @history.any? %>
-      <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted tabular-nums">
+      <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-fg-muted tabular-nums">
         <span><%= t('bookshelves.index.fictions_count', count: @history.size) %></span>
-        <span class="text-amber-400" aria-hidden="true">·</span>
+        <span class="text-fg-subtle" aria-hidden="true">·</span>
         <span><%= @section_counts[:active].to_i %> читаю</span>
-        <span class="text-amber-400" aria-hidden="true">·</span>
+        <span class="text-fg-subtle" aria-hidden="true">·</span>
         <span><%= @section_counts[:finished].to_i %> прочитано</span>
       </p>
     <% end %>
+  </div>
 
-    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-      <%= link_to calendar_fictions_path,
-                  class: 'inline-flex items-center gap-2 border border-fg/25 bg-surface/60 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg backdrop-blur-sm transition-colors duration-200 hover:border-brand hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' do %>
-        <%= studio_origami_icon(:calendar, 'size-3.5') %>
-        <span>Календар</span>
-      <% end %>
-      <%= link_to alphabetical_fictions_path,
-                  class: 'inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-fg-on-brand shadow-sm transition-colors duration-200 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page' do %>
-        <%= studio_origami_icon(:library, 'size-3.5') %>
-        <span>Сховище</span>
-      <% end %>
-    </div>
-<% end %>
+  <div class="flex flex-wrap items-center gap-3">
+    <%= link_to calendar_fictions_path,
+                class: 'inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+      <%= studio_origami_icon(:calendar, 'size-3.5') %>
+      <span>Календар</span>
+    <% end %>
+    <%= link_to alphabetical_fictions_path,
+                class: 'inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-fg-brand transition-colors hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+      <%= studio_origami_icon(:library, 'size-3.5') %>
+      <span>Сховище</span>
+    <% end %>
+  </div>
+</header>
