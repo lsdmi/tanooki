@@ -8,7 +8,7 @@ module AnnualAwards
 
     PODIUM_MEDALS = { 1 => '🏆', 2 => '🥈', 3 => '🥉' }.freeze
 
-    COVER_SHAPE = 'annual-awards-book mx-auto w-[88%] aspect-[2/3] rounded-none'
+    COVER_SHAPE = 'annual-awards-book mx-auto w-[88%] aspect-[3/4] rounded-none'
 
     NOMINATION_BADGES = {
       debut: 'bg-gradient-to-b from-emerald-500 to-emerald-700 text-white ring-1 ring-white/20',
@@ -115,14 +115,14 @@ module AnnualAwards
 
     def title_class
       if row.rank == 1
-        'text-[15px] font-semibold leading-5 text-amber-700 dark:text-amber-300'
+        'text-[15px] font-semibold leading-5 text-amber-300'
       else
         'text-[15px] font-medium leading-5 text-fg'
       end
     end
 
     def title_link_class
-      'line-clamp-2 rounded-md transition-colors hover:text-amber-600 dark:hover:text-amber-400 ' \
+      'line-clamp-2 rounded-md transition-colors hover:text-amber-400 ' \
         'hover:underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500'
     end
 

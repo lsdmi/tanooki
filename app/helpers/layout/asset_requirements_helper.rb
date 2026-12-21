@@ -50,10 +50,6 @@ module Layout
       form_page?(TINYMCE_FORM_PAGES)
     end
 
-    def requires_mode_toggler?
-      !chapters_show_page?
-    end
-
     def requires_reader_google_fonts?
       chapters_show_page?
     end

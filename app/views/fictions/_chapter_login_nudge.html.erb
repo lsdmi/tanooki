@@ -2,7 +2,7 @@
 <%# Figma «Progress login nudge» 10106:11834: below Jump + Sort on every width (10106:12715, 10120:14860). %>
 <div class="order-last flex flex-col gap-3 rounded-none border border-line/70 border-l-2 border-l-brand bg-surface/55 px-4 py-3.5 backdrop-blur-sm md:basis-full md:flex-row md:items-center">
   <p class="flex min-w-0 flex-1 items-start gap-2.5 text-xs/5 text-fg-secondary md:items-center">
-    <span class="flex shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true"><%= stroke_icon(:list, 'size-4 shrink-0') %></span>
+    <span class="flex shrink-0 text-amber-300" aria-hidden="true"><%= stroke_icon(:list, 'size-4 shrink-0') %></span>
     <span><%= t('fictions.chapters_tab.login_nudge.text') %></span>
   </p>
   <%= ui_button(size: :sm, as: :link, href: new_user_session_path(return_to: fiction_path(fiction, anchor: 'chapters')),

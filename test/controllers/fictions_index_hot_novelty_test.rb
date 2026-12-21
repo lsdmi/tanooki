@@ -5,35 +5,59 @@ require 'test_helper'
 class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'hot novelty section shows a 6-column grid on desktop and a slider below sm' do
+  test 'hot novelty section shows a 4-column grid on desktop and a slider below lg' do
     get fictions_path
 
+    phone_rail = 'section[aria-labelledby="fictions-index-hot-novelty"] .lg\\:hidden [data-controller="rail-scroll"]'
+
     assert_select '#fictions-index-hot-novelty', text: 'Гарячі новинки'
-    assert_select 'ul[aria-label="Гарячі новинки"].sm\\:grid-cols-6.gap-x-2\\.5 li article.w-full', minimum: 1
+    assert_select 'ul[aria-label="Гарячі новинки"].lg\\:grid-cols-4 li .book-object', minimum: 1
+    assert_select phone_rail, count: 1
+  end
+
+  test 'hot novelty skips the small-screen four-column grid' do
+    get fictions_path
+
     assert_select 'ul[aria-label="Гарячі новинки"].sm\\:grid-cols-4', count: 0
   end
 
   test 'hot novelty keeps the compact slider cards' do
     get fictions_path
 
-    assert_select '[aria-label="Гарячі новинки"].snap-x.gap-4 .snap-start.w-\[34\%\]', minimum: 1
+    card = '[aria-label="Гарячі новинки"].snap-x.gap-4 .snap-start.w-\\[calc\\(\\(100\\%-2rem\\)\\/2\\.6\\)\\]'
+
+    assert_select card, minimum: 1
     assert_select '[aria-label="Гарячі новинки"].snap-x.gap-5', count: 0
-    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] a.min-h-\[2lh\]', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] .book-object', minimum: 1
   end
 
-  test 'hot novelty cards keep the status badge' do
+  test 'catalog covers omit age ribbons' do
     get fictions_path
 
-    badge = 'section[aria-labelledby="fictions-index-hot-novelty"] span'
+    badge = '.from-rose-600\\/80, .from-amber-600\\/80'
 
-    assert_select "#{badge}.from-rose-600\\/80, #{badge}.from-amber-600\\/80", minimum: 1
+    assert_select badge, count: 0
   end
 
-  test 'hot novelty stays on flat covers without image roles' do
+  test 'hot novelty stays a book wall while new releases use update rows' do
     get fictions_path
 
-    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] .book-object', count: 0
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] .book-object', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] .aspect-\\[3\\/4\\]', minimum: 1
+    assert_select 'ul[aria-label="Гарячі новинки"] time', count: 0
+  end
+
+  test 'new releases keep covers and relative times beside the hot novelty wall' do
+    get fictions_path
+
     assert_select 'section[aria-labelledby="fictions-index-new-releases"] .book-object', minimum: 1
+    assert_select 'section[aria-labelledby="fictions-index-new-releases"] .aspect-\\[3\\/4\\]', minimum: 1
+    assert_select 'ul[aria-label="Нові релізи"] time', minimum: 1
+  end
+
+  test 'hot novelty omits decorative image roles' do
+    get fictions_path
+
     assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] span[role="img"]', count: 0
   end
 
@@ -47,8 +71,7 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
       end
     end
 
-    assert_select 'section[aria-label="Вітрина творів"] .book-object', count: 0
-    assert_select '[aria-label="Вітрина творів"] p.xl\:px-0', text: I18n.t('content_filters.empty')
+    assert_select 'section[aria-label="Вітрина творів"]', count: 0
     assert_select 'section[aria-labelledby="fictions-index-hot-novelty"] p', text: I18n.t('content_filters.empty')
   end
 
@@ -71,13 +94,13 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_select 'section[aria-labelledby="fictions-index-popular-ranobe"] p', text: I18n.t('content_filters.empty')
   end
 
-  test 'hot novelty section is capped at eighteen cards' do
+  test 'hot novelty section is capped at twelve cards' do
     get fictions_path
 
-    assert_select 'ul[aria-label="Гарячі новинки"] > li', maximum: 18
+    assert_select 'ul[aria-label="Гарячі новинки"] > li', maximum: 12
   end
 
-  test 'hot novelty looks past the badge pool so the eighteen-card rail can fill' do
+  test 'hot novelty looks past the badge pool so the twelve-card rail can fill' do
     assert_operator Fictions::IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL, :>,
                     Fictions::IndexVariablesManager::CANDIDATE_POOL
     assert_includes Fictions::IndexVariablesManager::POPULAR_NOVELTY_IDS_CACHE_KEY,

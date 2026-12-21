@@ -38,7 +38,6 @@ pin 'reading_resume', preload: false
 pin 'reading_progress_rules', preload: false
 pin 'guest_reading', preload: false
 pin 'guest_reading_store', preload: false
-pin 'mode_toggler', preload: false
 pin 'adblock_detect', preload: false
 pin 'adblock_early', preload: true
 pin 'cookie_consent', preload: false

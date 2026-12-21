@@ -19,7 +19,7 @@
       <% cards.each_with_index do |card, index| %>
         <% center_pair = last_row_pair && index == mobile_count - 2 %>
         <li class="col-span-2 sm:col-span-1 <%= 'max-sm:col-start-2' if center_pair %> <%= 'max-sm:hidden' if index >= mobile_limit %>">
-          <%= render 'home/recently_updated_card', fiction: card[:fiction], chapter: card[:chapter] %>
+          <%= render 'home/recently_updated_card', fiction: card[:fiction] %>
         </li>
       <% end %>
     </ul>

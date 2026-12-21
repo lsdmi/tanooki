@@ -7,18 +7,14 @@ module Layout
     include LayoutFragmentKeysHelper
 
     test 'navbar_fragment_cache_key uses shared namespace' do
-      define_singleton_method(:cookies) { {} }
-
-      assert_equal 'navbar/v25/shared', navbar_fragment_cache_key(:brand).first
+      assert_equal 'navbar/v27/shared', navbar_fragment_cache_key(:brand).first
     end
 
     test 'footer_fragment_cache_key uses versioned namespace' do
-      assert_equal 'footer/v22', footer_fragment_cache_key.first
+      assert_equal 'footer/v23', footer_fragment_cache_key.first
     end
 
     test 'navbar_fragment_cache_key includes section name' do
-      define_singleton_method(:cookies) { {} }
-
       assert_equal 'brand', navbar_fragment_cache_key(:brand).second
       assert_equal 'nav_links', navbar_fragment_cache_key(:nav_links).second
     end

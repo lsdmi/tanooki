@@ -64,7 +64,7 @@ class FictionsControllerSidebarTest < ActionDispatch::IntegrationTest
     seed_comedy_rank_one!
     get sidebar_stats_fiction_url(@fiction)
 
-    assert_select '#fiction_sidebar_stats span.text-amber-700', text: '#1'
+    assert_select '#fiction_sidebar_stats span.text-amber-300', text: '#1'
   ensure
     clear_ranks_cache!
   end

@@ -10,16 +10,23 @@
       ) do %>
     <%= render 'home/section_more_link', path: fiction_genre_fictions_path(Genre::ORIGINAL_SLUG) %>
   <% end %>
-  <p class="mb-3 text-xs leading-snug text-fg-muted">
+  <p class="mb-5 text-xs leading-snug text-fg-muted">
     Вигадки, що зродилися тут-таки, на Баці
   </p>
 
-  <div
-    class="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4 lg:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]"
-    role="region"
-    aria-label="Українські автори">
-    <% fictions.each do |fiction| %>
-      <%= render 'originals_card', fiction: %>
+  <%= render Ui::RailScrollComponent.new(label: 'Українські автори') do |rail| %>
+    <% rail.with_rail do %>
+      <div
+        class="<%= fictions_catalog_rail_scroller_class('lg:mr-0 lg:[&>:last-child]:me-0') %>"
+        role="region"
+        aria-label="Українські автори"
+        data-rail-scroll-target="scroller">
+        <% fictions.each do |fiction| %>
+          <div class="<%= fictions_catalog_rail_item_class('lg:w-[9.5rem]') %>">
+            <%= render 'originals_card', fiction: %>
+          </div>
+        <% end %>
+      </div>
     <% end %>
-  </div>
+  <% end %>
 </section>

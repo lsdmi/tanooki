@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_205000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_103000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -885,6 +885,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_205000) do
     t.index ["user_id"], name: "index_season_results_on_user_id"
   end
 
+  create_table "showcase_season_entries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "showcase_season_id", null: false
+    t.bigint "fiction_id", null: false
+    t.integer "position", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fiction_id"], name: "index_showcase_season_entries_on_fiction_id"
+    t.index ["showcase_season_id", "fiction_id"], name: "index_showcase_season_entries_on_season_and_fiction", unique: true
+    t.index ["showcase_season_id", "position"], name: "index_showcase_season_entries_on_season_and_position", unique: true
+    t.index ["showcase_season_id"], name: "index_showcase_season_entries_on_showcase_season_id"
+  end
+
+  create_table "showcase_seasons", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "name", null: false
+    t.boolean "current", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["current"], name: "index_showcase_seasons_on_current"
+  end
+
   create_table "site_announcement_dismissals", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "site_announcement_id", null: false
@@ -1314,6 +1334,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_205000) do
   add_foreign_key "scanlator_users", "users"
   add_foreign_key "season_results", "pokemon_seasons"
   add_foreign_key "season_results", "users", on_delete: :cascade
+  add_foreign_key "showcase_season_entries", "fictions"
+  add_foreign_key "showcase_season_entries", "showcase_seasons"
   add_foreign_key "site_announcement_dismissals", "site_announcements"
   add_foreign_key "site_announcement_dismissals", "users"
   add_foreign_key "site_credit_ledger_entries", "buymeacoffee_events"

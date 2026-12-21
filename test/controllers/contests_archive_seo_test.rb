@@ -27,10 +27,11 @@ class ContestsArchiveSeoTest < ActionDispatch::IntegrationTest
                   text: I18n.t('contests.show.rules.site_rules_link')
   end
 
-  test 'guest archive show preloads page background in head' do
+  test 'guest archive show does not preload a page background' do
     get contest_path(contests(:results))
 
     assert_response :success
-    assert_select 'head link[rel="preload"][as="image"][href*="annual_awards_background"]', count: 1
+    assert_select 'head link[rel="preload"][as="image"][href*="annual_awards_background"]', count: 0
+    assert_select '.home-backdrop', count: 0
   end
 end

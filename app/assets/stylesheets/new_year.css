@@ -1,0 +1,126 @@
+/* Seasonal New Year atmosphere: faint winter wash and sparse snow behind browse pages. */
+
+#page-background.new-year-field {
+  background-color: var(--color-page);
+  background-image:
+    radial-gradient(46rem 28rem at 50% -12%, rgb(186 230 253 / 0.11), transparent 64%),
+    radial-gradient(28rem 22rem at 10% 16%, rgb(251 191 36 / 0.055), transparent 72%),
+    radial-gradient(30rem 22rem at 90% 20%, rgb(186 230 253 / 0.07), transparent 72%);
+}
+
+/* Page shells paint bg-page over the layout field; clear them so the wash and snow can show. */
+body.new-year-atmosphere .bg-page.min-h-screen {
+  background-color: transparent;
+}
+
+.new-year-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.new-year-snow > span {
+  position: absolute;
+  top: -6%;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(241 245 249 / 0.72);
+  box-shadow: 0 0 7px rgb(226 232 240 / 0.28);
+  animation: new-year-fall linear infinite;
+}
+
+.new-year-snow > span:nth-child(3n) {
+  width: 2px;
+  height: 2px;
+  opacity: 0.7;
+}
+
+.new-year-snow > span:nth-child(4n) {
+  width: 4px;
+  height: 4px;
+  background: rgb(248 250 252 / 0.58);
+}
+
+.new-year-snow > span:nth-child(1)  { left: 4%;  animation-duration: 16s; animation-delay: -2s; }
+.new-year-snow > span:nth-child(2)  { left: 9%;  animation-duration: 19s; animation-delay: -11s; }
+.new-year-snow > span:nth-child(3)  { left: 14%; animation-duration: 14s; animation-delay: -5s; }
+.new-year-snow > span:nth-child(4)  { left: 19%; animation-duration: 21s; animation-delay: -8s; }
+.new-year-snow > span:nth-child(5)  { left: 24%; animation-duration: 17s; animation-delay: -1s; }
+.new-year-snow > span:nth-child(6)  { left: 29%; animation-duration: 15s; animation-delay: -13s; }
+.new-year-snow > span:nth-child(7)  { left: 34%; animation-duration: 20s; animation-delay: -6s; }
+.new-year-snow > span:nth-child(8)  { left: 38%; animation-duration: 18s; animation-delay: -15s; }
+.new-year-snow > span:nth-child(9)  { left: 43%; animation-duration: 13s; animation-delay: -3s; }
+.new-year-snow > span:nth-child(10) { left: 48%; animation-duration: 22s; animation-delay: -9s; }
+.new-year-snow > span:nth-child(11) { left: 53%; animation-duration: 16s; animation-delay: -4s; }
+.new-year-snow > span:nth-child(12) { left: 57%; animation-duration: 19s; animation-delay: -12s; }
+.new-year-snow > span:nth-child(13) { left: 62%; animation-duration: 14s; animation-delay: -7s; }
+.new-year-snow > span:nth-child(14) { left: 67%; animation-duration: 21s; animation-delay: -16s; }
+.new-year-snow > span:nth-child(15) { left: 71%; animation-duration: 17s; animation-delay: -2.5s; }
+.new-year-snow > span:nth-child(16) { left: 76%; animation-duration: 15s; animation-delay: -10s; }
+.new-year-snow > span:nth-child(17) { left: 80%; animation-duration: 20s; animation-delay: -5.5s; }
+.new-year-snow > span:nth-child(18) { left: 84%; animation-duration: 18s; animation-delay: -14s; }
+.new-year-snow > span:nth-child(19) { left: 88%; animation-duration: 13s; animation-delay: -1.5s; }
+.new-year-snow > span:nth-child(20) { left: 91%; animation-duration: 22s; animation-delay: -8.5s; }
+.new-year-snow > span:nth-child(21) { left: 94%; animation-duration: 16s; animation-delay: -6.5s; }
+.new-year-snow > span:nth-child(22) { left: 97%; animation-duration: 19s; animation-delay: -3.5s; }
+.new-year-snow > span:nth-child(23) { left: 7%;  animation-duration: 23s; animation-delay: -17s; }
+.new-year-snow > span:nth-child(24) { left: 51%; animation-duration: 24s; animation-delay: -18s; }
+
+@keyframes new-year-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translate3d(10px, 52vh, 0);
+  }
+
+  92% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translate3d(-8px, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-year-snow > span {
+    animation: none;
+    top: auto;
+    opacity: 0.28;
+  }
+
+  .new-year-snow > span:nth-child(1)  { top: 12%; }
+  .new-year-snow > span:nth-child(2)  { top: 28%; }
+  .new-year-snow > span:nth-child(3)  { top: 44%; }
+  .new-year-snow > span:nth-child(4)  { top: 61%; }
+  .new-year-snow > span:nth-child(5)  { top: 18%; }
+  .new-year-snow > span:nth-child(6)  { top: 73%; }
+  .new-year-snow > span:nth-child(7)  { top: 36%; }
+  .new-year-snow > span:nth-child(8)  { top: 82%; }
+  .new-year-snow > span:nth-child(9)  { top: 9%; }
+  .new-year-snow > span:nth-child(10) { top: 52%; }
+  .new-year-snow > span:nth-child(11) { top: 24%; }
+  .new-year-snow > span:nth-child(12) { top: 67%; }
+  .new-year-snow > span:nth-child(13) { top: 41%; }
+  .new-year-snow > span:nth-child(14) { top: 15%; }
+  .new-year-snow > span:nth-child(15) { top: 78%; }
+  .new-year-snow > span:nth-child(16) { top: 33%; }
+  .new-year-snow > span:nth-child(17) { top: 57%; }
+  .new-year-snow > span:nth-child(18) { top: 21%; }
+  .new-year-snow > span:nth-child(19) { top: 69%; }
+  .new-year-snow > span:nth-child(20) { top: 47%; }
+  .new-year-snow > span:nth-child(21) { top: 86%; }
+  .new-year-snow > span:nth-child(22) { top: 6%; }
+  .new-year-snow > span:nth-child(23) { top: 63%; }
+  .new-year-snow > span:nth-child(24) { top: 39%; }
+}

@@ -1,6 +1,6 @@
 <%# locals: (fictions:) %>
 <section class="mb-8" aria-labelledby="fictions-index-popular-ranobe">
-  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'fictions-index-popular-ranobe', variant: :quiet) do %>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'fictions-index-popular-ranobe', variant: :quiet, margin_class: 'mb-5') do %>
     <%= render 'home/section_more_link', path: alphabetical_fictions_path %>
   <% end %>
 

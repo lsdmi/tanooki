@@ -72,7 +72,7 @@ module Fictions
     end
 
     def slide_tag(slide, index)
-      opts = { class: COVER_IMAGE, width: 400, height: 600, decoding: 'async', alt: slide.alt }
+      opts = { class: COVER_IMAGE, width: 400, height: 533, decoding: 'async', alt: slide.alt }
       if index.zero?
         opts[:loading] = 'eager'
         opts[:fetchpriority] = 'high'
@@ -83,7 +83,7 @@ module Fictions
     end
 
     def thumb_tag(slide)
-      cover_card_picture_tag(slide.attachment, class: 'h-12 w-8 object-cover', width: 64, height: 96,
+      cover_card_picture_tag(slide.attachment, class: 'h-12 w-9 object-cover', width: 72, height: 96,
                                                loading: 'lazy', decoding: 'async', alt: '')
     end
   end

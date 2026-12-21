@@ -19,6 +19,7 @@ class FictionsIndexNavigationHubTest < ActionDispatch::IntegrationTest
     labels = css_select('[aria-label="Писальня, сховище і календар"] a').map { |node| node.text.squish }
 
     assert_equal ['Увійти та почати писати', 'Сховище', 'Календар'], labels
+    assert_select '[aria-label="Писальня, сховище і календар"] a.bg-fg', count: 0
   end
 
   test 'hub omits the library card' do

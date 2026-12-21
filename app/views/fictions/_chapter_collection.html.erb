@@ -22,7 +22,7 @@ end %>
 <% accordion_head = if reader_drawer
   'flex cursor-pointer items-center justify-between gap-2 px-4 py-3.5 hover:bg-surface/60'
 else
-  'sticky top-[var(--fiction-tabs-h,64px)] z-10 border-b border-line/60 bg-surface/85 px-4 py-3.5 backdrop-blur-md transition-[background-color,box-shadow] hover:bg-amber-400/15 data-pinned:shadow-[0_4px_12px_rgb(15_23_41/0.08)] md:px-5'
+  'sticky top-[var(--fiction-tabs-h,64px)] z-10 border-b border-line/60 bg-surface/85 px-4 py-3.5 backdrop-blur-md transition-[background-color,box-shadow] hover:bg-amber-400/15 data-pinned:shadow-[0_4px_12px_rgb(0_0_0/0.45)] md:px-5'
 end %>
 <% accordion_body = if reader_drawer
   'border-0 bg-transparent'
@@ -65,7 +65,7 @@ end %>
                  data-epub-download-params-value="<%= { chapter_ids: epub_chapter_ids, volume_title: section[:epub_title] }.to_json %>">
               <button data-epub-download-target="button"
                       data-action="click->epub-download#download"
-                      class="flex size-8 items-center justify-center rounded-none border border-line-strong/80 bg-surface/65 text-amber-600 backdrop-blur-sm transition-colors hover:border-amber-500/60 hover:bg-amber-400/15 hover:text-fg-brand dark:text-amber-300"
+                      class="flex size-8 items-center justify-center rounded-none border border-line-strong/80 bg-surface/65 text-amber-300 backdrop-blur-sm transition-colors hover:border-amber-500/60 hover:bg-amber-400/15 hover:text-fg-brand"
                       title="<%= t('fictions.chapters_tab.section_epub.title') %>">
                 <%= stroke_icon(:download) %>
                 <span class="sr-only"><%= t('fictions.chapters_tab.section_epub.title') %></span>

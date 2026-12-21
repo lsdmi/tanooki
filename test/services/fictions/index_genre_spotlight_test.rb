@@ -22,6 +22,7 @@ module Fictions
       entries = IndexGenreSpotlight.call
 
       assert_equal([@fantasy.id, @history.id], entries.map { |entry| entry.genre.id })
+      assert(entries.flat_map(&:fictions).all? { |fiction| fiction.association(:cover_attachment).loaded? })
     end
 
     test 'keeps a shared fiction only in the earlier genre cover set' do

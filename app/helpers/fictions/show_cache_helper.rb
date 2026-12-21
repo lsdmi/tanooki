@@ -20,11 +20,10 @@ module Fictions
 
     def guest_fiction_show_fragment_parts(fiction, show_presenter)
       [
-        'fiction_show/v66/guest',
+        'fiction_show/v71/guest',
         fiction,
         show_presenter.order,
         I18n.locale,
-        cookies[:color_theme].presence || 'light',
         (adult_content_acknowledged? if fiction.age_labelled?),
         remembered_chapter_team(fiction)
       ]

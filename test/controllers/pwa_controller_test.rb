@@ -57,6 +57,6 @@ class PwaControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_select "link[rel='apple-touch-icon'][href='/icon-192.png']"
-    assert_select "meta[name='theme-color'][content='#78716c']"
+    assert_select "meta[name='theme-color'][content='#18181b']"
   end
 end

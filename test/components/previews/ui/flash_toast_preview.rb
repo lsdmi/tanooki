@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # `showFlashToast` from flash_toast.js. Attaches to <body>, so use the theme toggle for dark mode.
+  # `showFlashToast` from flash_toast.js. Attaches to <body>; the preview layout is already dark.
   class FlashToastPreview < ViewComponent::Preview
     # @label Notice, alert, error
     def variants

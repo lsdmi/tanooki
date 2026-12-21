@@ -44,6 +44,16 @@ class FictionsGuestIndexCacheTest < ActionDispatch::IntegrationTest
     assert_equal open_etag, response.headers['ETag']
   end
 
+  test 'guest fictions index etag ignores a light theme cookie' do
+    get fictions_path
+    dark_etag = response.headers['ETag']
+
+    cookies[:color_theme] = 'light'
+    get fictions_path
+
+    assert_equal dark_etag, response.headers['ETag']
+  end
+
   test 'guest fictions index returns not modified when etag matches' do
     get fictions_path
 

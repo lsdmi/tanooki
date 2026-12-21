@@ -21,7 +21,7 @@
               lead_cover,
               preset: :thumb,
               alt: '',
-              class: 'h-full w-full scale-125 object-cover opacity-25 blur-2xl saturate-150 transition-transform duration-500 group-hover:scale-135 dark:opacity-30',
+              class: 'h-full w-full scale-125 object-cover opacity-30 blur-2xl saturate-150 transition-transform duration-500 group-hover:scale-135',
               picture_html: { class: 'block h-full w-full' },
               loading: 'lazy',
               decoding: 'async'
@@ -69,7 +69,7 @@
     <h3 class="text-base font-semibold leading-snug text-fg">
       <%= link_to bookshelf.title, bookshelf_path(bookshelf),
                   **turbo_drive_visit_data,
-                  class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] line-clamp-1 rounded-sm transition-colors duration-200 hover:text-fg-brand group-hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
+                  class: 'line-clamp-1 rounded-sm transition-colors duration-200 hover:text-fg-brand group-hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' %>
     </h3>
 
     <% if bookshelf.description.present? %>

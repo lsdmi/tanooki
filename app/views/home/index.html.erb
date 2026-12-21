@@ -1,7 +1,6 @@
 <% page_gutter = 'mx-5 md:mx-6 lg:mx-4' %>
 
 <div class="home-theme relative isolate overflow-x-clip">
-  <%= render(Ui::EditorialBackdropComponent.new(position: :fixed, sparks: 28)) %>
 
   <% if @site_announcement %>
     <div class="relative z-10">
@@ -9,7 +8,7 @@
     </div>
   <% end %>
 
-  <div class="relative z-10 w-full shadow-[0_20px_44px_-16px_rgb(15_23_42_/_0.35),0_6px_16px_-6px_rgb(15_23_42_/_0.2)] dark:shadow-[0_24px_52px_-14px_rgb(0_0_0_/_0.75),0_8px_20px_-6px_rgb(0_0_0_/_0.55)]">
+  <div class="relative z-10 w-full shadow-[0_24px_52px_-14px_rgb(0_0_0_/_0.75),0_8px_20px_-6px_rgb(0_0_0_/_0.55)]">
     <%= render 'root/hero' %>
   </div>
 

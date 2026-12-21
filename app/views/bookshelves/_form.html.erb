@@ -69,9 +69,9 @@
           <div data-fiction-id="<%= fiction.id %>" class="flex items-center gap-2.5 bg-main p-2">
             <input type="hidden" name="bookshelf[fiction_ids][]" value="<%= fiction.id %>">
             <% if fiction.cover.attached? %>
-              <%= image_tag fiction.cover, alt: '', class: 'h-12 w-8 shrink-0 border border-line/60 object-cover' %>
+              <%= image_tag fiction.cover, alt: '', class: 'h-12 w-9 shrink-0 border border-line/60 object-cover' %>
             <% else %>
-              <div class="h-12 w-8 shrink-0 border border-line/60 bg-surface/60"></div>
+              <div class="h-12 w-9 shrink-0 border border-line/60 bg-surface/60"></div>
             <% end %>
             <div class="min-w-0 flex-1">
               <p class="truncate text-xs font-medium text-fg"><%= fiction.title %></p>

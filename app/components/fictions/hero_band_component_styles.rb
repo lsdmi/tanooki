@@ -6,10 +6,10 @@ module Fictions
     ROOT = 'relative z-20 isolate text-fg has-[[role=dialog]:not([hidden])]:z-40'
     BACKDROP = 'pointer-events-none absolute inset-0 overflow-hidden'
     BACKDROP_IMAGE = 'absolute inset-0 size-full scale-125 object-cover object-[30%_25%] ' \
-                     'opacity-25 blur-3xl saturate-150 dark:opacity-20 ' \
+                     'opacity-20 blur-3xl saturate-150 ' \
                      '[mask-image:radial-gradient(ellipse_75%_85%_at_25%_35%,black_0%,transparent_75%)]'
     AMBIENT_GLOW = 'pointer-events-none absolute -top-24 left-1/4 h-[26rem] w-[38rem] -translate-x-1/2 ' \
-                   'rounded-full bg-amber-500/12 blur-3xl dark:bg-amber-400/10'
+                   'rounded-full bg-amber-400/10 blur-3xl'
     CONTAINER = 'relative mx-auto flex max-w-screen-xl flex-col gap-5 px-4 pt-6 pb-10 ' \
                 'md:gap-7 md:pt-12 md:pb-16 2xl:px-0'
 
@@ -20,10 +20,10 @@ module Fictions
     ].join(' ').freeze
 
     COVER_WRAP = 'relative col-start-1 row-span-2 row-start-1 self-start md:row-span-7 md:self-center'
-    COVER_GLOW = 'pointer-events-none absolute -inset-3 -z-10 bg-amber-500/20 blur-2xl dark:bg-amber-400/20'
+    COVER_GLOW = 'pointer-events-none absolute -inset-3 -z-10 bg-amber-400/20 blur-2xl'
     COVER_CELL = 'relative overflow-hidden rounded-none bg-surface-strong'
-    COVER_IMAGE = 'aspect-[2/3] w-full object-cover'
-    COVER_PLACEHOLDER = 'aspect-[2/3] w-full bg-surface-strong'
+    COVER_IMAGE = 'aspect-[3/4] w-full object-cover'
+    COVER_PLACEHOLDER = 'aspect-[3/4] w-full bg-surface-strong'
 
     TAGS_CELL = 'col-start-2 row-start-1 flex flex-wrap items-center gap-2 self-start md:row-start-2'
     STATUS_TAG = 'inline-flex items-center text-[11px]/4 font-semibold uppercase tracking-[0.18em] text-fg-brand'

@@ -29,6 +29,7 @@ Rails.root.glob('test/test_helpers/**/*.rb').each { |path| require path }
 module ActiveSupport
   class TestCase
     include CoverUploadHelper
+    include ShowcaseUploadHelper
     include ChapterImageHelper
 
     parallelize(workers: :number_of_processors)
@@ -67,5 +68,6 @@ end
 module ActionDispatch
   class IntegrationTest
     include CoverUploadHelper
+    include ShowcaseUploadHelper
   end
 end

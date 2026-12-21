@@ -1,4 +1,4 @@
-<%# locals: (entry:, featured: false, fill: false) %>
+<%# locals: (entry:, featured: false, fill: false, rail: false) %>
 <% genre = entry.genre %>
 <% animate = entry.fictions.size >= 2 %>
 <% link_data = turbo_drive_visit_data[:data] || {} %>
@@ -7,25 +7,28 @@
             {
               data: link_data,
               class: [
-                'group relative flex min-w-0 flex-col text-left focus:outline-none',
+                'group relative flex min-w-0 flex-col text-center focus:outline-none',
                 'focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
                 'focus-visible:ring-offset-main',
                 'lg:transition-[z-index] lg:hover:z-20 lg:focus-visible:z-20',
                 if featured
-                  'h-full w-[300px] max-w-full shrink-0 border border-line-strong bg-surface/45 p-4 backdrop-blur-[2px] transition-colors duration-200 hover:border-brand/70 xl:w-[320px]'
+                  'w-[248px] max-w-full shrink-0 sm:w-[268px]'
                 elsif fill
                   'min-h-0 w-full'
                 else
-                  'w-[140px] shrink-0 sm:w-[152px]'
+                  'w-full'
                 end
               ].join(' ')
             } do %>
-  <%# Featured frame: inset the covers so the desktop hover scale-105 stays inside the border. %>
-  <div class="relative flex min-h-0 flex-1 items-end justify-center <%= 'px-4 py-3' if featured %>">
-    <% if featured %>
-      <div class="pointer-events-none absolute inset-4 rounded-full bg-amber-400/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
-    <% end %>
-    <div class="relative <%= featured ? 'h-[228px] w-[248px] sm:h-[248px] sm:w-[268px]' : 'h-[120px] w-full max-w-[140px] sm:h-[128px] sm:max-w-[148px]' %>">
+  <div class="relative flex w-full min-h-0 <%= featured ? 'items-center' : 'flex-1 items-end' %> justify-center">
+    <div class="relative <%= if featured
+                                 'h-[228px] w-[248px] sm:h-[248px] sm:w-[268px]'
+                               elsif rail
+                                 'aspect-[7/6] h-auto w-full'
+                               else
+                                 'h-[120px] w-full max-w-[140px] sm:h-[128px] sm:max-w-[148px]'
+                               end %>"
+         <%= 'data-rail-picture' if rail %>>
       <%= render 'genre_spotlight_covers',
                  fictions: entry.fictions,
                  cover_preset: featured ? :card : :thumb,
@@ -33,19 +36,16 @@
                  proportional: true %>
     </div>
   </div>
-  <div class="shrink-0 <%= featured ? 'mt-5 border-t border-line-strong pt-3.5' : 'mt-2.5' %>">
+  <div class="w-full shrink-0 text-center <%= featured ? 'mt-4' : 'mt-2.5' %>">
     <% if featured %>
-      <div class="flex items-baseline justify-between gap-3">
-        <p class="volumetric-heading truncate text-lg font-bold uppercase tracking-[0.06em] text-fg transition-colors group-hover:text-fg-brand">
-          <%= genre.name %>
-        </p>
-        <span class="shrink-0 text-sm font-semibold text-fg-brand transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span>
-      </div>
+      <p class="volumetric-heading truncate text-lg font-medium text-fg transition-colors group-hover:text-fg-brand">
+        <%= genre.name %>
+      </p>
       <p class="mt-1 truncate text-xs font-medium tabular-nums text-fg-muted">
         <%= number_with_delimiter(entry.fictions_count) %> творів
       </p>
     <% else %>
-      <p class="truncate font-semibold leading-tight text-fg transition-colors group-hover:text-fg-brand <%= fill ? 'text-sm' : 'text-xs sm:text-sm' %>">
+      <p class="truncate font-normal leading-tight text-fg transition-colors group-hover:text-fg-brand lg:font-semibold <%= fill ? 'text-sm' : 'text-xs sm:text-sm' %>">
         <%= genre.name %>
       </p>
       <p class="mt-0.5 truncate tabular-nums text-fg-muted <%= fill ? 'text-xs' : 'text-[11px]' %>">

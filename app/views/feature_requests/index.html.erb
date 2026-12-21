@@ -1,6 +1,5 @@
 <% content_for :title, 'Запропонувати ідею' %>
 <div class="home-theme relative min-h-screen overflow-x-clip bg-page">
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 8)) %>
 
   <div class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-12">
     <%= render Ui::PageHeroComponent.new(kicker: 'Кредити Баки', title: 'Запропонувати', accent: 'ідею', watermark: 'ІДЕЯ') do %>
@@ -53,7 +52,7 @@
             <h3 class="mb-3 text-base font-medium text-fg">Нова ідея (1 кредит)</h3>
             <%= form_with model: @feature_request, url: feature_requests_path, class: 'space-y-4' do |f| %>
               <% if @feature_request.errors.any? %>
-                <div class="rounded-sm border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">
+                <div class="rounded-sm border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300" role="alert">
                   <%= @feature_request.errors.full_messages.to_sentence %>
                 </div>
               <% end %>

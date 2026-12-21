@@ -25,9 +25,9 @@ module Ui
         )
       )
 
-      assert_selector 'a.bg-rose-200', text: 'BL'
-      assert_selector 'a.bg-rose-200 svg'
-      assert_selector 'a.border-slate-300.bg-white', text: 'Романтика'
+      assert_selector 'a.bg-rose-500\\/15', text: 'BL'
+      assert_selector 'a.bg-rose-500\\/15 svg'
+      assert_selector 'a.border-slate-500\\/45.bg-slate-800\\/85', text: 'Романтика'
     end
 
     test 'orders explicit genres before others' do
@@ -55,7 +55,7 @@ module Ui
       )
 
       assert_selector 'div.inline-flex.flex-nowrap.items-center.gap-2', count: 1
-      assert_selector 'div.inline-flex.flex-nowrap a.bg-rose-200', count: 2
+      assert_selector 'div.inline-flex.flex-nowrap a.bg-rose-500\\/15', count: 2
     end
 
     test 'pins the row to the bottom by default and opts out on request' do

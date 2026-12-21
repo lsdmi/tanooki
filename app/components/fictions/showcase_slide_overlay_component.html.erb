@@ -1,86 +1,22 @@
-<div class="<%= wrapper_classes %>">
-  <div class="<%= layout_classes %>">
-    <% if cover_attached? %>
-      <%= render Ui::BookObjectComponent.new(href: fiction_href, cover_class: cover_link_classes, fit: true) do %>
-        <%= helpers.cover_card_picture_tag(
-              fiction.cover,
-              alt: fiction.title,
-              class: 'absolute inset-0 h-full w-full object-cover',
-              picture_html: { class: 'absolute inset-0 block h-full w-full' },
-              srcset: true,
-              sizes: '(max-width: 639px) 9rem, (max-width: 1023px) 12rem, 16rem',
-              loading: 'eager',
-              decoding: 'async',
-              fetchpriority: 'high'
-            ) %>
-        <%= render Fictions::CoverAgeBadgeComponent.new(fiction:, size: :md) %>
-      <% end %>
-    <% end %>
-
-    <div class="<%= stack_classes %>">
-      <%= render(Ui::KickerComponent.new(size: :hero, margin: 'mb-1')) { t('fictions.showcase.kicker') } %>
-
-      <%= tag.h2 class: title_classes do %>
-        <%= link_to fiction_href, class: title_link_classes do %>
-          <%= title_lead %><% if title_accent.present? %> <span class="<%= title_accent_classes %>"><%= title_accent %></span><% end %>
-        <% end %>
-      <% end %>
-
-      <% unless mobile_minimal? %>
-        <p class="<%= author_classes %>"><%= fiction.author %></p>
-
-        <% if showcase_genres.any? || showcase_meta_items.any? %>
-          <p class="<%= details_classes %>">
-            <% showcase_genres.each_with_index do |genre, index| %>
-              <% if index.positive? %>
-                <span aria-hidden="true">·</span>
-              <% end %>
-              <%= link_to genre.name, helpers.fiction_genre_fictions_path(genre), class: genre_link_classes %>
-            <% end %>
-            <% showcase_meta_items.each_with_index do |item, index| %>
-              <% if showcase_genres.any? || index.positive? %>
-                <span aria-hidden="true">·</span>
-              <% end %>
-              <% if index.zero? %>
-                <span class="<%= meta_rating_classes %>" title="Середня оцінка">
-                  <span aria-hidden="true">★</span>
-                  <span class="tabular-nums"><%= item %></span>
-                </span>
-              <% else %>
-                <span><%= item %></span>
-              <% end %>
-            <% end %>
-          </p>
-        <% end %>
-
-        <% if showcase_blurb.present? %>
-          <p class="<%= description_classes %>"><%= showcase_blurb %></p>
-        <% end %>
-
-        <div class="<%= actions_classes %>">
-          <div class="<%= action_row_classes %>">
-            <%= link_to read_href,
-                        class: read_link_classes,
-                        **turbo_drive_visit_data(preload: eager_link_preload) do %>
-              <%= read_label %>
-              <span class="transition-transform duration-150 group-hover/hero-cta:translate-x-0.5" aria-hidden="true">→</span>
-            <% end %>
-
-            <%= link_to t('fictions.showcase.about'), fiction_href, class: about_link_classes %>
-
-            <% if another_path.present? %>
-              <%= button_to t('fictions.showcase.another'), another_path,
-                            method: :post,
-                            class: another_link_classes,
-                            form: { class: 'inline-flex items-center', data: { showcase_rotate_target: 'next' } } %>
-            <% end %>
-          </div>
-
-          <% if continue_note.present? %>
-            <p class="<%= continue_note_classes %>"><%= continue_note %></p>
-          <% end %>
-        </div>
+<% if kit? %>
+  <div class="fictions-showcase-strip relative h-44 overflow-hidden sm:h-64 lg:h-[330px]">
+    <div class="fictions-showcase-banner absolute inset-0">
+      <%= image_tag url_for(fiction.banner),
+                    alt: '',
+                    class: 'absolute inset-0 h-full w-full object-cover object-center',
+                    loading: 'eager',
+                    decoding: 'async',
+                    fetchpriority: 'high' %>
+    </div>
+    <div class="relative z-10 flex h-full items-center justify-center px-10 pb-6 sm:px-14 sm:pb-8 lg:pb-8">
+      <%= link_to href,
+                  class: 'inline-flex max-w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand' do %>
+        <%= image_tag url_for(fiction.lettering),
+                      alt: fiction.title,
+                      class: 'h-auto max-h-24 w-auto max-w-full object-contain sm:max-h-28 sm:max-w-2xl lg:max-h-40',
+                      loading: 'eager',
+                      decoding: 'async' %>
       <% end %>
     </div>
   </div>
-</div>
+<% end %>

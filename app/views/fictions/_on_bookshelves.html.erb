@@ -20,7 +20,7 @@
     <% shelves.each do |bookshelf| %>
       <li class="min-w-0 max-w-full">
         <%= link_to bookshelf_path(bookshelf), class: chip_class do %>
-          <%= stroke_icon(:bookmark, 'size-3.5 shrink-0 text-amber-600 dark:text-amber-300 transition-colors group-hover:text-brand') %>
+          <%= stroke_icon(:bookmark, 'size-3.5 shrink-0 text-amber-300 transition-colors group-hover:text-brand') %>
           <span class="truncate"><%= bookshelf.title %></span>
           <% if (count = counts[bookshelf.id]).to_i.positive? %>
             <span class="shrink-0 text-[11px] text-fg-muted tabular-nums">· <%= count %></span>

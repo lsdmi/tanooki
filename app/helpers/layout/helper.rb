@@ -11,6 +11,8 @@ module Layout
     include FlashToastHelper
     include TinymceAssetsHelper
     include LayoutFragmentKeysHelper
+    include ThemeHelper
+    include NewYearHelper
     include TurboDriveHelper
     include LazyBackgroundHelper
     include NavbarItemsHelper

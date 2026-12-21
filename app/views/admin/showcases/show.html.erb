@@ -1,0 +1,62 @@
+<section class="mx-auto max-w-3xl px-4 py-10">
+  <h1 class="text-2xl font-normal text-fg"><%= t('admin.showcase.title') %></h1>
+  <p class="mt-2 text-sm/6 text-fg-muted"><%= t('admin.showcase.intro') %></p>
+
+  <%= form_with url: admin_showcase_path, method: :patch, multipart: true, class: 'mt-8 space-y-6' do %>
+    <% if @form.errors.any? %>
+      <div class="rounded-sm border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300" role="alert">
+        <%= @form.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <div>
+      <label class="mb-1 block text-sm text-fg-secondary" for="showcase_name"><%= t('admin.showcase.season') %></label>
+      <input id="showcase_name" name="showcase[name]" value="<%= @form.name %>" required maxlength="40"
+             class="w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg">
+    </div>
+
+    <% @form.slots.each do |slot| %>
+      <fieldset class="rounded-xl border border-line bg-main p-4">
+        <legend class="px-1 text-sm text-fg-secondary"><%= slot.position %></legend>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <p class="text-sm text-fg"><%= slot.fiction&.title || t('admin.showcase.missing') %></p>
+          <% if slot.fiction %>
+            <span class="text-xs <%= slot.fiction.showcase_kit_ready? ? 'text-emerald-300' : 'text-fg-muted' %>">
+              <%= slot.fiction.showcase_kit_ready? ? t('admin.showcase.ready') : t('admin.showcase.incomplete') %>
+            </span>
+          <% end %>
+        </div>
+
+        <label class="mt-3 mb-1 block text-sm text-fg-secondary" for="showcase_slot_<%= slot.position %>_slug">
+          <%= t('admin.showcase.slug') %>
+        </label>
+        <input id="showcase_slot_<%= slot.position %>_slug" name="showcase[slots][][slug]" value="<%= slot.slug %>"
+               class="w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg">
+
+        <label class="mt-3 mb-1 block text-sm text-fg-secondary" for="showcase_slot_<%= slot.position %>_banner">
+          <%= t('admin.showcase.banner') %>
+        </label>
+        <p class="mb-1 text-xs text-fg-muted"><%= t('admin.showcase.banner_hint') %></p>
+        <input id="showcase_slot_<%= slot.position %>_banner" type="file" name="showcase[slots][][banner]"
+               accept="image/webp" class="block w-full text-sm text-fg-secondary">
+        <% if slot.fiction&.banner&.attached? %>
+          <p class="mt-1 text-xs text-fg-muted"><%= slot.fiction.banner.filename %></p>
+        <% end %>
+
+        <label class="mt-3 mb-1 block text-sm text-fg-secondary" for="showcase_slot_<%= slot.position %>_lettering">
+          <%= t('admin.showcase.lettering') %>
+        </label>
+        <p class="mb-1 text-xs text-fg-muted"><%= t('admin.showcase.lettering_hint') %></p>
+        <input id="showcase_slot_<%= slot.position %>_lettering" type="file" name="showcase[slots][][lettering]"
+               accept="image/webp,image/png" class="block w-full text-sm text-fg-secondary">
+        <% if slot.fiction&.lettering&.attached? %>
+          <p class="mt-1 text-xs text-fg-muted"><%= slot.fiction.lettering.filename %></p>
+        <% end %>
+      </fieldset>
+    <% end %>
+
+    <button type="submit" class="cursor-pointer rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand hover:bg-brand/90">
+      <%= t('admin.showcase.save') %>
+    </button>
+  <% end %>
+</section>

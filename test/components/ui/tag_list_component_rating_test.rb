@@ -14,8 +14,8 @@ module Ui
         )
       )
 
-      assert_selector 'span.bg-rose-200', text: '18+'
-      assert_selector 'span.bg-rose-200 svg'
+      assert_selector 'span.bg-rose-500\\/15', text: '18+'
+      assert_selector 'span.bg-rose-500\\/15 svg'
       assert_selector 'a.border-line-strong', text: 'Драма'
     end
 
@@ -29,8 +29,8 @@ module Ui
         )
       )
 
-      assert_selector 'span.bg-amber-200', text: '16+'
-      assert_selector 'span.bg-amber-200 svg'
+      assert_selector 'span.bg-amber-500\\/15', text: '16+'
+      assert_selector 'span.bg-amber-500\\/15 svg'
       assert_selector 'a.border-line-strong', text: 'Драма'
     end
 

@@ -10,6 +10,7 @@ class Fiction < ApplicationRecord
   include FictionHikkaFeed
   include FictionContentRating
   include FictionThanks
+  include FictionShowcaseKit
   include Reviewable
   include NormalizesWhitespace
 

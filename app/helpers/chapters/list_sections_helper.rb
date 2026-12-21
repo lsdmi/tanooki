@@ -88,8 +88,8 @@ module Chapters
     end
 
     def chapter_list_section_cover_tag(cover)
-      tag.span(class: 'block aspect-[2/3] h-10 shrink-0 overflow-hidden shadow-sm ring-1 ring-fg/15 md:h-12') do
-        cover_card_picture_tag(cover.image, class: 'size-full object-cover', width: 64, height: 96,
+      tag.span(class: 'block aspect-[3/4] h-10 shrink-0 overflow-hidden shadow-sm ring-1 ring-fg/15 md:h-12') do
+        cover_card_picture_tag(cover.image, class: 'size-full object-cover', width: 64, height: 85,
                                             loading: 'lazy', decoding: 'async', alt: '')
       end
     end

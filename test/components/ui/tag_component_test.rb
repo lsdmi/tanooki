@@ -8,7 +8,7 @@ module Ui
       render_inline(TagComponent.new(label: 'аніме', variant: :keyword, href: '/search'))
 
       assert_selector 'a.border-line-strong.bg-main.text-fg'
-      assert_no_selector 'a.bg-brand, a.bg-rose-200'
+      assert_no_selector 'a.bg-brand, a.bg-rose-500\\/15'
     end
 
     test 'renders filter with brand token' do
@@ -32,26 +32,26 @@ module Ui
       assert_no_selector 'a'
     end
 
-    test 'renders adult with rose-200 fill rose-700 border and rose-800 text' do
+    test 'renders adult with rose fill, border and text' do
       render_inline(TagComponent.new(label: '18+', variant: :adult))
 
-      assert_selector 'span.border-rose-700.bg-rose-200.text-rose-800'
-      assert_selector 'span.bg-rose-200 svg'
+      assert_selector 'span.border-rose-400\\/50.bg-rose-500\\/15.text-rose-300'
+      assert_selector 'span.bg-rose-500\\/15 svg'
       assert_no_selector 'span.text-white'
     end
 
     test 'renders eighteen rating with rose classes' do
       render_inline(TagComponent.new(label: '18+', variant: :eighteen))
 
-      assert_selector 'span.border-rose-700.bg-rose-200.text-rose-800'
-      assert_selector 'span.bg-rose-200 svg'
+      assert_selector 'span.border-rose-400\\/50.bg-rose-500\\/15.text-rose-300'
+      assert_selector 'span.bg-rose-500\\/15 svg'
     end
 
     test 'renders sixteen rating with amber classes' do
       render_inline(TagComponent.new(label: '16+', variant: :sixteen))
 
-      assert_selector 'span.border-amber-800.bg-amber-200.text-amber-900'
-      assert_selector 'span.bg-amber-200 svg'
+      assert_selector 'span.border-amber-400\\/50.bg-amber-500\\/15.text-amber-200'
+      assert_selector 'span.bg-amber-500\\/15 svg'
     end
 
     test 'snug size is a 14 px label in a 24 px pill with a 12 px warning icon' do
@@ -76,8 +76,7 @@ module Ui
     test 'renders count badge on outlined keyword' do
       render_inline(TagComponent.new(label: 'аніме', variant: :keyword, href: '/search', count: 12))
 
-      assert_selector 'a span.bg-brand-subtle.text-fg-brand', text: '12'
-      assert_selector 'a span.dark\\:bg-surface-hover.dark\\:text-fg', text: '12'
+      assert_selector 'a span.bg-surface-hover.text-fg', text: '12'
     end
 
     test 'renders count badge on solid filter' do

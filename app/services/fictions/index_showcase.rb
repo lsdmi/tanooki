@@ -1,23 +1,25 @@
 # frozen_string_literal: true
 
 module Fictions
-  # Homepage / genre showcase: cache sampled fiction ids, then load rows with cover, genres, and ratings.
-  # Licensed works never get a slide: the showcase promotes reading here, and the cached ids can outlive a
-  # license, so the load filters again.
+  # Catalog showcase pool: current-season hits that have both a banner and lettering.
+  # Licensed works and content-filter exclusions drop out on load, because cached ids can outlive either.
   class IndexShowcase
-    CACHE_KEY = 'fiction_showcase_ids/fresh_for_promo_v5'
+    CACHE_KEY = 'fiction_showcase_ids/season_kit_v1'
+    KIT_STAMP_KEY = 'fiction_showcase_kit/stamp'
     INDEX_CACHE_EXPIRY = 1.hour
-    GENRE_CACHE_EXPIRY = 12.hours
-    POOL_LIMIT = 24
-    SAMPLE_SIZE = POOL_LIMIT + 8
+    POOL_LIMIT = ShowcaseSeason::SLOT_COUNT
 
     def self.for_index(filter: ContentFilters::Preference.open)
-      load_cached(CACHE_KEY, INDEX_CACHE_EXPIRY, filter) { random_sample_index }
+      load_cached(filter)
     end
 
-    def self.for_genre(genre, filter: ContentFilters::Preference.open)
-      key = ['fiction_showcase_genre', 'fresh_for_promo_v5', genre.id]
-      load_cached(key, GENRE_CACHE_EXPIRY, filter) { random_sample_for_genre(genre) }
+    def self.cache_fingerprint
+      [Rails.cache.read(CACHE_KEY), Rails.cache.read(KIT_STAMP_KEY)]
+    end
+
+    def self.bust_cache!
+      Rails.cache.delete(CACHE_KEY)
+      Rails.cache.write(KIT_STAMP_KEY, SecureRandom.hex(8))
     end
 
     def self.pick(records, index)
@@ -30,46 +32,22 @@ module Fictions
     class << self
       private
 
-      def id_pool
-        (
-          IndexVariablesManager.latest_updates_ids_for_badges.to_a +
-          IndexVariablesManager.most_reads_ids_for_badges.to_a +
-          IndexVariablesManager.popular_novelty_ids_for_badges.to_a
-        ).uniq
+      def season_kit_ids
+        season = ShowcaseSeason.current_season
+        return [] unless season
+
+        season.entries.includes(fiction: %i[banner_attachment lettering_attachment]).filter_map do |entry|
+          entry.fiction_id if entry.ready?
+        end
       end
 
-      def random_sample_index
-        Fiction
-          .not_licensed
-          .fresh_for_promo
-          .where(id: id_pool)
-          .where.not(short_description: [nil, ''])
-          .joins(:cover_attachment)
-          .distinct
-          .pluck(:id)
-          .sample(SAMPLE_SIZE)
-      end
-
-      def random_sample_for_genre(genre)
-        Fiction
-          .not_licensed
-          .fresh_for_promo
-          .where(id: id_pool)
-          .where.not(short_description: [nil, ''])
-          .joins(:genres, :cover_attachment)
-          .where(genres: { id: genre.id })
-          .distinct
-          .pluck(:id)
-          .sample(SAMPLE_SIZE)
-      end
-
-      def load_cached(key, expiry, filter, &)
-        ids = Rails.cache.fetch(key, expires_in: expiry, &)
+      def load_cached(filter)
+        ids = Rails.cache.fetch(CACHE_KEY, expires_in: INDEX_CACHE_EXPIRY) { season_kit_ids }
         records = load_fictions(ids, filter)
         return records if records.any? || ids.blank?
 
-        Rails.cache.delete(key)
-        ids = Rails.cache.fetch(key, expires_in: expiry, &)
+        Rails.cache.delete(CACHE_KEY)
+        ids = Rails.cache.fetch(CACHE_KEY, expires_in: INDEX_CACHE_EXPIRY) { season_kit_ids }
         load_fictions(ids, filter)
       end
 
@@ -78,10 +56,9 @@ module Fictions
 
         filter.apply(
           Fiction.not_licensed
-                 .fresh_for_promo
                  .where(id: ids)
-                 .joins(:cover_attachment)
-                 .includes(:fiction_ratings, :cover_attachment, :banner_attachment, :genres)
+                 .joins(:banner_attachment, :lettering_attachment)
+                 .includes(:banner_attachment, :lettering_attachment)
                  .in_order_of(:id, ids)
         ).limit(POOL_LIMIT)
       end

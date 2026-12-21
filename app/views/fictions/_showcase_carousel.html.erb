@@ -1,65 +1,73 @@
-<%# locals: showcase:, another_path:, prev_path:, rail_class: %>
-<% another_path = local_assigns[:another_path] %>
+<%# locals: showcase:, next_path:, prev_path: %>
+<% next_path = local_assigns[:next_path] %>
 <% prev_path = local_assigns[:prev_path] %>
-<% rotatable = another_path.present? && prev_path.present? %>
-<% rail_class = local_assigns[:rail_class].presence || 'mx-auto max-w-[1300px] px-6 xl:px-4' %>
-<% if showcase.blank? && current_content_filter.active? %>
-  <section class="mx-auto max-w-[1300px] px-4 pt-6 pb-2" aria-label="Вітрина творів">
-    <p class="px-2 text-sm font-medium text-fg-muted xl:px-0"><%= t('content_filters.empty') %></p>
-  </section>
-<% elsif showcase.present? %>
+<% rotatable = next_path.present? && prev_path.present? %>
+<% if showcase.present? %>
   <% fiction = showcase.first %>
-  <% read_href = showcase_read_href(fiction) %>
-  <% read_chapter = showcase_read_chapter(fiction) %>
-  <section class="fictions-showcase-stage relative mb-6 pt-1 pb-2 sm:mb-8"
+  <section class="fictions-showcase-stage relative mb-6 w-full outline-none sm:mb-8"
            aria-label="Вітрина творів"
            <% if rotatable %>
              data-controller="showcase-rotate"
+             data-action="pointerdown->showcase-rotate#swipeStart pointerup->showcase-rotate#swipeEnd pointercancel->showcase-rotate#swipeCancel click->showcase-rotate#guardClick"
              tabindex="-1"
            <% end %>>
-    <div class="<%= rail_class %>">
-      <div class="fictions-showcase-panel relative isolate overflow-hidden border border-[color-mix(in_oklab,var(--color-line-strong)_72%,var(--color-brand)_28%)] bg-[color-mix(in_oklab,var(--color-surface)_55%,transparent)] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.45)] dark:bg-[color-mix(in_oklab,var(--color-surface)_42%,transparent)] dark:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.05)]">
-        <% if fiction.banner&.attached? %>
-          <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-            <%= image_tag publication_cover_header_url(fiction.banner),
-                          alt: '',
-                          class: 'h-full w-full object-cover',
-                          loading: 'lazy',
-                          decoding: 'async' %>
-            <div class="fictions-showcase-banner-veil absolute inset-0"></div>
+    <div class="fictions-showcase-frame relative">
+      <%= render Fictions::ShowcaseSlideOverlayComponent.new(fiction:, href: fiction_path(fiction)) %>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-2 z-30 sm:bottom-3">
+        <div class="mx-auto flex w-full justify-end px-2 lg:max-w-screen-xl lg:px-4 2xl:px-0">
+          <div class="group/artists pointer-events-auto relative">
+            <%= link_to telegram_site_url,
+                        class: 'inline-flex max-w-[calc(100vw-1.5rem)] items-center gap-1.5 bg-page/80 px-2 py-1 text-[11px] leading-tight text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs',
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        aria: { label: t('fictions.showcase.artists_invite'), describedby: 'fictions-showcase-artists-hint' } do %>
+              <svg class="size-3.5 shrink-0" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" aria-hidden="true">
+                <path d="M 25.154297 3.984375 C 24.829241 3.998716 24.526384 4.0933979 24.259766 4.2011719 C 24.010014 4.3016357 23.055766 4.7109106 21.552734 5.3554688 C 20.048394 6.0005882 18.056479 6.855779 15.931641 7.7695312 C 11.681964 9.5970359 6.9042108 11.654169 4.4570312 12.707031 C 4.3650097 12.746607 4.0439208 12.849183 3.703125 13.115234 C 3.3623292 13.381286 3 13.932585 3 14.546875 C 3 15.042215 3.2360676 15.534319 3.5332031 15.828125 C 3.8303386 16.121931 4.144747 16.267067 4.4140625 16.376953 C 5.3912284 16.775666 8.4218473 18.015862 8.9941406 18.25 C 9.195546 18.866983 10.29249 22.222526 10.546875 23.044922 C 10.714568 23.587626 10.874198 23.927519 11.082031 24.197266 C 11.185948 24.332139 11.306743 24.45034 11.453125 24.542969 C 11.511635 24.579989 11.575789 24.608506 11.640625 24.634766 L 11.644531 24.636719 C 11.659471 24.642719 11.67235 24.652903 11.6875 24.658203 C 11.716082 24.668202 11.735202 24.669403 11.773438 24.677734 C 11.925762 24.726927 12.079549 24.757812 12.216797 24.757812 C 12.80196 24.757814 13.160156 24.435547 13.160156 24.435547 L 13.181641 24.419922 L 16.191406 21.816406 L 19.841797 25.269531 C 19.893193 25.342209 20.372542 26 21.429688 26 C 22.057386 26 22.555319 25.685026 22.875 25.349609 C 23.194681 25.014192 23.393848 24.661807 23.478516 24.21875 L 23.478516 24.216797 C 23.557706 23.798129 26.921875 6.5273437 26.921875 6.5273438 L 26.916016 6.5507812 C 27.014496 6.1012683 27.040303 5.6826405 26.931641 5.2695312 C 26.822973 4.8564222 26.536648 4.4608905 26.181641 4.2480469 C 25.826669 4.0352506 25.479353 3.9700339 25.154297 3.984375 z M 24.966797 6.0742188 C 24.961997 6.1034038 24.970391 6.0887279 24.962891 6.1230469 L 24.960938 6.1347656 L 24.958984 6.1464844 C 24.958984 6.1464844 21.636486 23.196371 21.513672 23.845703 C 21.522658 23.796665 21.481573 23.894167 21.439453 23.953125 C 21.379901 23.91208 21.257812 23.859375 21.257812 23.859375 L 21.238281 23.837891 L 16.251953 19.121094 L 12.726562 22.167969 L 13.775391 17.96875 C 13.775391 17.96875 20.331562 11.182109 20.726562 10.787109 C 21.044563 10.471109 21.111328 10.360953 21.111328 10.251953 C 21.111328 10.105953 21.035234 10 20.865234 10 C 20.712234 10 20.506484 10.14875 20.396484 10.21875 C 18.963383 11.132295 12.671823 14.799141 9.8515625 16.439453 C 9.4033769 16.256034 6.2896636 14.981472 5.234375 14.550781 C 5.242365 14.547281 5.2397349 14.548522 5.2480469 14.544922 C 7.6958673 13.491784 12.47163 11.434667 16.720703 9.6074219 C 18.84524 8.6937992 20.838669 7.8379587 22.341797 7.1933594 C 23.821781 6.5586849 24.850125 6.1218894 24.966797 6.0742188 z"></path>
+              </svg>
+              <span class="sm:hidden"><%= t('fictions.showcase.artists') %></span>
+              <span class="hidden sm:inline"><%= t('fictions.showcase.artists_note') %></span>
+            <% end %>
+            <p id="fictions-showcase-artists-hint"
+               role="tooltip"
+               class="pointer-events-none absolute right-0 bottom-full z-40 mb-2 w-72 max-w-[calc(100vw-1.5rem)] border border-line border-t-2 border-t-brand bg-main p-3 text-left text-xs/5 text-fg-secondary opacity-0 shadow-popover transition-opacity group-hover/artists:opacity-100 group-focus-within/artists:opacity-100">
+              <%= t('fictions.showcase.artists_invite') %>
+            </p>
           </div>
-        <% elsif fiction.cover&.attached? %>
-          <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-            <%= cover_card_picture_tag(
-                  fiction.cover,
-                  preset: :card,
-                  alt: '',
-                  class: 'h-full w-full scale-125 object-cover opacity-40 blur-xl saturate-125 dark:opacity-30',
-                  picture_html: { class: 'block h-full w-full' },
-                  loading: 'lazy',
-                  decoding: 'async'
-                ) %>
-            <div class="absolute inset-0 bg-page/82 dark:bg-page/76"></div>
-          </div>
-        <% end %>
-        <div class="relative z-10 px-5 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
-          <%= render Fictions::ShowcaseSlideOverlayComponent.new(
-                fiction: fiction,
-                links: { read: read_href, fiction: fiction_path(fiction) },
-                read_label: showcase_read_label(fiction),
-                continue_note: showcase_continue_note(fiction),
-                eager_link_preload: read_chapter.present?,
-                content_rail: false,
-                another_path: (another_path if rotatable)
-              ) %>
         </div>
       </div>
+
+      <% if rotatable %>
+        <div class="pointer-events-none absolute inset-0 z-20">
+          <div class="mx-auto flex h-full w-full items-center justify-between lg:max-w-screen-xl lg:px-4 2xl:px-0">
+            <button type="button"
+                    class="pointer-events-auto inline-flex size-9 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    data-action="showcase-rotate#prev"
+                    aria-label="<%= t('fictions.showcase.prev') %>">
+              <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button"
+                    class="pointer-events-auto inline-flex size-9 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    data-action="showcase-rotate#next"
+                    aria-label="<%= t('fictions.showcase.next') %>">
+              <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      <% end %>
     </div>
 
     <% if rotatable %>
       <%= button_to t('fictions.showcase.prev'), prev_path,
                     method: :post,
                     form: { class: 'hidden', data: { showcase_rotate_target: 'prev' } } %>
+      <%= button_to t('fictions.showcase.next'), next_path,
+                    method: :post,
+                    form: { class: 'hidden', data: { showcase_rotate_target: 'next' } } %>
     <% end %>
   </section>
 <% end %>

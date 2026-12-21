@@ -13,7 +13,7 @@ module Ui
     test 'renders rating variant with the raw-palette marker' do
       render_inline(BadgeComponent.new(variant: :eighteen, size: :xs)) { '18+' }
 
-      assert_selector 'span.token-raw.text-rose-600.text-\[10px\]', text: '18+'
+      assert_selector 'span.token-raw.text-rose-400.text-\[10px\]', text: '18+'
     end
 
     test 'can drop uppercase for sentence labels' do

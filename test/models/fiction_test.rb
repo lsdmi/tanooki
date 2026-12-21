@@ -115,4 +115,10 @@ class FictionTest < ActiveSupport::TestCase
 
     assert_predicate fiction, :valid?
   end
+
+  test 'short description may stay blank' do
+    @fiction.short_description = nil
+
+    assert_predicate @fiction, :valid?
+  end
 end

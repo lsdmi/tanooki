@@ -42,6 +42,7 @@ export default class extends Controller {
     document.addEventListener("turbo:render", this._onTurboRender)
 
     bindContentObserver()
+    this.applyStoredTheme()
     this.syncFontUi()
     this.syncFontSizeUi()
     this.syncThemeUi()
@@ -120,10 +121,17 @@ export default class extends Controller {
     this.setDark(!document.documentElement.classList.contains("dark"))
   }
 
+  applyStoredTheme() {
+    const stored = localStorage.getItem("reader-theme")
+    if (stored === "light" || stored === "dark") {
+      document.documentElement.classList.toggle("dark", stored === "dark")
+    }
+  }
+
   setDark(isDark) {
     document.documentElement.classList.toggle("dark", isDark)
-    localStorage.setItem("color-theme", isDark ? "dark" : "light")
-    document.cookie = `color_theme=${isDark ? "dark" : "light"}; path=/; max-age=31536000`
+    localStorage.setItem("reader-theme", isDark ? "dark" : "light")
+    document.cookie = `reader_theme=${isDark ? "dark" : "light"}; path=/; max-age=31536000; SameSite=Lax`
     this.syncThemeUi()
   }
 

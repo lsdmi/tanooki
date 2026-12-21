@@ -24,15 +24,5 @@ module Fictions
 
       assert_equal 2, ShowcaseCursor.index(session)
     end
-
-    test 'keeps genre offsets apart' do
-      session = {}
-
-      ShowcaseCursor.advance_genre!(session, 4, 3)
-      ShowcaseCursor.advance_genre!(session, 9, 2)
-
-      assert_equal 1, ShowcaseCursor.genre_index(session, 4)
-      assert_equal 1, ShowcaseCursor.genre_index(session, 9)
-    end
   end
 end

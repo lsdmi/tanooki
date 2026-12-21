@@ -2,7 +2,7 @@
   <%= render Ui::BookObjectComponent.new(
         href: href,
         slim: true,
-        cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+        cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
         data: { turbo_frame: '_top' }
       ) do %>
     <% if fiction.cover.attached? %>

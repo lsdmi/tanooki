@@ -10,12 +10,12 @@
      3 => ['🥉', 'bg-gradient-to-b from-[#c98a4b] to-[#8f5a2c] text-white ring-1 ring-black/15']
    }[rank] %>
 <% accent_border = { 1 => 'border-amber-500', 2 => 'border-amber-500/35', 3 => 'border-amber-500/35' }[rank] %>
-<% accent_title = rank == 1 ? 'font-semibold text-amber-700 dark:text-amber-300' : nil %>
+<% accent_title = rank == 1 ? 'font-semibold text-amber-300' : nil %>
 <article class="group">
   <%= render Ui::BookObjectComponent.new(
         href: href,
         slim: true,
-        cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand hover:brightness-105',
+        cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand hover:brightness-105',
         **link_data
       ) do %>
     <% if fiction&.cover&.attached? %>

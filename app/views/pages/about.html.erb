@@ -1,7 +1,6 @@
 <% site = StructuredData::SiteProfile %>
 <% stats = About::PlatformStats.call %>
 <div class="home-theme relative min-h-screen overflow-x-clip bg-page">
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 12)) %>
 
   <div class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-12">
     <%= render Ui::PageHeroComponent.new(kicker: 'Про проєкт', title: 'Про', accent: site::NAME, watermark: 'БАКА') do %>

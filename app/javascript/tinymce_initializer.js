@@ -190,8 +190,7 @@ const READER_FONT_SIZE = 16;
 // Keep in sync with HEADING_SCALE in reader_preferences.js.
 const HEADING_SCALE = { h1: 1.75, h2: 1.5, h3: 1.25, h4: 1.1, h5: 1.1, h6: 1.1 };
 
-const prefersDarkTheme = () => localStorage.getItem('color-theme') === 'dark' ||
-  (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+const prefersDarkTheme = () => true;
 
 // Content area styles copied from what the chapter reader computes (actiontext.css, chapters_reader.css,
 // application.css note styles, reader_preferences.js defaults). Font, size, and color are flattened in
@@ -331,12 +330,6 @@ const applyEditorContentStyles = (editor, isDark = prefersDarkTheme()) => {
   style.setAttribute('data-tinymce-theme', 'true');
   style.textContent = editorContentCss(isDark);
   doc.head.appendChild(style);
-};
-
-// mode_toggler.js calls this when the site theme changes.
-window.applyEditorContentTheme = (isDark) => {
-  if (typeof tinymce === 'undefined') return;
-  tinymce.get().forEach((editor) => applyEditorContentStyles(editor, isDark));
 };
 
 // AI answers copied with the chat's copy button arrive as plain-text Markdown. Two of these signals
@@ -1092,8 +1085,7 @@ const initializeTinymce = () => {
         const editorContainer = editor.getContainer();
         const header = editorContainer.querySelector('.tox-editor-header');
         if (header) {
-          const isDark = localStorage.getItem('color-theme') === 'dark' ||
-            (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          const isDark = true;
           
           const headerStyle = document.createElement('style');
           headerStyle.textContent = `

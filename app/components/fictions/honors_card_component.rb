@@ -46,7 +46,7 @@ module Fictions
     end
 
     def rank_classes(rank)
-      tone = rank == 1 ? 'text-amber-700 dark:text-amber-300' : 'text-amber-600 dark:text-amber-400'
+      tone = rank == 1 ? 'text-amber-300' : 'text-amber-400'
       "hub-hero-title text-xl/none font-normal tabular-nums #{tone}"
     end
   end

@@ -24,11 +24,8 @@ module Ui
         'border-transparent bg-btn-licensed text-fg-on-brand',
         'hover:bg-btn-licensed-hover focus-visible:ring-btn-licensed'
       ].join(' ').freeze,
-      # Over washed-out hero art, so it doesn't melt into the art: a solid fill in light, a faint glassy one in dark.
-      on_media: [
-        'border-line-strong bg-card text-fg hover:bg-surface focus-visible:ring-line-strong',
-        'dark:border-fg/15 dark:bg-fg/8 dark:hover:bg-fg/12'
-      ].join(' ').freeze
+      # Over washed-out hero art, so it doesn't melt into the art.
+      on_media: 'border-fg/15 bg-fg/8 text-fg hover:bg-fg/12 focus-visible:ring-line-strong'
     }.freeze
 
     SIZE_CLASSES = {

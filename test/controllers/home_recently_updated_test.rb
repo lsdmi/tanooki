@@ -8,7 +8,14 @@ class HomeRecentlyUpdatedTest < ActionDispatch::IntegrationTest
 
     assert_select '#home-recently-updated', text: 'Нові релізи'
     assert_select '[aria-label="Нові релізи"] article', minimum: 1
-    assert_select '[aria-label="Нові релізи"] a[href*="chapters"]', minimum: 1
+    assert_select '[aria-label="Нові релізи"] a[href*="/fictions/"]', minimum: 1
+  end
+
+  test 'recently updated cards link to the fiction rather than a chapter' do
+    Search::TagCounts.stub(:call, {}) { get root_url }
+
+    assert_select '[aria-label="Нові релізи"] a[href*="chapters"]', count: 0
+    assert_select '[aria-label="Нові релізи"]', text: /Розділ/, count: 0
   end
 
   test 'section more link renders its default label as readable utf-8' do

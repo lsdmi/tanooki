@@ -29,7 +29,7 @@ module Fictions
     end
 
     def cover_tag(classes:, **)
-      cover_card_picture_tag(fiction.cover, class: classes, width: 400, height: 600, loading: 'eager',
+      cover_card_picture_tag(fiction.cover, class: classes, width: 400, height: 533, loading: 'eager',
                                             decoding: 'async', **)
     end
 

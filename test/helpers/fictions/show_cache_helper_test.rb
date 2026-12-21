@@ -28,9 +28,9 @@ module Fictions
 
     test 'guest_fiction_show_fragment_cache_key includes fiction order' do
       key = guest_fiction_show_fragment_cache_key(@fiction, @presenter)
-      expected = ['fiction_show/v66/guest', @fiction, :asc, I18n.locale, 'light', nil]
+      expected = ['fiction_show/v71/guest', @fiction, :asc, I18n.locale, nil]
 
-      assert_equal expected, key.first(6)
+      assert_equal expected, key.first(5)
       assert_kind_of Integer, key.last
     end
 
@@ -43,8 +43,8 @@ module Fictions
       acked_key = guest_fiction_show_fragment_cache_key(fiction, presenter)
 
       assert_not_equal unacked_key, acked_key
-      assert_not unacked_key[5]
-      assert acked_key[5]
+      assert_not unacked_key[4]
+      assert acked_key[4]
     end
 
     test 'guest cache key gains a fingerprint only when the filter is active' do

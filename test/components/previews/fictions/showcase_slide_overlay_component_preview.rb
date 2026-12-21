@@ -2,54 +2,18 @@
 
 module Fictions
   class ShowcaseSlideOverlayComponentPreview < ViewComponent::Preview
-    SampleFiction = Struct.new(:title, :description, :author, :average_rating, :views, keyword_init: true)
-
-    # @label Mobile minimal
-    def mobile_minimal
-      render_with_template(
-        template: 'fictions/showcase_slide_overlay_component_preview/mobile_minimal',
-        locals: { slide: sample_slide(layout: :mobile_minimal) }
-      )
-    end
-
-    # @label Full overlay
+    # @label Banner and lettering
     def full
-      render_with_template(
-        template: 'fictions/showcase_slide_overlay_component_preview/full',
-        locals: { slide: sample_slide(layout: :responsive) }
-      )
-    end
-
-    # @label Mobile vs full comparison
-    def comparison
-      render_with_template(
-        template: 'fictions/showcase_slide_overlay_component_preview/comparison',
-        locals: {
-          mobile_slide: sample_slide(layout: :mobile_minimal),
-          full_slide: sample_slide(layout: :responsive)
-        }
+      render Fictions::ShowcaseSlideOverlayComponent.new(
+        fiction: preview_fiction,
+        href: '#'
       )
     end
 
     private
 
-    def sample_fiction
-      @sample_fiction ||= SampleFiction.new(
-        title: 'Точка зору всезнаючого читача',
-        description: 'Життя Кіма Докджі обертається навколо читання одного веб-роману ' \
-                     '«Три способи вижити у зруйнованому світі».',
-        author: 'singNsong',
-        average_rating: 4.9,
-        views: 25_700
-      )
-    end
-
-    def sample_slide(layout:)
-      Fictions::ShowcaseSlideOverlayComponent.new(
-        fiction: sample_fiction,
-        links: { read: '#', fiction: '#' },
-        layout: layout
-      )
+    def preview_fiction
+      Fiction.includes(:banner_attachment, :lettering_attachment).detect(&:showcase_kit_ready?) || Fiction.first
     end
   end
 end

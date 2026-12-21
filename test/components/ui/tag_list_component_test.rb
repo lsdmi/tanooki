@@ -47,8 +47,8 @@ module Ui
         )
       )
 
-      assert_selector 'a.bg-rose-200', text: 'BL'
-      assert_selector 'a.bg-rose-200 svg'
+      assert_selector 'a.bg-rose-500\\/15', text: 'BL'
+      assert_selector 'a.bg-rose-500\\/15 svg'
       assert_selector 'a.border-line-strong', text: 'Драма'
     end
 

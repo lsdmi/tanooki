@@ -43,14 +43,28 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
 
     assert_select "#{grid} article", count: 2
     assert_select "#{grid}.#{auto_fit}", count: 1
+    assert_select "#{grid}.overflow-x-auto", count: 1
+  end
+
+  test 'fanfiction rail has arrows and no rank pills' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] [data-controller="rail-scroll"]', count: 1
     assert_select '[aria-labelledby="fictions-index-fanfictions"] article span', text: '1', count: 0
   end
 
-  test 'fanfiction cards stay flat covers' do
+  test 'fanfiction cards are standing books with the title below the cover' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] .book-object', count: 0
-    assert_select '[aria-labelledby="fictions-index-fanfictions"] a.rounded-sm', minimum: 2
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] .book-object', minimum: 1
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] .aspect-\\[3\\/4\\]', minimum: 1
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] article > p a.line-clamp-2', minimum: 1
+  end
+
+  test 'fanfiction covers omit the title gradient overlay' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-fanfictions"] .book-object-cover .bg-gradient-to-t', count: 0
   end
 
   test 'section lead names the fanfiction idea' do
@@ -60,20 +74,20 @@ class FictionsIndexFanfictionsTest < ActionDispatch::IntegrationTest
                   text: 'Улюблені всесвіти — інші ракурси, нові пари та сміливі «а що як»'
   end
 
-  test 'cards credit the scanlator under the title and show no genre pills' do
+  test 'cards show the title without a scanlator credit or genre pills' do
     get fictions_path
 
     creator = scanlators(:one)
 
     assert_select "[aria-labelledby='fictions-index-fanfictions'] a[href='#{scanlator_path(creator)}']",
-                  text: creator.title
+                  count: 0
     assert_select '[aria-labelledby="fictions-index-fanfictions"] article .pb-2 a.border', count: 0
   end
 
   test 'orders fanfictions by latest released chapter in the strip' do
     get fictions_path
 
-    titles = css_select('[aria-labelledby="fictions-index-fanfictions"] article .font-medium a').map(&:text)
+    titles = css_select('[aria-labelledby="fictions-index-fanfictions"] article > p a').map { |node| node.text.strip }
 
     assert_equal [@newer.title, @older.title], titles
   end

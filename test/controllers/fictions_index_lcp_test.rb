@@ -5,55 +5,59 @@ require 'test_helper'
 class FictionsIndexLcpTest < ActionDispatch::IntegrationTest
   setup do
     @fiction = fictions(:one)
-    @fiction.update!(short_description: 'A' * 100)
     @fiction.cover.attach(valid_cover_upload) unless @fiction.cover.attached?
+    @fiction.banner.attach(showcase_banner_upload)
+    @fiction.lettering.attach(showcase_lettering_upload)
   end
 
-  test 'index showcase uses the page stage without banner scrims' do
+  test 'index showcase is a banner strip without the old panel chrome' do
     visit_fictions_index_with_showcase
 
-    assert_select 'section.fictions-showcase-stage[aria-label="Вітрина творів"]'
-    assert_select '.fictions-showcase-panel'
-    assert_select '.fictions-showcase-banner-veil'
+    stage = 'section.fictions-showcase-stage.w-full.outline-none[aria-label="Вітрина творів"]'
+
+    assert_select "#{stage} .fictions-showcase-strip"
+    assert_select 'div.max-w-screen-xl section.fictions-showcase-stage', count: 0
+    assert_select '.fictions-showcase-banner'
   end
 
-  test 'index showcase stage stays free of page fill and inline style' do
+  test 'index showcase drops the old panel veil' do
     visit_fictions_index_with_showcase
 
-    assert_select 'section.fictions-showcase-stage.bg-page', count: 0
-    assert_select 'section.fictions-showcase-stage[style]', count: 0
-    assert_select 'section.fictions-showcase-stage p', text: I18n.t('fictions.showcase.kicker')
+    assert_select '.fictions-showcase-panel, .fictions-showcase-banner-veil', count: 0
   end
 
-  test 'index showcase drops the old plate and loud kicker' do
+  test 'index showcase drops the book, kicker, and genres' do
     visit_fictions_index_with_showcase
 
-    assert_select 'section.fictions-showcase-stage [aria-hidden="true"]', text: 'ВІТРИНА', count: 0
-    assert_select '.fictions-showcase-plate', count: 0
-    assert_select 'section[aria-label="Вітрина творів"] img', minimum: 1
+    assert_select 'section[aria-label="Вітрина творів"] .book-object', count: 0
+    assert_select 'section.fictions-showcase-stage p', text: 'Вітрина', count: 0
+    assert_select 'section[aria-label="Вітрина творів"] a', text: @fiction.genres.first.name, count: 0
   end
 
-  test 'index showcase eager-loads only the cover and lazy-loads the banner art' do
+  test 'index showcase invites artists through a styled Telegram hint' do
     visit_fictions_index_with_showcase
-    panel_image = '.fictions-showcase-panel img'
 
-    assert_select 'section[aria-label="Вітрина творів"] img[fetchpriority="high"]', count: 1
-    assert_select "#{panel_image}[loading=\"lazy\"]"
-    assert_select "#{panel_image}[src*=\"representations\"], #{panel_image}[src*=\"active_storage\"]"
+    assert_select 'section[aria-label="Вітрина творів"] a[href=?][target=_blank]',
+                  'https://telegram.me/bakaInUa',
+                  text: /Художникам|Шукаємо художників/
+    assert_select 'section[aria-label="Вітрина творів"] a[title]', count: 0
+    assert_select '#fictions-showcase-artists-hint[role=tooltip]', text: /ШІ-заглушки/
+  end
+
+  test 'index showcase eager-loads the banner and lettering' do
+    visit_fictions_index_with_showcase
+
+    assert_select 'section[aria-label="Вітрина творів"] img[fetchpriority="high"][loading="eager"]', count: 1
+    assert_select 'section[aria-label="Вітрина творів"] img[loading="eager"]', count: 2
+    assert_select 'section[aria-label="Вітрина творів"] img[alt=?][loading=eager]', @fiction.title
   end
 
   test 'index showcase keeps a single work without carousel chrome' do
     visit_fictions_index_with_showcase
 
     assert_select 'button[aria-label=?]', I18n.t('fictions.showcase.prev'), count: 0
-    assert_select 'a', text: I18n.t('fictions.showcase.about')
-    assert_select 'button', text: I18n.t('fictions.showcase.another'), count: 0
-  end
-
-  test 'index showcase does not lazy-load a background plate' do
-    visit_fictions_index_with_showcase
-
-    assert_select '[data-controller="lazy-bg"]', count: 0
+    assert_select 'button[aria-label=?]', I18n.t('fictions.showcase.next'), count: 0
+    assert_select 'a', text: 'Про твір', count: 0
   end
 
   test 'index omits sweetalert CSS until studio needs it' do
@@ -62,42 +66,37 @@ class FictionsIndexLcpTest < ActionDispatch::IntegrationTest
     assert_select 'link[href*="sweetal2"]', count: 0
   end
 
-  test 'index showcase prefetches only the visible hero chapter CTA' do
-    visit_fictions_index_with_showcase
-
-    assert_select 'a[data-turbo-preload="true"][href*="/chapters/"]', count: 1
-  end
-
   test 'index does not eager-load hidden search modal posters' do
     visit_fictions_index_with_showcase
 
     assert_select '#ecommerce-search-modal img[loading="eager"]', count: 0
   end
 
-  test 'index showcase offers another work when the pool has more than one title' do
+  test 'index showcase offers arrows when the pool has more than one title' do
     stub_showcase_pool
     visit_stubbed_showcase
 
-    assert_select 'section[aria-label="Вітрина творів"] .book-object', count: 1
+    arrow = '.fictions-showcase-frame .lg\\:max-w-screen-xl.lg\\:px-4 button.bg-page\\/80'
+
+    assert_select '.fictions-showcase-frame'
+    assert_select "#{arrow}[aria-label=?]", I18n.t('fictions.showcase.prev')
+    assert_select "#{arrow}[aria-label=?]", I18n.t('fictions.showcase.next')
+  end
+
+  test 'showcase arrows stay inside the page column and post the next slide' do
+    stub_showcase_pool
+    visit_stubbed_showcase
+
+    assert_select 'div.max-w-screen-xl section.fictions-showcase-stage', count: 0
     assert_select 'form[action=?][method=post]', next_fiction_showcase_fictions_path
-    assert_select 'form[action=?][method=post]', prev_fiction_showcase_fictions_path
   end
 
-  test 'another showcase work stays a text action without a query param' do
+  test 'showcase rotation stays off the query string' do
     stub_showcase_pool
     visit_stubbed_showcase
 
-    assert_select 'button', text: I18n.t('fictions.showcase.another')
-    assert_select 'a', text: I18n.t('fictions.showcase.about')
     assert_select 'a[href*=?]', 'showcase=', count: 0
-  end
-
-  test 'showcase rotation listens for arrow keys' do
-    stub_showcase_pool
-    visit_stubbed_showcase
-
-    assert_select 'button[aria-label=?]', I18n.t('fictions.showcase.prev'), count: 0
-    assert_select '[data-controller="showcase-rotate"]'
+    assert_select '[data-controller="showcase-rotate"][data-action*="swipeEnd"]'
   end
 
   private
@@ -112,8 +111,8 @@ class FictionsIndexLcpTest < ActionDispatch::IntegrationTest
 
   def stub_showcase_pool
     other = fictions(:two)
-    other.update!(short_description: 'B' * 80)
-    other.cover.attach(valid_cover_upload) unless other.cover.attached?
+    other.banner.attach(showcase_banner_upload)
+    other.lettering.attach(showcase_lettering_upload)
     @showcase_records = showcase_records([@fiction.id, other.id])
   end
 
@@ -125,7 +124,7 @@ class FictionsIndexLcpTest < ActionDispatch::IntegrationTest
 
   def showcase_records(ids)
     Fiction.where(id: ids)
-           .includes(:fiction_ratings, :cover_attachment, :banner_attachment, :genres)
+           .includes(:banner_attachment, :lettering_attachment)
            .to_a
   end
 end

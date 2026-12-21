@@ -2,9 +2,9 @@
     <% if @history.any? %>
       <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted tabular-nums">
         <span><%= t('bookshelves.index.fictions_count', count: @history.size) %></span>
-        <span class="text-amber-500 dark:text-amber-400" aria-hidden="true">·</span>
+        <span class="text-amber-400" aria-hidden="true">·</span>
         <span><%= @section_counts[:active].to_i %> читаю</span>
-        <span class="text-amber-500 dark:text-amber-400" aria-hidden="true">·</span>
+        <span class="text-amber-400" aria-hidden="true">·</span>
         <span><%= @section_counts[:finished].to_i %> прочитано</span>
       </p>
     <% end %>

@@ -2,24 +2,31 @@
 <% return if entries.blank? %>
 <% featured, *rest = entries %>
 <section class="mb-8" aria-labelledby="fictions-index-genres">
-  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Жанри', id: 'fictions-index-genres', variant: :quiet) do %>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Жанри', id: 'fictions-index-genres', variant: :quiet, margin_class: 'mb-5') do %>
     <%= render 'home/section_more_link', path: alphabetical_fictions_path %>
   <% end %>
 
   <%# Mobile / tablet: equal horizontal strip %>
-  <div
-    class="-mr-4 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-1 [-webkit-overflow-scrolling:touch] md:-mr-6 md:gap-6 lg:hidden"
-    role="region"
-    aria-label="Жанри">
-    <% entries.each do |entry| %>
-      <div class="snap-start">
-        <%= render 'genre_spotlight_card', entry: %>
-      </div>
+  <div class="lg:hidden">
+    <%= render Ui::RailScrollComponent.new(label: 'Жанри') do |rail| %>
+      <% rail.with_rail do %>
+        <div
+          class="<%= fictions_catalog_rail_scroller_class %>"
+          role="region"
+          aria-label="Жанри"
+          data-rail-scroll-target="scroller">
+          <% entries.each do |entry| %>
+            <div class="<%= fictions_catalog_rail_item_class %>">
+              <%= render 'genre_spotlight_card', entry:, rail: true %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
     <% end %>
   </div>
 
   <%# Desktop: featured showcase tile paired with a 5x2 genre grid. %>
-  <div class="hidden overflow-visible lg:flex lg:items-stretch lg:gap-8" role="region" aria-label="Жанри">
+  <div class="hidden overflow-visible lg:flex lg:items-center lg:gap-8" role="region" aria-label="Жанри">
     <%= render 'genre_spotlight_card', entry: featured, featured: true %>
     <% if rest.any? %>
       <div class="grid min-w-0 flex-1 grid-cols-5 grid-rows-2 gap-x-4 gap-y-4 overflow-visible">

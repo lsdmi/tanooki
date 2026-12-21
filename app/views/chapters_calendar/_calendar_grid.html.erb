@@ -40,7 +40,7 @@
               <div class="flex gap-3.5">
                 <% if fiction_update[:cover]&.attached? %>
                   <%= link_to fiction_path(fiction_update[:fiction_slug]),
-                              class: 'group/cover relative block aspect-[2/3] w-16 shrink-0 self-start overflow-hidden rounded-sm bg-surface-strong ring-1 ring-line/70 shadow-md transition-[filter] duration-300 ease-out hover:brightness-105 sm:w-[4.5rem]',
+                              class: 'group/cover relative block aspect-[3/4] w-16 shrink-0 self-start overflow-hidden rounded-sm bg-surface-strong ring-1 ring-line/70 shadow-md transition-[filter] duration-300 ease-out hover:brightness-105 sm:w-[4.5rem]',
                               tabindex: -1, aria: { hidden: true }, data: { turbo_frame: '_top' } do %>
                     <%= cover_card_picture_tag(
                           fiction_update[:cover],
@@ -72,7 +72,7 @@
                 </div>
                 <h3 class="mb-1 line-clamp-3 text-base font-semibold leading-snug text-fg">
                   <%= link_to fiction_update[:fiction_title], fiction_path(fiction_update[:fiction_slug]),
-                              class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] rounded-sm transition-colors duration-300 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                              class: 'rounded-sm transition-colors duration-300 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                               data: { turbo_frame: '_top' } %>
                 </h3>
                 <div class="mb-1 flex items-center justify-between">

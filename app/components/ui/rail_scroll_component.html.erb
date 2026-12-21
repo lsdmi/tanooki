@@ -1,0 +1,27 @@
+<div class="relative" data-controller="rail-scroll">
+  <%= rail %>
+
+  <button
+    type="button"
+    class="absolute top-1/2 left-0 z-10 size-9 -translate-y-1/2 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand max-md:hidden md:inline-flex"
+    data-rail-scroll-target="prev"
+    data-action="rail-scroll#prev"
+    aria-label="Попередні: <%= label %>"
+    hidden>
+    <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="absolute top-1/2 right-0 z-10 size-9 -translate-y-1/2 items-center justify-center bg-page/80 text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand max-md:hidden md:inline-flex"
+    data-rail-scroll-target="next"
+    data-action="rail-scroll#next"
+    aria-label="Наступні: <%= label %>"
+    hidden>
+    <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</div>

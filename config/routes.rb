@@ -56,6 +56,7 @@ Rails.application.routes.draw do
     resources :buymeacoffee_events, only: %i[index update]
     resources :users, only: [:show]
     resources :site_announcements, except: %i[show]
+    resource :showcase, only: %i[show update]
     resources :fiction_duplicates, only: :index do
       collection do
         post :merge
@@ -156,8 +157,6 @@ Rails.application.routes.draw do
     collection do
       scope :genres do
         get ':slug', to: 'fictions/genres#show', as: :fiction_genre
-        post ':slug/showcase/next', to: 'fictions/genres#showcase_next', as: :next_fiction_genre_showcase
-        post ':slug/showcase/prev', to: 'fictions/genres#showcase_prev', as: :prev_fiction_genre_showcase
       end
     end
   end

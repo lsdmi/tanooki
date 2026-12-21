@@ -42,7 +42,9 @@ module Fictions
       payload = self.class.cached_payload
       return [] if payload.blank?
 
-      hydrate(payload).first(IndexVariablesManager::GENRE_SPOTLIGHT_INDEX_CARDS)
+      entries = hydrate(payload).first(IndexVariablesManager::GENRE_SPOTLIGHT_INDEX_CARDS)
+      preload_covers(entries)
+      entries
     end
 
     private
@@ -96,7 +98,14 @@ module Fictions
       ids = payload.flat_map { |row| row[:fiction_ids] }
       return {} if ids.empty?
 
-      @filter.apply(Fiction.where(id: ids).preload(:cover_attachment)).index_by(&:id)
+      @filter.apply(Fiction.where(id: ids)).index_by(&:id)
+    end
+
+    def preload_covers(entries)
+      records = entries.flat_map(&:fictions)
+      return if records.empty?
+
+      ActiveRecord::Associations::Preloader.new(records:, associations: :cover_attachment).call
     end
 
     def hydrate_entry(row, genres_by_id, fictions_by_id)

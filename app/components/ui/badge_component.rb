@@ -7,8 +7,8 @@ module Ui
   class BadgeComponent < ViewComponent::Base
     VARIANTS = {
       brand: 'border-brand/45 bg-brand-subtle text-fg-brand',
-      sixteen: 'token-raw border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300',
-      eighteen: 'token-raw border-rose-500/50 bg-rose-500/15 text-rose-600 dark:text-rose-400'
+      sixteen: 'token-raw border-amber-500/50 bg-amber-500/15 text-amber-300',
+      eighteen: 'token-raw border-rose-500/50 bg-rose-500/15 text-rose-400'
     }.freeze
     SIZES = {
       xs: 'px-1.5 py-0.5 text-[10px] tracking-[0.06em]',

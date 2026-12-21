@@ -4,6 +4,7 @@ one:
   title: "Test Fiction"
   author: "Test Author"
   description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  short_description: "Короткий промо-опис тестового твору для вітрини."
   expected_chapters: 5
   content_rating: 0
 

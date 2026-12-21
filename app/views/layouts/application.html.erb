@@ -1,12 +1,27 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="<%= 'dark' if dark_theme? %>" data-reader-theme-page="<%= immersive_reader_layout? %>">
   <head>
     <script nonce="<%= content_security_policy_nonce %>">
       (function() {
-        var isDark =
-          localStorage.getItem('color-theme') === 'dark' ||
-          (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', isDark);
+        var applyTheme = function() {
+          var reader = document.body
+            ? !!document.querySelector('.immersive-reader')
+            : document.documentElement.getAttribute('data-reader-theme-page') === 'true';
+          var stored = null;
+          try { stored = localStorage.getItem('reader-theme'); } catch (error) { stored = null; }
+          var isDark = true;
+          if (reader) {
+            if (stored === 'light' || stored === 'dark') isDark = stored !== 'light';
+            else isDark = document.documentElement.classList.contains('dark');
+          }
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.setAttribute('data-reader-theme-page', reader ? 'true' : 'false');
+        };
+        applyTheme();
+        if (!window.bakaThemeBound) {
+          window.bakaThemeBound = true;
+          document.addEventListener('turbo:load', applyTheme);
+        }
       })();
     </script>
 
@@ -42,7 +57,7 @@
     <%= action_cable_meta_tag %>
     <%= csp_meta_tag %>
     <%= tag.link rel: 'manifest', href: pwa_manifest_path(format: :json) %>
-    <%= tag.meta name: 'theme-color', content: '#78716c' %>
+    <%= tag.meta name: 'theme-color', content: theme_color %>
     <%= tag.link rel: 'apple-touch-icon', href: '/icon-192.png' %>
     <meta name="turbo-cache-control" content="no-preview">
     <meta name="view-transition" content="same-origin">
@@ -56,6 +71,7 @@
       <%= stylesheet_link_tag stylesheet, "data-turbo-track": "reload" %>
     <% end %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "new_year", "data-turbo-track": "reload" if new_year_atmosphere? %>
 
     <% if requires_flatpickr_styles? %>
       <%= stylesheet_link_tag flatpickr_stylesheet_url, media: 'all' %>
@@ -74,19 +90,12 @@
 
   </head>
 
-  <body class="min-w-[375px] relative flex flex-col min-h-screen<%= ' max-md:pb-16' if !immersive_reader_layout? && !content_for?(:mobile_tabs_hidden) %>" data-load-google-scripts="<%= Rails.env.production? %>" data-load-adsense="<%= adsense_allowed? %>" data-adblock-check="<%= adsense_adblock_check? %>">
+  <body class="min-w-[375px] relative flex flex-col min-h-screen<%= ' max-md:pb-16' if !immersive_reader_layout? && !content_for?(:mobile_tabs_hidden) %><%= ' new-year-atmosphere' if new_year_atmosphere? %>" data-load-google-scripts="<%= Rails.env.production? %>" data-load-adsense="<%= adsense_allowed? %>" data-adblock-check="<%= adsense_adblock_check? %>">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:bg-brand focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-fg-on-brand">Перейти до змісту</a>
     <%= render "shared/adblock_early_check" %>
-    <%# A page can opt out of the textured backdrop with content_for :page_background_solid and use the flat bg-page. %>
-    <% if content_for?(:page_background_solid) %>
-      <div id="page-background" class="fixed inset-0 -z-10 bg-page"></div>
-    <% else %>
-      <div id="page-background" class="fixed inset-0 -z-10 overflow-hidden">
-        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat <%= content_for?(:page_background_motion) ? yield(:page_background_motion) : '' %>"
-             style="background-image: url(<%= content_for?(:page_background_url) ? yield(:page_background_url) : decoration_eager_url('psyduck_background.webp') %>);"></div>
-        <div class="token-raw absolute inset-0 bg-gradient-to-br from-white to-slate-50 dark:from-zinc-800 dark:to-zinc-900 <%= content_for?(:page_background_veil) ? yield(:page_background_veil) : 'opacity-95' %>"></div>
-      </div>
-    <% end %>
+    <div id="page-background" class="fixed inset-0 -z-10 bg-page<%= ' new-year-field' if new_year_atmosphere? %>">
+      <%= render Ui::NewYearAtmosphereComponent.new if new_year_atmosphere? %>
+    </div>
     <% unless immersive_reader_layout? %>
       <div id="site-navbar" class="sticky top-0 z-50">
         <%= render "shared/navbar" %>
@@ -110,9 +119,6 @@
       </div>
     <% end %>
     <%= render "shared/cookie_consent_banner" %>
-    <% if requires_mode_toggler? %>
-      <%= javascript_import_module_tag 'mode_toggler' %>
-    <% end %>
     <%= render "shared/chat_widget" unless chapters_show_page? || requires_tinymce? %>
     <%= tag.div(hidden: true, data: { controller: 'guest-reading-merge', guest_reading_merge_url_value: guest_reading_merge_path }) if user_signed_in? %>
     <div id="pokemon-analytics" hidden><%= pokemon_analytics_markers(Pokemons::Analytics.take!(session)) %></div>

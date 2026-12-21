@@ -235,8 +235,8 @@ export default class extends Controller {
       if (this.hasWindowTarget && this.windowTarget) {
         this.windowTarget.classList.toggle('hidden')
         if (!this.windowTarget.classList.contains('hidden')) {
-          if (this.hasInputTarget && this.inputTarget && this.isSignedIn) {
-            this.inputTarget.focus()
+          if (this.hasInputTarget && this.inputTarget && this.isSignedIn && this.shouldFocusInput()) {
+            this.inputTarget.focus({ preventScroll: true })
           }
           this.scrollToBottom()
         }
@@ -244,6 +244,10 @@ export default class extends Controller {
     } catch (error) {
       console.error("Error toggling chat:", error)
     }
+  }
+
+  shouldFocusInput() {
+    return window.matchMedia("(hover: hover) and (pointer: fine)").matches
   }
 
   closeChat() {

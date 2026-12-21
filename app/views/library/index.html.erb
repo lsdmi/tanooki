@@ -1,17 +1,9 @@
 <%# The covers carry the unread new chapters, which the row button reads in the background; Back must not reuse a snapshot. %>
 <% content_for :head do %>
   <meta name="turbo-cache-control" content="no-cache">
-  <%= tag.link rel: 'preload', as: 'image', href: decoration_eager_url('annual_awards_background.webp'), type: 'image/webp' %>
 <% end %>
 
 <main class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
-  <%= tag.div **eager_decoration_background(
-        'annual_awards_background.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
-        aria: { hidden: true }
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 pt-8 pb-16 md:pt-12 2xl:px-0">
     <%= render 'header' %>
@@ -39,7 +31,7 @@
                   <%= render Ui::BookObjectComponent.new(
                         href: fiction_path(fiction),
                         slim: true,
-                        cover_class: 'group/cover relative block aspect-[2/3] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+                        cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface-strong transition-[filter,transform] duration-300 ease-out hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
                         **turbo_drive_visit_data
                       ) do %>
                     <%= cover_card_picture_tag(fiction.cover,
@@ -48,9 +40,9 @@
                                                class: 'absolute inset-0 size-full object-cover') %>
                     <%= render Fictions::CoverAgeBadgeComponent.new(fiction: fiction, size: :sm) %>
                   <% end %>
-                  <div class="pt-2.5">
+                  <div class="pt-1.5">
                     <%= link_to fiction.title, fiction_path(fiction),
-                                turbo_drive_visit_data.merge(class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] line-clamp-2 text-xs font-semibold leading-snug text-fg transition-colors duration-200 hover:text-fg-brand sm:text-sm') %>
+                                turbo_drive_visit_data.merge(class: 'line-clamp-2 text-xs font-normal leading-snug text-fg transition-colors duration-200 hover:text-fg-brand sm:text-sm lg:font-semibold') %>
                   </div>
                 </article>
               <% end %>

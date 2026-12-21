@@ -1,13 +1,6 @@
 <% ordered_tags = publication.tags.order(:name) %>
 
 <main class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
-  <%= tag.div **eager_decoration_background(
-        'annual_awards_background.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
-        aria: { hidden: true }
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 pt-6 pb-14 md:pt-10 2xl:px-0">
     <article class="max-w-none">
@@ -37,8 +30,8 @@
         </div>
       </header>
 
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent dark:via-amber-400/40" aria-hidden="true"></div>
-      <div class="bg-surface/50 p-6 backdrop-blur-[2px] sm:p-10 lg:p-12 dark:bg-surface/35">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" aria-hidden="true"></div>
+      <div class="bg-surface/35 p-6 backdrop-blur-[2px] sm:p-10 lg:p-12">
         <div class="mx-auto max-w-3xl">
           <div id="user-content" class="relative w-full text-base/7 text-fg md:text-[17px]/8 [&_p]:mb-5 [&_p:empty]:hidden [&_p:has(>br:only-child)]:hidden [&>*:last-child]:mb-0 [&_p:last-child]:mb-0 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-fg [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-fg [&_a]:text-fg-brand [&_a]:underline [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-1.5 [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-amber-500/60 [&_blockquote]:pl-4 [&_blockquote]:italic [&_img]:my-6 [&_img]:max-w-full" data-controller="note-reference" data-action="click->note-reference#toggle">
             <%= publication_body_html(publication) %>
@@ -61,7 +54,7 @@
           <% end %>
         </div>
       </div>
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent dark:via-amber-400/40" aria-hidden="true"></div>
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" aria-hidden="true"></div>
 
       <%= render "shared/adsense_collapse_safe",
                  placement: :tales_show,

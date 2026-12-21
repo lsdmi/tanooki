@@ -29,13 +29,6 @@
    ] %>
 
 <main class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
-  <%= tag.div **eager_decoration_background(
-        'annual_awards_background.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
-        aria: { hidden: true }
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <header class="relative z-10">
     <div class="relative mx-auto max-w-screen-xl px-4 pt-8 pb-10 md:pt-12 2xl:px-0">
@@ -43,7 +36,7 @@
 
       <div class="relative z-10 flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:gap-12 md:text-left">
         <div class="relative shrink-0">
-          <span class="pointer-events-none absolute -inset-8 rounded-full bg-amber-400/15 blur-3xl dark:bg-amber-300/10" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -inset-8 rounded-full bg-amber-300/10 blur-3xl" aria-hidden="true"></span>
           <div class="home-medallion relative size-32 overflow-hidden rounded-full bg-surface-strong sm:size-40 md:size-44">
             <%= image_tag scanlator_avatar_url(@scanlator.avatar),
                           alt: @scanlator.title,

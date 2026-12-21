@@ -23,7 +23,7 @@ module ExternalUrls
   # Project and Telegram links, and http(s) linkification of plain text.
   module UrlsHelper
     DEFAULT_LINKIFY_LINK_CLASS =
-      'underline text-sky-700 dark:text-sky-400 hover:text-sky-900 dark:hover:text-sky-300 break-words'
+      'underline text-sky-400 hover:text-sky-300 break-words'
 
     HTTP_URL_PATTERN = URI::DEFAULT_PARSER.make_regexp(%w[http https]).freeze
 

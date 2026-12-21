@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-# Validates uploaded fiction banners: WebP type, minimum width, and target aspect ratio.
+# Validates uploaded showcase banners: wide WebP strip matching the catalog frame.
 class BannerImageValidator
   MIN_WIDTH = 1000
-  IDEAL_ASPECT = 3.0
-  ASPECT_MARGIN = 1.3
+  IDEAL_ASPECT = 3840.0 / 660.0
+  ASPECT_MARGIN = 0.45
 
   attr_reader :file, :errors
 
@@ -48,6 +48,6 @@ class BannerImageValidator
     aspect = width.to_f / height
     return if (aspect - IDEAL_ASPECT).abs <= ASPECT_MARGIN
 
-    errors << "Співвідношення сторін банера має бути близько #{IDEAL_ASPECT}:1."
+    errors << 'Співвідношення сторін банера має бути широкою смугою близько 3840×660.'
   end
 end

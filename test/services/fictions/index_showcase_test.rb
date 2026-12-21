@@ -6,102 +6,96 @@ module Fictions
   class IndexShowcaseTest < ActiveSupport::TestCase
     setup do
       Rails.cache.delete(IndexShowcase::CACHE_KEY)
-      @fiction = prepare_showcase_fiction(fictions(:one))
+      @fiction = fictions(:one)
+      place_ready_hit(@fiction, position: 1)
     end
 
-    test 'samples a fiction with a cover and a short description' do
-      ids = with_pool { IndexShowcase.for_index.map(&:id) }
+    test 'loads a current-season hit that has a banner and lettering' do
+      ids = IndexShowcase.for_index.map(&:id)
 
       assert_equal [@fiction.id], ids
     end
 
-    test 'keeps a larger pool than the single visible slide' do
-      assert_operator IndexShowcase::POOL_LIMIT, :>, 8
+    test 'pool stays within the season slot count' do
+      assert_equal ShowcaseSeason::SLOT_COUNT, IndexShowcase::POOL_LIMIT
     end
 
-    test 'loads a pool so the showcase can offer another work' do
-      other = prepare_showcase_fiction(fictions(:two))
-      ids = with_pool([@fiction.id, other.id]) { IndexShowcase.for_index.map(&:id) }
+    test 'keeps season order so the showcase can offer the next hit' do
+      other = fictions(:two)
+      place_ready_hit(other, position: 2)
+      ids = IndexShowcase.for_index.map(&:id)
 
-      assert_equal 2, ids.size
-      picked = IndexShowcase.pick(IndexShowcase.for_index, 0)
+      assert_equal [@fiction.id, other.id], ids
+      picked = IndexShowcase.pick(IndexShowcase.for_index, 1)
 
-      assert_equal 1, picked.size
-      assert_includes ids, picked.first.id
+      assert_equal [other.id], picked.map(&:id)
     end
 
-    test 'never samples a licensed work' do
+    test 'never loads a licensed season hit' do
       license!
-      showcase = with_pool { IndexShowcase.for_index }
+      showcase = IndexShowcase.for_index
 
       assert_empty showcase
     end
 
-    test 'drops a work licensed after its id was cached' do
-      with_pool { IndexShowcase.for_index.load }
+    test 'drops a hit licensed after its id was cached' do
+      IndexShowcase.for_index.load
       license!
-      showcase = with_pool { IndexShowcase.for_index }
+      showcase = IndexShowcase.for_index
 
       assert_empty showcase
     end
 
-    test 'drops a work whose cover was removed after its id was cached' do
-      with_pool { IndexShowcase.for_index.load }
-      @fiction.cover.purge
-      showcase = with_pool { IndexShowcase.for_index }
+    test 'drops a hit whose lettering was removed after its id was cached' do
+      IndexShowcase.for_index.load
+      @fiction.lettering.purge
+      showcase = IndexShowcase.for_index
 
       assert_empty showcase
     end
 
-    test 'still samples a work that has a cover and no banner' do
-      @fiction.banner.purge
-      ids = with_pool { IndexShowcase.for_index.map(&:id) }
+    test 'skips a season hit without lettering' do
+      @fiction.lettering.purge
+      Rails.cache.delete(IndexShowcase::CACHE_KEY)
+
+      assert_empty IndexShowcase.for_index
+    end
+
+    test 'skips a catalog work that is outside the season' do
+      outsider = fictions(:two)
+      outsider.banner.attach(showcase_banner_upload)
+      outsider.lettering.attach(showcase_lettering_upload)
+      ids = IndexShowcase.for_index.map(&:id)
 
       assert_equal [@fiction.id], ids
     end
 
-    test 'never samples a stale unfinished work' do
-      @fiction.update!(last_chapter_at: 91.days.ago, completed_at: nil)
-      showcase = with_pool { IndexShowcase.for_index }
+    test 'drops a season hit hidden by the content filter' do
+      filter = ContentFilters::Preference.new(hidden_genre_ids: [genres(:one).id])
+      showcase = IndexShowcase.for_index(filter:)
 
       assert_empty showcase
     end
 
-    test 'still samples a finished work without recent chapters' do
-      @fiction.update!(last_chapter_at: 200.days.ago, completed_at: Time.current, paused_at: nil)
-      ids = with_pool { IndexShowcase.for_index.map(&:id) }
+    test 'still loads a stale unfinished season hit' do
+      @fiction.update!(last_chapter_at: 91.days.ago, completed_at: nil, paused_at: nil)
+      ids = IndexShowcase.for_index.map(&:id)
 
       assert_equal [@fiction.id], ids
-    end
-
-    test 'never samples a paused work' do
-      @fiction.update!(paused_at: Time.current, last_chapter_at: 1.day.ago, completed_at: nil)
-      showcase = with_pool { IndexShowcase.for_index }
-
-      assert_empty showcase
     end
 
     private
 
-    def prepare_showcase_fiction(fiction)
-      fiction.scanlator_ids = fiction.scanlators.ids
-      fiction.update!(
-        short_description: 'Коротко про твір для слайда вітрини',
-        chapter_count: 3,
-        last_chapter_at: 1.day.ago,
-        completed_at: nil,
-        paused_at: nil
-      )
-      fiction.cover.attach(valid_cover_upload) unless fiction.cover.attached?
-      fiction
+    def place_ready_hit(fiction, position:)
+      season = ShowcaseSeason.current_season || ShowcaseSeason.create!(name: 'Q1 2027', current: true)
+      season.entries.create!(fiction:, position:)
+      attach_ready_kit(fiction)
+      Rails.cache.delete(IndexShowcase::CACHE_KEY)
     end
 
-    def with_pool(ids = [@fiction.id], &)
-      IndexVariablesManager.stub(:latest_updates_ids_for_badges, ids) do
-        IndexVariablesManager.stub(:most_reads_ids_for_badges, []) do
-          IndexVariablesManager.stub(:popular_novelty_ids_for_badges, [], &)
-        end
-      end
+    def attach_ready_kit(fiction)
+      fiction.banner.attach(showcase_banner_upload) unless fiction.banner.attached?
+      fiction.lettering.attach(showcase_lettering_upload) unless fiction.lettering.attached?
     end
 
     def license!

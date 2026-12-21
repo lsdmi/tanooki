@@ -97,7 +97,7 @@ module Ui
       if solid_variant?
         'bg-white/25 text-white'
       else
-        'bg-brand-subtle text-fg-brand dark:bg-surface-hover dark:text-fg'
+        'bg-surface-hover text-fg'
       end
     end
 

@@ -9,7 +9,13 @@ class ChaptersCalendarControllerTest < ActionDispatch::IntegrationTest
     get calendar_fictions_path
 
     assert_response :success
-    assert_select '.home-theme .home-backdrop', count: 1
+    assert_select '.home-theme'
+  end
+
+  test 'index omits the old page backdrop' do
+    get calendar_fictions_path
+
+    assert_select '.home-backdrop', count: 0
     assert_select '[data-controller="lazy-bg"][data-lazy-bg-url-value*="psyduck"]', count: 0
   end
 

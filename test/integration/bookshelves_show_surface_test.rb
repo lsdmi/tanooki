@@ -24,7 +24,8 @@ class BookshelvesShowSurfaceTest < ActionDispatch::IntegrationTest
   test 'show uses the home showcase theme' do
     get bookshelf_url(@bookshelf.sqid)
 
-    assert_select '.home-theme .home-backdrop'
+    assert_select '.home-theme'
+    assert_select '.home-backdrop', count: 0
   end
 
   test 'show links author to profile' do

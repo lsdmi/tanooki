@@ -1,6 +1,6 @@
 <%# Mobile bottom tab bar: primary sections + chat toggle under md, where the top nav links and floating chat FAB are hidden. %>
 <% show_chat_tab = !(chapters_show_page? || requires_tinymce?) %>
-<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-t-brand/70 border-line-strong/80 bg-main/95 pb-[env(safe-area-inset-bottom)] antialiased backdrop-blur-xl dark:bg-surface/95 md:hidden"
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-t-brand/70 border-line-strong/80 bg-surface/95 pb-[env(safe-area-inset-bottom)] antialiased backdrop-blur-xl md:hidden"
      aria-label="Швидка навігація">
   <ul class="grid <%= show_chat_tab ? 'grid-cols-4' : 'grid-cols-3' %>">
     <% navbar_primary_items.each do |item| %>

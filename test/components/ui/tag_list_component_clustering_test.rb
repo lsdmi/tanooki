@@ -16,7 +16,7 @@ module Ui
       )
 
       assert_selector 'div.inline-flex.flex-nowrap.items-center.gap-2', count: 1
-      assert_selector 'div.inline-flex.flex-nowrap a.bg-rose-200', count: 2
+      assert_selector 'div.inline-flex.flex-nowrap a.bg-rose-500\\/15', count: 2
     end
 
     test 'the adult cluster takes the list gap' do
@@ -38,8 +38,8 @@ module Ui
         )
       )
 
-      assert_selector 'a.bg-rose-200', text: 'BL'
-      assert_selector 'a.bg-rose-200', text: 'ЛГБТ'
+      assert_selector 'a.bg-rose-500\\/15', text: 'BL'
+      assert_selector 'a.bg-rose-500\\/15', text: 'ЛГБТ'
     end
 
     test 'max drops regular genres when adult tags fill the limit' do

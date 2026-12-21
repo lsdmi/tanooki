@@ -16,7 +16,7 @@
       <% covers.each do |cover| %>
         <div id="<%= dom_id(cover) %>" class="flex flex-col justify-between gap-2.5 border border-line/70 bg-main/40 p-2.5">
           <div class="space-y-2">
-            <div class="relative aspect-[2/3] w-full overflow-hidden border border-line-strong/70 bg-page">
+            <div class="relative aspect-[3/4] w-full overflow-hidden border border-line-strong/70 bg-page">
               <%= cover_card_picture_tag(cover.image, class: 'size-full object-cover') %>
             </div>
             <div class="flex items-center justify-between gap-2">

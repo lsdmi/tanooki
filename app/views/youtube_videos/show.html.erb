@@ -1,13 +1,6 @@
 <% visible_tags = @video_tags %>
 
 <main class="home-theme relative z-10 min-h-screen overflow-x-clip bg-page">
-  <%= tag.div **eager_decoration_background(
-        'annual_awards_background.webp',
-        html_class: 'pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed',
-        aria: { hidden: true }
-      ) %>
-  <div class="pointer-events-none absolute inset-0 bg-page/92 dark:bg-page/88" aria-hidden="true"></div>
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 pt-6 pb-10 md:pt-10 2xl:px-0">
     <article class="youtube-show max-w-none">
@@ -37,8 +30,8 @@
         </div>
       </header>
 
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent dark:via-amber-400/40" aria-hidden="true"></div>
-      <div class="bg-surface/50 p-4 backdrop-blur-[2px] sm:p-8 lg:p-10 dark:bg-surface/35">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" aria-hidden="true"></div>
+      <div class="bg-surface/35 p-4 backdrop-blur-[2px] sm:p-8 lg:p-10">
         <div class="mx-auto max-w-4xl">
           <div class="youtube-show__player">
             <div class="relative aspect-video w-full overflow-hidden border border-line/70 border-t-2 border-t-amber-500/50 bg-surface-strong">
@@ -74,7 +67,7 @@
           </footer>
         </div>
       </div>
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent dark:via-amber-400/40" aria-hidden="true"></div>
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" aria-hidden="true"></div>
     </article>
   </div>
 

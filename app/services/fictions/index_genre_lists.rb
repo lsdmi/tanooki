@@ -21,7 +21,7 @@ module Fictions
       def fanfictions(filter: ContentFilters::Preference.open)
         load_fictions_by_cached_ids(
           cached_fanfiction_ids,
-          includes: %i[cover_attachment scanlators],
+          includes: %i[cover_attachment],
           filter:,
           limit: IndexVariablesManager::FANFICTION_INDEX_CARDS
         )

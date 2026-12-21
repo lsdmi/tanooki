@@ -47,7 +47,7 @@ module Fictions
       params.expect(
         fiction: [
           :alternative_title, :author, :cover, :description, :english_title, :origin,
-          :title, :expected_chapters, :release, :short_description, :banner, :content_rating,
+          :title, :expected_chapters, :release, :content_rating,
           :licensed, :license_publisher, :license_url, :chapters_hidden, :different_work, :hikka_slug,
           { genre_ids: [], scanlator_ids: [], tag_names: [] }
         ]

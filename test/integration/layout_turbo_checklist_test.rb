@@ -23,8 +23,14 @@ class LayoutTurboChecklistTest < ActionDispatch::IntegrationTest
     get privacy_path
 
     assert_select '#cookie-consent-banner[data-turbo-permanent]'
-    assert_select '#page-background'
-    assert_match(%r{/assets/psyduck_background(-sm)?-\w+\.webp}, response.body)
+    assert_select '#page-background.bg-page'
+    assert_select '#page-background [style*="psyduck_background"]', count: 0
+  end
+
+  test 'static page layout omits the old home backdrop' do
+    get privacy_path
+
+    assert_select '.home-backdrop', count: 0
   end
 
   test 'static page layout does not prefetch page background as an img' do
@@ -107,22 +113,5 @@ class LayoutTurboChecklistTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'link[href*="cdn.jsdelivr.net/npm/flatpickr"]'
     assert_select 'link[href*="cdn.jsdelivr.net/npm/flatpickr"][data-turbo-track]', count: 0
-  end
-
-  test 'chapter reader skips mode toggler script tag' do
-    sign_in users(:user_one)
-    chapter = chapters(:one)
-
-    get chapter_url(chapter)
-
-    assert_response :success
-    assert_no_match(/import "mode_toggler"/, response.body)
-  end
-
-  test 'static page loads mode toggler script tag' do
-    get privacy_path
-
-    assert_response :success
-    assert_match(/import "mode_toggler"/, response.body)
   end
 end

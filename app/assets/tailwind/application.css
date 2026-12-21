@@ -405,3 +405,12 @@ html:not(.dark) .contests-page {
     0 8px 18px rgb(0 0 0 / 0.45);
 }
 
+/* Horizontal rails keep swipe and arrows; the native bar stays hidden. */
+.overflow-x-auto {
+  scrollbar-width: none;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+

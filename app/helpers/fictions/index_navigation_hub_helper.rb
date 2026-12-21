@@ -54,8 +54,8 @@ module Fictions
         '!mt-3 !mb-0 !border !border-white/70 !bg-transparent !text-white !rounded-md',
         '!px-3 !py-1.5 !text-sm !font-medium',
         'hover:!border-white hover:!bg-white/10 hover:!text-white',
-        'dark:!border-white/70 dark:!bg-transparent dark:!text-white',
-        'dark:hover:!border-white dark:hover:!bg-white/10'
+        '!border-white/70 !bg-transparent !text-white',
+        'hover:!border-white hover:!bg-white/10'
       ].join(' '),
       button_stack_class: 'w-fit self-start'
     }.freeze

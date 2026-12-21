@@ -17,7 +17,7 @@ module Pokemons
     test 'pokemon_type_badge colours the chip by type' do
       render html: pokemon_type_badge(PokemonType.new(key: 'fire'))
 
-      assert_select 'span.bg-red-500', text: 'Вогняний'
+      assert_select 'span.bg-red-700', text: 'Вогняний'
     end
 
     test 'pokemon_type_icon renders the type glyph' do

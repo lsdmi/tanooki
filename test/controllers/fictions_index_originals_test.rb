@@ -90,7 +90,7 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
 
     get fictions_path
 
-    titles = css_select('[aria-labelledby="fictions-index-originals"] article .font-medium a').map(&:text)
+    titles = css_select('[aria-labelledby="fictions-index-originals"] article a.line-clamp-2').map(&:text)
 
     assert_equal expected.map(&:title), titles
   end
@@ -111,12 +111,19 @@ class FictionsIndexOriginalsTest < ActionDispatch::IntegrationTest
                   maximum: Fictions::IndexVariablesManager::ORIGINALS_INDEX_CARDS
   end
 
-  test 'cards fill a cover grid across the section' do
+  test 'originals scroll on every screen instead of wrapping every cover' do
     get fictions_path
 
-    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"].sm\\:grid-cols-4',
-                  count: 1
-    assert_select '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"].overflow-x-auto',
-                  count: 0
+    rail = '[aria-labelledby="fictions-index-originals"] [aria-label="Українські автори"]'
+
+    assert_select "#{rail}.overflow-x-auto", count: 1
+    assert_select "#{rail}.lg\\:grid", count: 0
+    assert_select "#{rail} .lg\\:w-\\[9\\.5rem\\]", minimum: 1
+  end
+
+  test 'originals expose rail arrows' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-originals"] [data-controller="rail-scroll"]', count: 1
   end
 end

@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
-# Form object for creating/updating a fiction with banner validation and association params.
+# Form object for creating/updating a fiction with cover validation and association params.
 class FictionForm
   include ActiveModel::Model
   include Fictions::FormTags
 
   attr_accessor :fiction, :params, :user
 
-  validate :banner_is_valid
   validate :cover_is_valid
 
   FORM_ONLY_PARAMS = %i[
@@ -86,16 +85,6 @@ class FictionForm
 
   def different_work?
     ActiveModel::Type::Boolean.new.cast(params[:different_work])
-  end
-
-  def banner_is_valid
-    banner_file = params[:banner]
-    return if banner_file.blank?
-
-    validator = BannerImageValidator.new(banner_file)
-    return if validator.valid?
-
-    validator.errors.each { |msg| errors.add(:banner, msg) }
   end
 
   def cover_is_valid

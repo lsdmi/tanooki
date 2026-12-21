@@ -1,0 +1,28 @@
+<%# locals: (fiction:, chapter:) %>
+<article class="group flex min-w-0 items-stretch gap-3 sm:gap-4">
+  <div class="w-28 shrink-0 sm:w-36 lg:w-[7.5rem]">
+    <%= render Ui::BookObjectComponent.new(
+          href: fiction_path(fiction),
+          slim: true,
+          cover_class: 'group/cover relative block aspect-[3/4] overflow-hidden rounded-none bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+          **turbo_drive_visit_data
+        ) do %>
+      <%= cover_card_picture_tag(fiction.cover,
+                    alt: fiction.title,
+                    class: 'absolute inset-0 h-full w-full object-cover object-center',
+                    loading: 'lazy') %>
+    <% end %>
+  </div>
+
+  <div class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] content-center items-start gap-x-3 lg:grid-cols-1 lg:content-center">
+    <div class="min-w-0">
+      <%= link_to fiction.title,
+                  fiction_path(fiction),
+                    turbo_drive_visit_data.merge(class: 'line-clamp-2 rounded-sm text-sm font-medium leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand') %>
+      <p class="mt-1 truncate text-xs font-normal text-fg-muted"><%= chapter.display_title_no_volume %></p>
+    </div>
+    <time datetime="<%= chapter.public_at.iso8601 %>" class="pt-0.5 text-right text-xs font-normal text-fg-muted lg:mt-2 lg:pt-0 lg:text-left">
+      <%= recently_updated_timestamp(chapter) %>
+    </time>
+  </div>
+</article>

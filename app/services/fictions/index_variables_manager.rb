@@ -8,8 +8,8 @@ module Fictions
 
     POPULAR_NOVELTY_CACHE_EXPIRY = 24.hours
     CANDIDATE_POOL = 50
-    # Newest titles often have no readings yet. Look further back than the badge pool so the 18-card rail can fill.
-    POPULAR_NOVELTY_RECENT_POOL = 100
+    # Grid grew from 12 to 18 cards; keep the same 50:12 slack so filters and unread titles still fill the rail.
+    POPULAR_NOVELTY_RECENT_POOL = 75
     POPULAR_NOVELTY_IDS_CACHE_KEY = "popular_novelty_ids/#{POPULAR_NOVELTY_RECENT_POOL}".freeze
     RECENT_FICTION_IDS_CACHE_KEY = "recent_fiction_ids/#{CANDIDATE_POOL}".freeze
     POPULAR_NOVELTY_FEATURED_CHAPTER_COUNT_CACHE_KEY = 'popular_novelty_featured_chapter_count'
@@ -75,10 +75,6 @@ module Fictions
       IndexShowcase.for_index(filter:)
     end
 
-    def self.showcase_for_genre(genre, filter: ContentFilters::Preference.open)
-      IndexShowcase.for_genre(genre, filter:)
-    end
-
     def self.genre_spotlight(filter: ContentFilters::Preference.open)
       IndexGenreSpotlight.call(filter:)
     end
@@ -106,7 +102,7 @@ module Fictions
         Rails.cache.read(POPULAR_NOVELTY_IDS_CACHE_KEY),
         Rails.cache.read(LATEST_UPDATES_IDS_CACHE_KEY),
         Rails.cache.read(most_reads_ids_cache_key),
-        Rails.cache.read(IndexShowcase::CACHE_KEY),
+        *IndexShowcase.cache_fingerprint,
         Rails.cache.read(['fiction_index/originals_ids', ORIGINALS_INDEX_CARDS, CANDIDATE_POOL]),
         Rails.cache.read(['fiction_index/fanfiction_ids', FANFICTION_INDEX_CARDS, CANDIDATE_POOL]),
         Rails.cache.read(IndexGenreSpotlight.cache_key)

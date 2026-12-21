@@ -7,7 +7,7 @@
        data-controller="cover-gallery"
        data-action="keydown.left->cover-gallery#prev keydown.right->cover-gallery#next">
     <%= render Ui::BookObjectComponent.new(
-          cover_class: "#{COVER_CELL} relative aspect-[2/3] cursor-zoom-in touch-pan-y select-none",
+          cover_class: "#{COVER_CELL} relative aspect-[3/4] cursor-zoom-in touch-pan-y select-none",
           data: {
             action: 'click->cover-gallery#openLightbox touchstart->cover-gallery#touchStart touchend->cover-gallery#touchEnd touchcancel->cover-gallery#touchCancel'
           }

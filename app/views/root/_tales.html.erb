@@ -37,7 +37,7 @@
             </div>
             <%= link_to record.title,
                         href,
-                        turbo_drive_visit_data.merge(class: '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 lg:mt-3 lg:text-lg') %>
+                        turbo_drive_visit_data.merge(class: 'mt-2.5 line-clamp-2 text-sm font-normal leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 lg:mt-3 lg:text-lg lg:font-semibold') %>
             <% if item[:timestamp].present? %>
               <span class="mt-1.5 text-[11px] font-medium tabular-nums text-fg-muted lg:text-xs">
                 <%= l(item[:timestamp].to_date, format: :short) %>
@@ -77,7 +77,7 @@
             <%= link_to record.title,
                         href,
                         turbo_drive_visit_data.merge(class: [
-                          '[text-shadow:0_1px_0_rgb(255_255_255/0.85),0_2px_6px_rgb(15_23_42/0.12)] dark:[text-shadow:0_1px_0_rgb(0_0_0/0.75),0_2px_8px_rgb(0_0_0/0.45)] mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                          'mt-2.5 line-clamp-2 text-sm font-normal leading-snug text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 lg:font-semibold',
                           featured ? 'lg:mt-3 lg:text-lg' : 'sm:text-sm'
                         ].join(' ')) %>
 

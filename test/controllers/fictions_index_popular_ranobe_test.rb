@@ -22,6 +22,18 @@ class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
                   count: 1
   end
 
+  test 'most-read rail uses compact cards and arrows' do
+    get fictions_path
+
+    card = '[aria-labelledby="fictions-index-popular-ranobe"] ' \
+           '.snap-start.w-\\[calc\\(\\(100\\%-2rem\\)\\/2\\.6\\)\\]'
+
+    assert_select card, minimum: 1
+    assert_select '[aria-labelledby="fictions-index-popular-ranobe"] [data-controller="rail-scroll"]', count: 1
+    assert_select '[aria-labelledby="fictions-index-popular-ranobe"] button[aria-label="Наступні: Популярне ранобе"]',
+                  count: 1
+  end
+
   test 'ranked strip is capped at the configured most-read count' do
     get fictions_path
 
@@ -33,6 +45,12 @@ class FictionsIndexPopularRanobeTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select '[aria-labelledby="fictions-index-popular-ranobe"] article .pb-2 a.border.text-xs', count: 0
+  end
+
+  test 'ranked strip omits the rating' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-popular-ranobe"] [aria-label^="Оцінка"]', count: 0
   end
 
   test 'header more-link links to the alphabetical catalog' do

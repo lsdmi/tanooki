@@ -3,7 +3,7 @@
     <% presenter.summary_facts.each do |fact| %>
       <div class="flex flex-col-reverse p-4 text-center md:p-5">
         <dt class="mt-1 text-xs text-fg-muted sm:text-sm"><%= fact[:label] %></dt>
-        <dd class="inline-block bg-gradient-to-b from-amber-600 to-amber-800 bg-clip-text pb-[0.06em] text-xl font-semibold tabular-nums text-transparent dark:from-amber-200 dark:to-amber-400 sm:text-2xl">
+        <dd class="inline-block bg-gradient-to-b from-amber-200 to-amber-400 bg-clip-text pb-[0.06em] text-xl font-semibold tabular-nums text-transparent sm:text-2xl">
           <%= fact[:value] %>
         </dd>
       </div>

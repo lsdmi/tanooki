@@ -2,7 +2,6 @@
 
 <div class="contests-page home-theme relative min-h-screen overflow-x-clip bg-page pb-16"
      data-controller="contests--rules-modal">
-  <%= render(Ui::EditorialBackdropComponent.new(position: :absolute, sparks: 16)) %>
 
   <div class="relative z-10 mx-auto max-w-xl px-4 py-10 2xl:px-0">
     <header class="mb-8">
@@ -106,7 +105,7 @@
       <div class="space-y-4 px-4 py-4">
         <%= render 'contests/general_rules' %>
         <% if @contest.rules.present? %>
-          <div class="prose prose-slate max-w-none border-t border-line pt-4 text-sm dark:prose-invert">
+          <div class="prose prose-invert max-w-none border-t border-line pt-4 text-sm">
             <h3 class="mb-2 text-base font-medium text-fg"><%= t('contests.show.rules.extra') %></h3>
             <%= @contest.rules %>
           </div>

@@ -23,12 +23,12 @@
                   ].join(' ')
                 end %>
 <% cover_face_class = if proportional
-                       'token-raw relative block aspect-[2/3] h-full w-auto flex-none overflow-hidden rounded-none bg-stone-200 dark:bg-zinc-800'
+                       'token-raw relative block aspect-[3/4] h-full w-auto flex-none overflow-hidden rounded-none bg-zinc-800'
                      else
-                       'token-raw relative block h-full overflow-hidden rounded-none bg-stone-200 dark:bg-zinc-800'
+                       'token-raw relative block h-full overflow-hidden rounded-none bg-zinc-800'
                      end %>
 <% stack_class = proportional ? 'h-full w-full [&_.book-object]:h-full [&_.book-object]:w-auto' : 'h-full min-h-0 w-full' %>
-<div class="<%= stack_class %> desktop-fine-hover:origin-center desktop-fine-hover:transition-transform desktop-fine-hover:duration-300 desktop-fine-hover:group-hover:scale-105 desktop-fine-hover:group-focus-visible:scale-105 motion-reduce:!transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100">
+<div class="<%= stack_class %>">
   <div class="relative h-full w-full">
     <% covers.each_with_index do |fiction, index| %>
       <% slot = covers.one? ? 'solo' : slots.fetch(index) %>

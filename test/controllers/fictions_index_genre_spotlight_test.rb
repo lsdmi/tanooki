@@ -49,6 +49,31 @@ class FictionsIndexGenreSpotlightTest < ActionDispatch::IntegrationTest
     assert_select '[aria-labelledby="fictions-index-genres"] .genre-cover-slot', minimum: 1
   end
 
+  test 'genre tiles keep stacked covers and centered titles' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-genres"] [data-rail-picture]', minimum: 1
+    assert_select '[aria-labelledby="fictions-index-genres"] .bg-amber-400\\/15', count: 0
+    assert_select '[aria-labelledby="fictions-index-genres"] a.text-center', minimum: 1
+  end
+
+  test 'genre tiles stay compact on small screens' do
+    get fictions_path
+
+    phone_card = '[aria-labelledby="fictions-index-genres"] .lg\\:hidden ' \
+                 '.snap-start.w-\\[calc\\(\\(100\\%-2rem\\)\\/2\\.6\\)\\]'
+
+    assert_select '[aria-labelledby="fictions-index-genres"] a.text-left', count: 0
+    assert_select '[aria-labelledby="fictions-index-genres"] .sm\\:max-w-\\[148px\\]', minimum: 1
+    assert_select phone_card, minimum: 1
+  end
+
+  test 'genre cover stacks keep a tall aspect on the phone rail' do
+    get fictions_path
+
+    assert_select '[aria-labelledby="fictions-index-genres"] .lg\\:hidden .aspect-\\[7\\/6\\]', minimum: 1
+  end
+
   test 'a single genre cover uses the solo slot' do
     get fictions_path
 

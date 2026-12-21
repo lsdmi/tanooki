@@ -5,8 +5,7 @@ const pendingToasts = []
 const TOAST_POPUP_BASE = [
   '!mx-3 !mb-3 !mt-3 !box-border !flex !w-auto !max-w-sm !items-center !gap-3 max-sm:!max-w-[calc(100vw-1.5rem)]',
   '!rounded-none !border !border-t-2 !py-2.5 !pl-3.5 !pr-2.5 !font-sans',
-  '!bg-main/96 !text-fg !shadow-lg !shadow-slate-900/10 !backdrop-blur-xl',
-  'dark:!shadow-black/40',
+  '!bg-main/96 !text-fg !shadow-lg !shadow-black/40 !backdrop-blur-xl',
   '!border-line-strong/75'
 ].join(' ')
 

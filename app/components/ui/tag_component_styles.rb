@@ -10,18 +10,18 @@ module Ui
 
     FILTER_CLASSES = 'border border-brand-hover bg-brand text-fg-on-brand hover:bg-brand-hover'
 
-    # Adult tropes + 18+ rating: rose-200 fill, rose-700 border, rose-800 label/icon
+    # Adult tropes + 18+ rating: translucent rose on the dark page
     ADULT_CLASSES = [
-      'token-raw border border-rose-700 bg-rose-200 text-rose-800',
-      'token-raw hover:bg-rose-300 hover:text-rose-900 hover:border-rose-800',
-      'token-raw focus-visible:ring-rose-600'
+      'token-raw border border-rose-400/50 bg-rose-500/15 text-rose-300',
+      'token-raw hover:border-rose-400/70 hover:bg-rose-500/25 hover:text-rose-200',
+      'token-raw focus-visible:ring-rose-400'
     ].join(' ').freeze
 
     # 16+ rating: amber fill distinct from rose 18+
     SIXTEEN_CLASSES = [
-      'token-raw border border-amber-800 bg-amber-200 text-amber-900',
-      'hover:bg-amber-300 hover:text-amber-950 hover:border-amber-900',
-      'focus-visible:ring-amber-700'
+      'border border-amber-400/50 bg-amber-500/15 text-amber-200',
+      'hover:border-amber-400/70 hover:bg-amber-500/25 hover:text-amber-100',
+      'focus-visible:ring-amber-400'
     ].join(' ').freeze
 
     # snug: the 14 px label in a 24 px pill of the novel page (Figma «Keywords and Genre Tags» 8094:13866).

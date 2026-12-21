@@ -1,22 +1,12 @@
 <%# locals: (wrapper_class: 'mt-10 mb-16 lg:mt-14 lg:mb-24') %>
 <section class="<%= wrapper_class %> flex justify-center" aria-label="Писальня, сховище і календар">
-  <div class="flex flex-wrap items-stretch justify-center gap-2 sm:gap-0">
-    <% fiction_index_navigation_hub_cards.each_with_index do |card, index| %>
-      <% primary = index.zero? %>
-      <%= link_to card[:href],
+  <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+    <% fiction_index_navigation_hub_cards.each do |card| %>
+      <%= link_to card[:button_label],
+                  card[:href],
                   turbo_drive_visit_data.merge(
-                    class: [
-                      'inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] transition sm:px-6 sm:py-3.5 sm:text-sm sm:tracking-[0.14em]',
-                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-                      if primary
-                        'bg-fg text-main hover:bg-fg/85'
-                      else
-                        'border border-fg/80 bg-transparent text-fg hover:bg-fg/10 sm:border-l-0'
-                      end
-                    ].join(' ')
-                  ) do %>
-        <span><%= card[:button_label] %></span>
-      <% end %>
+                    class: 'text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs'
+                  ) %>
     <% end %>
   </div>
 </section>
