@@ -24,6 +24,7 @@ module ApplicationHelper
   include Fictions::CatalogRailHelper
   include Fictions::HotNoveltyHelper
   include Fictions::IndexNavigationHubHelper
+  include Fictions::ShowcaseKitUrlsHelper
   include Fictions::TagFieldHelper
   include Fictions::WholeEpubHelper
   include Layout::Helper

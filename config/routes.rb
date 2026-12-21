@@ -151,6 +151,7 @@ Rails.application.routes.draw do
       get :calendar, to: 'chapters_calendar#index'
       post 'showcase/next', to: 'fictions#showcase_next', as: :next_fiction_showcase
       post 'showcase/prev', to: 'fictions#showcase_prev', as: :prev_fiction_showcase
+      post 'showcase/goto', to: 'fictions#showcase_goto', as: :goto_fiction_showcase
     end
   end
   resources :fictions, only: [] do

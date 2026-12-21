@@ -40,6 +40,22 @@ module Fictions
       assert_no_selector 'img[loading="lazy"]'
     end
 
+    test 'ukrainian original shows the origin badge' do
+      @fiction.update!(origin: :ukrainian)
+      render_inline(overlay)
+
+      badge = "img[src*='baka-origin-badge'][width='648'][height='144']"
+
+      assert_selector "#{badge}[alt='#{I18n.t('fictions.showcase.origin_badge')}']"
+      assert_selector 'img[loading="eager"]', count: 3
+    end
+
+    test 'translated work omits the origin badge' do
+      render_inline(overlay)
+
+      assert_no_selector "img[alt='#{I18n.t('fictions.showcase.origin_badge')}']"
+    end
+
     private
 
     def overlay

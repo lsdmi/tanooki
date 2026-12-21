@@ -46,4 +46,11 @@ class FictionIndexPresenter
   def showcase_rotatable?
     showcase_pool.size > 1
   end
+
+  def showcase_slot
+    size = showcase_pool.size
+    return 0 if size.zero?
+
+    @showcase_index.to_i % size
+  end
 end

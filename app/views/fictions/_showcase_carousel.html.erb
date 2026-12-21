@@ -1,14 +1,24 @@
-<%# locals: showcase:, next_path:, prev_path: %>
+<%# locals: showcase:, pool:, slot:, next_path:, prev_path:, goto_path: %>
 <% next_path = local_assigns[:next_path] %>
 <% prev_path = local_assigns[:prev_path] %>
-<% rotatable = next_path.present? && prev_path.present? %>
+<% goto_path = local_assigns[:goto_path] %>
+<% pool = Array(local_assigns[:pool]) %>
+<% slot = local_assigns[:slot].to_i %>
+<% rotatable = next_path.present? && prev_path.present? && goto_path.present? %>
 <% if showcase.present? %>
   <% fiction = showcase.first %>
   <section class="fictions-showcase-stage relative mb-6 w-full outline-none sm:mb-8"
            aria-label="Вітрина творів"
+           data-showcase-index="<%= slot %>"
            <% if rotatable %>
-             data-controller="showcase-rotate"
-             data-action="pointerdown->showcase-rotate#swipeStart pointerup->showcase-rotate#swipeEnd pointercancel->showcase-rotate#swipeCancel click->showcase-rotate#guardClick"
+           data-controller="showcase-rotate"
+           data-showcase-rotate-slides-value="<%= pool.map { |hit| showcase_preload_slide(hit) }.to_json %>"
+           data-action="pointerdown->showcase-rotate#swipeStart
+                          pointerup->showcase-rotate#swipeEnd
+                          pointercancel->showcase-rotate#swipeCancel
+                          click->showcase-rotate#guardClick
+                          pointerenter->showcase-rotate#pauseHover
+                          pointerleave->showcase-rotate#resumeHover"
              tabindex="-1"
            <% end %>>
     <div class="fictions-showcase-frame relative">
@@ -58,6 +68,27 @@
             </button>
           </div>
         </div>
+
+        <div class="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center sm:bottom-6"
+             data-showcase-rotate-target="pager"
+             role="tablist"
+             aria-label="<%= t('fictions.showcase.pager') %>">
+          <div class="pointer-events-auto flex items-center gap-2">
+            <% pool.each_with_index do |hit, index| %>
+              <button type="button"
+                      class="fictions-showcase-pager-hit<%= ' is-active' if index == slot %>"
+                      data-action="showcase-rotate#goto"
+                      data-showcase-rotate-index-param="<%= index %>"
+                      aria-label="<%= hit.title %>"
+                      aria-current="<%= index == slot ? 'true' : 'false' %>"
+                      role="tab">
+                <span class="fictions-showcase-pager-dot" aria-hidden="true">
+                  <span class="fictions-showcase-pager-fill"></span>
+                </span>
+              </button>
+            <% end %>
+          </div>
+        </div>
       <% end %>
     </div>
 
@@ -68,6 +99,11 @@
       <%= button_to t('fictions.showcase.next'), next_path,
                     method: :post,
                     form: { class: 'hidden', data: { showcase_rotate_target: 'next' } } %>
+      <%= form_with url: goto_path,
+                    method: :post,
+                    html: { class: 'hidden', data: { showcase_rotate_target: 'goto' } } do %>
+        <%= hidden_field_tag :index, slot, id: nil, data: { showcase_rotate_target: 'gotoIndex' } %>
+      <% end %>
     <% end %>
   </section>
 <% end %>

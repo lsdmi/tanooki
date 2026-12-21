@@ -45,4 +45,37 @@ class FictionsIndexShowcasePoolTest < ActionDispatch::IntegrationTest
     assert_select 'form[action=?][method=post]', next_fiction_showcase_fictions_path
     assert_select 'form[action=?][method=post]', prev_fiction_showcase_fictions_path
   end
+
+  test 'index shows pager pills when two season hits are ready' do
+    ready_second_hit
+
+    get fictions_path
+
+    assert_select '.fictions-showcase-pager-hit', count: 2
+    assert_select '.fictions-showcase-pager-hit.is-active', count: 1
+    assert_select '[data-showcase-rotate-slides-value]'
+  end
+
+  test 'goto opens the chosen season hit' do
+    ready_second_hit
+
+    post goto_fiction_showcase_fictions_path, params: { index: 1 }
+    follow_redirect!
+
+    assert_select 'section[aria-label="Вітрина творів"] img[alt=?]', @outsider.title
+  end
+
+  test 'index omits pager pills for a single ready hit' do
+    get fictions_path
+
+    assert_select '.fictions-showcase-pager-hit', count: 0
+    assert_select 'form[action=?]', goto_fiction_showcase_fictions_path, count: 0
+  end
+
+  private
+
+  def ready_second_hit
+    ShowcaseSeason.current_season.entries.create!(fiction: @outsider, position: 2)
+    Rails.cache.delete(Fictions::IndexShowcase::CACHE_KEY)
+  end
 end

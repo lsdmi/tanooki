@@ -22,19 +22,17 @@
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 34%,
-    rgb(0 0 0 / 0.82) 52%,
-    rgb(0 0 0 / 0.42) 72%,
-    rgb(0 0 0 / 0.12) 90%,
+    #000 64%,
+    rgb(0 0 0 / 0.78) 78%,
+    rgb(0 0 0 / 0.28) 90%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 34%,
-    rgb(0 0 0 / 0.82) 52%,
-    rgb(0 0 0 / 0.42) 72%,
-    rgb(0 0 0 / 0.12) 90%,
+    #000 64%,
+    rgb(0 0 0 / 0.78) 78%,
+    rgb(0 0 0 / 0.28) 90%,
     transparent 100%
   );
 }
@@ -62,6 +60,81 @@
   .fictions-showcase-strip.is-outgoing,
   .fictions-showcase-strip.is-incoming {
     transition: none;
+  }
+}
+
+.fictions-showcase-pager-hit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  padding: 0 0.125rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.fictions-showcase-pager-hit:focus {
+  outline: none;
+}
+
+.fictions-showcase-pager-hit:focus-visible .fictions-showcase-pager-dot {
+  box-shadow: 0 0 0 2px var(--color-brand);
+}
+
+.fictions-showcase-pager-dot {
+  position: relative;
+  display: block;
+  height: 0.25rem;
+  width: 1.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-fg) 72%, transparent);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55), 0 1px 6px rgb(0 0 0 / 0.5);
+  transition: width 320ms ease-out;
+}
+
+.fictions-showcase-pager-hit.is-active .fictions-showcase-pager-dot {
+  width: 2.25rem;
+}
+
+.fictions-showcase-pager-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-brand);
+  transform: translateX(-100%);
+  transition: transform 320ms ease-out;
+}
+
+.fictions-showcase-pager-hit.is-active .fictions-showcase-pager-fill {
+  animation: fictions-showcase-pager-fill 10s linear forwards;
+  transition: none;
+}
+
+.fictions-showcase-stage.is-autoplay-paused .fictions-showcase-pager-hit.is-active .fictions-showcase-pager-fill {
+  animation-play-state: paused;
+}
+
+@keyframes fictions-showcase-pager-fill {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fictions-showcase-pager-dot,
+  .fictions-showcase-pager-fill {
+    transition: none;
+  }
+
+  .fictions-showcase-pager-hit.is-active .fictions-showcase-pager-fill {
+    animation: none;
+    transform: none;
   }
 }
 

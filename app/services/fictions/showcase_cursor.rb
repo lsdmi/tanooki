@@ -17,6 +17,10 @@ module Fictions
       session[INDEX_KEY] = prev_offset(index(session), pool_size)
     end
 
+    def self.jump_index!(session, index, pool_size)
+      session[INDEX_KEY] = jump_offset(index, pool_size)
+    end
+
     def self.next_offset(index, pool_size)
       size = pool_size.to_i
       return 0 if size < 2
@@ -29,6 +33,13 @@ module Fictions
       return 0 if size < 2
 
       (index.to_i - 1) % size
+    end
+
+    def self.jump_offset(index, pool_size)
+      size = pool_size.to_i
+      return 0 if size < 2
+
+      index.to_i.clamp(0, size - 1)
     end
   end
 end

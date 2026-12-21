@@ -3,22 +3,35 @@ import { Turbo } from "@hotwired/turbo-rails"
 
 const FADE_MS = 640
 const SWIPE_THRESHOLD_PX = 48
+const AUTOPLAY_MS = 10000
+const HOVER_QUERY = "(hover: hover) and (pointer: fine)"
 
-/** Arrows, keys, and a horizontal swipe rotate the catalog showcase. */
+/** Arrows, keys, swipe, pager pills, and timed autoplay rotate the catalog showcase. */
 export default class extends Controller {
-  static targets = ["prev", "next"]
+  static targets = ["prev", "next", "goto", "gotoIndex", "pager"]
+  static values = { slides: Array }
 
   connect() {
     this.rotationId = 0
     this.swipeStartX = null
     this.suppressClick = false
+    this.paused = false
+    this.remainingMs = AUTOPLAY_MS
+    this.preloaded = new Set()
+    this.hoverMq = window.matchMedia(HOVER_QUERY)
     this.onKeydown = this.onKeydown.bind(this)
+    this.onVisibility = this.onVisibility.bind(this)
     window.addEventListener("keydown", this.onKeydown)
+    document.addEventListener("visibilitychange", this.onVisibility)
+    this.preloadAround(this.currentIndex())
+    this.startAutoplay()
   }
 
   disconnect() {
     this.rotationId += 1
+    this.clearAutoplay()
     window.removeEventListener("keydown", this.onKeydown)
+    document.removeEventListener("visibilitychange", this.onVisibility)
     this.releaseFrame()
   }
 
@@ -36,12 +49,33 @@ export default class extends Controller {
     }
   }
 
+  onVisibility() {
+    if (document.hidden) this.pauseAutoplay()
+    else this.resumeAutoplay()
+  }
+
+  pauseHover() {
+    if (this.hoverMq.matches) this.pauseAutoplay()
+  }
+
+  resumeHover() {
+    if (this.hoverMq.matches) this.resumeAutoplay()
+  }
+
   prev() {
     this.rotate(this.prevTarget)
   }
 
   next() {
     this.rotate(this.nextTarget)
+  }
+
+  goto(event) {
+    const index = Number(event.params.index)
+    if (!Number.isInteger(index) || index === this.currentIndex()) return
+
+    this.gotoIndexTarget.value = String(index)
+    this.rotate(this.gotoTarget)
   }
 
   swipeStart(event) {
@@ -84,6 +118,8 @@ export default class extends Controller {
   async rotate(form) {
     if (!form || this.busy) return
 
+    this.clearAutoplay()
+
     if (this.prefersReducedMotion()) {
       form.requestSubmit()
       return
@@ -94,15 +130,17 @@ export default class extends Controller {
     this.element.setAttribute("aria-busy", "true")
 
     try {
-      const incoming = await this.fetchStrip(form)
+      const incoming = await this.fetchRotation(form)
       if (rotationId !== this.rotationId) return
       if (!incoming) {
         form.requestSubmit()
         return
       }
 
-      await this.crossfade(incoming)
+      await this.crossfade(incoming.strip)
       if (rotationId !== this.rotationId) return
+      this.syncPager(incoming.index)
+      this.preloadAround(incoming.index)
       Turbo.cache.clear()
     } catch {
       if (rotationId === this.rotationId) form.requestSubmit()
@@ -110,23 +148,63 @@ export default class extends Controller {
       if (rotationId === this.rotationId) {
         this.busy = false
         this.element.removeAttribute("aria-busy")
+        this.remainingMs = AUTOPLAY_MS
+        this.restartFill()
+        this.startAutoplay()
       }
     }
   }
 
-  async fetchStrip(form) {
+  async fetchRotation(form) {
     const response = await fetch(form.action, {
       method: "POST",
       body: new FormData(form),
       credentials: "same-origin",
-      headers: { Accept: "text/html" },
+      headers: { Accept: "text/html", "X-Showcase-Rotate": "1" },
       redirect: "follow"
     })
     if (!response.ok) throw new Error("showcase rotate failed")
 
     const doc = new DOMParser().parseFromString(await response.text(), "text/html")
     const strip = doc.querySelector(".fictions-showcase-strip")
-    return strip ? document.importNode(strip, true) : null
+    if (!strip) return null
+
+    const marker = doc.querySelector("[data-showcase-index]")
+    return {
+      strip: document.importNode(strip, true),
+      index: Number(marker?.dataset.showcaseIndex || 0)
+    }
+  }
+
+  preloadAround(index) {
+    const slides = this.slidesValue
+    if (!slides.length) return
+
+    const later = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 200))
+    later(() => {
+      this.preloadSlide(slides[(index + 1) % slides.length])
+      window.setTimeout(() => {
+        slides.forEach((slide, slideIndex) => {
+          if (slideIndex !== index) this.preloadSlide(slide)
+        })
+      }, 400)
+    })
+  }
+
+  preloadSlide(slide) {
+    if (!slide) return
+
+    this.preloadUrl(slide.banner)
+    this.preloadUrl(slide.lettering)
+  }
+
+  preloadUrl(url) {
+    if (!url || this.preloaded.has(url)) return
+
+    this.preloaded.add(url)
+    const image = new Image()
+    image.decoding = "async"
+    image.src = url
   }
 
   async crossfade(incoming) {
@@ -148,6 +226,59 @@ export default class extends Controller {
     current.remove()
     incoming.classList.remove("is-incoming")
     this.releaseFrame()
+  }
+
+  syncPager(index) {
+    this.element.dataset.showcaseIndex = String(index)
+    this.pagerTarget.querySelectorAll(".fictions-showcase-pager-hit").forEach((hit, hitIndex) => {
+      const active = hitIndex === index
+      hit.classList.toggle("is-active", active)
+      hit.setAttribute("aria-current", active ? "true" : "false")
+    })
+  }
+
+  startAutoplay() {
+    if (this.prefersReducedMotion() || this.busy || document.hidden || this.paused) return
+
+    this.clearAutoplay()
+    this.autoplayStartedAt = performance.now()
+    this.element.classList.remove("is-autoplay-paused")
+    this.autoplayTimer = window.setTimeout(() => this.next(), this.remainingMs)
+  }
+
+  pauseAutoplay() {
+    if (this.paused) return
+
+    this.paused = true
+    if (this.autoplayTimer) {
+      const elapsed = performance.now() - this.autoplayStartedAt
+      this.remainingMs = Math.max(0, this.remainingMs - elapsed)
+      this.clearAutoplay()
+    }
+    this.element.classList.add("is-autoplay-paused")
+  }
+
+  resumeAutoplay() {
+    if (!this.paused || document.hidden) return
+
+    this.paused = false
+    this.startAutoplay()
+  }
+
+  clearAutoplay() {
+    if (!this.autoplayTimer) return
+
+    window.clearTimeout(this.autoplayTimer)
+    this.autoplayTimer = null
+  }
+
+  restartFill() {
+    const fill = this.pagerTarget.querySelector(".is-active .fictions-showcase-pager-fill")
+    if (!fill) return
+
+    fill.style.animation = "none"
+    fill.getBoundingClientRect()
+    fill.style.animation = ""
   }
 
   imagesReady(strip) {
@@ -194,6 +325,10 @@ export default class extends Controller {
 
     frame.classList.remove("is-crossfading")
     frame.style.height = ""
+  }
+
+  currentIndex() {
+    return Number(this.element.dataset.showcaseIndex || 0)
   }
 
   prefersReducedMotion() {

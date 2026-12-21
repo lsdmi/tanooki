@@ -2,8 +2,11 @@
   <h1 class="sr-only"><%= t('meta.title.fictions.index') %></h1>
   <%= render 'showcase_carousel',
              showcase: @index_presenter.showcase,
+             pool: @index_presenter.showcase_pool,
+             slot: @index_presenter.showcase_slot,
              prev_path: (@index_presenter.showcase_rotatable? ? prev_fiction_showcase_fictions_path : nil),
-             next_path: (@index_presenter.showcase_rotatable? ? next_fiction_showcase_fictions_path : nil) %>
+             next_path: (@index_presenter.showcase_rotatable? ? next_fiction_showcase_fictions_path : nil),
+             goto_path: (@index_presenter.showcase_rotatable? ? goto_fiction_showcase_fictions_path : nil) %>
 
   <div class="relative z-10 <%= @index_presenter.showcase.present? ? 'pb-6 md:pb-8' : 'py-6 md:py-8' %>">
     <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">

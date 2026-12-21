@@ -1,0 +1,8 @@
+<%# locals: fiction:, slot: %>
+<div data-showcase-index="<%= slot %>">
+  <%= render Fictions::ShowcaseSlideOverlayComponent.new(
+        fiction:,
+        href: fiction_path(fiction),
+        priority: false
+      ) %>
+</div>

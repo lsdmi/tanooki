@@ -24,5 +24,21 @@ module Fictions
 
       assert_equal 2, ShowcaseCursor.index(session)
     end
+
+    test 'jumps the catalog offset to a chosen slide' do
+      session = { fiction_showcase_index: 0 }
+
+      ShowcaseCursor.jump_index!(session, 2, 3)
+
+      assert_equal 2, ShowcaseCursor.index(session)
+    end
+
+    test 'clamps a jump outside the pool' do
+      session = {}
+
+      ShowcaseCursor.jump_index!(session, 9, 3)
+
+      assert_equal 2, ShowcaseCursor.index(session)
+    end
   end
 end
