@@ -1,4 +1,4 @@
-<div id="fiction_details" data-fiction-picker-target="frame" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 gap-y-4 gap-x-4 sm:gap-x-6 px-0 sm:px-2 fade-in-active rounded-lg bg-card">
+<div id="fiction_details" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 gap-y-4 gap-x-4 sm:gap-x-6 px-0 sm:px-2 fade-in-active rounded-lg bg-card">
   <% eager_cover = local_assigns.fetch(:eager_cover, false) %>
   <div class="relative sm:h-70 transition duration-300 transform hover:scale-105"<% unless eager_cover %> data-controller="lazy-image" data-lazy-image-image-id="<%= fiction.id %>"<% end %>>
     <% unless eager_cover %>

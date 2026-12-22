@@ -23,6 +23,10 @@ class ScanlatorsController < ApplicationController
     prepare_scanlator_show
   end
 
+  def member_options
+    render json: Scanlators::MemberSearch.call(query: params[:q])
+  end
+
   def new
     @scanlator = Scanlator.new
   end
@@ -69,7 +73,8 @@ class ScanlatorsController < ApplicationController
   def scanlator_params
     params.expect(
       scanlator: [
-        :avatar, :banner, :bank_url, :description, :notice, :convertable, :extra_url, :telegram_id, :title,
+        :avatar, :banner, :bank_url, :description, :notice, :convertable, :extra_url, :telegram_id,
+        :title,
         { member_ids: [] }
       ]
     )

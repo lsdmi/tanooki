@@ -5,7 +5,7 @@ module Pokemons
   class StudioTab
     attr_reader :user, :pokemons, :selected_pokemon, :evolution, :dex_leaderboard,
                 :opponent, :battle_history, :attack_team, :defense_team, :defense_away,
-                :daily_quests, :weekly_streak, :candies
+                :daily_quests, :weekly_streak, :candies, :raid_card, :dex_completion
 
     # +claim_visit:+ stamps last_studio_visit_at after reading the away report (Studio tab only).
     def initialize(user, claim_visit: false)
@@ -16,6 +16,8 @@ module Pokemons
       @defense_team = TeamRoster.new(user, :defense, party: @pokemons).records
       @defense_away = claim_visit ? DefenseAway.claim!(user) : DefenseAway::NONE
       assign_inventory
+      @dex_completion = Dex.completion(user)
+      @raid_card = Raids::Card.new(user)
       assign_pokemon_details if @pokemons.any?
     end
 

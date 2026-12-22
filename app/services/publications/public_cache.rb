@@ -8,9 +8,8 @@ module Publications
     LIST_TTL = 4.hours
     HIGHLIGHTS_KEY = "highlights_#{HIGHLIGHTS_LIMIT}/v2".freeze
     EXCLUDING_HIGHLIGHTS_KEY = "publications_excluding_#{HIGHLIGHTS_LIMIT}/v2".freeze
-    POPULAR_BLOGS_KEY = 'popular_blogs/v2'
     TOP_TALE_KEY = 'top_tale/v3'
-    LIST_KEYS = [HIGHLIGHTS_KEY, EXCLUDING_HIGHLIGHTS_KEY, POPULAR_BLOGS_KEY, TOP_TALE_KEY].freeze
+    LIST_KEYS = [HIGHLIGHTS_KEY, EXCLUDING_HIGHLIGHTS_KEY, TOP_TALE_KEY].freeze
 
     def self.show_key(id_or_slug)
       "publication_#{id_or_slug}"

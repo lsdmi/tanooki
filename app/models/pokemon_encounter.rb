@@ -3,7 +3,7 @@
 # A wild Pokémon the server rolled for a signed-in user or a guest. Belongs to exactly one of the two.
 class PokemonEncounter < ApplicationRecord
   EXPIRES_IN = 30.minutes
-  SOURCES = %w[browse reading event release].freeze
+  SOURCES = %w[browse reading event release raid].freeze
   CATCH_PURPOSE = :catch
 
   belongs_to :user, optional: true

@@ -104,10 +104,6 @@ module Pokemons
       t('pokemons.seasons.label', number: season.number, range: season_month_range(season))
     end
 
-    def season_result_badge(result)
-      t('pokemons.seasons.badge', title: dex_title(result.percentile), place: result.place)
-    end
-
     private
 
     def season_month_range(season)

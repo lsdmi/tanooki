@@ -32,6 +32,18 @@ class AuthorizationRegressionTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_user_session_path
   end
 
+  test 'guest cannot start a friendly pokemon challenge' do
+    post pokemon_challenge_profile_path(users(:user_two).sqid)
+
+    assert_redirected_to new_user_session_path
+  end
+
+  test 'guest cannot attack a pokemon raid' do
+    post pokemon_raid_attacks_path
+
+    assert_redirected_to new_user_session_path
+  end
+
   test 'user cannot catch pokemon for another account' do
     sign_in users(:user_one)
     other_user = users(:user_two)

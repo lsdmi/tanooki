@@ -15,7 +15,7 @@
      'transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-xs'
    ].join(' ') %>
 
-<section class="relative z-10 mx-auto w-full max-w-[96rem] px-4 pb-4 pt-4 sm:px-6 sm:pb-6 lg:px-8" aria-labelledby="home-tales">
+<section class="relative z-10 mx-auto w-full max-w-screen-xl px-3 pb-4 pt-4 sm:px-4 sm:pb-6 2xl:px-0" aria-labelledby="home-tales">
   <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Блоги та', accent: 'відео', id: 'home-tales', variant: :quiet, margin_class: 'mb-5') do %>
     <div class="flex shrink-0 items-center gap-3 sm:gap-4">
       <%= link_to 'Блоги', tales_path, turbo_drive_visit_data.merge(class: catalog_link_class) %>

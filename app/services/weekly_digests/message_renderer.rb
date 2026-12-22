@@ -29,7 +29,8 @@ module WeeklyDigests
         chapters_this_week_section,
         top_chapter_section,
         top_fiction_readers_section,
-        random_active_fiction_section
+        random_active_fiction_section,
+        raid_section
       ].compact_blank.join("\n\n")
     end
 
@@ -58,6 +59,10 @@ module WeeklyDigests
       return if stats.featured_fiction.blank?
 
       "📚 <b>варте уваги - </b>#{fiction_title_link(stats.featured_fiction)}"
+    end
+
+    def raid_section
+      Pokemons::Raids::DigestCopy.call.presence
     end
 
     def chapter_title_link(chapter)

@@ -8,6 +8,7 @@ class Scanlator < ApplicationRecord
   extend FriendlyId
 
   normalizes_squished :title, :description, :notice, :telegram_id
+  normalizes :telegram_id, with: ->(value) { value.to_s.delete_prefix('@').presence }
 
   friendly_id :slug_candidates
 
@@ -27,6 +28,9 @@ class Scanlator < ApplicationRecord
 
   has_many :scanlator_users, dependent: :destroy
   has_many :users, through: :scanlator_users
+  has_many :scanlator_chapter_posts, dependent: :delete_all
+
+  after_commit :stamp_existing_releases_on_channel_connect, on: %i[create update]
 
   validates :avatar, :banner, presence: true
   validates :description, length: { minimum: 3, maximum: 255 }, allow_blank: true
@@ -80,6 +84,14 @@ class Scanlator < ApplicationRecord
 
     errors.add(:base, 'Перш ніж видалити - приберіть всі пов\'язані з командою твори та розділи!')
     throw(:abort)
+  end
+
+  def stamp_existing_releases_on_channel_connect
+    return unless saved_change_to_telegram_id?
+    return if telegram_id.blank?
+    return if telegram_id_before_last_save.present?
+
+    Scanlators::StampExistingReleases.call(self)
   end
 
   def cleanup_member_ids

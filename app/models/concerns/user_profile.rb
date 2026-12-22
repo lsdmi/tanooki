@@ -19,7 +19,13 @@ module UserProfile
   end
 
   def profile_recent_comments
-    comments.order(created_at: :desc).includes(:commentable).limit(3)
+    records = comments.order(created_at: :desc).includes(:commentable).limit(3).load
+    chapters = records.filter_map { |comment| comment.commentable if comment.commentable.is_a?(Chapter) }
+    return records if chapters.empty?
+
+    # Chapter titles read fiction; a polymorphic includes(:commentable) does not load it.
+    ActiveRecord::Associations::Preloader.new(records: chapters, associations: :fiction).call
+    records
   end
 
   def profile_recent_readings
@@ -38,13 +44,15 @@ module UserProfile
       victories: battle_victory_count,
       total_battles: battle_total_count,
       user_rating: dex_leader_rank,
-      season_results: profile_season_results
+      badges: profile_badges
     }
   end
 
-  # Newest closed season first; only seasons the trainer fought in.
-  def profile_season_results
-    season_results.includes(:pokemon_season).joins(:pokemon_season).order('pokemon_seasons.number DESC')
+  # Raid and season marks, oldest first, by the day each one was awarded.
+  def profile_badges
+    raids = pokemon_raid_badges.includes(:pokemon).map { |badge| [:raid, badge, badge.created_at] }
+    seasons = season_results.includes(:pokemon_season).map { |result| [:season, result, result.created_at] }
+    (raids + seasons).sort_by { |(_, _, at)| at }.map { |(kind, record, _)| [kind, record] }
   end
 
   def battle_victory_count

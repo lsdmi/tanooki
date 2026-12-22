@@ -24,8 +24,6 @@ export default class extends Controller {
     const nextPath = slug ? `${this.pathValue}/${slug}` : this.pathValue
     const current = new URL(window.location.href)
     const dest = new URL(nextPath, window.location.origin)
-    const pane = current.searchParams.get("pane")
-    if (pane) dest.searchParams.set("pane", pane)
     dest.hash = current.hash
 
     const next = `${dest.pathname}${dest.search}${dest.hash}`

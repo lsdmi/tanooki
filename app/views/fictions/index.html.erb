@@ -9,7 +9,7 @@
              goto_path: (@index_presenter.showcase_rotatable? ? goto_fiction_showcase_fictions_path : nil) %>
 
   <div class="relative z-10 <%= @index_presenter.showcase.present? ? 'pb-6 md:pb-8' : 'py-6 md:py-8' %>">
-    <div class="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto w-full max-w-screen-xl px-3 sm:px-4 2xl:px-0">
     <% if current_content_filter.active? %>
       <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
     <% end %>

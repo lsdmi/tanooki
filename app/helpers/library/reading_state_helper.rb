@@ -13,10 +13,6 @@ module Library
       ReadingState.fiction_epub_download_support(fiction, viewer: viewer)
     end
 
-    def continue_reading_for(reading, viewer: current_user)
-      ContinueReadingPresenter.new(reading, viewer:)
-    end
-
     # Guests' fiction page CTA is cached for everyone, so `guest-continue` swaps in «Продовжити» from the reading
     # record on their device. It needs the latest listable chapter to tell «Все прочитано» (keep «Читати»).
     # The record has no chapter number, so the guest label is «Продовжити» without one.

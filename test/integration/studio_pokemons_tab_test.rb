@@ -53,7 +53,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     assert_select '[aria-label=Арена]'
   end
 
-  test 'folded party is an overlapping dock and details keep a quiet stat line' do
+  test 'folded party is a dock and details keep a quiet stat line' do
     user = users(:user_one)
     strip = [user.user_pokemons.size, 5].min
     sign_in user
@@ -61,45 +61,73 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     get tab_studio_path('pokemons')
 
     assert_select '#pokemon-data-screen [data-panel-fold-target=closed] button', count: strip
+    assert_select '#pokemon-data-screen [data-panel-fold-target=closed].gap-1'
     assert_select '#pokemon-details p[data-panel-fold-target=closed]', text: /витривалість/
   end
 
-  test 'the tab renders five labeled panes' do
+  test 'the tab keeps arena and party on one page' do
     sign_in users(:user_one)
 
     get tab_studio_path('pokemons')
 
-    assert_select '[role=tablist] [role=tab]', count: 5
+    assert_select '[aria-label=Арена]'
+    assert_select '#pokemon-data-screen'
+    assert_select '[role=tablist]', count: 0
   end
 
-  test 'pane query opens inventory instead of arena' do
+  test 'quests, inventory and top start closed' do
     sign_in users(:user_one)
 
-    get studio_index_path(tab: 'pokemons', pane: 'inventory')
+    get tab_studio_path('pokemons')
 
-    assert_select '#pokemon-pane-inventory:not([hidden])'
-    assert_select '#pokemon-pane-arena[hidden]'
-    assert_select '#pokemon-tab-inventory[aria-selected=true]'
+    assert_select 'details#pokemon-quests:not([open])'
+    assert_select 'details#pokemon-inventory:not([open])'
+    assert_select 'details#pokemon-top:not([open])'
   end
 
-  test 'default arena pane defers bag shop and dex frames until selected' do
+  test 'the studio header shows dex completion' do
+    sign_in users(:user_one)
+    completion = Pokemons::Dex.completion(users(:user_one))
+
+    get tab_studio_path('pokemons')
+
+    assert_includes response.body, I18n.t('pokemons.dex.completion', caught: completion.caught, total: completion.total)
+  end
+
+  test 'open query expands inventory' do
+    sign_in users(:user_one)
+
+    get studio_index_path(tab: 'pokemons', open: 'inventory')
+
+    assert_select 'details#pokemon-inventory[open]'
+    assert_select '[aria-label=Арена]'
+  end
+
+  test 'closed folds defer bag, shop and top frames' do
     sign_in users(:user_one)
 
     get tab_studio_path('pokemons')
 
     assert_select "turbo-frame#pokemon-bag:not([src])[data-lazy-src='#{pokemon_bag_path}']"
     assert_select "turbo-frame#pokemon-shop:not([src])[data-lazy-src='#{pokemon_shop_path}']"
-    assert_select "turbo-frame#pokemon-dex:not([src])[data-lazy-src='#{pokemon_dex_path}']"
+    assert_select "turbo-frame#pokemon-top-trainers-frame:not([src])[data-lazy-src='#{pokemon_top_trainers_path}']"
   end
 
-  test 'inventory pane sets src on bag and shop frames' do
+  test 'the studio tab has no dex grid' do
     sign_in users(:user_one)
 
-    get studio_index_path(tab: 'pokemons', pane: 'inventory')
+    get tab_studio_path('pokemons')
+
+    assert_select 'turbo-frame#pokemon-dex', count: 0
+  end
+
+  test 'open inventory sets src on bag and shop frames' do
+    sign_in users(:user_one)
+
+    get studio_index_path(tab: 'pokemons', open: 'inventory')
 
     assert_select "turbo-frame#pokemon-bag[src='#{pokemon_bag_path}']"
     assert_select "turbo-frame#pokemon-shop[src='#{pokemon_shop_path}']"
-    assert_select 'turbo-frame#pokemon-dex:not([src])'
   end
 
   test 'bag endpoint renders trainer items inside the pokemon-bag turbo frame' do

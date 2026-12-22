@@ -14,6 +14,11 @@ module Pokemons
     ENCOUNTER_DELAY = 8.hours
     # A pair that fought this recently (either side attacking) plays unranked.
     RANKED_REMATCH_GAP = 24.hours
+    # Profile challenges ignore the 4 h battle rest. The minute rate limit stops bursts; this cap stops an
+    # experience farm, because a friendly fight still grants battle experience.
+    FRIENDLY_CHALLENGE_DAILY_CAP = 10
+    # A second POST for the same pair inside this window is a double tap, not a new challenge.
+    FRIENDLY_CHALLENGE_DEBOUNCE = 5.seconds
     # Opponents are trainers who attacked, caught or trained this recently. Being attacked does not count: a trainer
     # who left would otherwise stay "active" from the battles they are offered for. Seasons are a separate clock
     # (two calendar months); this window only gates who Matchmaker offers.
@@ -35,5 +40,16 @@ module Pokemons
     # Catch-and-release is not a farm: the season lock blocks a second payout for that line.
     RELEASE_BASE = 5
     RELEASE_CANDY_CAP = 50
+    # Engine HP is base^0.2, so the stored snapshot base_hp is raised until combat HP is this many times official.
+    RAID_BOSS_HP_FACTOR = 8
+    RAID_BOSS_EXPERIENCE = 100
+    # Shared bar: last week's raiders times this, scaled by the boss combat HP against Zapdos.
+    RAID_HP_PER_ACTIVE = 4_000
+    RAID_REFERENCE_BASE_HP = 90
+    # One free attack a day, plus one per newly completed chapter, capped.
+    RAID_EXTRA_ATTACK_DAILY_CAP = 3
+    RAID_ATTACK_CANDIES = 1
+    # A beaten boss stays out of the pool for a year. An escaped boss can return sooner.
+    RAID_BOSS_LOCK = 52.weeks
   end
 end

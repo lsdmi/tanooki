@@ -34,6 +34,7 @@ class ScanlatorsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select '#scanlator_notice'
     assert_select 'p', text: /профілі команди/
+    assert_select 'a[href=?]', 'https://t.me/BakaInUaBot', text: '@BakaInUaBot'
   end
 
   test 'edit form exposes notice field id and helper text' do

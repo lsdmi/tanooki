@@ -7,10 +7,6 @@ module Scanlators
       ShowPresenter.invalidate_for_scanlators(scanlator_ids)
     end
 
-    def self.for_chapter(chapter)
-      for_scanlator_ids(chapter.scanlator_ids)
-    end
-
     def self.for_fiction(fiction)
       return if fiction.nil?
 

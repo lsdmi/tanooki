@@ -15,10 +15,8 @@ module Root
       card = home_videos_grid_promo_card(:community)
       expected = {
         banner_class: 'community-banner',
-        title: 'Telegram-спільнота',
         button_label: 'Telegram-канал',
-        href: telegram_site_url,
-        visual: 'root/prefooter/promo/telegram_visual'
+        href: telegram_site_url
       }
 
       assert_equal expected, card.slice(*expected.keys)
@@ -28,13 +26,11 @@ module Root
       card = home_videos_grid_promo_card(:buymeacoffee)
       expected = {
         banner_class: 'buymeacoffee-banner',
-        title: 'Підтримайте Баку',
         button_label: 'Buy Me a Coffee',
         href: buymeacoffee_site_url
       }
 
       assert_equal expected, card.slice(*expected.keys)
-      assert_not card.key?(:visual)
     end
   end
 end

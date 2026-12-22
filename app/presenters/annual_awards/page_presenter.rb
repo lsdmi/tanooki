@@ -57,12 +57,6 @@ module AnnualAwards
       @category_awards ||= [debut_award, *genre_awards].compact
     end
 
-    def new_fiction_rows
-      @new_fiction_rows ||= @summary.dig('new_fictions', 'top').each_with_index.map do |entry, index|
-        fiction_row(entry, index + 1, metric: nil)
-      end
-    end
-
     def empty?
       stats.empty? && team_rows.empty? && fiction_rows.empty? && category_awards.empty?
     end

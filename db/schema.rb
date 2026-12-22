@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_180000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -662,6 +662,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
     t.integer "rating_delta_attacker", limit: 2, null: false
     t.integer "rating_delta_defender", limit: 2, null: false
     t.boolean "ranked", default: true, null: false
+    t.boolean "friendly", default: false, null: false
     t.bigint "pokemon_season_id"
     t.datetime "created_at", null: false
     t.index ["attacker_id", "created_at"], name: "index_pokemon_battles_on_attacker_id_and_created_at"
@@ -711,6 +712,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
     t.index ["user_id"], name: "index_pokemon_line_releases_on_user_id"
   end
 
+  create_table "pokemon_raid_badges", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "pokemon_id", null: false
+    t.bigint "pokemon_raid_id", null: false
+    t.datetime "created_at", null: false
+    t.string "tier", default: "join", null: false
+    t.index ["pokemon_id"], name: "index_pokemon_raid_badges_on_pokemon_id"
+    t.index ["pokemon_raid_id"], name: "index_pokemon_raid_badges_on_pokemon_raid_id"
+    t.index ["user_id", "pokemon_id"], name: "index_pokemon_raid_badges_on_user_and_pokemon", unique: true
+    t.index ["user_id"], name: "index_pokemon_raid_badges_on_user_id"
+  end
+
+  create_table "pokemon_raids", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "pokemon_id", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.integer "hp_total", null: false
+    t.integer "damage_dealt", default: 0, null: false
+    t.datetime "settled_at"
+    t.boolean "won", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pokemon_id"], name: "index_pokemon_raids_on_pokemon_id"
+    t.index ["starts_at"], name: "index_pokemon_raids_on_starts_at", unique: true
+  end
+
   create_table "pokemon_seasons", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.integer "number", null: false
     t.date "starts_on", null: false
@@ -750,8 +777,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
     t.boolean "wild", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "raid_only", default: false, null: false
     t.index ["line_root_id"], name: "index_pokemons_on_line_root_id"
     t.index ["name"], name: "index_pokemons_on_name", unique: true
+    t.index ["raid_only"], name: "index_pokemons_on_raid_only"
   end
 
   create_table "publication_tags", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -782,6 +811,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
     t.index ["slug"], name: "index_publications_on_slug", unique: true
     t.index ["user_id"], name: "index_publications_on_user_id"
     t.index ["views"], name: "index_publications_on_views"
+  end
+
+  create_table "raid_attacks", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "pokemon_raid_id", null: false
+    t.bigint "user_id", null: false
+    t.integer "damage", null: false
+    t.bigint "seed", null: false
+    t.json "attacker_team", null: false
+    t.json "defender_team", null: false
+    t.json "events", null: false
+    t.datetime "created_at", null: false
+    t.index ["pokemon_raid_id", "user_id", "created_at"], name: "index_raid_attacks_on_raid_user_created"
+    t.index ["pokemon_raid_id"], name: "index_raid_attacks_on_pokemon_raid_id"
+    t.index ["user_id", "created_at"], name: "index_raid_attacks_on_user_and_created"
+    t.index ["user_id"], name: "index_raid_attacks_on_user_id"
   end
 
   create_table "reading_chapter_reads", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -842,6 +886,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
     t.integer "bytes_p95", null: false
     t.datetime "created_at", null: false
     t.index ["period_start", "endpoint"], name: "index_request_stats_on_period_start_and_endpoint"
+  end
+
+  create_table "scanlator_chapter_posts", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "scanlator_id", null: false
+    t.bigint "chapter_id", null: false
+    t.datetime "posted_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chapter_id"], name: "index_scanlator_chapter_posts_on_chapter_id"
+    t.index ["scanlator_id", "chapter_id"], name: "index_scanlator_chapter_posts_on_scanlator_and_chapter", unique: true
+    t.index ["scanlator_id"], name: "index_scanlator_chapter_posts_on_scanlator_id"
   end
 
   create_table "scanlator_users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -1319,12 +1374,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
   add_foreign_key "pokemon_line_releases", "pokemon_seasons", on_delete: :cascade
   add_foreign_key "pokemon_line_releases", "pokemons", column: "line_root_id", on_delete: :cascade
   add_foreign_key "pokemon_line_releases", "users", on_delete: :cascade
+  add_foreign_key "pokemon_raid_badges", "pokemon_raids"
+  add_foreign_key "pokemon_raid_badges", "pokemons"
+  add_foreign_key "pokemon_raid_badges", "users"
+  add_foreign_key "pokemon_raids", "pokemons"
   add_foreign_key "pokemon_type_relations", "pokemon_types"
   add_foreign_key "pokemon_type_relations", "pokemons"
   add_foreign_key "pokemons", "pokemons", column: "line_root_id"
   add_foreign_key "publication_tags", "publications"
   add_foreign_key "publication_tags", "tags"
   add_foreign_key "publications", "users", on_delete: :cascade
+  add_foreign_key "raid_attacks", "pokemon_raids"
+  add_foreign_key "raid_attacks", "users"
   add_foreign_key "reading_chapter_reads", "chapters", on_delete: :cascade
   add_foreign_key "reading_chapter_reads", "fictions", on_delete: :cascade
   add_foreign_key "reading_chapter_reads", "users", on_delete: :cascade
@@ -1332,6 +1393,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
   add_foreign_key "reading_progresses", "chapters", on_delete: :cascade
   add_foreign_key "reading_progresses", "fictions", on_delete: :cascade
   add_foreign_key "reading_progresses", "users", on_delete: :cascade
+  add_foreign_key "scanlator_chapter_posts", "chapters", on_delete: :cascade
+  add_foreign_key "scanlator_chapter_posts", "scanlators", on_delete: :cascade
   add_foreign_key "scanlator_users", "scanlators"
   add_foreign_key "scanlator_users", "users"
   add_foreign_key "season_results", "pokemon_seasons"

@@ -50,6 +50,12 @@ class RecurringScheduleTest < ActiveSupport::TestCase
     assert_equal '20:00', kyiv(task.next_time).strftime('%H:%M')
   end
 
+  test 'team channel posts are detected every five minutes' do
+    task = @tasks.fetch('detect_team_chapter_posts')
+
+    assert_equal 'Scanlators::DetectChapterPostsJob', task.class_name
+  end
+
   private
 
   def kyiv(time)

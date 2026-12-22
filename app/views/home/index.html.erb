@@ -4,7 +4,7 @@
     <%= render 'root/hero' %>
   </div>
 
-  <section class="relative z-10 mx-auto w-full max-w-[96rem] px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 lg:px-8 lg:pt-14">
+  <section class="relative z-10 mx-auto w-full max-w-screen-xl px-3 pb-4 pt-8 sm:px-4 sm:pb-6 sm:pt-10 lg:pt-14 2xl:px-0">
     <div class="mb-8">
       <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'home-popular-ranobe', variant: :quiet, margin_class: 'mb-5') do %>
         <%= render 'home/section_more_link', path: fictions_path %>
@@ -39,7 +39,7 @@
              top_tale: @top_tale,
              videos: @videos %>
 
-  <section class="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <section class="mx-auto w-full max-w-screen-xl px-3 sm:px-4 2xl:px-0">
     <%= render 'shared/adsense_home_videos_grid' %>
   </section>
 </div>

@@ -10,7 +10,6 @@ module Publications
       Rails.cache.write(PublicCache.show_key(publication.slug), 'show-slug')
       Rails.cache.write(PublicCache::HIGHLIGHTS_KEY, ['stale'])
       Rails.cache.write(PublicCache::EXCLUDING_HIGHLIGHTS_KEY, ['stale'])
-      Rails.cache.write(PublicCache::POPULAR_BLOGS_KEY, ['stale'])
       Rails.cache.write(PublicCache::TOP_TALE_KEY, publication.id)
 
       PublicCache.bust(publication)

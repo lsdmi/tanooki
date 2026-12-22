@@ -6,10 +6,6 @@ module Reading
     DESTROY_STATUS = 'destroy'
     ALLOWED_STATUSES = (ReadingProgress.statuses.keys + [DESTROY_STATUS]).freeze
 
-    def self.allowed_status?(status)
-      normalize_status(status).present?
-    end
-
     def self.normalize_status(status, default: nil)
       key = status.to_s.presence || default
       return nil if key.nil?

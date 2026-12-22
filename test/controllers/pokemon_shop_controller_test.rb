@@ -27,7 +27,7 @@ class PokemonShopControllerTest < ActionDispatch::IntegrationTest
       post pokemon_shop_path, params: { item_key: 'incense' }
     end
 
-    assert_redirected_to studio_index_path(tab: 'pokemons', pane: 'inventory')
+    assert_redirected_to studio_index_path(tab: 'pokemons', open: 'inventory')
     assert_equal 0, @user.trainer_profile.reload.candies
   end
 end

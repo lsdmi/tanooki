@@ -17,14 +17,27 @@
     </li>
   </ul>
 
-  <% if @season_results.any? %>
+  <% if Pokemons::FriendlyChallenge.available?(current_user, @user) %>
+    <%# items-center would size the hint to its full line and shove the button past the viewport. %>
+    <div class="mt-6 flex w-full min-w-0 flex-col items-stretch gap-2 border-t border-line/60 pt-4">
+      <div class="flex justify-center">
+        <%= button_to t('profiles.pokemon_stats.challenge'),
+                      pokemon_challenge_profile_path(@user.sqid),
+                      method: :post,
+                      form: { data: { turbo_frame: '_top' } },
+                      class: 'max-w-full border border-line/70 bg-main px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-brand/60 hover:text-fg-brand' %>
+      </div>
+      <p class="w-full text-center text-xs text-pretty text-fg-muted"><%= t('profiles.pokemon_stats.challenge_hint') %></p>
+    </div>
+  <% end %>
+
+  <% if @badges.present? %>
     <div class="mt-6 border-t border-line/60 pt-4">
-      <h3 class="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-brand"><%= t('pokemons.seasons.section') %></h3>
-      <ul class="grid gap-x-10 sm:grid-cols-2">
-        <% @season_results.each do |result| %>
-          <li class="flex items-center justify-between gap-4 border-b border-line/50 py-2.5 text-sm last:border-b-0">
-            <span class="font-medium text-fg"><%= season_label(result.pokemon_season) %></span>
-            <span class="text-right text-fg-secondary"><%= season_result_badge(result) %></span>
+      <h3 class="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-brand"><%= t('profiles.pokemon_stats.badges') %></h3>
+      <ul class="flex flex-wrap gap-2">
+        <% @badges.each do |kind, record| %>
+          <li class="border border-line/70 px-2 py-1 text-xs text-fg-secondary">
+            <%= kind == :raid ? raid_victory_badge(record) : season_victory_badge(record) %>
           </li>
         <% end %>
       </ul>

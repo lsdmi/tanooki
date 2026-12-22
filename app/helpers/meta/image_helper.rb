@@ -54,10 +54,6 @@ module Meta
       asset_path('psyduck_background.webp')
     end
 
-    def results_cover
-      meta_assign(:results)&.first&.cover
-    end
-
     def path_to_cover
       cover_by_path.fetch(request.path, -> { profile_or_default_cover }).call
     end

@@ -1,5 +1,5 @@
 <%# locals: (items:, pokemons:, lure_types:) %>
-<%# Forms break out of the bag frame so redirects reload Studio (hash → inventory) instead of nesting. %>
+<%# Forms break out of the bag frame so redirects reload Studio with inventory open instead of nesting. %>
 <% top = { data: { turbo_frame: '_top' } } %>
 <% if items.blank? %>
   <p class="text-sm/5 text-fg-subtle"><%= t('pokemons.items.bag_empty') %></p>

@@ -8,8 +8,10 @@
         <div class="relative shrink-0">
           <span class="pointer-events-none absolute -inset-8 rounded-full bg-amber-300/10 blur-3xl" aria-hidden="true"></span>
           <div class="home-medallion relative size-28 overflow-hidden rounded-full bg-surface-strong sm:size-36 md:size-40">
-            <%= image_tag avatar_image_url(@user.avatar.image),
+            <%= image_tag profile_avatar_url(@user.avatar.image),
                           alt: @user.name,
+                          width: 160,
+                          height: 160,
                           class: 'size-full object-cover' %>
           </div>
         </div>

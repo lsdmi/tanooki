@@ -43,6 +43,8 @@ class User < ApplicationRecord
   has_many :trainer_items, dependent: :delete_all
   has_many :candy_transactions, dependent: :delete_all
   has_many :season_results, dependent: :delete_all
+  has_many :pokemon_raid_attacks, class_name: 'PokemonRaidAttack', dependent: :delete_all
+  has_many :pokemon_raid_badges, dependent: :delete_all
 
   has_many :api_tokens, dependent: :destroy
   has_many :scanlator_users, dependent: :destroy

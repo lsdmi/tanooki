@@ -2,7 +2,7 @@
 
 module Layout
   # Composes layout helpers: page context, stylesheets, adult gate,
-  # SweetAlert, flash toasts, fragment cache keys, lazy backgrounds.
+  # SweetAlert, flash toasts, fragment cache keys, decoration backgrounds.
   module Helper
     include PageContextHelper
     include StylesheetsHelper

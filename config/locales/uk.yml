@@ -480,7 +480,6 @@ uk:
   feature_requests:
     created: Ідею надіслано. Дякуємо!
   site_credits:
-    balance: "Кредити Баки: %{count}"
     rate_blurb: "1 кредит ≈ %{uah} грн"
     uah_equivalent: "≈ %{uah} грн"
     reasons:
@@ -532,6 +531,9 @@ uk:
       battles: Вдалі Виклики
       rank: Рейтинг
       loading: Завантаження статистики…
+      challenge: Дружній виклик
+      challenge_hint: Без рейтингу й без перерви арени. До десяти викликів на день.
+      badges: Значки
   content_filters:
     title: Що показувати
     hint: Твори не зникають з Баки — ви просто не бачите їх у списках. Пряме посилання працює.
@@ -586,8 +588,6 @@ uk:
       many: "%{count} творів"
       other: "%{count} творів"
     search_placeholder: Назва, автор чи англійська назва...
-    view_grid: Сіткою
-    view_list: Списком
     empty:
       none: Нічого не знайдено
       search_title: Нічого не знайшлося за «%{query}»
@@ -1710,7 +1710,6 @@ uk:
       title: Підтримати команду
       description: Допоможемо створити та перекласти ще більше захоплюючих історій рідною мовою!
       support: Підтримати через %{service}
-      mascot_alt: Бака — маскот платформи
     reader_resume_banner:
       label: Продовжити читання
       resume: Продовжити з %{percent}%
@@ -1898,6 +1897,13 @@ uk:
     alerts:
       battle_unavailable: Ця сутичка наразі неможлива. Спробуйте пізніше чи оберіть іншого опонента.
       rate_limited: Забагато спроб. Зачекайте хвилину й спробуйте ще раз.
+      challenge_self: Не можна кинути виклик самому собі.
+      challenge_no_party: Для виклику потрібні покемони в обох тренерів.
+      challenge_daily_cap: Сьогодні вже зіграно достатньо дружніх викликів.
+      challenge_busy: Зачекайте мить і спробуйте ще раз.
+      raid_closed: Рейд зараз не відкритий.
+      raid_no_party: Спіймайте покемона, щоб бити рейд-боса.
+      raid_spent: Сьогодні атаки на боса вже використані.
       reroll_used: Нового суперника можна обрати раз на 4 години.
       training_unavailable: Ця дія наразі неможлива. Спробуйте пізніше.
       team_unavailable: Не вдалося зберегти склад. Спробуйте ще раз.
@@ -1908,6 +1914,7 @@ uk:
         many: Бій завершено за %{count} раундів!
         other: Бій завершено за %{count} раунду!
       unranked: Товариський бій — ці тренери вже зустрічалися протягом доби, тож рейтинг не змінився.
+      friendly: Дружній виклик — рейтинг не змінився.
       share_label: Бій
       share_title: '%{winner} перемагає %{loser}'
       share_link: Відкрити бій
@@ -1986,27 +1993,11 @@ uk:
         many: "%{count} поразок"
         other: "%{count} поразки"
     panes:
-      nav: Розділи покемонів
-      arena: Арена
-      party: Команда
       inventory: Інвентар
-      dex: Декс
-      progress: Прогрес
     dex:
       title: Покедекс
-      back: До студії
-      open_full: Відкрити повний декс
-      all: Усі
       loading: Завантаження…
-      filters: Фільтр за типом
       completion: "%{caught}/%{total}"
-      type_completion: "%{label} · %{caught}/%{total}"
-      unknown: "???"
-      empty_type: Немає видів цього типу.
-      states:
-        unknown: Невідомий
-        seen: Бачили
-        caught: Спіймано
 
     daily_quests:
       headline: Місії
@@ -2143,9 +2134,18 @@ uk:
       stamina: [Дуже низька, Низька, Середня, Висока, Дуже висока]
       strike: [Дуже слабкий, Слабкий, Середній, Сильний, Дуже сильний]
     seasons:
-      badge: "%{title} · #%{place}"
-      blurb: Ловіть на сторінках сайту, тренуйте команду й бийтеся — місце в топі цього сезону вирішується зараз.
-      eyebrow: Поточний сезон
+      badges:
+        champion: "Чемпіон %{circle} · %{year}"
+        podium: "П'єдестал %{circle} · %{year}"
+        ten: "Десятка %{circle} · %{year}"
+        fighter: "Боєць %{circle} · %{year}"
+      circles:
+        winter: зимового кола
+        spring: весняного кола
+        sun: кола сонця
+        summer: літнього кола
+        autumn: осіннього кола
+        frost: кола морозу
       label: "Сезон %{number} · %{range}"
       standing: "%{title} · #%{place}"
       months:
@@ -2162,16 +2162,65 @@ uk:
         11: листопад
         12: грудень
       range: "%{from}–%{to}"
-      section: Сезони
     top:
+      headline: Топ тренерів
       empty: Тут з’являться найсильніші тренери, щойно хтось проведе бій.
       join: Проведіть бій, щоб потрапити в топ.
-      subtitle: Хто бився в цьому сезоні
     titles: [Новачок, Юнак, Мандрівник, Тренер, Власник значка, Досвідчений тренер, Крутий тренер, Лідер стадіону,
              Претендент ліги, Майстер покемонів, Елітна четвірка, Чемпіон]
     training:
       experience: "%{name} набув нового бойового досвіду!"
       level: "%{name} набув нового якісного рівня!"
+    raid:
+      title: Рейд тижня
+      hp: Спільне HP
+      attack: Бити боса
+      hint: Одна атака на день, плюс по одній за прочитаний сьогодні розділ (до трьох додаткових). Команда б’ється, доки не впаде; шкода йде в спільну шкалу.
+      attacks_left:
+        one: Залишилась %{count} атака
+        few: Залишилось %{count} атаки
+        many: Залишилось %{count} атак
+        other: Залишилось %{count} атаки
+      own: Твоя шкода
+      prize: "Приз, якщо бос впаде"
+      prize_won: Приз
+      next_prize: "До призу «%{name}» ще %{damage} шкоди"
+      tiers:
+        join: Участь
+        hit: Удар
+        strike: Пробив
+      leaders: Найбільше шкоди
+      open_until: "До %{time}"
+      won: Боса переможено. Учасники отримали нагороду.
+      escaped: Бос утік. Цього тижня нагороди немає.
+      struck: "Команда завдала %{damage} шкоди."
+      badges:
+        join: "Вистояв проти %{name}"
+        hit: "Ударив %{name}"
+        strike: "Переміг %{name}"
+      badge_names:
+        artikuno: Артікуно
+        zapdos: Запдоса
+        moltres: Молтреса
+        miutu: "М'юту"
+        miu: "М'ю"
+        mega-venusaur: Мегавінузавра
+        mega-charizard-x: "Мегачаризарда X"
+        mega-charizard-y: "Мегачаризарда Y"
+        mega-blastoise: Мегабластойза
+        mega-beedrill: Мегабідріла
+        mega-alakazam: Мегаалаказама
+        mega-slowbro: Мегаслоубро
+        mega-gengar: Мегаґенґара
+        mega-kangaskhan: Мегакенґасхана
+        mega-pinsir: Мегапінсира
+        mega-gyarados: Мегаґярадоса
+        mega-aerodactyl: Мегааеродактиля
+        mega-mewtwo-x: "Мегам'юту X"
+        mega-mewtwo-y: "Мегам'юту Y"
+        pikachu-ash: "Пікачу Еша"
+        pikachu-rockstar: "Пікачу рок-зірку"
+        pikachu-libre: "Пікачу Лібре"
     types:
       normal: Звичайний
       fire: Вогняний
@@ -2216,6 +2265,12 @@ uk:
   scanlators:
     new:
       chapter_hint: Щоб додавати розділи, потрібна команда — навіть якщо ви перекладаєте самі. Після створення команди ви повернетеся до нового розділу.
+    form:
+      telegram_id_hint_html: Реліз піде в цей канал. Знайдіть %{bot} і додайте адміном з правом публікувати.
+    telegram_post:
+      button: Читати
+      support_button: Підтримати
+      footer: "<b>💛 Дякуємо, що читаєте з нами!</b>"
     notices:
       create_success: Команду додано, час додати ваші твори.
       create_success_chapter: Команду додано. Тепер можна додати розділ.

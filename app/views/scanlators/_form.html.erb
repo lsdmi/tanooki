@@ -47,9 +47,17 @@
           <% default_member_ids = f.object.users.ids.presence || [current_user.id] %>
           <% selected_ids = params[:scanlator].present? ? params[:scanlator][:member_ids]&.reject(&:blank?) : default_member_ids %>
           <%= f.select :member_ids,
-                       options_for_select(User.order(:name).pluck(:name, :id), selected: selected_ids),
+                       options_for_select(scanlator_member_options(selected_ids), selected: selected_ids),
                        {},
-                       { data: { controller: 'slim' }, multiple: true, class: "block w-full border border-line-strong/70 bg-main p-2 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if scanlator.errors[:member_ids].any?}" } %>
+                       { multiple: true,
+                         data: {
+                           controller: 'slim-fiction-search',
+                           slim_fiction_search_url_value: member_options_scanlators_path,
+                           slim_fiction_search_placeholder_value: 'Оберіть учасників',
+                           slim_fiction_search_search_placeholder_value: 'Пошук за іменем'
+                         },
+                         class: "block w-full border border-line-strong/70 bg-main p-2 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand #{'border-status-danger-solid' if scanlator.errors[:member_ids].any?}" } %>
+          <p class="mt-1 text-xs text-fg-muted">Введіть ім'я, щоб знайти учасника</p>
           <% if scanlator.errors[:member_ids].any? %>
             <p class="mt-1 flex items-center text-xs text-status-danger-solid"><%= scanlator.errors[:member_ids].first %></p>
           <% end %>
@@ -63,6 +71,14 @@
                       input_html: { class: "#{input_class} #{'border-status-danger-solid' if scanlator.errors[:telegram_id].any?}" },
                       label: false,
                       placeholder: "ID без @ (необов'язково)" %>
+          <p class="mt-1 text-xs text-fg-muted">
+            <%= t('scanlators.form.telegram_id_hint_html',
+                  bot: link_to("@#{TelegramDigests::BOT_USERNAME}",
+                               TelegramDigests.bot_url,
+                               class: 'text-fg-brand underline-offset-2 hover:underline',
+                               target: '_blank',
+                               rel: 'noopener')) %>
+          </p>
           <% if scanlator.errors[:telegram_id].any? %>
             <p class="mt-1 text-xs text-status-danger-solid"><%= scanlator.errors[:telegram_id].first %></p>
           <% end %>

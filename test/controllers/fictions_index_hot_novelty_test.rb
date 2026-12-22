@@ -98,9 +98,8 @@ class FictionsIndexHotNoveltyTest < ActionDispatch::IntegrationTest
     assert_select 'ul[aria-label="Гарячі новинки"] > li', maximum: 12
   end
 
-  test 'hot novelty looks past the badge pool so the twelve-card rail can fill' do
-    assert_operator Fictions::IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL, :>,
-                    Fictions::IndexVariablesManager::CANDIDATE_POOL
+  test 'hot novelty ranks the newest fifty titles and keys the cache by that pool' do
+    assert_equal 50, Fictions::IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL
     assert_includes Fictions::IndexVariablesManager::POPULAR_NOVELTY_IDS_CACHE_KEY,
                     Fictions::IndexVariablesManager::POPULAR_NOVELTY_RECENT_POOL.to_s
   end

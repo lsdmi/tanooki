@@ -5,6 +5,7 @@ require 'test_helper'
 module WeeklyDigests
   class MessageRendererTest < ActiveSupport::TestCase
     include WeeklyDigestFixtureHelpers
+    include RaidHelpers
 
     setup do
       @wednesday = Time.zone.parse('2026-05-07 14:00')
@@ -26,6 +27,16 @@ module WeeklyDigests
 
     test 'renders support footer' do
       assert_includes @message, 'buymeacoffee'
+    end
+
+    test 'renders the running raid when a boss is open' do
+      travel_to @wednesday do
+        create_raid_boss
+        Pokemons::Raids::EnsureCurrent.call
+        message = MessageRenderer.new(stats: Stats.build(now: @wednesday)).call
+
+        assert_includes message, 'рейд тижня'
+      end
     end
   end
 end

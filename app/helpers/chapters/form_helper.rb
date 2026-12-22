@@ -34,14 +34,5 @@ module Chapters
 
       { date: moment.strftime('%Y-%m-%d'), time: moment.strftime('%H:%M'), label: l(moment, format: :long) }
     end
-
-    # Every minute of the day (00:00–23:59, 24h labels). Includes +selected+ if it is off the list (legacy or
-    # suggested times), so the select can still show it.
-    def chapter_publish_time_select_options(selected = nil)
-      slots = (0...(24 * 60)).map { |minute| format('%<hour>02d:%<minute>02d', hour: minute / 60, minute: minute % 60) }
-      options = slots.map { |t| [t, t] }
-      options.unshift([selected, selected]) if selected.present? && slots.exclude?(selected)
-      options
-    end
   end
 end

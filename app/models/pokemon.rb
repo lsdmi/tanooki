@@ -37,6 +37,7 @@ class Pokemon < ApplicationRecord
   STARTER_DEX_IDS = [1, 4, 7].freeze
 
   scope :wild, -> { where(wild: true) }
+  scope :raid_boss, -> { where(raid_only: true) }
 
   def slug_candidates
     [

@@ -14,8 +14,7 @@ class ApplicationController < ActionController::Base
 
   # Layout helpers (recent_ranobe, etc.) are fragment-cached in the navbar;
   # avoid adding uncached per-request queries to ApplicationController without a similar cache.
-  helper_method :latest_comments, :trending_tags, :recent_ranobe, :popular_blogs, :popular_videos,
-                :adsense_allowed?
+  helper_method :latest_comments, :recent_ranobe, :adsense_allowed?
 
   helper Adsense::PlacementsHelper
 
@@ -78,10 +77,6 @@ class ApplicationController < ActionController::Base
     Search::TagCounts.call(labels, scope: scope)
   end
 
-  def trending_tags
-    Tags::Trending.new.tags
-  end
-
   def track_visit(record)
     return if turbo_prefetch_request?
     return if record.nil?
@@ -113,18 +108,6 @@ class ApplicationController < ActionController::Base
   def recent_ranobe
     Rails.cache.fetch('recent_ranobe/v2', expires_in: 1.hour) do
       Reading::RecentRanobe.call
-    end
-  end
-
-  def popular_blogs
-    Rails.cache.fetch(Publications::PublicCache::POPULAR_BLOGS_KEY, expires_in: 1.hour) do
-      Publication.published.highlights.weekly.order(views: :desc).limit(2)
-    end
-  end
-
-  def popular_videos
-    Rails.cache.fetch('popular_videos', expires_in: 1.hour) do
-      YoutubeVideo.last_month.order(views: :desc).limit(2)
     end
   end
 

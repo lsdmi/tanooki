@@ -201,7 +201,11 @@ Rails.application.routes.draw do
     resource :read_through, only: %i[create destroy], module: :fictions, path: 'reads/through'
   end
   resources :publications, except: %i[index show]
-  resources :scanlators
+  resources :scanlators do
+    collection do
+      get :member_options
+    end
+  end
   resources :bookshelves, param: :sqid do
     collection do
       get :fiction_options
@@ -248,6 +252,7 @@ Rails.application.routes.draw do
   resources :profiles, only: :show, param: :id, path: 'profile' do
     member do
       get :pokemon_stats
+      post :pokemon_challenge, to: 'pokemon_challenges#create'
     end
   end
 
@@ -299,7 +304,7 @@ Rails.application.routes.draw do
   get '/awards/:year', to: 'annual_awards#show', as: :annual_awards, constraints: { year: /\d{4}/ }
 
   get '/pokemon/wild', to: 'wild_encounters#show', as: :wild_encounter
-  get '/pokemon/dex', to: 'pokemon_dex#show', as: :pokemon_dex
+  get '/pokemon/dex', to: redirect('/studio/pokemons')
   get '/pokemon/bag', to: 'pokemon_bag#show', as: :pokemon_bag
   get '/pokemon/shop', to: 'pokemon_shop#show', as: :pokemon_shop
   post '/pokemon/shop', to: 'pokemon_shop#create'
@@ -315,6 +320,7 @@ Rails.application.routes.draw do
   post :battle_start, to: 'pokemon_battles#start', as: :battle_start
   get '/pokemon/battles/:id/og.png', to: 'pokemon_battles#og', as: :pokemon_battle_og, defaults: { format: :png }
   get '/pokemon/battles/:id', to: 'pokemon_battles#show', as: :pokemon_battle
+  post '/pokemon/raid_attacks', to: 'pokemon_raid_attacks#create', as: :pokemon_raid_attacks
 
   resources :downloads, only: [] do
     member { get :epub }

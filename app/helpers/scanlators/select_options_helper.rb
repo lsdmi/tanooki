@@ -11,5 +11,12 @@ module Scanlators
     def can_manage_scanlator_members?(user, scanlator:)
       Scanlators::Authorization.new(user, scanlator).manage_members?
     end
+
+    def scanlator_member_options(selected_ids)
+      ids = Array(selected_ids).compact_blank
+      return [] if ids.empty?
+
+      User.where(id: ids).order(:name).pluck(:name, :id)
+    end
   end
 end

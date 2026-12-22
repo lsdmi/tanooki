@@ -71,24 +71,17 @@ module Meta
       assert html.include?('data-srcset=') && html.include?('data-url=') && html.include?('id="cover-image"')
     end
 
-    test 'cover_background_url returns a representation url for raster covers when variants are available' do
-      skip 'libvips not installed' unless Attachments::VariantProcessing.available?
-
-      assert_predicate @fiction.cover.blob, :variable?
-
-      assert_includes cover_background_url(@fiction.cover), '/rails/active_storage/representations'
-    end
-
     test 'avatar_image_url returns a representation url when variants are available' do
       skip 'libvips not installed' unless Attachments::VariantProcessing.available?
 
       assert_includes avatar_image_url(@fiction.cover), '/rails/active_storage/representations'
     end
 
-    test 'publication_cover_header_url returns a representation url when variants are available' do
+    test 'profile_avatar_url is a larger representation than the small avatar thumb' do
       skip 'libvips not installed' unless Attachments::VariantProcessing.available?
 
-      assert_includes publication_cover_header_url(@fiction.cover), '/rails/active_storage/representations'
+      assert_includes profile_avatar_url(@fiction.cover), '/rails/active_storage/representations'
+      assert_not_equal avatar_image_url(@fiction.cover), profile_avatar_url(@fiction.cover)
     end
 
     test 'cover_card_url falls back to blob url when variant processing is unavailable' do

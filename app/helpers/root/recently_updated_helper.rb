@@ -11,9 +11,5 @@ module Root
         { fiction: fiction, chapter: chapter }
       end
     end
-
-    def recently_updated_timestamp(chapter)
-      "#{time_ago_in_words(chapter.public_at, locale: :uk)} тому"
-    end
   end
 end

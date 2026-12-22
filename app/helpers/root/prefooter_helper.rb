@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Root
-  # Homepage prefooter promo cards below «Популярні відео».
+  # Homepage support links below «Популярні відео».
   module PrefooterHelper
     include ExternalUrls::UrlsHelper
 
@@ -10,19 +10,12 @@ module Root
     HOME_VIDEOS_GRID_PROMO_CARDS = {
       community: {
         banner_class: 'community-banner',
-        title: 'Telegram-спільнота',
-        description: 'Обговорюйте улюблені ранобе, діліться враженнями та знаходьте нових друзів.',
         button_label: 'Telegram-канал',
-        background_image: 'psyduck_background.webp',
-        button_icon: 'root/prefooter/promo/telegram_button_icon',
-        visual: 'root/prefooter/promo/telegram_visual'
+        button_icon: 'root/prefooter/promo/telegram_button_icon'
       },
       buymeacoffee: {
         banner_class: 'buymeacoffee-banner',
-        title: 'Підтримайте Баку',
-        description: 'Поміч на утримання серверів, розвиток сайту, конкурси та донати на ЗСУ.',
         button_label: 'Buy Me a Coffee',
-        background_image: 'modal-bg.webp',
         button_icon: 'root/prefooter/promo/buymeacoffee_button_icon'
       }
     }.freeze

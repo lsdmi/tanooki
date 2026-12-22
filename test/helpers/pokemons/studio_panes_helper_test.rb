@@ -7,18 +7,18 @@ module Pokemons
     include Turbo::FramesHelper
     include StudioPanesHelper
 
-    test 'active pane gets a turbo frame src' do
-      render html: pokemon_pane_frame('pokemon-bag', src: '/pokemon/bag', pane: 'inventory', pane_id: 'inventory')
+    test 'an open section gets a turbo frame src' do
+      render html: pokemon_lazy_frame('pokemon-bag', src: '/pokemon/bag', loaded: true)
 
-      assert_select 'turbo-frame#pokemon-bag[src="/pokemon/bag"][data-pane=inventory][data-lazy-src="/pokemon/bag"]'
-      assert_select 'turbo-frame#pokemon-bag[data-tabs-target=lazyFrame]'
+      assert_select 'turbo-frame#pokemon-bag[src="/pokemon/bag"][data-lazy-src="/pokemon/bag"]'
+      assert_select 'turbo-frame#pokemon-bag[data-lazy-details-target=frame]'
     end
 
-    test 'inactive pane keeps lazy-src without src' do
-      render html: pokemon_pane_frame('pokemon-dex', src: '/pokemon/dex', pane: 'arena', pane_id: 'dex')
+    test 'a closed section keeps lazy-src without src' do
+      render html: pokemon_lazy_frame('pokemon-bag', src: '/pokemon/bag')
 
-      assert_select 'turbo-frame#pokemon-dex:not([src])'
-      assert_select 'turbo-frame#pokemon-dex[data-lazy-src="/pokemon/dex"][data-pane=dex]'
+      assert_select 'turbo-frame#pokemon-bag:not([src])'
+      assert_select 'turbo-frame#pokemon-bag[data-lazy-src="/pokemon/bag"]'
     end
   end
 end

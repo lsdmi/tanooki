@@ -37,11 +37,11 @@ module Pokemons
     end
 
     def winner_name
-      battle.winner.name
+      battle.try(:winner_name) || battle.winner.name
     end
 
     def loser_name
-      (battle.attacker_won? ? battle.defender : battle.attacker).name
+      battle.try(:loser_name) || (battle.attacker_won? ? battle.defender : battle.attacker).name
     end
 
     def hp_bars? = script.hp_bars?

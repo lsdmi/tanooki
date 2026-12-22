@@ -35,26 +35,5 @@ module Chapters
 
       assert_not show_chapter_unpublish?(chapter)
     end
-
-    test 'publish time options cover every minute of the day in 24h labels' do
-      values = chapter_publish_time_select_options.map(&:last)
-
-      assert_equal 1440, values.size
-      assert_equal '00:00', values.first
-      assert_equal '23:59', values.last
-    end
-
-    test 'publish time options include a middle-of-hour minute' do
-      values = chapter_publish_time_select_options.map(&:last)
-
-      assert_includes values, '19:47'
-    end
-
-    test 'publish time options keep an off-grid selected time' do
-      options = chapter_publish_time_select_options('12:34:56')
-
-      assert_equal 1441, options.size
-      assert_equal ['12:34:56', '12:34:56'], options.first
-    end
   end
 end

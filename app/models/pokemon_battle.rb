@@ -29,14 +29,17 @@ class PokemonBattle < ApplicationRecord
     SecureRandom.random_number(1 << 63)
   end
 
-  # +rating_deltas+ by user id, or nil for an unranked battle. +season+ defaults to the open season.
-  def self.record!(teams:, seed:, result:, rating_deltas:, season: PokemonSeason.ensure_open!)
+  # +rating_deltas+ by user id, or nil for an unranked battle. The open season is attached here.
+  # +friendly+ marks a profile challenge: always unranked, and never a rating change.
+  def self.record!(teams:, seed:, result:, rating_deltas:, friendly: false)
     attacker, defender = teams.trainers
     create!(attacker:, defender:, winner: result.attacker_won? ? attacker : defender, seed:,
             engine_version: result.engine_version, events: serialize(result.events),
-            attacker_team: teams.stored(:attacker), defender_team: teams.stored(:defender), ranked: !rating_deltas.nil?,
+            attacker_team: teams.stored(:attacker), defender_team: teams.stored(:defender),
+            ranked: !rating_deltas.nil? && !friendly, friendly:,
             rating_delta_attacker: rating_deltas&.fetch(attacker.id) || 0,
-            rating_delta_defender: rating_deltas&.fetch(defender.id) || 0, pokemon_season: season)
+            rating_delta_defender: rating_deltas&.fetch(defender.id) || 0,
+            pokemon_season: PokemonSeason.ensure_open!)
   end
 
   # True when the pair already fought within Balance::RANKED_REMATCH_GAP, either side attacking.
@@ -86,6 +89,13 @@ class PokemonBattle < ApplicationRecord
 
   def legacy?
     engine_version == LEGACY_VERSION
+  end
+
+  # Friendly challenges and same-day rematches are both unranked, with different copy.
+  def rating_note_key
+    return if ranked?
+
+    friendly? ? 'pokemons.battle.friendly' : 'pokemons.battle.unranked'
   end
 
   def sqid

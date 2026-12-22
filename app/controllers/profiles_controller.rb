@@ -2,7 +2,7 @@
 
 # Public user profile pages.
 class ProfilesController < ApplicationController
-  helper Pokemons::DexHelper
+  helper Pokemons::DexHelper, Pokemons::RaidBadgeHelper, Pokemons::SeasonBadgeHelper
 
   before_action :set_user, only: %i[show pokemon_stats]
   before_action :pokemon_appearance, only: :show

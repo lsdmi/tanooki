@@ -17,6 +17,6 @@ class PokemonItemsController < ApplicationController
       habitat: params[:habitat]
     )
     flash_opts = notice ? { notice: } : { alert: t('pokemons.items.unavailable') }
-    redirect_to studio_index_path(tab: 'pokemons', pane: 'inventory'), **flash_opts
+    redirect_to studio_index_path(tab: 'pokemons', open: 'inventory'), **flash_opts
   end
 end

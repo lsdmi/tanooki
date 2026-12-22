@@ -21,8 +21,6 @@ class YoutubeVideo < ApplicationRecord
 
   validates :description, :published_at, :title, :thumbnail, :video_id, presence: true
 
-  scope :last_week, -> { where(published_at: 1.week.ago..) }
-  scope :last_month, -> { where(published_at: 1.month.ago..) }
   scope :excluding_video, lambda { |*records|
     video_ids = records.flatten.compact.filter_map do |record|
       record.is_a?(YoutubeVideo) ? record.video_id : record

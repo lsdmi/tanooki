@@ -17,7 +17,6 @@ module Adsense
     youtube_index: '4709643993',
     tales_index: '4488020825',
     tales_show: '2108203838',
-    search_index: '9203079892',
     fictions_index_top: '1743214661',
     fictions_index_mid: '6887464203',
     genres_show_top: '1140503454',
@@ -48,11 +47,6 @@ module Adsense
   CONTESTS_SHOW_BANNER_PLACEMENTS = {
     contests_show_top: 'top',
     contests_show_mid: 'mid'
-  }.freeze
-
-  CHAPTER_READER_SLOTS = {
-    top: SLOTS[:chapter_reader_top],
-    bottom: SLOTS[:chapter_reader_bottom]
   }.freeze
 
   # Up to six slot IDs for the auto-closing reader ad drawer; cycles when fewer than six.

@@ -20,38 +20,12 @@ class FictionGenrePageSkeleton
     ]
   end
 
-  def fictions_count
-    @fictions_count ||= @genre.fictions.count
-  end
-
-  def found_fictions_badge_text
-    n = fictions_count
-    formatted = ActionController::Base.helpers.number_with_delimiter(n)
-    "#{formatted} творів"
-  end
-
-  def new_releases_title
-    'Популярне ранобе'
-  end
-
-  def new_releases_subtitle
-    "Найкраще у жанрі «#{@genre.name}», відібране за переглядами та оцінками читачів."
-  end
-
   def new_releases_featured
     new_releases_ranked_cards.first(2)
   end
 
   def new_releases_thumbs
     new_releases_ranked_cards.drop(2).first(6)
-  end
-
-  def recommended_title
-    'Нові релізи'
-  end
-
-  def recommended_subtitle
-    "Нещодавні оновлення в жанрі «#{@genre.name}»."
   end
 
   def popular_top_eight_fiction_ids

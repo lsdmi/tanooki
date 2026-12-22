@@ -6,12 +6,15 @@ module Root
   class RecentlyUpdatedHelperTest < ActionView::TestCase
     include RecentlyUpdatedHelper
 
-    test 'recently_updated_timestamp uses relative time' do
-      travel_to Time.zone.parse('2026-07-13 12:00') do
-        chapter = Struct.new(:public_at).new(2.hours.ago)
+    test 'recently_updated_cards skip fictions without a latest chapter' do
+      fiction = fictions(:one)
+      chapter = chapters(:one)
 
-        assert_match(/годин.*тому\z/, recently_updated_timestamp(chapter))
-      end
+      cards = recently_updated_cards([fiction], { fiction.id => chapter })
+      skipped = recently_updated_cards([fiction], {})
+
+      assert_equal [{ fiction:, chapter: }], cards
+      assert_empty skipped
     end
   end
 end

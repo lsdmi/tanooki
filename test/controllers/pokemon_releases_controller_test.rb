@@ -20,7 +20,7 @@ class PokemonReleasesControllerTest < ActionDispatch::IntegrationTest
       post pokemon_releases_path, params: { user_pokemon_id: @release.id }
     end
 
-    assert_redirected_to studio_index_path(tab: 'pokemons', pane: 'party')
+    assert_redirected_to studio_index_path(tab: 'pokemons')
   end
 
   test 'create keeps another pokemon in the party' do

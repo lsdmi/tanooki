@@ -41,10 +41,6 @@ module Pokemons
         pool = weights.flat_map { |key, weight| [key.to_s] * weight.to_i }
         pool.sample
       end
-
-      def self.usable_keys
-        items.keys
-      end
     end
   end
 end

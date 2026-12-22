@@ -25,6 +25,10 @@ production:
     class: Pokemons::CloseSeasonJob
     schedule: "5 0 * * * Europe/Kyiv"
 
+  open_pokemon_raid:
+    class: Pokemons::RaidWeekJob
+    schedule: "10 0 * * 1 Europe/Kyiv"
+
   # Freezes last year's awards once it has closed. Pages also take the snapshot on first request.
   annual_awards_snapshot:
     class: AnnualAwards::SnapshotJob
@@ -58,6 +62,10 @@ production:
 
   detect_new_chapter_notifications:
     class: Notifications::DetectNewChaptersJob
+    schedule: "*/5 * * * * Europe/Kyiv"
+
+  detect_team_chapter_posts:
+    class: Scanlators::DetectChapterPostsJob
     schedule: "*/5 * * * * Europe/Kyiv"
 
   # Soft-delete cleanup only (no full reindex). Was Sunday 05:00 UTC; moved to 02:00 so any

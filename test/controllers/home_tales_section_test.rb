@@ -50,7 +50,7 @@ class HomeTalesSectionTest < ActionDispatch::IntegrationTest
     Search::TagCounts.stub(:call, {}) { get root_url }
 
     assert_select 'section[aria-labelledby="home-tales"].bg-surface\\/45', count: 0
-    assert_select 'section[aria-labelledby="home-tales"].max-w-\\[96rem\\]', count: 1
+    assert_select 'section[aria-labelledby="home-tales"].max-w-screen-xl', count: 1
   end
 
   test 'mixed feed labels each card as a blog or a video' do

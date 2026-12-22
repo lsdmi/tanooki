@@ -8,8 +8,8 @@ module Fictions
 
     POPULAR_NOVELTY_CACHE_EXPIRY = 24.hours
     CANDIDATE_POOL = 50
-    # Grid grew from 12 to 18 cards; keep the same 50:12 slack so filters and unread titles still fill the rail.
-    POPULAR_NOVELTY_RECENT_POOL = 75
+    # Rank the newest 50 titles; the rail still shows 12 after reads and filters.
+    POPULAR_NOVELTY_RECENT_POOL = 50
     POPULAR_NOVELTY_IDS_CACHE_KEY = "popular_novelty_ids/#{POPULAR_NOVELTY_RECENT_POOL}".freeze
     RECENT_FICTION_IDS_CACHE_KEY = "recent_fiction_ids/#{CANDIDATE_POOL}".freeze
     POPULAR_NOVELTY_FEATURED_CHAPTER_COUNT_CACHE_KEY = 'popular_novelty_featured_chapter_count'

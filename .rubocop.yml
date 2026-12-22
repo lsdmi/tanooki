@@ -37,6 +37,8 @@ Rails/SkipsModelValidations:
     # index), the notified_at stamp (no Chapter callbacks), and read stamps. Rows are built in code, not from input.
     - 'app/services/notifications/chapter_fanout.rb'
     - 'app/services/notifications/mark_read.rb'
+    # Connecting a channel stamps already-live chapters in one insert; unique pair skips duplicates.
+    - 'app/services/scanlators/stamp_existing_releases.rb'
     - 'app/services/attachments/public_publisher.rb'
     # Tests set counter caches directly: those columns are read-only for update! once the counting model loads.
     - 'test/**/*'

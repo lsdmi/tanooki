@@ -56,7 +56,8 @@ class ScanlatorsShowCatalogTest < ActionDispatch::IntegrationTest
   test 'show has no list view toggle' do
     get scanlator_path(scanlators(:one))
 
-    assert_select 'a[aria-label=?]', I18n.t('fiction_lists.view_list'), count: 0
+    assert_select 'a[aria-label="Списком"]', count: 0
+    assert_select 'a[aria-label="Сіткою"]', count: 0
   end
 
   test 'show works turbo frame returns catalog partial' do

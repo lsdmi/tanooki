@@ -21,8 +21,8 @@
       <span data-panel-fold-target="open" hidden>згорнути</span>
     <% end %>
   </div>
-  <% unless battle.ranked? %>
-    <p class="text-xs/4 text-fg-muted"><%= t('pokemons.battle.unranked') %></p>
+  <% if (note_key = battle.rating_note_key) %>
+    <p class="text-xs/4 text-fg-muted"><%= t(note_key) %></p>
   <% end %>
 
   <%= tag.div hidden: true, data: Pokemons::PanelComponent.open_target do %>

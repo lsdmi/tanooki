@@ -23,7 +23,7 @@ class FormFailureRenderTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_content
     assert_select 'form[data-turbo="false"]'
-    assert_select 'select[data-controller="slim"]'
+    assert_select 'select[data-controller="slim-fiction-search"]'
   end
 
   test 'failed scanlator update keeps slimselect stylesheet' do

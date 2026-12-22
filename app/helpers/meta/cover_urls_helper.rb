@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 module Meta
-  # Resized cover URLs for list, card, and blurred page backgrounds.
+  # Resized cover URLs for list, card, avatar, and video thumbs.
   module CoverUrlsHelper
     include Attachments::PublicUrlHelper
     include CoverCardPictureHelper
     include CoverCardDimensionsHelper
 
-    PUBLICATION_HEADER_TRANSFORMATIONS = { resize_to_limit: [1600, 600], format: :webp }.freeze
-    BACKGROUND_TRANSFORMATIONS = { resize_to_limit: [1280, 1920], format: :webp }.freeze
     AVATAR_TRANSFORMATIONS = { resize_to_limit: [128, 128], format: :webp }.freeze
+    # Profile medallion is 160 CSS px; 384 covers a 2x display without the 128 px thumb being upscaled.
+    PROFILE_AVATAR_TRANSFORMATIONS = { resize_to_limit: [384, 384], format: :webp }.freeze
     SCANLATOR_AVATAR_TRANSFORMATIONS = { resize_to_limit: [256, 256], format: :webp }.freeze
     VIDEO_THUMB_TRANSFORMATIONS = { resize_to_limit: [640, 360], format: :webp }.freeze
 
@@ -22,22 +22,18 @@ module Meta
       variant_image_url(attachment, CoverCardPresets::THUMB_TRANSFORMATIONS)
     end
 
-    def cover_background_url(attachment)
-      variant_image_url(attachment, BACKGROUND_TRANSFORMATIONS)
-    end
-
     def avatar_image_url(attachment)
       variant_image_url(attachment, AVATAR_TRANSFORMATIONS)
+    end
+
+    def profile_avatar_url(attachment)
+      variant_image_url(attachment, PROFILE_AVATAR_TRANSFORMATIONS)
     end
 
     def scanlator_avatar_url(attachment)
       return asset_path('scanlator_avatar.webp') unless attachment&.attached?
 
       variant_image_url(attachment, SCANLATOR_AVATAR_TRANSFORMATIONS) || asset_path('scanlator_avatar.webp')
-    end
-
-    def publication_cover_header_url(attachment)
-      variant_image_url(attachment, PUBLICATION_HEADER_TRANSFORMATIONS)
     end
 
     def video_thumbnail_url(thumbnail)

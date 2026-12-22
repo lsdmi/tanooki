@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Lazy shop frame and candy purchases for the Studio inventory pane.
+# Lazy shop frame and candy purchases for the Studio inventory fold.
 class PokemonShopController < ApplicationController
   include Pokemons::GameActions
 
@@ -18,6 +18,6 @@ class PokemonShopController < ApplicationController
   def create
     notice = Pokemons::Items::Buy.call(current_user, item_key: params.expect(:item_key))
     flash_opts = notice ? { notice: } : { alert: t('pokemons.shop.unavailable') }
-    redirect_to studio_index_path(tab: 'pokemons', pane: 'inventory'), **flash_opts
+    redirect_to studio_index_path(tab: 'pokemons', open: 'inventory'), **flash_opts
   end
 end

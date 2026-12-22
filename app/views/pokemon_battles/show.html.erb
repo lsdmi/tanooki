@@ -14,8 +14,8 @@
                     turbo_drive_visit_data.merge(class: 'font-medium text-fg hover:text-fg-brand') %>
         <%= battle_result_badge(!@battle.attacker_won?) %>
       </p>
-      <% unless @battle.ranked? %>
-        <p class="text-xs/4 text-fg-muted"><%= t('pokemons.battle.unranked') %></p>
+      <% if (note_key = @battle.rating_note_key) %>
+        <p class="text-xs/4 text-fg-muted"><%= t(note_key) %></p>
       <% end %>
     </header>
 

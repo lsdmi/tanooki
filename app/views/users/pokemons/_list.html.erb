@@ -24,12 +24,13 @@
     <section class="group/fold flex w-full min-w-0 flex-col items-center gap-4" data-controller="panel-fold" data-panel-fold-key-value="party"
              style="view-transition-name: pokemon-party; view-transition-class: pokemon-panel" aria-label="Команда">
       <%= tag.div data: { controller: 'pokemon-image-click', panel_fold_target: 'closed' },
-                  class: 'flex items-end justify-center' do %>
-        <% fanned.each_with_index do |user_pokemon, index| %>
+                  class: 'flex items-end justify-center gap-1' do %>
+        <% fanned.each do |user_pokemon| %>
+          <% selected = selected_pokemon&.id == user_pokemon.id %>
           <%= button_to pokemon_details_path(pokemon_id: user_pokemon),
-                aria: { pressed: selected_pokemon&.id == user_pokemon.id, label: user_pokemon.pokemon.name },
+                aria: { pressed: selected, label: user_pokemon.pokemon.name },
                 title: user_pokemon.pokemon.name,
-                style: "view-transition-name: pokemon-tile-#{user_pokemon.id}; z-index: #{fanned.size - index}",
+                style: "view-transition-name: pokemon-tile-#{user_pokemon.id}",
                 data: {
                   turbo_stream: '', 'turbo-method': :post,
                   pokemon_image_click_target: 'button',
@@ -37,17 +38,14 @@
                   pokemon_team_id_param: user_pokemon.id,
                   action: 'pokemon-image-click#select pokemon-team#assignPokemon'
                 },
-                class: class_names(
-                  'flex size-14 items-center justify-center border border-line bg-main transition-colors hover:z-20 hover:border-line-strong focus:outline-none focus-visible:ring-1 focus-visible:ring-brand aria-pressed:border-brand aria-pressed:bg-brand-subtle sm:size-16',
-                  ('-ml-1' if index.positive?)
-                ) do %>
+                class: 'flex size-14 items-center justify-center border border-line bg-main transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-1 focus-visible:ring-brand aria-pressed:border-brand aria-pressed:bg-brand-subtle sm:size-16' do %>
             <%= pokemon_sprite_tag(user_pokemon.pokemon, alt: '', shiny: user_pokemon.shiny?,
                                    class: 'size-10 object-contain sm:size-12') %>
 
           <% end %>
         <% end %>
         <% if pokemons.size > fanned.size %>
-          <span class="-ml-2 flex size-10 items-center justify-center text-xs/4 text-fg-subtle sm:size-12">+<%= pokemons.size - fanned.size %></span>
+          <span class="flex size-10 items-center justify-center text-xs/4 text-fg-subtle sm:size-12">+<%= pokemons.size - fanned.size %></span>
         <% end %>
       <% end %>
 

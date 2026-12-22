@@ -34,7 +34,6 @@ class ContestEntry < ApplicationRecord
 
   def legacy? = fiction_id.blank?
   def display_title = fiction&.title.presence || legacy_title
-  def display_author = fiction&.author.presence || legacy_author
 
   private
 

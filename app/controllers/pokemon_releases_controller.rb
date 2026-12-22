@@ -12,9 +12,9 @@ class PokemonReleasesController < ApplicationController
   def create
     result = Pokemons::Release.call(current_user, user_pokemon_id: params.expect(:user_pokemon_id))
     if result.ok
-      redirect_to studio_index_path(tab: 'pokemons', pane: 'party'), notice: result.notice
+      redirect_to studio_index_path(tab: 'pokemons'), notice: result.notice
     else
-      redirect_to studio_index_path(tab: 'pokemons', pane: 'party'), alert: result.alert
+      redirect_to studio_index_path(tab: 'pokemons'), alert: result.alert
     end
   end
 end
