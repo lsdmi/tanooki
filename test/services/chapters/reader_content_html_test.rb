@@ -57,6 +57,22 @@ module Chapters
       assert_predicate ReaderContentHtml.render(chapter), :html_safe?
     end
 
+    test 'render rewrites chapter images onto the first-party CDN' do
+      chapter = chapters(:one)
+      chapter.content = %(<p><img src="#{PlatformConfig::LEGACY_ASSET_CDN_HOST}/abc123"></p>)
+      config = Rails.configuration.x.public_images
+      previous = config.cdn_host
+      config.cdn_host = 'https://cdn.baka.test'
+
+      html = ReaderContentHtml.render(chapter)
+
+      assert_includes html, 'https://cdn.baka.test/abc123'
+      assert_not_includes html, PlatformConfig::LEGACY_ASSET_CDN_HOST
+      assert_predicate html, :html_safe?
+    ensure
+      config.cdn_host = previous
+    end
+
     test 'digest changes when chapter content changes' do
       chapter = chapters(:one)
       chapter.content = '<p>one</p><p>two</p>'

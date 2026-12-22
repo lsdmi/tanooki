@@ -17,49 +17,30 @@
     </section>
 
     <% fiction_tags = fiction.visible_fiction_tags %>
-    <% if fiction.genres.any? || fiction_tags.any? %>
-      <div class="flex flex-col gap-3.5 border-t border-line-strong/70 pt-6">
-        <% if fiction.genres.any? %>
-          <% genres_by_name = fiction.genres.index_by(&:name) %>
-          <% ordered_genre_names = Genre.sort_labels_adult_first(genres_by_name.keys, slugs: fiction.genres.to_h { |g| [g.name, g.slug] }) %>
-          <ul class="flex flex-wrap items-center gap-2" aria-label="Жанри">
-            <% ordered_genre_names.each do |name| %>
-              <% genre = genres_by_name[name] %>
-              <% adult = Genre.adult_tag?(name, slug: genre.slug) %>
-              <li>
-                <%= link_to fiction_genre_fictions_path(genre),
-                            class: adult ? 'token-raw inline-flex items-center gap-1 border border-rose-500/45 bg-rose-500/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-rose-300 transition-colors duration-200 hover:border-rose-500/75 hover:bg-rose-500/20' : 'inline-flex items-center border border-line-strong/80 bg-surface/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-secondary backdrop-blur-sm transition-colors duration-200 hover:border-amber-500/60 hover:text-fg-brand' do %>
-                  <%= name %>
-                <% end %>
-              </li>
+    <% if fiction_tags.any? %>
+      <div class="border-t border-line-strong/70 pt-6">
+        <% ordered_tags = fiction_tags.sort_by { |t| [t.explicit? ? 0 : 1, t.name] } %>
+        <section class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs" aria-label="<%= t('fictions.about.tags.title') %>">
+          <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('fictions.about.tags.title') %></span>
+          <% ordered_tags.each_with_index do |tag, idx| %>
+            <% if idx.positive? %>
+              <span class="select-none text-amber-300" aria-hidden="true">·</span>
             <% end %>
-          </ul>
-        <% end %>
-
-        <% if fiction_tags.any? %>
-          <% ordered_tags = fiction_tags.sort_by { |t| [t.explicit? ? 0 : 1, t.name] } %>
-          <section class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs" aria-label="<%= t('fictions.about.tags.title') %>">
-            <span class="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted"><%= t('fictions.about.tags.title') %></span>
-            <% ordered_tags.each_with_index do |tag, idx| %>
-              <% if idx.positive? %>
-                <span class="select-none text-amber-300" aria-hidden="true">·</span>
-              <% end %>
-              <% if tag.explicit? %>
-                <span class="inline-flex items-center gap-1 font-medium text-status-danger-solid">
-                  <svg class="size-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
-                  <%= link_to "##{tag.name}",
-                              alphabetical_fictions_path(tags: [tag.slug]),
-                              class: 'transition-colors hover:underline underline-offset-2' %>
-                </span>
-              <% else %>
-                <%= link_to alphabetical_fictions_path(tags: [tag.slug]),
-                            class: 'font-medium text-fg-secondary transition-colors hover:text-fg-brand' do %>
-                  <span>#<%= tag.name %></span>
-                <% end %>
+            <% if tag.explicit? %>
+              <span class="inline-flex items-center gap-1 font-medium text-status-danger-solid">
+                <svg class="size-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+                <%= link_to "##{tag.name}",
+                            alphabetical_fictions_path(tags: [tag.slug]),
+                            class: 'transition-colors hover:underline underline-offset-2' %>
+              </span>
+            <% else %>
+              <%= link_to alphabetical_fictions_path(tags: [tag.slug]),
+                          class: 'font-medium text-fg-secondary transition-colors hover:text-fg-brand' do %>
+                <span>#<%= tag.name %></span>
               <% end %>
             <% end %>
-          </section>
-        <% end %>
+          <% end %>
+        </section>
       </div>
     <% end %>
 

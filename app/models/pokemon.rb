@@ -15,7 +15,7 @@ class Pokemon < ApplicationRecord
   has_many :user_pokemons, dependent: :destroy
   has_many :users, through: :user_pokemons
 
-  has_one_attached :sprite
+  has_one_attached :sprite, service: Rails.configuration.x.public_images.service
 
   validates :name, presence: true, uniqueness: true
   validates :rarity,

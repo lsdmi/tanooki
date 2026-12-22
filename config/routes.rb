@@ -182,6 +182,7 @@ Rails.application.routes.draw do
     resources :covers, only: %i[create update destroy], module: :fictions do
       post :promote, on: :member
     end
+    resources :glossary_entries, only: %i[index create update destroy], module: :fictions, path: 'glossary'
     resource :listing_nudge, only: [], module: :catalog, controller: 'listing_nudges' do
       post :complete
       post :reopen

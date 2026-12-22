@@ -31,6 +31,15 @@ module Chapters
       end
     end
 
+    test 'finds a chapter image from the legacy CDN host' do
+      url = "#{PlatformConfig::LEGACY_ASSET_CDN_HOST}/#{@blob.key}"
+
+      with_cdn_host('https://cdn.example.com') do
+        assert_equal @blob.key, Images.cdn_key(url)
+        assert_equal [@blob], Images.blobs_in(%(<img src="#{url}">)).to_a
+      end
+    end
+
     test 'ignores external images, inline images and blobs of other services' do
       cover = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('x'), filename: 'c.webp', service_name: 'test')
       html = <<~HTML

@@ -68,18 +68,35 @@ module Fictions
     end
 
     def full_src(attachment)
-      rails_blob_path(attachment, only_path: true)
+      attached_image_url(attachment)
     end
 
+    # Hero face of the fiction page: serve the stored cover as-is (no card 400×600 variant).
     def slide_tag(slide, index)
-      opts = { class: COVER_IMAGE, width: 400, height: 533, decoding: 'async', alt: slide.alt }
+      helpers.image_tag(full_src(slide.attachment), **slide_image_options(slide, index))
+    end
+
+    def slide_image_options(slide, index)
+      opts = { class: COVER_IMAGE, decoding: 'async', alt: slide.alt }
+      apply_slide_dimensions(opts, slide.attachment)
+      apply_slide_priority(opts, index)
+      opts
+    end
+
+    def apply_slide_dimensions(opts, attachment)
+      dims = Attachments::ImageDimensions.from_blob(attachment.blob)
+      return unless dims
+
+      opts[:width], opts[:height] = dims
+    end
+
+    def apply_slide_priority(opts, index)
       if index.zero?
         opts[:loading] = 'eager'
         opts[:fetchpriority] = 'high'
       else
         opts[:loading] = 'lazy'
       end
-      cover_card_picture_tag(slide.attachment, **opts)
     end
 
     def thumb_tag(slide)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_191636) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -434,6 +434,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_170000) do
     t.datetime "updated_at", null: false
     t.index ["fiction_id"], name: "index_fiction_genres_on_fiction_id"
     t.index ["genre_id"], name: "index_fiction_genres_on_genre_id"
+  end
+
+  create_table "fiction_glossary_entries", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "fiction_id", null: false
+    t.string "source", limit: 120, null: false
+    t.string "canonical", limit: 120, null: false
+    t.string "note", limit: 240
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fiction_id", "source"], name: "index_fiction_glossary_entries_on_fiction_and_source", unique: true
+    t.index ["fiction_id"], name: "index_fiction_glossary_entries_on_fiction_id"
   end
 
   create_table "fiction_ratings", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -1274,6 +1285,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_170000) do
   add_foreign_key "fiction_duplicate_dismissals", "users", on_delete: :nullify
   add_foreign_key "fiction_genres", "fictions"
   add_foreign_key "fiction_genres", "genres"
+  add_foreign_key "fiction_glossary_entries", "fictions", on_delete: :cascade
   add_foreign_key "fiction_ratings", "fictions"
   add_foreign_key "fiction_ratings", "users"
   add_foreign_key "fiction_reviews", "comments", on_delete: :cascade

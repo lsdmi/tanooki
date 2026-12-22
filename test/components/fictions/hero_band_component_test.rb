@@ -88,7 +88,7 @@ module Fictions
       render_hero
 
       assert_no_selector 'source[media]', visible: :all
-      assert_selector 'picture img', count: 1, visible: :all
+      assert_selector '.book-object-cover img', count: 1, visible: :all
     end
 
     test 'notice slot renders with the cover first on a narrow screen' do

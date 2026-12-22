@@ -101,7 +101,7 @@
              data-controller="dropzone"
              data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
           <div class="relative flex size-24 shrink-0 items-center justify-center overflow-hidden border border-line/70 bg-surface/50">
-            <%= tag.img src: (url_for(f.object.avatar) if avatar_attached),
+            <%= tag.img src: (attached_image_url(f.object.avatar) if avatar_attached),
                         alt: '',
                         class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless avatar_attached}",
                         data: { dropzone_target: 'preview' } %>
@@ -131,7 +131,7 @@
         <div class="relative flex aspect-[16/7] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border border-dashed border-line-strong/70 bg-main transition-colors hover:border-brand/60 <%= 'border-status-danger-solid' if scanlator.errors[:banner].any? %>"
              data-controller="dropzone"
              data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
-          <%= tag.img src: (url_for(f.object.banner) if banner_attached),
+          <%= tag.img src: (attached_image_url(f.object.banner) if banner_attached),
                       alt: '',
                       class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless banner_attached}",
                       data: { dropzone_target: 'preview' } %>

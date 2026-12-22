@@ -5,7 +5,7 @@ module Chapters
   # cache hit does not load action_text_rich_texts just to read updated_at.
   module ReaderCacheHelper
     def chapter_reader_body_cache_key(chapter)
-      ['chapter_reader/v2', chapter.id, chapter.updated_at.to_i, chapter.body_bytes, I18n.locale]
+      ['chapter_reader/v3', chapter.id, chapter.updated_at.to_i, chapter.body_bytes, I18n.locale]
     end
   end
 end

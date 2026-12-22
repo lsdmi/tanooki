@@ -683,6 +683,55 @@ uk:
         label: Фільтр коментарів
         all: Усі
         reviews: "Відгуки (%{count})"
+    glossary:
+      nav: Глосарій
+      kicker: Студія · Глосарій
+      title: Глосарій твору
+      back: Назад до розділів
+      hint: Імена й терміни цього твору — один канон для команди. Сайт текст сам не замінює.
+      search_label: Пошук
+      search_placeholder: Джерело, канон або нотатка
+      search_shortcut: Ctrl/⌘K
+      filter_status: "Знайдено: %{count}"
+      add_title: Додати термін
+      empty: Ще немає записів. Додайте імена й терміни — команда бачитиме один канон.
+      empty_search: Нічого не знайдено за цим запитом.
+      count:
+        one: "%{count} термін"
+        few: "%{count} терміни"
+        many: "%{count} термінів"
+        other: "%{count} терміна"
+      fields:
+        source: Джерело
+        source_placeholder: Оригінал / латиниця / як у фендомі
+        canonical: Як пишемо
+        canonical_placeholder: Українською в тексті
+        note: Нотатка
+        note_placeholder: Необов’язково
+      actions:
+        add: Додати
+        save: Зберегти
+        destroy: Видалити
+        destroy_confirm: Видалити цей термін?
+      notices:
+        added: Термін додано.
+        updated: Термін оновлено.
+        removed: Термін видалено.
+      hint_panel:
+        title: Глосарій
+        count:
+          one: "%{count} термін"
+          few: "%{count} терміни"
+          many: "%{count} термінів"
+          other: "%{count} терміна"
+        empty_kicker: порожньо
+        empty: Додайте імена на сторінці глосарію — тут з’явиться підказка.
+        manage: Керувати глосарієм
+        filter_placeholder: Фільтр у списку…
+        copy_hint: клік = скопіювати канон
+        copy_title: "Скопіювати «%{term}»"
+        copied: Скопійовано
+        show_more: "Показати ще %{count}"
     covers:
       notices:
         added: Обкладинку додано.
@@ -2207,6 +2256,55 @@ uk:
       image_timeout: Не вдалося завантажити зображення вчасно.
       image_fetch_failed: Сервер із зображенням відповів помилкою.
   studio:
+    work_dashboard:
+      kicker: Студія · Твори
+      title: Огляд твору
+      back: Назад до творів
+      forbidden: Немає доступу до цього твору.
+      open_public: На сайті
+      open_chapters: Розділи
+      open_edit: Редагувати
+      open_dashboard: Огляд
+      summary:
+        views: Перегляди
+        open_reports: Відкриті помилки
+        readings: Полиці читачів
+      funnel:
+        title: Де відпадають
+        hint: Сусідні розділи, де найбільше людей не пішло далі. Рахунок — хто дочитав до кінця (залогінені).
+        empty: Ще немає дочитувань — воронка з’явиться, коли читачі дійдуть до кінця розділів.
+        stable: Помітного відтоку між сусідніми розділами немає.
+        chapter: Розділ
+        readers: Дочитали
+        readers_flow: "%{from} дочитали → %{to} лишилось"
+        readers_count:
+          one: "дочитали %{count}"
+          few: "дочитали %{count}"
+          many: "дочитали %{count}"
+          other: "дочитали %{count}"
+        from_previous: "з попереднього −%{percent}%"
+        views: Перегляди
+        drop: Відтік
+        reports: Помилки
+      feedback:
+        title: Коментарі й помилки
+      comments:
+        title: Останні коментарі
+        empty: За останні 14 днів чужих коментарів немає.
+        more_inbox: Усі в інбоксі
+      reports:
+        title: Відкриті помилки
+        hint: Тут лише лічильник по розділах. Цитати, коментарі читачів і виправлення — у вхідних.
+        empty: Відкритих помилок немає.
+        open_inbox: Розглянути у вхідних
+        chapter_count:
+          one: "%{count} помилка"
+          few: "%{count} помилки"
+          many: "%{count} помилок"
+          other: "%{count} помилки"
+      comment_on_fiction: До твору
+      comment_on_chapter: "Розділ %{number}"
+      comment_on_chapter_unknown: Розділ
     epub_exports:
       ttl_before: "Останні згенеровані EPUB-файли доступні протягом"
       ttl_emphasis: "%{hours} годин"

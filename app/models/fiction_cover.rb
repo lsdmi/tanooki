@@ -6,7 +6,7 @@ class FictionCover < ApplicationRecord
   MAX_CAPTION_LENGTH = 80
 
   belongs_to :fiction, touch: true
-  has_one_attached :image
+  has_one_attached :image, service: Rails.configuration.x.public_images.service
 
   # Volumes that have at least one chapter (0 means "no volume" on chapters).
   def self.chapter_volume_numbers(fiction)

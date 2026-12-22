@@ -112,7 +112,8 @@ module StructuredData
     def contest_cover_image(contest)
       return unless contest.cover.attached?
 
-      rails_blob_url(contest.cover, only_path: false, **default_public_url_options)
+      Attachments::PublicCdn.url_for(contest.cover) ||
+        rails_blob_url(contest.cover, only_path: false, **default_public_url_options)
     end
   end
 end

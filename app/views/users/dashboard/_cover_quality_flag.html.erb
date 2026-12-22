@@ -1,6 +1,6 @@
 <% return if flag.blank? %>
 
-<p class="inline-flex items-center gap-1.5 border-l-2 px-2 py-0.5 text-[11px] leading-snug <%= flag.fail? ? 'border-status-danger-solid bg-status-danger-subtle-bg/60 text-status-danger-solid' : 'border-brand bg-brand-subtle/35 text-fg-secondary' %>">
-  <%= studio_origami_icon(:warning, "size-3.5 shrink-0 #{flag.fail? ? 'text-status-danger-solid' : 'text-fg-brand'}") %>
-  <span><%= flag.reasons.join(' ') %></span>
+<p class="flex w-full items-start gap-1.5 border-l-2 px-2.5 py-1.5 text-[11px] leading-snug <%= flag.fail? ? 'border-status-danger-solid bg-status-danger-subtle-bg/60 text-status-danger-solid' : 'border-brand bg-brand-subtle/35 text-fg-secondary' %>">
+  <%= studio_origami_icon(:warning, "mt-0.5 size-3.5 shrink-0 #{flag.fail? ? 'text-status-danger-solid' : 'text-fg-brand'}") %>
+  <span class="min-w-0"><%= flag.reasons.join(' ') %></span>
 </p>

@@ -5,7 +5,8 @@
 module PlatformConfig
   APP_HOST = 'baka.in.ua'
 
-  ASSET_CDN_HOST = 'https://baka-assets.fra1.cdn.digitaloceanspaces.com'
+  ASSET_CDN_HOST = 'https://cdn.baka.in.ua'
+  LEGACY_ASSET_CDN_HOST = 'https://baka-assets.fra1.cdn.digitaloceanspaces.com'
 
   module Storage
     BUCKET = 'baka-assets'

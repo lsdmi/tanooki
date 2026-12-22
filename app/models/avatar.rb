@@ -2,7 +2,7 @@
 
 # Preset avatar image selectable by users.
 class Avatar < ApplicationRecord
-  has_one_attached :image
+  has_one_attached :image, service: Rails.configuration.x.public_images.service
   has_many :users, dependent: :nullify
   belongs_to :contest, optional: true, inverse_of: :exclusive_avatars
 

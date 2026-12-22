@@ -17,7 +17,7 @@ module Fictions
                                           user: @user))
 
       assert_no_selector '[class*="blur-3xl"]', visible: :all
-      assert_selector '[data-cover-gallery-target="slide"] picture img', count: 2, visible: :all
+      assert_selector '[data-cover-gallery-target="slide"] img', count: 2, visible: :all
     end
   end
 end

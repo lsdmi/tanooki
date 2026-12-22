@@ -18,6 +18,7 @@ class ReadingsController < ApplicationController
     )
     @pagy, @chapters = pagy(@chapters_filter.call, limit: 36)
     load_paragraph_report_counts
+    @dashboard = Studio::WorkDashboard.new(fiction: @fiction, user: current_user)
   end
 
   def destroy
@@ -108,7 +109,8 @@ class ReadingsController < ApplicationController
       fiction: @fiction, pagy: @pagy, chapters: @chapters,
       chapters_filter: @chapters_filter,
       paragraph_report_counts: @paragraph_report_counts,
-      fiction_open_report_count: @fiction_open_report_count
+      fiction_open_report_count: @fiction_open_report_count,
+      dashboard: @dashboard
     }
   end
 end

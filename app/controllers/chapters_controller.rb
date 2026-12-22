@@ -3,6 +3,7 @@
 # Chapter reading, comments, and authenticated create/update for translation teams.
 class ChaptersController < ApplicationController
   include Chapters::CreationAuthorization
+  include Chapters::GlossaryHint
   include Chapters::GuestShowCaching
   include Chapters::LazyDrawers
   include Chapters::ReaderAds
@@ -40,9 +41,12 @@ class ChaptersController < ApplicationController
 
   def new
     @chapter = Chapter.new
+    load_glossary_hint
   end
 
-  def edit; end
+  def edit
+    load_glossary_hint
+  end
 
   def create
     @chapter = Chapter.new(chapter_params)
@@ -68,6 +72,7 @@ class ChaptersController < ApplicationController
     return redirect_after_persist if saved
 
     current_user.scanlators.load
+    load_glossary_hint
     render failure_template, status: :unprocessable_content
   end
 

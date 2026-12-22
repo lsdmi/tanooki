@@ -14,12 +14,18 @@ module FictionPresentation
     url_options = { only_path: false, **url_options }
 
     slice(*HIKKA_FIELDS).symbolize_keys.merge(
-      cover_url: routes.rails_blob_url(cover, **url_options),
+      cover_url: hikka_cover_url(routes, url_options),
       reference: routes.fiction_url(self, **url_options)
     ).sort.to_h
   end
 
   def similar_fictions
     Fictions::SimilarFictions.new(self).fictions
+  end
+
+  private
+
+  def hikka_cover_url(routes, url_options)
+    Attachments::PublicCdn.url_for(cover) || routes.rails_blob_url(cover, **url_options)
   end
 end

@@ -94,63 +94,73 @@
         <div class="grid grid-cols-1 gap-px border border-line/70 bg-line/60 lg:grid-cols-2">
           <% fictions.each do |fiction| %>
             <% open_reports = fiction_open_report_counts[fiction.id].to_i %>
-            <article class="group flex items-start justify-between gap-3 bg-surface/65 px-4 py-3 backdrop-blur-sm transition-colors hover:bg-brand-subtle/25<%= ' opacity-70' if fiction.completed_at %>">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <%= link_to fiction.title, fiction_path(fiction), data: { turbo_frame: '_top' }, class: 'truncate text-sm font-semibold leading-5 text-fg transition-colors group-hover:text-fg-brand hover:underline' %>
-                <%= render 'users/dashboard/finished_badge', fiction: %>
-                <span class="shrink-0 text-xs tabular-nums text-fg-subtle">
-                  · <%= l(fiction.created_at, format: :short).downcase %>
-                </span>
-              </div>
+            <% cover_flag = cover_quality_flags[fiction.id] %>
+            <% nudge_flag = listing_nudge_flags[fiction.id] %>
+            <% action_btn = 'inline-flex size-8 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle/50 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:size-7' %>
 
-              <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <%= render 'users/dashboard/fiction_stats', fiction:, open_reports: %>
-                <%= render 'users/dashboard/cover_quality_flag', flag: cover_quality_flags[fiction.id] %>
-                <%= render 'users/dashboard/listing_nudge_flag', flag: listing_nudge_flags[fiction.id], fiction: fiction %>
-              </div>
-            </div>
+            <article class="group grid grid-cols-1 items-start gap-y-2 bg-surface/65 px-3 py-3 backdrop-blur-sm transition-colors hover:bg-brand-subtle/25 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-3 sm:px-4<%= ' opacity-70' if fiction.completed_at %>">
+              <div class="min-w-0 sm:col-start-1 sm:row-start-1">
+                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <%= link_to fiction.title, fiction_path(fiction), data: { turbo_frame: '_top' },
+                              class: 'min-w-0 text-sm font-semibold leading-5 text-fg transition-colors group-hover:text-fg-brand hover:underline sm:truncate' %>
+                  <%= render 'users/dashboard/finished_badge', fiction: %>
+                  <span class="shrink-0 text-xs tabular-nums text-fg-subtle">
+                    · <%= l(fiction.created_at, format: :short).downcase %>
+                  </span>
+                </div>
 
-            <div class="flex shrink-0 items-center gap-0.5">
-              <% unless fiction.licensed? %>
-                <%= link_to new_chapter_path(fiction:), data: { turbo: false },
-                            class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle/50 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-                            title: 'Додати розділ', aria: { label: 'Додати розділ' } do %>
-                  <%= studio_origami_icon(:plus, 'size-4') %>
+                <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <%= render 'users/dashboard/fiction_stats', fiction:, open_reports: %>
+                </div>
+
+                <% if cover_flag.present? || nudge_flag.present? %>
+                  <div class="mt-1.5 flex flex-col gap-1">
+                    <%= render 'users/dashboard/cover_quality_flag', flag: cover_flag %>
+                    <%= render 'users/dashboard/listing_nudge_flag', flag: nudge_flag, fiction: fiction %>
+                  </div>
                 <% end %>
-              <% end %>
+              </div>
 
-              <%= link_to edit_fiction_path(fiction.slug),
-                          turbo_drive_visit_data.merge(
-                            class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-muted transition-colors hover:border-brand/60 hover:bg-brand-subtle/50 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-                            title: 'Редагувати', aria: { label: 'Редагувати' }
-                          ) do %>
-                <%= studio_origami_icon(:edit, 'size-4') %>
-              <% end %>
+              <div class="flex items-center justify-end gap-0.5 border-t border-line/50 pt-2 sm:col-start-2 sm:row-start-1 sm:border-t-0 sm:pt-0">
+                <% unless fiction.licensed? %>
+                  <%= link_to new_chapter_path(fiction:), data: { turbo: false },
+                              class: action_btn,
+                              title: 'Додати розділ', aria: { label: 'Додати розділ' } do %>
+                    <%= studio_origami_icon(:plus, 'size-4') %>
+                  <% end %>
+                <% end %>
 
-              <%= link_to reading_path(fiction.slug),
-                          turbo_drive_visit_data.merge(
-                            class: 'inline-flex size-7 items-center justify-center border border-transparent text-fg-brand transition-colors hover:border-brand/60 hover:bg-brand-subtle/50 hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-                            title: 'Розділи', aria: { label: 'Розділи' }
-                          ) do %>
-                <%= studio_origami_icon(:chapters, 'size-4') %>
-              <% end %>
+                <%= link_to edit_fiction_path(fiction.slug),
+                            turbo_drive_visit_data.merge(
+                              class: action_btn,
+                              title: 'Редагувати', aria: { label: 'Редагувати' }
+                            ) do %>
+                  <%= studio_origami_icon(:edit, 'size-4') %>
+                <% end %>
 
-              <% unless fiction.license_frozen_for?(current_user) %>
-                <%= sweet_alert_button(
-                  studio_origami_icon(:trash, 'size-4'),
-                  {
-                    description: 'Впевнені, що хочете видалити твір?',
-                    message: '',
-                    tag_id: nil,
-                    url: fiction_path(fiction, page: params[:page]),
-                    button_class: 'inline-flex size-7 items-center justify-center border border-transparent text-status-danger-solid/75 transition-colors hover:border-status-danger-solid/60 hover:bg-status-danger-subtle-bg hover:text-status-danger-solid focus:outline-none focus-visible:ring-2 focus-visible:ring-status-danger-solid'
-                  }
-                ) %>
-              <% end %>
-            </div>
-          </article>
-        <% end %>
+                <%= link_to reading_path(fiction.slug),
+                            turbo_drive_visit_data.merge(
+                              class: "#{action_btn} text-fg-brand",
+                              title: 'Розділи', aria: { label: 'Розділи' }
+                            ) do %>
+                  <%= studio_origami_icon(:chapters, 'size-4') %>
+                <% end %>
+
+                <% unless fiction.license_frozen_for?(current_user) %>
+                  <%= sweet_alert_button(
+                    studio_origami_icon(:trash, 'size-4'),
+                    {
+                      description: 'Впевнені, що хочете видалити твір?',
+                      message: '',
+                      tag_id: nil,
+                      url: fiction_path(fiction, page: params[:page]),
+                      button_class: 'inline-flex size-8 items-center justify-center border border-transparent text-status-danger-solid/75 transition-colors hover:border-status-danger-solid/60 hover:bg-status-danger-subtle-bg hover:text-status-danger-solid focus:outline-none focus-visible:ring-2 focus-visible:ring-status-danger-solid sm:size-7'
+                    }
+                  ) %>
+                <% end %>
+              </div>
+            </article>
+          <% end %>
       </div>
     <% else %>
       <div class="border border-line/70 bg-main/85 p-6 backdrop-blur-sm sm:p-8">

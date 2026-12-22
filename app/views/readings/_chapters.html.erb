@@ -52,6 +52,12 @@
           <span>Редагувати</span>
         <% end %>
 
+        <%= ui_button(corners: :square, variant: :outline, as: :link,
+                      href: fiction_glossary_entries_path(fiction),
+                      html: turbo_drive_visit_data) do %>
+          <span><%= t('fictions.glossary.nav') %></span>
+        <% end %>
+
         <% unless licensed %>
           <%= ui_button(corners: :square, as: :link, href: new_chapter_path(fiction:), html: { data: { turbo: false } }) do %>
             <%= studio_origami_icon(:plus, 'size-3.5') %>
@@ -63,6 +69,8 @@
   </header>
 
   <%= render 'catalog/listing_nudge', fiction: fiction %>
+
+  <%= render 'readings/overview', dashboard: local_assigns[:dashboard] %>
 
   <% if licensed %>
     <%= render 'readings/licensed_notice' %>

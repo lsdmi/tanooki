@@ -11,8 +11,8 @@ class Scanlator < ApplicationRecord
 
   friendly_id :slug_candidates
 
-  has_one_attached :avatar
-  has_one_attached :banner
+  has_one_attached :avatar, service: Rails.configuration.x.public_images.service
+  has_one_attached :banner, service: Rails.configuration.x.public_images.service
 
   attr_accessor :member_ids
 

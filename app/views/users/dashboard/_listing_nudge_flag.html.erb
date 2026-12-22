@@ -3,7 +3,7 @@
 
 <%= link_to reading_path(fiction),
             turbo_drive_visit_data.merge(
-              class: 'inline-flex items-center gap-1.5 border-l-2 border-line-strong bg-surface/60 px-2 py-0.5 text-[11px] leading-snug text-fg-muted transition-colors hover:border-brand hover:bg-brand-subtle/30 hover:text-fg'
+              class: 'flex w-full items-start gap-1.5 border-l-2 border-line-strong bg-surface/60 px-2.5 py-1.5 text-[11px] leading-snug text-fg-muted transition-colors hover:border-brand hover:bg-brand-subtle/30 hover:text-fg'
             ) do %>
-  <span><%= flag.body %></span>
+  <span class="min-w-0"><%= flag.body %></span>
 <% end %>

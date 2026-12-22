@@ -22,7 +22,7 @@ class Publication < ApplicationRecord
   attr_accessor :tag_ids
 
   belongs_to :user
-  has_one_attached :cover
+  has_one_attached :cover, service: Rails.configuration.x.public_images.service
   has_rich_text :description
   has_many :comments, as: :commentable, dependent: :destroy
   has_many :publication_tags, dependent: :destroy

@@ -50,7 +50,8 @@ module Bookshelves
       def cover_url(fiction)
         return unless fiction.cover.attached?
 
-        Rails.application.routes.url_helpers.rails_blob_path(fiction.cover, only_path: true)
+        Attachments::PublicCdn.url_for(fiction.cover) ||
+          Rails.application.routes.url_helpers.rails_blob_path(fiction.cover, only_path: true)
       end
     end
   end

@@ -102,11 +102,11 @@ module Meta
     def absolute_attached_meta_url(cover)
       return absolute_meta_path(highlights_cover) unless cover.attached?
 
-      rails_blob_url(cover, only_path: false, **meta_public_url_options)
+      absolute_attached_image_url(cover)
     end
 
     def absolute_blob_or_path_meta_url(cover)
-      return rails_blob_url(cover, only_path: false, **meta_public_url_options) if cover.respond_to?(:blob)
+      return absolute_attached_image_url(cover) if cover.respond_to?(:blob)
 
       absolute_meta_path(url_for(cover))
     end

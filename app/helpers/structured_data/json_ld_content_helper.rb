@@ -16,7 +16,7 @@ module StructuredData
         '@context': 'https://schema.org',
         '@type': 'NewsArticle',
         headline: publication.title,
-        image: [url_for(publication.cover)],
+        image: [attached_image_url(publication.cover)],
         datePublished: publication.public_at.iso8601,
         dateModified: publication.updated_at.iso8601,
         author: article_author_data(publication)
@@ -78,7 +78,8 @@ module StructuredData
 
     def scanlator_organization_image(scanlator)
       if scanlator.avatar.attached?
-        rails_blob_url(scanlator.avatar, only_path: false, **default_public_url_options)
+        Attachments::PublicCdn.url_for(scanlator.avatar) ||
+          rails_blob_url(scanlator.avatar, only_path: false, **default_public_url_options)
       else
         absolute_json_ld_path(asset_path('scanlator_avatar.webp'))
       end
@@ -108,7 +109,7 @@ module StructuredData
         '@type': 'Person',
         name: user.name,
         identifier: user.sqid,
-        image: user.avatar.image.present? ? url_for(user.avatar.image) : 'user_avatar.webp'
+        image: user.avatar.image.present? ? attached_image_url(user.avatar.image) : 'user_avatar.webp'
       }.compact
     end
   end

@@ -320,7 +320,7 @@ html:not(.dark) .fictions-showcase-pager-dot {
   }
 }
 
-/* Chat FAB follows the home amber palette only on the home page. */
+/* Chat FAB: amber on home; white icon on orange (toggle uses text-white in the shell). */
 body:has(.home-theme) [data-chat-widget-target='toggle'] {
   background-color: var(--color-amber-600);
   color: #fff;

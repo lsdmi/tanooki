@@ -3,10 +3,12 @@
 module Fictions
   # Showcase banner stays the original kit file. Lettering uses a stored variant when it can.
   module ShowcaseKitUrlsHelper
+    include Attachments::PublicUrlHelper
+
     LETTERING_TRANSFORMATIONS = { resize_to_limit: [960, 320], format: :webp }.freeze
 
     def showcase_banner_url(fiction)
-      url_for(fiction.banner)
+      attached_image_url(fiction.banner)
     end
 
     def showcase_lettering_url(fiction)
@@ -27,11 +29,13 @@ module Fictions
 
     def showcase_kit_url(attachment, transformations)
       blob = attachment.blob
-      return url_for(attachment.variant(transformations)) if Attachments::VariantProcessing.processable?(blob)
+      if Attachments::VariantProcessing.processable?(blob)
+        return attached_image_url(attachment.variant(transformations))
+      end
 
-      url_for(attachment)
+      attached_image_url(attachment)
     rescue ActiveStorage::Error
-      url_for(attachment)
+      attached_image_url(attachment)
     end
   end
 end

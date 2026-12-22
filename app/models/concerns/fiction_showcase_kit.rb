@@ -5,7 +5,7 @@ module FictionShowcaseKit
   extend ActiveSupport::Concern
 
   included do
-    has_one_attached :lettering
+    has_one_attached :lettering, service: Rails.configuration.x.public_images.service
   end
 
   def showcase_kit_ready?

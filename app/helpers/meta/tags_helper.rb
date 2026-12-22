@@ -9,6 +9,7 @@ module Meta
     include Meta::AssignsHelper
     include Meta::TitleHelper
     include Meta::RobotsHelper
+    include Attachments::PublicUrlHelper
     include Meta::CoverSelectionHelper
     include Meta::ImageHelper
     include Meta::OpenGraphHelper

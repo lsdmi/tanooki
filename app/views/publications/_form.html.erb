@@ -47,7 +47,7 @@
         <div class="relative flex aspect-[16/10] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border border-dashed border-line-strong/70 bg-main transition-colors hover:border-brand/60 <%= 'border-status-danger-solid' if publication.errors[:cover].any? %>"
              data-controller="dropzone"
              data-action="dragover->dropzone#allowDrop drop->dropzone#drop">
-          <%= tag.img src: (url_for(publication.cover) if cover_previewable),
+          <%= tag.img src: (attached_image_url(publication.cover) if cover_previewable),
                       alt: '',
                       class: "pointer-events-none absolute inset-0 h-full w-full object-cover #{'hidden' unless cover_previewable}",
                       data: { dropzone_target: 'preview' } %>

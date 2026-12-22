@@ -1,0 +1,89 @@
+<%# locals: (fiction:, entries:) %>
+<% entries = Array(entries) %>
+<% preview_limit = 12 %>
+<details class="group border-t border-line/70 pt-4"
+         data-controller="glossary-hint"
+         data-glossary-hint-fiction-id-value="<%= fiction.id %>"
+         data-glossary-hint-preview-limit-value="<%= preview_limit %>"
+         data-glossary-hint-copied-label-value="<%= t('fictions.glossary.hint_panel.copied') %>"
+         data-glossary-hint-target="panel"
+         data-action="toggle->glossary-hint#togglePersist">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+    <div class="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+      <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted transition-colors group-hover:text-fg-brand">
+        <%= t('fictions.glossary.hint_panel.title') %>
+      </span>
+      <span class="text-xs text-fg-subtle">
+        <%= entries.any? ? t('fictions.glossary.hint_panel.count', count: entries.size) : t('fictions.glossary.hint_panel.empty_kicker') %>
+      </span>
+    </div>
+    <svg class="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+    </svg>
+  </summary>
+
+  <div class="mt-4 space-y-2.5">
+    <% if entries.any? %>
+      <div>
+        <label for="glossary-hint-filter-<%= fiction.id %>" class="sr-only"><%= t('fictions.glossary.search_label') %></label>
+        <%= text_field_tag nil, nil,
+                           id: "glossary-hint-filter-#{fiction.id}",
+                           data: { glossary_hint_target: 'filter', action: 'input->glossary-hint#filter' },
+                           class: 'block w-full border-0 border-b border-line/70 bg-transparent px-0 py-1.5 text-xs text-fg placeholder:text-fg-subtle focus:border-brand focus:outline-none focus:ring-0',
+                           placeholder: t('fictions.glossary.hint_panel.filter_placeholder'),
+                           autocomplete: 'off' %>
+      </div>
+
+      <ul class="max-h-56 space-y-0.5 overflow-y-auto" data-glossary-hint-target="list">
+        <% entries.each do |entry| %>
+          <li data-glossary-hint-target="row"
+              data-glossary-hint-search="<%= [entry.source, entry.canonical, entry.note].compact.join(' ') %>">
+            <button type="button"
+                    class="flex w-full min-w-0 items-baseline gap-x-1.5 truncate px-0.5 py-1 text-left text-xs transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    data-glossary-hint-copy="<%= entry.canonical %>"
+                    data-action="glossary-hint#copy"
+                    title="<%= [
+                                  t('fictions.glossary.hint_panel.copy_title', term: entry.canonical),
+                                  entry.note.presence
+                                ].compact.join(' · ') %>">
+              <span class="shrink-0 text-fg-subtle"><%= entry.source %></span>
+              <span class="shrink-0 text-fg-subtle" aria-hidden="true">→</span>
+              <span class="js-glossary-copy-label shrink-0 font-medium text-fg"><%= entry.canonical %></span>
+              <% if entry.note.present? %>
+                <span class="min-w-0 truncate text-fg-subtle">· <%= entry.note %></span>
+              <% end %>
+            </button>
+          </li>
+        <% end %>
+      </ul>
+
+      <p class="text-xs text-fg-muted" data-glossary-hint-target="empty" hidden>
+        <%= t('fictions.glossary.empty_search') %>
+      </p>
+
+      <p class="flex flex-wrap items-baseline gap-x-2 text-[11px] text-fg-subtle">
+        <% if entries.size > preview_limit %>
+          <button type="button"
+                  class="hover:text-fg-brand hover:underline"
+                  data-glossary-hint-target="more"
+                  data-glossary-hint-more-template="<%= t('fictions.glossary.hint_panel.show_more') %>"
+                  data-action="glossary-hint#showAll"
+                  hidden>
+            <%= t('fictions.glossary.hint_panel.show_more', count: entries.size - preview_limit) %>
+          </button>
+          <span data-glossary-hint-target="footerSep" class="text-line-strong" aria-hidden="true" hidden>·</span>
+        <% end %>
+        <%= link_to t('fictions.glossary.hint_panel.manage'),
+                    fiction_glossary_entries_path(fiction),
+                    turbo_drive_visit_data.merge(class: 'hover:text-fg-brand hover:underline') %>
+      </p>
+    <% else %>
+      <p class="text-xs text-fg-muted" data-glossary-hint-target="empty"><%= t('fictions.glossary.hint_panel.empty') %></p>
+      <p class="text-[11px] text-fg-subtle">
+        <%= link_to t('fictions.glossary.hint_panel.manage'),
+                    fiction_glossary_entries_path(fiction),
+                    turbo_drive_visit_data.merge(class: 'hover:text-fg-brand hover:underline') %>
+      </p>
+    <% end %>
+  </div>
+</details>

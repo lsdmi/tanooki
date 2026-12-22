@@ -1,0 +1,111 @@
+<%# Compact «що з текстом» strip on /readings/:slug. locals: dashboard %>
+<%# locals: (dashboard:) %>
+<% if dashboard.present? %>
+  <% statuses = dashboard.shelf_statuses %>
+  <% drops = dashboard.notable_drops %>
+  <% comments = dashboard.recent_comments %>
+  <% reports = dashboard.report_rows.first(3) %>
+  <% show = statuses.any? || drops.any? || comments.any? || reports.any? || !dashboard.sparse_funnel? %>
+
+  <% if show %>
+    <section class="border border-line/70 bg-surface/40 px-3 py-3 sm:px-4" aria-label="<%= t('studio.work_dashboard.title') %>">
+      <% if statuses.any? %>
+        <p class="flex flex-wrap gap-x-2.5 gap-y-1 text-xs tabular-nums text-fg-muted">
+          <% statuses.each_with_index do |(status, count), index| %>
+            <% if index.positive? %>
+              <span aria-hidden="true" class="text-line-strong">·</span>
+            <% end %>
+            <span><span class="font-medium text-fg"><%= count %></span> <%= t(status, scope: 'fictions.about.shelves').downcase %></span>
+          <% end %>
+        </p>
+      <% end %>
+
+      <% unless dashboard.sparse_funnel? %>
+        <details class="group <%= statuses.any? ? 'mt-3 border-t border-line/60 pt-3' : nil %>">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle transition-colors group-hover:text-fg-brand">
+              <%= t('studio.work_dashboard.funnel.title') %>
+            </span>
+            <svg class="size-3.5 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <p class="mt-1.5 text-[11px] leading-snug text-fg-muted"><%= t('studio.work_dashboard.funnel.hint') %></p>
+          <% if drops.any? %>
+            <ul class="mt-2.5 space-y-3">
+              <% drops.each do |row| %>
+                <% stayed_width = row.previous_readers.positive? ? ((row.readers.to_f / row.previous_readers) * 100).round : 0 %>
+                <li>
+                  <p class="text-xs font-medium text-fg">
+                    <%= Chapters::Formatting.chapter_ref(row.previous_chapter) %>
+                    <span class="mx-1 text-fg-subtle" aria-hidden="true">→</span>
+                    <%= Chapters::Formatting.chapter_ref(row.chapter) %>
+                  </p>
+                  <p class="mt-0.5 text-[11px] tabular-nums text-fg-muted">
+                    <%= t('studio.work_dashboard.funnel.readers_flow',
+                          from: row.previous_readers,
+                          to: row.readers) %>
+                  </p>
+                  <div class="mt-1.5 h-1 overflow-hidden bg-line/50" aria-hidden="true">
+                    <div class="h-full bg-brand/70" style="width: <%= stayed_width.clamp(0, 100) %>%"></div>
+                  </div>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="mt-1.5 text-xs text-fg-muted"><%= t('studio.work_dashboard.funnel.stable') %></p>
+          <% end %>
+        </details>
+      <% end %>
+
+      <% if comments.any? || reports.any? %>
+        <details class="group mt-3 border-t border-line/60 pt-3">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle transition-colors group-hover:text-fg-brand">
+              <%= t('studio.work_dashboard.feedback.title') %>
+            </span>
+            <svg class="size-3.5 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="mt-1.5 grid gap-3 sm:grid-cols-2">
+            <% if comments.any? %>
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle"><%= t('studio.work_dashboard.comments.title') %></p>
+                <ul class="mt-1.5 space-y-1.5">
+                  <% comments.each do |row| %>
+                    <li class="text-xs leading-snug text-fg-muted">
+                      <span class="font-medium text-fg"><%= row.comment.user.name %></span>
+                      <span class="text-fg-subtle">· <%= row.label %></span>
+                      <span class="line-clamp-1"><%= row.comment.content.to_s.truncate(120) %></span>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <% if reports.any? %>
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle"><%= t('studio.work_dashboard.reports.title') %></p>
+                <p class="mt-1 text-[11px] leading-snug text-fg-muted"><%= t('studio.work_dashboard.reports.hint') %></p>
+                <ul class="mt-1.5 space-y-1">
+                  <% reports.each do |row| %>
+                    <li class="flex items-baseline justify-between gap-2 text-xs">
+                      <span class="min-w-0 truncate text-fg"><%= Chapters::Formatting.chapter_ref(row.chapter) %></span>
+                      <span class="shrink-0 tabular-nums text-status-danger-solid"><%= row.count %></span>
+                    </li>
+                  <% end %>
+                </ul>
+                <p class="mt-1.5">
+                  <%= link_to t('studio.work_dashboard.reports.open_inbox'),
+                              studio_section_path(section: 'inbox', filter: 'reports'),
+                              turbo_drive_visit_data.merge(class: 'text-[11px] font-medium text-fg-brand hover:underline') %>
+                </p>
+              </div>
+            <% end %>
+          </div>
+        </details>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

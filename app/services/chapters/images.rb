@@ -53,10 +53,15 @@ module Chapters
     end
 
     def cdn_key(url)
-      return unless cdn_host && url.start_with?("#{cdn_host}/")
+      host = cdn_hosts.find { |candidate| url.start_with?("#{candidate}/") }
+      return unless host
 
-      key = url.delete_prefix("#{cdn_host}/").split(/[?#]/, 2).first
+      key = url.delete_prefix("#{host}/").split(/[?#]/, 2).first
       key if key.match?(/\A[a-z0-9]+\z/)
+    end
+
+    def cdn_hosts
+      [cdn_host, PlatformConfig::LEGACY_ASSET_CDN_HOST].compact_blank.uniq
     end
 
     def redirect_blob_id(url)

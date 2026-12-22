@@ -50,15 +50,12 @@ class FictionsControllerShowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, I18n.t('chapters.reader_support_card.support', service: 'monobank')
   end
 
-  test 'show uses resized cover in the hero when variants are available' do
-    skip 'libvips not installed' unless Attachments::VariantProcessing.available?
-
+  test 'show uses the stored cover in the hero' do
     get fiction_url(@fiction)
 
     assert_response :success
-    assert_select 'section[aria-labelledby="fiction-title"] picture source[type="image/avif"]'
-    assert_select 'section[aria-labelledby="fiction-title"] picture ' \
-                  'img[src*="representations"][fetchpriority="high"][loading="eager"]', count: 1
+    assert_select 'section[aria-labelledby="fiction-title"] .book-object-cover ' \
+                  'img[fetchpriority="high"][loading="eager"]', count: 1
   end
 
   test 'mobile hero stacks a larger cover above the title' do
@@ -70,13 +67,11 @@ class FictionsControllerShowTest < ActionDispatch::IntegrationTest
   end
 
   test 'hero uses the cover image without a washed backdrop copy' do
-    skip 'libvips not installed' unless Attachments::VariantProcessing.available?
-
     get fiction_url(@fiction)
 
     assert_response :success
     assert_select 'link[rel="preload"][as="image"]', count: 0
-    assert_select 'section[aria-labelledby="fiction-title"] picture img', count: 1
+    assert_select 'section[aria-labelledby="fiction-title"] .book-object-cover img', count: 1
   end
 
   test 'show does not load reader-only google fonts' do

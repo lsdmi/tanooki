@@ -164,6 +164,10 @@
     </div>
   </details>
 
+  <% if @glossary_fiction.present? %>
+    <%= render 'chapters/glossary_hint', fiction: @glossary_fiction, entries: @glossary_entries %>
+  <% end %>
+
   <!-- Content Section - Full Width at Bottom -->
   <div class="pt-1">
     <div class="space-y-3">

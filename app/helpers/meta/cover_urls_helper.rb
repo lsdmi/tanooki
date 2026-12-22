@@ -3,6 +3,7 @@
 module Meta
   # Resized cover URLs for list, card, and blurred page backgrounds.
   module CoverUrlsHelper
+    include Attachments::PublicUrlHelper
     include CoverCardPictureHelper
     include CoverCardDimensionsHelper
 
@@ -49,11 +50,11 @@ module Meta
 
     def cover_card_variant_urls(attachment, preset: :card)
       return {} unless attachment&.attached?
-      return { fallback: url_for(attachment) } unless variable_cover?(attachment, preset:)
+      return { fallback: attached_image_url(attachment) } unless variable_cover?(attachment, preset:)
 
       cover_card_processed_urls(attachment, preset:)
     rescue ActiveStorage::Error
-      { fallback: url_for(attachment) }
+      { fallback: attached_image_url(attachment) }
     end
 
     def cover_card_processed_urls(attachment, preset:)
@@ -62,7 +63,7 @@ module Meta
         avif: resized_cover_url(attachment, avif_transform),
         webp: resized_cover_url(attachment, webp_transform)
       }
-      return { fallback: url_for(attachment) } if urls[:webp].blank?
+      return { fallback: attached_image_url(attachment) } if urls[:webp].blank?
       return urls unless cover_card_srcset_preset?(preset)
 
       urls.merge(cover_card_srcset_urls(attachment, preset:))
@@ -101,17 +102,19 @@ module Meta
     def variant_image_url(attachment, transformations)
       return unless attachment&.attached?
 
-      resized_cover_url(attachment, transformations) || url_for(attachment)
+      resized_cover_url(attachment, transformations) || attached_image_url(attachment)
     rescue ActiveStorage::Error
-      url_for(attachment)
+      attached_image_url(attachment)
     end
 
     def resized_cover_url(attachment, transformations)
       blob = attachment.blob
-      return url_for(attachment.variant(transformations)) if Attachments::VariantProcessing.processable?(blob)
+      if Attachments::VariantProcessing.processable?(blob)
+        return attached_image_url(attachment.variant(transformations))
+      end
 
       stored = Attachments::StoredVariant.image(blob, transformations)
-      url_for(stored) if stored
+      attached_image_url(stored) if stored
     end
   end
 end

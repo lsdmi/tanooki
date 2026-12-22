@@ -1,0 +1,164 @@
+<% back_path = reading_path(@fiction) %>
+<% count_badge = if @entries_count.positive?
+                   render(Ui::BadgeComponent.new(size: :xs, uppercase: false)) { t('fictions.glossary.count', count: @entries_count) }
+                 end %>
+<%= render 'shared/studio_form_shell',
+           kicker: t('fictions.glossary.kicker'),
+           title: t('fictions.glossary.title'),
+           subtitle: @fiction.title,
+           badge: count_badge,
+           back_path: back_path,
+           back_label: t('fictions.glossary.back'),
+           wrapper_data: {
+             controller: 'glossary-manage',
+             glossary_manage_copied_label_value: t('fictions.glossary.hint_panel.copied'),
+             glossary_manage_filter_status_template_value: t('fictions.glossary.filter_status')
+           } do %>
+  <p class="mb-3 text-xs leading-snug text-fg-muted"><%= t('fictions.glossary.hint') %></p>
+
+  <% if @entries.any? %>
+    <div class="mb-3">
+      <div class="flex items-center gap-2">
+        <label for="glossary_filter" class="sr-only"><%= t('fictions.glossary.search_label') %></label>
+        <%= text_field_tag nil, nil,
+                           id: 'glossary_filter',
+                           data: { glossary_manage_target: 'filter', action: 'input->glossary-manage#filter' },
+                           class: 'block min-w-0 flex-1 border-0 border-b border-line/70 bg-transparent px-0 py-1.5 text-sm text-fg placeholder:text-fg-subtle focus:border-brand focus:outline-none focus:ring-0',
+                           placeholder: t('fictions.glossary.search_placeholder'),
+                           autocomplete: 'off' %>
+        <kbd class="hidden shrink-0 border border-line/70 px-1.5 py-0.5 text-[10px] font-medium text-fg-subtle sm:inline"><%= t('fictions.glossary.search_shortcut') %></kbd>
+      </div>
+      <p class="mt-1 text-xs text-fg-muted" data-glossary-manage-target="filterStatus" hidden></p>
+    </div>
+  <% end %>
+
+  <% add_open = @open_add || @entries.empty? || @entry&.errors&.any? %>
+  <details class="group mb-4<%= ' border-b border-line/60 pb-4' if @entries.any? %>"<%= ' open' if add_open %>>
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+      <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted transition-colors group-hover:text-fg-brand">
+        <%= t('fictions.glossary.add_title') %>
+      </span>
+      <svg class="size-3.5 shrink-0 text-fg-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+
+    <%= form_with model: [@fiction, @entry], url: fiction_glossary_entries_path(@fiction),
+                  scope: :fiction_glossary_entry, local: true, class: 'mt-3 space-y-2.5' do |f| %>
+      <div class="grid gap-2.5 sm:grid-cols-2">
+        <div>
+          <%= f.label :source, t('fictions.glossary.fields.source'), class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+          <%= f.text_field :source,
+                           class: 'block w-full border border-line-strong/70 bg-main px-3 py-1.5 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand',
+                           maxlength: FictionGlossaryEntry::SOURCE_MAX,
+                           placeholder: t('fictions.glossary.fields.source_placeholder'),
+                           required: true %>
+        </div>
+        <div>
+          <%= f.label :canonical, t('fictions.glossary.fields.canonical'), class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+          <%= f.text_field :canonical,
+                           class: 'block w-full border border-line-strong/70 bg-main px-3 py-1.5 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand',
+                           maxlength: FictionGlossaryEntry::CANONICAL_MAX,
+                           placeholder: t('fictions.glossary.fields.canonical_placeholder'),
+                           required: true %>
+        </div>
+      </div>
+      <div>
+        <%= f.label :note, t('fictions.glossary.fields.note'), class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+        <%= f.text_field :note,
+                         class: 'block w-full border border-line-strong/70 bg-main px-3 py-1.5 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand',
+                         maxlength: FictionGlossaryEntry::NOTE_MAX,
+                         placeholder: t('fictions.glossary.fields.note_placeholder') %>
+      </div>
+      <%= ui_button(corners: :square, type: :submit, size: :md) { t('fictions.glossary.actions.add') } %>
+    <% end %>
+  </details>
+
+  <% if @entries.any? %>
+    <div class="mb-1.5 hidden grid-cols-[minmax(0,34%)_minmax(0,1fr)_1.25rem] items-end gap-x-3 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-subtle sm:grid" aria-hidden="true">
+      <span><%= t('fictions.glossary.fields.source') %></span>
+      <span><%= t('fictions.glossary.fields.canonical') %></span>
+      <span></span>
+    </div>
+
+    <ul class="divide-y divide-line/50" data-glossary-manage-target="list">
+      <% @entries.each do |entry| %>
+        <% row_entry = (@failed_entry&.id == entry.id) ? @failed_entry : entry %>
+        <li class="-mx-2"
+            data-glossary-manage-target="row"
+            data-glossary-manage-search="<%= [entry.source, entry.canonical, entry.note].compact.join(' ') %>">
+          <details class="group/row"<%= ' open' if @editing_entry_id == entry.id %>>
+            <summary class="flex cursor-pointer list-none items-baseline gap-x-3 rounded-sm px-2 py-1.5 transition-colors select-none hover:bg-main/55 sm:grid sm:grid-cols-[minmax(0,34%)_minmax(0,1fr)_1.25rem] sm:items-center [&::-webkit-details-marker]:hidden">
+              <span class="hidden min-w-0 truncate text-sm text-fg-muted sm:block"><%= entry.source %></span>
+
+              <span class="min-w-0 flex-1 text-sm leading-snug">
+                <span class="text-fg-muted sm:hidden"><%= entry.source %></span>
+                <span class="mx-1 text-fg-subtle sm:hidden" aria-hidden="true">→</span>
+                <button type="button"
+                        class="js-glossary-copy-label font-medium text-fg transition-colors hover:text-fg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                        data-glossary-manage-copy="<%= entry.canonical %>"
+                        data-action="glossary-manage#copy"
+                        title="<%= [
+                                      t('fictions.glossary.hint_panel.copy_title', term: entry.canonical),
+                                      entry.note.presence
+                                    ].compact.join(' · ') %>">
+                  <%= entry.canonical %>
+                </button>
+                <% if entry.note.present? %>
+                  <span class="text-[11px] text-fg-subtle"> · <%= entry.note %></span>
+                <% end %>
+              </span>
+
+              <svg class="size-3.5 shrink-0 self-center text-fg-subtle opacity-40 transition-[opacity,transform] group-hover/row:opacity-100 group-open/row:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+
+            <div class="mt-1 space-y-2 border-t border-line/50 px-2 pt-2.5 pb-2">
+              <%= form_with model: [@fiction, row_entry], url: fiction_glossary_entry_path(@fiction, entry),
+                            scope: :fiction_glossary_entry, method: :patch, local: true, class: 'space-y-2' do |f| %>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <div>
+                    <%= f.label :source, t('fictions.glossary.fields.source'), class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+                    <%= f.text_field :source,
+                                     class: 'block w-full border border-line-strong/70 bg-main px-3 py-1.5 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand',
+                                     maxlength: FictionGlossaryEntry::SOURCE_MAX,
+                                     required: true %>
+                  </div>
+                  <div>
+                    <%= f.label :canonical, t('fictions.glossary.fields.canonical'), class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+                    <%= f.text_field :canonical,
+                                     class: 'block w-full border border-line-strong/70 bg-main px-3 py-1.5 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand',
+                                     maxlength: FictionGlossaryEntry::CANONICAL_MAX,
+                                     required: true %>
+                  </div>
+                </div>
+                <div>
+                  <%= f.label :note, t('fictions.glossary.fields.note'), class: 'mb-1 block text-xs font-medium text-fg-muted' %>
+                  <%= f.text_field :note,
+                                   class: 'block w-full border border-line-strong/70 bg-main px-3 py-1.5 text-sm text-fg focus:border-brand focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand',
+                                   maxlength: FictionGlossaryEntry::NOTE_MAX %>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <%= ui_button(corners: :square, type: :submit, size: :md) { t('fictions.glossary.actions.save') } %>
+                  <%= button_tag t('fictions.glossary.actions.destroy'),
+                                 type: 'submit',
+                                 formaction: fiction_glossary_entry_path(@fiction, entry),
+                                 formmethod: 'delete',
+                                 data: { turbo_confirm: t('fictions.glossary.actions.destroy_confirm') },
+                                 class: 'text-xs font-medium text-status-danger-solid hover:underline' %>
+                </div>
+              <% end %>
+            </div>
+          </details>
+        </li>
+      <% end %>
+    </ul>
+
+    <p class="mt-3 text-sm text-fg-muted" data-glossary-manage-target="empty" hidden>
+      <%= t('fictions.glossary.empty_search') %>
+    </p>
+  <% else %>
+    <p class="text-sm text-fg-muted"><%= t('fictions.glossary.empty') %></p>
+  <% end %>
+<% end %>

@@ -23,7 +23,9 @@ module Chapters
     end
 
     def render
-      UserContent::ExplanationNotes.call(blocks.html)
+      html = UserContent::ExplanationNotes.call(blocks.html)
+      rewritten = Attachments::PublicCdn.rewrite_html(html)
+      html.html_safe? ? ActiveSupport::SafeBuffer.new(rewritten) : rewritten
     end
 
     private

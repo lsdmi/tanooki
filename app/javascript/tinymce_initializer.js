@@ -1092,14 +1092,14 @@ const initializeTinymce = () => {
           headerStyle.setAttribute('data-tinymce-header-theme', 'true');
           headerStyle.textContent = `
             .tox-tinymce {
-              border: 1px solid ${isDark ? '#52525b' : '#d1d5db'} !important;
+              border: none !important;
               border-radius: 0 !important;
             }
 
             .tox-editor-header {
               background: ${isDark ? '#3f3f46' : '#f9fafb'} !important;
-              border: 1px solid ${isDark ? '#52525b' : '#d1d5db'} !important;
-              border-radius: 6px 6px 0 0 !important;
+              border: none !important;
+              border-radius: 0 !important;
               padding: 8px !important;
             }
             
@@ -1127,6 +1127,7 @@ const initializeTinymce = () => {
               background: transparent !important;
               border: none !important;
               color: ${isDark ? '#f4f4f5' : '#374151'} !important;
+              cursor: pointer !important;
             }
             
             .tox-toolbar__overflow .tox-tbtn:hover {
@@ -1145,6 +1146,7 @@ const initializeTinymce = () => {
               background: transparent !important;
               border: none !important;
               color: ${isDark ? '#f4f4f5' : '#374151'} !important;
+              cursor: pointer !important;
               transition: color 0.2s ease !important;
             }
             
@@ -1172,6 +1174,7 @@ const initializeTinymce = () => {
             .tox-editor-header .tox-split-button {
               background: transparent !important;
               border: none !important;
+              cursor: pointer !important;
             }
             
             .tox-editor-header .tox-split-button:hover {
@@ -1203,6 +1206,7 @@ const initializeTinymce = () => {
             .tox-toolbar__group .tox-tbtn {
               background: transparent !important;
               border: none !important;
+              cursor: pointer !important;
             }
             
             .tox-toolbar__group .tox-tbtn:hover {
@@ -1217,9 +1221,9 @@ const initializeTinymce = () => {
               fill: ${isDark ? '#f4f4f5' : '#374151'} !important;
             }
             
-            /* Edit area border */
+            /* Edit area — no frame; form shell already frames the page */
             .tox-edit-area::before {
-              border: 1px solid ${isDark ? '#52525b' : '#d1d5db'} !important;
+              border: none !important;
             }
             
             /* Dialog styling */
@@ -1307,6 +1311,7 @@ const initializeTinymce = () => {
               border-radius: 6px !important;
               margin: 0 !important;
               box-shadow: none !important;
+              cursor: pointer !important;
             }
 
             .tox-dialog .tox-tbtn:hover,
@@ -1507,6 +1512,7 @@ const initializeTinymce = () => {
             .tox-pop .tox-tbtn,
             .tox-pop .tox-tbtn:hover {
               color: ${isDark ? '#f4f4f5' : '#374151'} !important;
+              cursor: pointer !important;
             }
 
             .tox-pop .tox-tbtn:hover {

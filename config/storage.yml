@@ -29,6 +29,18 @@ digitalocean_chapter_images:
   upload:
     cache_control: public, max-age=31536000, immutable
 
+# Covers, avatars, sprites, and their variants. Same bucket as +digitalocean+, public objects.
+digitalocean_images:
+  service: S3
+  access_key_id: <%= ENV.fetch('STORAGE_ACCESS_KEY') %>
+  secret_access_key: <%= ENV.fetch('STORAGE_SECRET_KEY') %>
+  region: <%= PlatformConfig::Storage::REGION %>
+  bucket: <%= PlatformConfig::Storage::BUCKET %>
+  endpoint: <%= PlatformConfig::Storage::ENDPOINT %>
+  public: true
+  upload:
+    cache_control: public, max-age=31536000, immutable
+
 local_chapter_images:
   service: Disk
   root: <%= Rails.root.join("storage/chapter_images") %>
@@ -36,6 +48,11 @@ local_chapter_images:
 test_chapter_images:
   service: Disk
   root: <%= Rails.root.join("tmp/storage/chapter_images") %>
+
+test_public_images:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage/public_images") %>
+  public: true
 
 # Use bin/rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
 # amazon:

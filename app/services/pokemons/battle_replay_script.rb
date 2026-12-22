@@ -62,7 +62,7 @@ module Pokemons
     def sprite_url(species)
       return unless species&.sprite&.attached?
 
-      view.url_for(species.sprite)
+      Attachments::PublicCdn.url_for(species.sprite) || view.url_for(species.sprite)
     end
 
     def species_by_id

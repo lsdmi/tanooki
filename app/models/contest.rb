@@ -24,9 +24,9 @@ class Contest < ApplicationRecord
   has_rich_text :description
   has_rich_text :rules
 
-  has_one_attached :cover
-  has_one_attached :banner
-  has_one_attached :entry_placeholder_cover
+  has_one_attached :cover, service: Rails.configuration.x.public_images.service
+  has_one_attached :banner, service: Rails.configuration.x.public_images.service
+  has_one_attached :entry_placeholder_cover, service: Rails.configuration.x.public_images.service
 
   belongs_to :required_genre, class_name: 'Genre', optional: true
   belongs_to :source_contest, class_name: 'Contest', optional: true
