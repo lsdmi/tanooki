@@ -52,8 +52,11 @@ class AddRaidBossForms < ActiveRecord::Migration[8.1]
   end
 
   def up
-    add_column :pokemons, :raid_only, :boolean, null: false, default: false
-    add_index :pokemons, :raid_only
+    # MySQL keeps the column if a later step fails, so a retry has to reuse it.
+    add_column :pokemons, :raid_only, :boolean, null: false, default: false, if_not_exists: true
+    add_index :pokemons, :raid_only, if_not_exists: true
+    # Earlier migrations cache pokemons columns; the inner model still misses the new attribute.
+    Species.reset_column_information
     Species.where(slug: LEGEND_SLUGS).update_all(raid_only: true)
     seed_forms
   end
