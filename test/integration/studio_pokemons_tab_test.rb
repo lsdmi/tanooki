@@ -49,7 +49,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
 
     get tab_studio_path('pokemons')
 
-    assert_select 'h1', text: /Сезон/
+    assert_select 'h1', text: / · \d{2}\z/
     assert_select '[aria-label=Арена]'
   end
 
@@ -92,6 +92,16 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     get tab_studio_path('pokemons')
 
     assert_includes response.body, I18n.t('pokemons.dex.completion', caught: completion.caught, total: completion.total)
+    assert_includes response.body, I18n.t('pokemons.dex.seen', seen: completion.seen)
+  end
+
+  test 'the studio header stacks the season line on a narrow screen' do
+    sign_in users(:user_one)
+
+    get tab_studio_path('pokemons')
+
+    assert_select '#section > div.border-t-brand .flex-col.sm\\:flex-row'
+    assert_select '#section h1.whitespace-nowrap', text: / · \d{2}\z/
   end
 
   test 'open query expands inventory' do

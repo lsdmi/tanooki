@@ -8,6 +8,7 @@ module Chapters
       @user = users(:user_one)
       @fiction = fictions(:one)
       @chapter = Chapter.new(user: @user)
+      scanlators(:one).update_columns(telegram_id: 'team_channel', telegram_ready_at: Time.current)
     end
 
     test 'publishing now queues an immediate team announce' do
@@ -25,6 +26,14 @@ module Chapters
 
       assert_in_delta scheduled, announce_jobs.last.scheduled_at, 1.second
       assert_equal [@chapter.id], announce_jobs.last.arguments['arguments']
+    end
+
+    test 'does not queue an announce when the bot is not ready' do
+      scanlators(:one).update_column(:telegram_ready_at, nil)
+
+      assert_no_difference -> { announce_jobs.count } do
+        publish(published_at: nil)
+      end
     end
 
     test 'saving a draft queues no announce' do

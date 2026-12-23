@@ -51,10 +51,10 @@ class FictionsIndexCatalogLayoutTest < ActionDispatch::IntegrationTest
     assert_operator response.body.index('index-banners'), :>, response.body.index('fictions-index-hot-novelty')
   end
 
-  test 'genre chips sit centered as a catalog break' do
+  test 'genre chips start at the left edge as a catalog break' do
     get fictions_path
 
-    assert_select 'nav[aria-label="Жанри"] ul.justify-start.sm\\:justify-center', minimum: 1
+    assert_select 'nav[aria-label="Жанри"] ul.justify-start', minimum: 1
     assert_select 'nav[aria-label="Жанри"] span.bg-line-strong\\/70', count: 2
     assert_select 'nav[aria-label="Жанри"] a[href=?]', alphabetical_fictions_path, text: 'Усі жанри'
   end
@@ -63,6 +63,7 @@ class FictionsIndexCatalogLayoutTest < ActionDispatch::IntegrationTest
     get fictions_path
 
     assert_select 'nav[aria-label="Жанри"].mb-4.sm\\:mb-8'
+    assert_select 'nav[aria-label="Жанри"] ul.sm\\:justify-center', count: 0
   end
 
   test 'later catalog breaks are not chip rows' do

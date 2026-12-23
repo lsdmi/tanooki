@@ -35,7 +35,9 @@ module WeeklyDigests
         Pokemons::Raids::EnsureCurrent.call
         message = MessageRenderer.new(stats: Stats.build(now: @wednesday)).call
 
-        assert_includes message, 'рейд тижня'
+        assert_includes message, 'цього тижня на арені'
+        assert_includes message, 'Зберіть команду і бийте боса разом'
+        assert_includes message, 'https://baka.in.ua/studio/pokemons'
       end
     end
   end

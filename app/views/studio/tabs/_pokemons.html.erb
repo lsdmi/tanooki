@@ -7,14 +7,14 @@
   <%= tag.div hidden: true, data: { pokemon_analytics_event: 'pokemon_studio_opened' } %>
 
   <div class="border border-line border-t-2 border-t-brand bg-surface/65 px-4 py-3 sm:px-5">
-    <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-      <div class="min-w-0 flex-1">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-x-4">
+      <div class="min-w-0 sm:flex-1">
         <% if (season = PokemonSeason.current) %>
           <%= render 'users/pokemons/season_banner', season:, dex_leaderboard: pokemon_show.dex_leaderboard %>
         <% end %>
         <%= render 'users/pokemons/defense_away', report: pokemon_show.defense_away %>
       </div>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 sm:justify-end">
         <%= render 'users/pokemons/dex_completion', completion: pokemon_show.dex_completion %>
         <%= render 'users/pokemons/candies', candies: pokemon_show.candies %>
       </div>

@@ -29,6 +29,7 @@ module Pokemons
 
       assert PokemonEncounter.exists?(user_id: @user.id, pokemon_id: pokemons(:four).id)
       assert PokemonLineRelease.exists?(user_id: @user.id, line_root_id: @release.line_root_id)
+      assert_includes Dex.caught_species_ids_for(@user), pokemons(:four).id
     end
 
     test 'refuses the last pokemon' do

@@ -4,6 +4,8 @@ require 'test_helper'
 
 module TelegramDigests
   class SenderTest < ActiveSupport::TestCase
+    include TelegramBotHelper
+
     teardown do
       ENV.delete('TELEGRAM_CHAT_ID')
     end
@@ -57,6 +59,40 @@ module TelegramDigests
       end
 
       assert_equal 'Читати', sent.sole[:reply_markup].inline_keyboard.sole.sole.text
+    end
+
+    test 'does not retry a missing chat' do
+      attempts = 0
+      missing = telegram_error(400, description: 'Bad Request: chat not found')
+      api = Object.new
+      api.define_singleton_method(:send_message) do |**|
+        attempts += 1
+        raise missing
+      end
+
+      error = assert_raises(Telegram::Bot::Exceptions::ResponseError) do
+        TelegramBot.stub(:client, Struct.new(:api).new(api)) { Sender.call('<b>hi</b>', chat_id: '@missing') }
+      end
+
+      assert_equal 1, attempts
+      assert TelegramDigests.channel_unavailable?(error)
+    end
+
+    test 'retries a Telegram outage' do
+      attempts = 0
+      outage = telegram_error(500)
+      api = Object.new
+      api.define_singleton_method(:send_message) do |**|
+        attempts += 1
+        raise outage if attempts < 3
+      end
+      sender = Sender.new('<b>hi</b>', chat_id: '@ops')
+
+      sender.stub(:sleep, nil) do
+        TelegramBot.stub(:client, Struct.new(:api).new(api)) { sender.call }
+      end
+
+      assert_equal 3, attempts
     end
   end
 end

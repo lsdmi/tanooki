@@ -29,8 +29,8 @@ module TelegramDigests
       begin
         attempt += 1
         TelegramBot.client.api.send_message(**message_params)
-      rescue Telegram::Bot::Exceptions::ResponseError
-        raise if attempt >= ATTEMPTS
+      rescue Telegram::Bot::Exceptions::ResponseError => e
+        raise if attempt >= ATTEMPTS || !retryable?(e)
 
         sleep(attempt)
         retry
@@ -38,6 +38,12 @@ module TelegramDigests
     end
 
     private
+
+    # 400/403 will not change on the next attempt. 429 and Telegram outages might.
+    def retryable?(error)
+      code = error.error_code.to_i
+      code == 429 || code >= 500
+    end
 
     def message_params
       params = { chat_id: @chat_id, text: @text, parse_mode: 'HTML' }

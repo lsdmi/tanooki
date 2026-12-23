@@ -4,7 +4,8 @@ require 'telegram/bot'
 
 module Scanlators
   # Posts one live chapter to each team's Telegram channel. Idempotent via scanlator_chapter_posts.
-  # A Telegram error is raised so the job/detector can retry; the site release is already saved.
+  # A transient Telegram error is raised so the job/detector can retry; the site release is already saved.
+  # Teams that are not ready are left alone: StampExistingReleases marks the catalogue when the bot connects.
   class AnnounceChapter
     def self.call(chapter)
       new(chapter).call
@@ -28,19 +29,27 @@ module Scanlators
 
     def announce(scanlator)
       return if ScanlatorChapterPost.exists?(scanlator_id: scanlator.id, chapter_id: chapter.id)
+      return unless scanlator.telegram_ready?
 
-      post(scanlator) if postable?(scanlator)
+      post(scanlator) if ENV['TELEGRAM_KEY'].present?
       stamp(scanlator)
+    rescue Telegram::Bot::Exceptions::ResponseError => e
+      skip_unavailable_channel(scanlator, e)
     end
 
-    def postable?(scanlator)
-      scanlator.telegram_id.present? && ENV['TELEGRAM_KEY'].present?
+    def skip_unavailable_channel(scanlator, error)
+      raise error unless TelegramDigests.channel_unavailable?(error)
+
+      TelegramReady.disconnect(scanlator)
+      Rails.logger.warn(
+        "[Scanlators::AnnounceChapter] chapter=#{chapter.id} scanlator=#{scanlator.id} #{error.message}"
+      )
     end
 
     def post(scanlator)
       TelegramDigests::Sender.call(
         message,
-        chat_id: "@#{scanlator.telegram_id.delete_prefix('@')}",
+        chat_id: "@#{scanlator.telegram_username}",
         disable_preview: true,
         reply_markup: keyboard(scanlator)
       )

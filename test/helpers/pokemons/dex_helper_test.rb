@@ -66,6 +66,12 @@ module Pokemons
       assert_equal 'виконано', weekly_streak_progress_label(done)
     end
 
+    test 'season_label names the open circle the same way the badge does' do
+      season = PokemonSeason.new(starts_on: Date.new(2026, 11, 1), ends_on: Date.new(2026, 12, 31))
+
+      assert_equal 'Коло морозу · 26', season_label(season)
+    end
+
     test 'dex_title gives a trainer without battles the first title' do
       assert_equal 'Новачок', dex_title(nil)
     end

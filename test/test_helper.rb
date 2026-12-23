@@ -48,6 +48,7 @@ module ActiveSupport
     fixtures :all
 
     setup do
+      Rails.cache = TANOKI_TEST_CACHE
       Rails.cache.clear
       Bullet.start_request if defined?(Bullet) && Bullet.enable?
     end
@@ -60,6 +61,8 @@ module ActiveSupport
     end
   end
 end
+
+TANOKI_TEST_CACHE = Rails.cache
 
 class ViewComponentTestCase < ViewComponent::TestCase
   include Devise::Test::IntegrationHelpers if defined?(Devise)

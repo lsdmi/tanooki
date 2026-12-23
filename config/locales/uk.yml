@@ -1998,6 +1998,8 @@ uk:
       title: Покедекс
       loading: Завантаження…
       completion: "%{caught}/%{total}"
+      caught: піймано
+      seen: "%{seen} зустрінуто"
 
     daily_quests:
       headline: Місії
@@ -2146,22 +2148,15 @@ uk:
         summer: літнього кола
         autumn: осіннього кола
         frost: кола морозу
-      label: "Сезон %{number} · %{range}"
+      names:
+        winter: Зимове коло
+        spring: Весняне коло
+        sun: Коло сонця
+        summer: Літнє коло
+        autumn: Осіннє коло
+        frost: Коло морозу
+      label: "%{circle} · %{year}"
       standing: "%{title} · #%{place}"
-      months:
-        1: січень
-        2: лютий
-        3: березень
-        4: квітень
-        5: травень
-        6: червень
-        7: липень
-        8: серпень
-        9: вересень
-        10: жовтень
-        11: листопад
-        12: грудень
-      range: "%{from}–%{to}"
     top:
       headline: Топ тренерів
       empty: Тут з’являться найсильніші тренери, щойно хтось проведе бій.

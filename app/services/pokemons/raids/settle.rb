@@ -36,7 +36,7 @@ module Pokemons
         prize = Reward.for(@raid, damage)
         remember_badge!(user, prize.key)
         prize.items.each { |item_key| Items::Grant.call(user, item_key:) }
-        mark_seen!(user)
+        Seen.mark!(user, @raid.pokemon)
         Candies::Grant.call(user, amount: prize.candies, reason: 'raid_win', source: @raid)
       end
 
@@ -54,13 +54,6 @@ module Pokemons
         ranks = PokemonRaidBadge::TIERS
         held = current.presence || 'join'
         ranks.index(incoming.to_s).to_i > ranks.index(held).to_i ? incoming.to_s : held
-      end
-
-      def mark_seen!(user)
-        return if PokemonEncounter.exists?(user:, pokemon: @raid.pokemon)
-
-        PokemonEncounter.create!(user:, pokemon: @raid.pokemon, source: 'raid', status: :expired,
-                                 expires_at: Time.current, shiny: false)
       end
     end
   end

@@ -8,7 +8,7 @@
    ].join(' ') %>
 <nav class="mb-4 flex items-center gap-3 sm:mb-8 sm:gap-4" aria-label="Жанри">
   <span class="hidden h-px min-w-6 flex-1 bg-line-strong/70 sm:block" aria-hidden="true"></span>
-  <ul class="fictions-genre-chips mx-auto flex max-w-full list-none justify-start gap-2 overflow-x-auto pb-1 sm:justify-center">
+  <ul class="mx-auto flex max-w-full list-none justify-start gap-2 overflow-x-auto pb-1">
     <% entries.each do |genre| %>
       <li class="shrink-0">
         <%= link_to genre.name,

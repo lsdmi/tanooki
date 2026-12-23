@@ -29,6 +29,13 @@ module Pokemons
         assert_equal(-@boss.id, attack.defender_team.first['id'])
       end
 
+      test 'the first strike marks that boss form as seen' do
+        Attack.call(@user)
+
+        assert PokemonEncounter.exists?(user: @user, pokemon: @boss, source: 'raid')
+        assert_not PokemonRaidBadge.exists?(user: @user, pokemon: @boss)
+      end
+
       test 'a second attack the same day is refused without a finished chapter' do
         assert_predicate Attack.call(@user), :ok?
 

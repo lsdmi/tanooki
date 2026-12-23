@@ -57,6 +57,7 @@ module Pokemons
         applied = [damage_to_boss(result, Boss.combatant_id(raid.pokemon)), raid.remaining_hp].min
         attack = record_attack!(raid, teams, seed, result, applied)
         commit_damage!(raid, applied)
+        Seen.mark!(@user, raid.pokemon)
         Candies::Grant.call(@user, amount: Balance::RAID_ATTACK_CANDIES, reason: 'raid_attack', source: attack)
         Settle.call(raid) if raid.remaining_hp.zero?
         attack

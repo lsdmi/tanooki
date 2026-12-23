@@ -35,6 +35,13 @@ class ScanlatorsShowCatalogTest < ActionDispatch::IntegrationTest
     assert_includes response.body, '4.5'
   end
 
+  test 'show stats grow and title spacing tightens on large screens' do
+    get scanlator_path(scanlators(:one))
+
+    assert_select 'ul[aria-label="Статистика команди"].text-xs.md\\:text-sm'
+    assert_select 'header .gap-1\\.5.md\\:gap-2'
+  end
+
   test 'show defaults works sort to popularity' do
     get scanlator_path(scanlators(:one))
 

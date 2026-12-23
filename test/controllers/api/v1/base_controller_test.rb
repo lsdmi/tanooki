@@ -88,7 +88,9 @@ module Api
       end
 
       test 'reads past the limit are refused' do
-        Rails.cache.increment(read_limit_key, Api::V1::BaseController::READS_PER_MINUTE, expires_in: 1.minute)
+        Api::V1::BaseController.cache_store.increment(
+          read_limit_key, Api::V1::BaseController::READS_PER_MINUTE, expires_in: 1.minute
+        )
 
         get api_v1_me_path, headers: auth
 

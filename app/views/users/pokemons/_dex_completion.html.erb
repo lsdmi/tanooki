@@ -1,6 +1,9 @@
 <%# locals: (completion:) %>
-<span class="inline-flex items-center gap-1.5 text-sm/5 text-fg-muted"
+<span class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm/5 text-fg-muted"
       title="<%= t('pokemons.dex.title') %>">
   <span><%= t('pokemons.dex.title') %></span>
   <span class="tabular-nums font-medium text-fg"><%= t('pokemons.dex.completion', caught: completion.caught, total: completion.total) %></span>
+  <span><%= t('pokemons.dex.caught') %></span>
+  <span aria-hidden="true">·</span>
+  <span class="tabular-nums text-fg-subtle"><%= t('pokemons.dex.seen', seen: completion.seen) %></span>
 </span>

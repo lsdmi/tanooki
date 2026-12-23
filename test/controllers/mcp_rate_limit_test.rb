@@ -9,12 +9,12 @@ class McpRateLimitTest < ActionDispatch::IntegrationTest
   end
 
   teardown do
-    Rails.cache.delete(write_limit_key)
-    Rails.cache.delete(read_limit_key)
+    rate_limit_store.delete(write_limit_key)
+    rate_limit_store.delete(read_limit_key)
   end
 
   test 'a rate limited tool call tells the model why' do
-    Rails.cache.increment(write_limit_key, Api::V1::BaseController::WRITES_PER_MINUTE, expires_in: 1.minute)
+    rate_limit_store.increment(write_limit_key, Api::V1::BaseController::WRITES_PER_MINUTE, expires_in: 1.minute)
     body = call('tools/call', name: 'create_chapter', arguments: { fiction: 'eighteen', number: 1, content: 'x' })
     text = body.dig('result', 'content', 0, 'text')
 
@@ -24,7 +24,7 @@ class McpRateLimitTest < ActionDispatch::IntegrationTest
   end
 
   test 'a rate limited listing names the read limit' do
-    Rails.cache.increment(read_limit_key, Api::V1::BaseController::READS_PER_MINUTE, expires_in: 1.minute)
+    rate_limit_store.increment(read_limit_key, Api::V1::BaseController::READS_PER_MINUTE, expires_in: 1.minute)
     body = call('tools/list')
 
     assert_response :success
@@ -44,6 +44,10 @@ class McpRateLimitTest < ActionDispatch::IntegrationTest
 
   def read_limit_key
     "rate-limit:api/v1:read:#{@token.id}"
+  end
+
+  def rate_limit_store
+    McpController.cache_store
   end
 
   def auth

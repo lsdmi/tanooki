@@ -30,7 +30,7 @@ class Scanlator < ApplicationRecord
   has_many :users, through: :scanlator_users
   has_many :scanlator_chapter_posts, dependent: :delete_all
 
-  after_commit :stamp_existing_releases_on_channel_connect, on: %i[create update]
+  after_commit :sync_telegram_channel, on: %i[create update]
 
   validates :avatar, :banner, presence: true
   validates :description, length: { minimum: 3, maximum: 255 }, allow_blank: true
@@ -39,6 +39,25 @@ class Scanlator < ApplicationRecord
   validates :title, length: { minimum: 3, maximum: 100 }
   validates :telegram_id, length: { minimum: 3, maximum: 50 }, allow_blank: true
   validate :avatar_format, :banner_format
+
+  # Public @username the channel bot can post to. Invite hashes and numeric ids stay on the profile link only.
+  TELEGRAM_USERNAME = /\A[A-Za-z][A-Za-z0-9_]{4,31}\z/
+  TELEGRAM_USERNAME_SQL = '^[A-Za-z][A-Za-z0-9_]{4,31}$'
+
+  scope :with_telegram_channel, lambda {
+    where("TRIM(LEADING '@' FROM TRIM(scanlators.telegram_id)) REGEXP ?", TELEGRAM_USERNAME_SQL)
+  }
+  scope :telegram_ready, -> { with_telegram_channel.where.not(telegram_ready_at: nil) }
+  scope :awaiting_telegram_bot, -> { with_telegram_channel.where(telegram_ready_at: nil) }
+
+  def telegram_username
+    handle = telegram_id.to_s.strip.delete_prefix('@')
+    handle if handle.match?(TELEGRAM_USERNAME)
+  end
+
+  def telegram_ready?
+    telegram_ready_at.present? && telegram_username.present?
+  end
 
   # Public profile: only fictions where this team still has a non-draft chapter.
   def fictions_with_published_chapters
@@ -86,12 +105,11 @@ class Scanlator < ApplicationRecord
     throw(:abort)
   end
 
-  def stamp_existing_releases_on_channel_connect
+  def sync_telegram_channel
     return unless saved_change_to_telegram_id?
-    return if telegram_id.blank?
-    return if telegram_id_before_last_save.present?
 
-    Scanlators::StampExistingReleases.call(self)
+    Scanlators::StampExistingReleases.call(self) if telegram_id.present?
+    Scanlators::TelegramReady.call(self)
   end
 
   def cleanup_member_ids

@@ -4,10 +4,12 @@ require 'test_helper'
 
 module Scanlators
   class AnnounceChapterTest < ActiveSupport::TestCase
+    include TelegramBotHelper
+
     setup do
       @chapter = chapters(:one)
       @scanlator = scanlators(:one)
-      @scanlator.update_column(:telegram_id, 'team_channel')
+      @scanlator.update_columns(telegram_id: 'team_channel', telegram_ready_at: Time.current)
       ScanlatorChapterPost.delete_all
       ENV['TELEGRAM_KEY'] = 'test-key'
     end
@@ -80,6 +82,34 @@ module Scanlators
       assert_empty sent
     end
 
+    test 'does not post when the bot is not ready' do
+      @scanlator.update_column(:telegram_ready_at, nil)
+      sent = []
+      stub_sender(sent) { AnnounceChapter.call(@chapter) }
+
+      assert_empty sent
+      assert_not ScanlatorChapterPost.exists?(scanlator: @scanlator, chapter: @chapter)
+    end
+
+    test 'a channel the bot cannot reach disconnects the team and skips the catalogue' do
+      error = telegram_error(403, description: 'Forbidden: bot is not a member of the channel chat')
+
+      TelegramDigests::Sender.stub(:call, ->(*) { raise error }) do
+        AnnounceChapter.call(@chapter)
+      end
+
+      assert_nil @scanlator.reload.telegram_ready_at
+      assert ScanlatorChapterPost.exists?(scanlator: @scanlator, chapter: @chapter)
+    end
+
+    test 'an invite hash is not posted' do
+      @scanlator.update_columns(telegram_id: '+pJ53S0W8CHhhNzdi', telegram_ready_at: Time.current)
+      sent = []
+      stub_sender(sent) { AnnounceChapter.call(@chapter) }
+
+      assert_empty sent
+    end
+
     test 'does not post without a telegram id or without TELEGRAM_KEY' do
       sent = []
       @scanlator.update_column(:telegram_id, nil)
@@ -88,7 +118,7 @@ module Scanlators
       assert_empty sent
 
       ScanlatorChapterPost.delete_all
-      @scanlator.update_column(:telegram_id, 'team_channel')
+      @scanlator.update_columns(telegram_id: 'team_channel', telegram_ready_at: Time.current)
       ENV.delete('TELEGRAM_KEY')
       stub_sender(sent) { AnnounceChapter.call(@chapter) }
 

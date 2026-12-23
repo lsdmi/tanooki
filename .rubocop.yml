@@ -39,6 +39,8 @@ Rails/SkipsModelValidations:
     - 'app/services/notifications/mark_read.rb'
     # Connecting a channel stamps already-live chapters in one insert; unique pair skips duplicates.
     - 'app/services/scanlators/stamp_existing_releases.rb'
+    # Ready flag is a timestamp with no validations of its own; skip callbacks so connecting the bot cannot recurse.
+    - 'app/services/scanlators/telegram_ready.rb'
     - 'app/services/attachments/public_publisher.rb'
     # Tests set counter caches directly: those columns are read-only for update! once the counting model loads.
     - 'test/**/*'

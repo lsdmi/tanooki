@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Scanlators
-  # Connecting a channel must not dump the team's back catalogue into Telegram.
+  # Connecting a channel or the bot must not dump the team's back catalogue into Telegram.
   class StampExistingReleases
     def self.call(scanlator)
       new(scanlator).call

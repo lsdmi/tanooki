@@ -99,18 +99,15 @@ module Pokemons
       "#{streak.days}/#{streak.required}"
     end
 
-    # «Сезон 1 · вересень–жовтень» from the season's dates (Europe/Kyiv).
+    # «Коло морозу · 26» — the same circle name the closed-season badge uses.
     def season_label(season)
-      t('pokemons.seasons.label', number: season.number, range: season_month_range(season))
+      circle = SeasonBadgeHelper::CIRCLES.fetch(season.starts_on.month)
+      t('pokemons.seasons.label',
+        circle: t("pokemons.seasons.names.#{circle}"),
+        year: season.starts_on.strftime('%y'))
     end
 
     private
-
-    def season_month_range(season)
-      from = t("pokemons.seasons.months.#{season.starts_on.month}")
-      to = t("pokemons.seasons.months.#{season.ends_on.month}")
-      from == to ? from : t('pokemons.seasons.range', from:, to:)
-    end
 
     def battle_result_icon(won)
       lucide_icon(won ? TROPHY_PATHS : SHIELD_X_PATHS, 'size-3.5')

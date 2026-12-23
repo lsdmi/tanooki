@@ -73,6 +73,8 @@ module Chapters
     end
 
     def announce_team_channels
+      return unless chapter.scanlators.reload.any?(&:telegram_ready?)
+
       job = Scanlators::AnnounceChapterJob
       if chapter.scheduled?
         job.set(wait_until: chapter.published_at).perform_later(chapter.id)

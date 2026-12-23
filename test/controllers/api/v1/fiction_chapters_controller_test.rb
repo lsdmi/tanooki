@@ -163,8 +163,9 @@ module Api
       end
 
       test 'writes past the limit are refused' do
-        Rails.cache.increment("rate-limit:api/v1:write:#{@token.id}", Api::V1::BaseController::WRITES_PER_MINUTE,
-                              expires_in: 1.minute)
+        Api::V1::BaseController.cache_store.increment(
+          "rate-limit:api/v1:write:#{@token.id}", Api::V1::BaseController::WRITES_PER_MINUTE, expires_in: 1.minute
+        )
         post api_v1_fiction_chapters_path(@fiction), params: draft_body, headers: auth, as: :json
 
         assert_response :too_many_requests

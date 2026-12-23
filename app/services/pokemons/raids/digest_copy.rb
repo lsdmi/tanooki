@@ -20,7 +20,8 @@ module Pokemons
 
         name = ERB::Util.html_escape(raid.pokemon.name)
         if raid.open?
-          "⚔️ <b>рейд тижня</b> — #{name}. Разом бийте боса в студії."
+          "⚔️ Тренери, цього тижня на арені <b>#{name}</b>. " \
+            "<a href=\"#{studio_pokemons_url}\"><b>Зберіть команду і бийте боса разом</b></a>."
         else
           result_line(raid)
         end
@@ -44,6 +45,13 @@ module Pokemons
         else
           "⚔️ <b>рейд</b> — #{name} утік."
         end
+      end
+
+      def studio_pokemons_url
+        Rails.application.routes.url_helpers.studio_section_url(
+          section: 'pokemons',
+          host: ApplicationHelper::PRODUCTION_URL
+        )
       end
     end
   end

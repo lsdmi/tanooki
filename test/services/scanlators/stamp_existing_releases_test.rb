@@ -11,9 +11,11 @@ module Scanlators
       ENV['TELEGRAM_KEY'] = 'test-key'
       sent = []
 
-      TelegramDigests::Sender.stub(:call, ->(*) { sent << true }) do
-        scanlator.update!(telegram_id: 'team_channel')
-        DetectChapterPostsJob.perform_now
+      TelegramReady.stub(:call, nil) do
+        TelegramDigests::Sender.stub(:call, ->(*) { sent << true }) do
+          scanlator.update!(telegram_id: 'team_channel')
+          DetectChapterPostsJob.perform_now
+        end
       end
 
       assert_empty sent
