@@ -45,7 +45,7 @@ class CreatePokemonRaids < ActiveRecord::Migration[8.1]
   private
 
   def create_raid_tables
-    create_table :pokemon_raids do |t|
+    create_table :pokemon_raids, if_not_exists: true do |t|
       t.references :pokemon, null: false, foreign_key: true
       t.datetime :starts_at, null: false
       t.datetime :ends_at, null: false
@@ -57,7 +57,7 @@ class CreatePokemonRaids < ActiveRecord::Migration[8.1]
       t.index :starts_at, unique: true
     end
 
-    create_table :raid_attacks do |t|
+    create_table :raid_attacks, if_not_exists: true do |t|
       t.references :pokemon_raid, null: false, foreign_key: true
       t.references :user, null: false, foreign_key: true
       t.integer :damage, null: false
@@ -70,7 +70,7 @@ class CreatePokemonRaids < ActiveRecord::Migration[8.1]
       t.index %i[user_id created_at], name: 'index_raid_attacks_on_user_and_created'
     end
 
-    create_table :pokemon_raid_badges do |t|
+    create_table :pokemon_raid_badges, if_not_exists: true do |t|
       t.references :user, null: false, foreign_key: true
       t.references :pokemon, null: false, foreign_key: true
       t.references :pokemon_raid, null: false, foreign_key: true
@@ -82,6 +82,8 @@ class CreatePokemonRaids < ActiveRecord::Migration[8.1]
   def seed_species
     type_ids = select_rows('SELECT `key`, id FROM pokemon_types').to_h
     SPECIES.each do |attributes|
+      next if Species.exists?(slug: attributes[:slug])
+
       species = create_species(attributes)
       attributes[:types].each { |key| TypeRelation.create!(pokemon_id: species.id, pokemon_type_id: type_ids.fetch(key)) }
       attach_sprite(species, attributes[:sprite])
@@ -89,8 +91,9 @@ class CreatePokemonRaids < ActiveRecord::Migration[8.1]
   end
 
   def create_species(attributes)
+    # Production keeps a self-FK on line_root_id, so the placeholder has to be a real row.
     species = Species.create!(**attributes.slice(:dex_id, :name, :slug, :base_hp, :base_attack),
-                              rarity: 5, wild: false, line_root_id: 0)
+                              rarity: 5, wild: false, line_root_id: Species.minimum(:id))
     species.update!(line_root_id: species.id)
     species
   end

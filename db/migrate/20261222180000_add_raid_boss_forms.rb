@@ -72,6 +72,8 @@ class AddRaidBossForms < ActiveRecord::Migration[8.1]
   def seed_forms
     type_ids = select_rows('SELECT `key`, id FROM pokemon_types').to_h
     FORMS.each do |attributes|
+      next if Species.exists?(slug: attributes[:slug])
+
       species = create_species(attributes)
       attributes[:types].each { |key| TypeRelation.create!(pokemon_id: species.id, pokemon_type_id: type_ids.fetch(key)) }
       attach_sprite(species, attributes[:sprite])
@@ -79,8 +81,9 @@ class AddRaidBossForms < ActiveRecord::Migration[8.1]
   end
 
   def create_species(attributes)
+    # Production keeps a self-FK on line_root_id, so the placeholder has to be a real row.
     species = Species.create!(**attributes.slice(:dex_id, :name, :slug, :base_hp, :base_attack),
-                              rarity: 5, wild: false, raid_only: true, line_root_id: 0)
+                              rarity: 5, wild: false, raid_only: true, line_root_id: Species.minimum(:id))
     species.update!(line_root_id: species.id)
     species
   end
