@@ -8,7 +8,7 @@ module Pokemons
                 :daily_quests, :weekly_streak, :candies, :raid_card, :dex_completion
 
     # +claim_visit:+ stamps last_studio_visit_at after reading the away report (Studio tab only).
-    def initialize(user, claim_visit: false)
+    def initialize(user, claim_visit: false, defer_arena: false)
       @user = user
       @pokemons = UserPokemonListQuery.new(user).call.load
       @dex_leaderboard = Pokemons::DexLeaderboard.new
@@ -18,7 +18,7 @@ module Pokemons
       assign_inventory
       @dex_completion = Dex.completion(user)
       @raid_card = Raids::Card.new(user)
-      assign_pokemon_details if @pokemons.any?
+      assign_pokemon_details(defer_arena:) if @pokemons.any?
     end
 
     def leaderboard_cooldown?
@@ -39,9 +39,11 @@ module Pokemons
       @candies = user.trainer_profile.candies
     end
 
-    def assign_pokemon_details
+    def assign_pokemon_details(defer_arena: false)
       @selected_pokemon = @pokemons.first
       @evolution = @selected_pokemon.next_evolution
+      return if defer_arena
+
       assign_opponent
       @battle_history = user.latest_battle
     end

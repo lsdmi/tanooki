@@ -12,7 +12,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     get tab_studio_path('pokemons'), as: :turbo_stream
 
     assert_includes response.body, I18n.t('pokemons.party.empty')
-    assert_includes response.body, I18n.t('pokemons.opponent.no_party')
+    assert_select "turbo-frame#pokemon-leaderboard-screen[src='#{pokemon_leaderboard_path}']"
     assert_not_includes response.body, battle_start_path
   end
 
@@ -23,7 +23,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes response.body, 'pokemon-details'
-    assert_includes response.body, battle_start_path
+    assert_select "turbo-frame#pokemon-leaderboard-screen[src='#{pokemon_leaderboard_path}']"
   end
 
   test 'a trainer with Pokémon sees the roster picker shell' do
@@ -50,7 +50,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     get tab_studio_path('pokemons')
 
     assert_select 'h1', text: / · \d{2}\z/
-    assert_select '[aria-label=Арена]'
+    assert_select "turbo-frame#pokemon-leaderboard-screen[src='#{pokemon_leaderboard_path}']"
   end
 
   test 'folded party is a dock and details keep a quiet stat line' do
@@ -70,7 +70,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
 
     get tab_studio_path('pokemons')
 
-    assert_select '[aria-label=Арена]'
+    assert_select 'turbo-frame#pokemon-leaderboard-screen'
     assert_select '#pokemon-data-screen'
     assert_select '[role=tablist]', count: 0
   end
@@ -110,7 +110,7 @@ class StudioPokemonsTabTest < ActionDispatch::IntegrationTest
     get studio_index_path(tab: 'pokemons', open: 'inventory')
 
     assert_select 'details#pokemon-inventory[open]'
-    assert_select '[aria-label=Арена]'
+    assert_select 'turbo-frame#pokemon-leaderboard-screen'
   end
 
   test 'closed folds defer bag, shop and top frames' do

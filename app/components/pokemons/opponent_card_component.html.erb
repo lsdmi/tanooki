@@ -1,0 +1,27 @@
+<div class="grid w-full grid-cols-[1fr_auto_1fr] items-start gap-2 sm:gap-3">
+  <%= render 'users/pokemons/trainer', user: helpers.current_user,
+                                       caption: helpers.trainer_caption(helpers.current_user, dex_leaderboard),
+                                       large: true %>
+
+  <%= form_with url: helpers.battle_start_path, data: { turbo_stream: true } do %>
+    <%= render Ui::ButtonComponent.new(
+          label: 'Бій',
+          variant: :primary,
+          size: :sm,
+          as: :submit,
+          corners: :square,
+          html: {
+            class: 'mt-2 min-h-11 min-w-11 px-3 font-medium tracking-normal sm:mt-3 sm:px-4',
+            aria: { label: 'Розпочати бій' },
+            title: 'Розпочати бій',
+            data: { turbo_stream: '' }
+          }
+        ) %>
+  <% end %>
+
+  <%= render 'users/pokemons/trainer',
+             user: opponent,
+             caption: helpers.trainer_caption(opponent, dex_leaderboard),
+             large: true,
+             corner: (render 'users/pokemons/defense_scout', opponent:) %>
+</div>

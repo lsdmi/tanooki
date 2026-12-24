@@ -25,7 +25,7 @@
     <% end %>
 
     <% if my_place || mine_below %>
-      <%= tag.ol class: 'border-t border-line-muted pt-3', data: (Pokemons::PanelComponent.closed_target if mine_below) do %>
+      <%= tag.ol class: 'border-t border-line pt-3', data: (Pokemons::PanelComponent.closed_target if mine_below) do %>
         <%= render 'users/pokemons/top_trainer_row',
                    entry: mine_below || Pokemons::DexLeaderboard::TopEntry.new(user: current_user, rank: my_place, percentile: dex_leaderboard.percentile_for(current_user)) %>
       <% end %>

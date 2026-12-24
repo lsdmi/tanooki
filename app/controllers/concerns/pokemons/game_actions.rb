@@ -19,7 +19,7 @@ module Pokemons
     private
 
     def refresh_leaderboard_card
-      turbo_stream.update('pokemon-leaderboard-screen', partial: 'users/pokemons/dex_leaderboard',
+      turbo_stream.update('pokemon-leaderboard-screen', partial: 'pokemon_leaderboard/card',
                                                         locals: leaderboard_card_locals(current_user))
     end
 

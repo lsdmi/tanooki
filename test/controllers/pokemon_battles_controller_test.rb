@@ -47,6 +47,15 @@ class PokemonBattlesControllerTest < ActionDispatch::IntegrationTest
     assert_includes @response.body, 'pokemon-leaderboard-screen'
   end
 
+  test 'starting a battle shows a quiet result line on the arena' do
+    pin_opponent
+
+    post battle_start_path(format: :turbo_stream)
+
+    assert_includes @response.body, 'pokemon-battle-confirm'
+    assert_match(/Перемога над |Поразка від /, @response.body)
+  end
+
   test 'starting a battle replaces the top trainers panel' do
     pin_opponent
 

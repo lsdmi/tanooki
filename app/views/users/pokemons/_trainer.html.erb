@@ -1,9 +1,9 @@
 <%# locals: (user:, caption: nil, badge: nil, corner: nil, large: false) %>
 <div class="flex min-w-0 flex-col items-center gap-1.5 text-center">
-  <div class="relative rounded-full border-2 border-brand/80 bg-main p-1 shadow-sm ring-1 ring-inset ring-line-strong">
+  <div class="relative rounded-full border-2 border-brand bg-main p-1 shadow-sm ring-1 ring-inset ring-line">
     <%= image_tag avatar_image_url(user.avatar.image), alt: '',
                                                        class: class_names('rounded-full object-cover ring-1 ring-inset ring-line',
-                                                                          large ? 'size-14 md:size-16' : 'size-12 md:size-14') %>
+                                                                          large ? 'size-12 sm:size-14 md:size-16' : 'size-12 md:size-14') %>
     <% if corner.present? %>
       <div class="absolute -right-1 -top-1 z-10"><%= corner %></div>
     <% end %>

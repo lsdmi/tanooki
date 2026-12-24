@@ -18,14 +18,25 @@ module Pokemons
       render html: scout_icon
 
       assert_select 'svg[aria-hidden=true].size-3\\.5'
-      assert_select 'svg path', count: BINOCULARS_PATHS.size
+      assert_select 'svg path', count: IconComponent::PATHS.fetch(:binoculars).size
     end
 
     test 'battle_share_icon renders a decorative external link' do
       render html: battle_share_icon
 
       assert_select 'svg[aria-hidden=true].size-3\\.5'
-      assert_select 'svg path', count: EXTERNAL_LINK_PATHS.size
+      assert_select 'svg path', count: IconComponent::PATHS.fetch(:external_link).size
+    end
+
+    test 'hud_battle_confirmation names a win and a loss' do
+      user = users(:user_one)
+      other = users(:user_two)
+      won = PokemonBattle.new(attacker: user, defender: other, winner: user)
+      lost = PokemonBattle.new(attacker: other, defender: user, winner: other)
+
+      assert_equal "Перемога над #{other.name}", hud_battle_confirmation(user, won)
+      assert_equal "Поразка від #{other.name}", hud_battle_confirmation(user, lost)
+      assert_nil hud_battle_confirmation(user, nil)
     end
 
     test 'defense_away_sentence joins only the non-zero sides' do

@@ -1,0 +1,47 @@
+<section class="group/fold flex w-full min-w-0 flex-col items-center gap-4" data-controller="panel-fold"
+         data-panel-fold-key-value="party"
+         style="view-transition-name: pokemon-party; view-transition-class: pokemon-panel" aria-label="Команда">
+  <%= tag.div data: { controller: 'pokemon-image-click', panel_fold_target: 'closed' },
+              class: 'flex max-w-full flex-wrap items-end justify-center gap-1' do %>
+    <% fanned.each do |user_pokemon| %>
+      <%= button_to helpers.pokemon_details_path(pokemon_id: user_pokemon),
+            aria: { pressed: selected?(user_pokemon), label: user_pokemon.pokemon.name },
+            title: user_pokemon.pokemon.name,
+            style: "view-transition-name: pokemon-tile-#{user_pokemon.id}",
+            data: tile_data(user_pokemon),
+            class: TILE do %>
+        <%= render Pokemons::SpriteComponent.new(pokemon: user_pokemon.pokemon, alt: '', shiny: user_pokemon.shiny?,
+                                                 class: 'size-9 object-contain sm:size-12') %>
+      <% end %>
+    <% end %>
+    <% if pokemons.size > fanned.size %>
+      <span class="flex size-9 items-center justify-center text-xs/4 text-fg-muted sm:size-12">+<%= pokemons.size - fanned.size %></span>
+    <% end %>
+  <% end %>
+
+  <% if pokemons.size > fanned.size %>
+    <%= tag.button type: 'button', title: 'Уся команда', aria: { expanded: false },
+                   data: { panel_fold_target: 'toggle button', action: 'panel-fold#toggle' },
+                   class: 'min-h-11 text-xs/4 text-fg-muted underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong' do %>
+      <span data-panel-fold-target="closed">усі <%= pokemons.size %></span>
+      <span data-panel-fold-target="open" hidden>згорнути</span>
+    <% end %>
+
+    <%= tag.ul class: 'grid w-full grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-1',
+               hidden: true, data: { controller: 'pokemon-image-click', **Pokemons::PanelComponent.open_target } do %>
+      <% pokemons.each do |user_pokemon| %>
+        <li>
+          <%= button_to helpers.pokemon_details_path(pokemon_id: user_pokemon),
+                aria: { pressed: selected?(user_pokemon), label: user_pokemon.pokemon.name },
+                title: user_pokemon.pokemon.name,
+                style: ("view-transition-name: pokemon-tile-#{user_pokemon.id}" if stack.include?(user_pokemon)),
+                data: tile_data(user_pokemon),
+                class: GRID_TILE do %>
+            <%= render Pokemons::SpriteComponent.new(pokemon: user_pokemon.pokemon, alt: '', shiny: user_pokemon.shiny?,
+                                                     class: 'size-11/12 object-contain') %>
+          <% end %>
+        </li>
+      <% end %>
+    <% end %>
+  <% end %>
+</section>

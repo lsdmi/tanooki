@@ -15,7 +15,7 @@ class PokemonBattlesController < ApplicationController
     if Pokemons::BattleStart.new(current_user).call == :fought
       current_user.reload
       render turbo_stream: turbo_stream_with_cleared_flash(
-        refresh_leaderboard_card, refresh_history, remove_call, refresh_top, *pokemon_analytics_streams
+        refresh_leaderboard_card, refresh_history, refresh_top, *pokemon_analytics_streams
       )
     else
       render turbo_stream: turbo_stream_alert(t('pokemons.alerts.battle_unavailable'))
@@ -40,9 +40,9 @@ class PokemonBattlesController < ApplicationController
 
   def refresh_history
     turbo_stream.update(
-      'pokemon-history-list',
-      partial: 'users/pokemons/history_record',
-      locals: { battle: current_user.latest_battle }
+      'pokemon-history-screen',
+      partial: 'users/pokemons/battle_history',
+      locals: { battle_history: current_user.latest_battle }
     )
   end
 
@@ -50,9 +50,5 @@ class PokemonBattlesController < ApplicationController
     turbo_stream.replace('pokemon-top-trainers', partial: 'users/pokemons/top_trainers',
                                                  locals: { top: Pokemons::DexLeaderboard.top,
                                                            dex_leaderboard: Pokemons::DexLeaderboard.new })
-  end
-
-  def remove_call
-    turbo_stream.remove('pokemon-history-call')
   end
 end

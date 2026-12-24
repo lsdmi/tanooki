@@ -4,4 +4,7 @@
     <p class="text-sm/5 font-medium text-fg">Перерва</p>
     <p class="text-xs/4 tabular-nums text-fg-muted"><%= "через #{reason_for_cooldown(current_user)}" %></p>
   </div>
+  <% if (line = hud_battle_confirmation(current_user, current_user.latest_battle)) %>
+    <p id="pokemon-battle-confirm" class="pokemon-hud-confirm max-w-xs text-xs/4 text-pretty text-fg-secondary"><%= line %></p>
+  <% end %>
 </div>

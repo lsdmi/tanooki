@@ -98,6 +98,14 @@ class LayoutTurboChecklistTest < ActionDispatch::IntegrationTest
     assert_select 'link[rel="modulepreload"][href*="channels"]', count: 0
   end
 
+  test 'static page loads the Cloudflare challenge Turbo handler' do
+    get privacy_path
+
+    assert_response :success
+    assert_includes response.body, 'cloudflare_challenge'
+    assert_select 'link[rel="modulepreload"][href*="cloudflare_challenge"]'
+  end
+
   test 'static page does not preload sweetalert2' do
     get privacy_path
 

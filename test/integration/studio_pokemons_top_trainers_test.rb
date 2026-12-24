@@ -17,6 +17,16 @@ class StudioPokemonsTopTrainersTest < ActionDispatch::IntegrationTest
     assert_select '#pokemon-top-trainers li[aria-current=true] a', text: user.name
   end
 
+  test 'the viewer own row is labelled ти' do
+    user = users(:user_one)
+    create_pokemon_battle(attacker: user, defender: users(:user_two))
+    sign_in user
+
+    get pokemon_top_trainers_path
+
+    assert_select '#pokemon-top-trainers li[aria-current=true]', text: /#{I18n.t('pokemons.top.you')}/
+  end
+
   test 'a trainer outside the top sees their own place under it' do
     user = users(:user_one)
     create_pokemon_battle(attacker: user, defender: users(:user_two))

@@ -68,6 +68,15 @@ module Pokemons
       assert_equal battle, StudioTab.new(user).battle_history
     end
 
+    test 'defer_arena skips the opponent pin and battle history' do
+      user = users(:user_one)
+      tab = StudioTab.new(user, defer_arena: true)
+
+      assert_nil tab.opponent
+      assert_nil tab.battle_history
+      assert_nil user.trainer_profile.reload.pinned_opponent_id
+    end
+
     test 'with pokemons shows and pins the matchmaker opponent' do
       user = users(:user_one)
       tab = StudioTab.new(user)

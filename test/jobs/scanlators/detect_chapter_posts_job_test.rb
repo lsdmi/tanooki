@@ -88,5 +88,17 @@ module Scanlators
         end
       end
     end
+
+    test 'a Telegram timeout while checking waiting teams does not fail the run' do
+      scanlators(:one).update_column(:telegram_ready_at, nil)
+      ScanlatorChapterPost.delete_all
+      api = Object.new
+      api.define_singleton_method(:get_me) { Struct.new(:id).new(42) }
+      api.define_singleton_method(:get_chat_member) { |**| raise Faraday::ConnectionFailed, 'Net::OpenTimeout' }
+
+      TelegramBot.stub(:client, Struct.new(:api).new(api)) do
+        assert_nothing_raised { DetectChapterPostsJob.perform_now }
+      end
+    end
   end
 end

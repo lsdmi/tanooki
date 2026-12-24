@@ -1,7 +1,7 @@
 <%# Studio Pokémon: one page. Arena, party, raid and last battle stay open; quests, inventory and top start closed. %>
 <% open = params[:open].to_s.presence_in(%w[inventory quests top]) %>
 <% fold = 'group border border-line bg-surface/65' %>
-<% summary = 'flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-semibold tracking-wider text-fg-muted uppercase hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong sm:px-5 [&::-webkit-details-marker]:hidden' %>
+<% summary = 'flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-medium tracking-normal text-fg-secondary uppercase hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong sm:px-5 [&::-webkit-details-marker]:hidden' %>
 
 <div id="section" class="flex w-full flex-col gap-5">
   <%= tag.div hidden: true, data: { pokemon_analytics_event: 'pokemon_studio_opened' } %>
@@ -23,22 +23,19 @@
 
   <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
     <div class="flex min-w-0 flex-col gap-5 lg:col-span-7">
-      <%= turbo_frame_tag 'pokemon-leaderboard-screen',
-                          class: 'block min-w-0 border border-line bg-surface/65 p-4 sm:p-5',
-                          style: 'view-transition-name: pokemon-challenge; view-transition-class: pokemon-panel' do %>
-        <%= render 'users/pokemons/dex_leaderboard', dex_leaderboard: pokemon_show.dex_leaderboard,
-                                                    opponent: pokemon_show.opponent,
-                                                    cooldown: pokemon_show.leaderboard_cooldown?,
-                                                    can_reroll: pokemon_show.reroll_available?,
-                                                    has_party: pokemon_show.pokemons.any? %>
-      <% end %>
-
-      <%= turbo_frame_tag 'pokemon-data-screen', class: 'block min-w-0 w-full border border-line bg-surface/65 p-4 sm:p-5' do %>
+      <%= turbo_frame_tag 'pokemon-data-screen', class: 'order-2 block min-w-0 w-full border border-line bg-surface/65 p-4 sm:p-5' do %>
         <%= render 'users/pokemons/list', pokemons: pokemon_show.pokemons,
                                           selected_pokemon: pokemon_show.selected_pokemon,
                                           evolution: pokemon_show.evolution,
                                           attack_team: pokemon_show.attack_team,
                                           defense_team: pokemon_show.defense_team %>
+      <% end %>
+
+      <%= turbo_frame_tag 'pokemon-leaderboard-screen',
+                          src: pokemon_leaderboard_path,
+                          class: 'order-1 block min-h-36 min-w-0 border border-line bg-surface/65 p-4 sm:p-5',
+                          style: 'view-transition-name: pokemon-challenge; view-transition-class: pokemon-panel' do %>
+        <p class="text-xs/4 text-fg-muted"><%= t('pokemons.dex.loading') %></p>
       <% end %>
     </div>
 
@@ -47,10 +44,12 @@
         <%= render 'users/pokemons/raid_card', card: pokemon_show.raid_card %>
       <% end %>
       <div class="border border-line bg-surface/65 p-4 sm:p-5">
-        <h2 class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        <h2 class="mb-3 border-l-2 border-brand pl-2.5 text-xs font-medium tracking-normal text-fg-muted uppercase">
           Останній бій
         </h2>
-        <%= render 'users/pokemons/battle_history', battle_history: pokemon_show.battle_history %>
+        <%= turbo_frame_tag 'pokemon-history-screen', src: pokemon_history_path, class: 'block min-h-16' do %>
+          <p class="text-xs/4 text-fg-muted"><%= t('pokemons.dex.loading') %></p>
+        <% end %>
       </div>
     </aside>
   </div>

@@ -1,0 +1,7 @@
+<%= turbo_frame_tag 'pokemon-leaderboard-screen' do %>
+  <%= render 'users/pokemons/dex_leaderboard', dex_leaderboard: pokemon_show.dex_leaderboard,
+                                              opponent: pokemon_show.opponent,
+                                              cooldown: pokemon_show.leaderboard_cooldown?,
+                                              can_reroll: pokemon_show.reroll_available?,
+                                              has_party: pokemon_show.pokemons.any? %>
+<% end %>

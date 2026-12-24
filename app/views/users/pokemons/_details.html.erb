@@ -5,11 +5,12 @@
               'Вік' => time_ago_in_words(selected_pokemon.created_at),
               'Норов' => selected_pokemon.character_label } %>
 <% open = Pokemons::PanelComponent.open_target %>
-<section id="pokemon-details" class="group/fold flex w-full min-w-0 flex-col items-center gap-3 border-t border-line-muted pt-5 text-center" data-controller="panel-fold"
+<section id="pokemon-details" class="group/fold flex w-full min-w-0 flex-col items-center gap-3 border-t border-line pt-5 text-center" data-controller="panel-fold"
          data-panel-fold-key-value="details" style="view-transition-name: pokemon-details; view-transition-class: pokemon-panel"
          aria-labelledby="pokemon-details-heading">
   <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-    <%= pokemon_sprite_tag(pokemon, loading: :eager, shiny: selected_pokemon.shiny?, class: 'size-10 object-contain') %>
+    <%= render Pokemons::SpriteComponent.new(pokemon:, shiny: selected_pokemon.shiny?, loading: :eager,
+                                             class: 'size-10 object-contain') %>
 
     <h2 id="pokemon-details-heading" class="text-base/6 font-medium text-fg">
       <%= selected_pokemon.pokemon_name %>
@@ -27,10 +28,9 @@
       <span class="text-xs/4 text-fg-muted"><%= training_cooldown_reason(current_user) %></span>
     <% else %>
       <%= form_with url: training_pokemon_path(user_pokemon_id: selected_pokemon.id), data: { turbo_stream: true } do %>
-        <%= button_tag type: 'submit',
-                       class: 'bg-brand px-3 py-1.5 text-xs font-semibold tracking-wider text-fg-on-brand uppercase transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-1 focus-visible:ring-brand' do %>
-          Тренувати
-        <% end %>
+        <%= render Ui::ButtonComponent.new(label: 'Тренувати', variant: :primary, size: :sm, as: :submit,
+                                           corners: :square,
+                                           html: { class: 'min-h-11 px-3 font-medium tracking-normal' }) %>
       <% end %>
     <% end %>
     <%= tag.button type: 'button', title: 'Подробиці', aria: { expanded: false, labelledby: 'pokemon-details-heading' },
@@ -51,7 +51,7 @@
   </div>
 
   <%# Folded peek: bare might tier, then value-first stamina/strike (expanded list keeps labels). %>
-  <%= tag.p class: 'text-xs/4 text-fg-muted', data: Pokemons::PanelComponent.closed_target do %>
+  <%= tag.p class: 'max-w-xs px-1 text-center text-xs/4 text-pretty text-fg-muted', data: Pokemons::PanelComponent.closed_target do %>
     <%= [
       stat_tier_label(pokemon, :might),
       "#{stat_tier_label(pokemon, :stamina)} витривалість",
@@ -63,7 +63,7 @@
     <% if evolution %>
       <% descendant = evolution.to %>
       <div class="flex items-center gap-3">
-        <%= pokemon_sprite_tag(descendant, class: 'size-10 object-contain') %>
+        <%= render Pokemons::SpriteComponent.new(pokemon: descendant, class: 'size-10 object-contain') %>
         <div class="flex min-w-0 flex-1 flex-col gap-1">
           <p class="truncate text-sm/5 text-fg">Еволюція в <%= descendant.name %></p>
           <%= render Ui::MiniProgressBarComponent.new(read: selected_pokemon.current_level, total: evolution.min_level, check: false,

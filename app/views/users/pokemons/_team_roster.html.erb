@@ -22,14 +22,14 @@
     <%= t('pokemons.teams.defense_hint') %>
   </p>
 
-  <ol class="flex max-w-full flex-wrap items-center justify-center gap-2">
+  <ol class="grid w-full max-w-sm grid-cols-6 gap-1">
     <% size.times do |index| %>
       <li>
         <%= tag.button type: 'button',
                        title: t('pokemons.teams.clear_slot'),
                        data: { pokemon_team_target: 'slot', pokemon_team_index_param: index, action: 'pokemon-team#focusSlot' },
-                       class: 'flex size-12 items-center justify-center border border-line bg-surface/40 transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-1 focus-visible:ring-brand sm:size-14' do %>
-          <%= tag.img alt: '', data: { pokemon_team_sprite: true }, class: 'size-9 object-contain sm:size-10', hidden: true %>
+                       class: 'flex aspect-square w-full items-center justify-center border border-line bg-main transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-1 focus-visible:ring-brand' do %>
+          <%= tag.img alt: '', data: { pokemon_team_sprite: true }, class: 'size-8 object-contain sm:size-10', hidden: true %>
         <% end %>
       </li>
     <% end %>

@@ -1,9 +1,9 @@
 <% attacker_won = battle.attacker == battle.winner %>
-<div class="flex flex-col gap-3">
+<div class="pokemon-hud-confirm flex flex-col gap-3">
   <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm/5">
     <%= link_to pokemon_battle_path(battle),
                 turbo_drive_visit_data.merge(
-                  class: 'inline-flex shrink-0 text-fg-subtle hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
+                  class: 'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-fg-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
                   title: t('pokemons.battle.share_link'),
                   aria: { label: t('pokemons.battle.share_link') }
                 ) do %>

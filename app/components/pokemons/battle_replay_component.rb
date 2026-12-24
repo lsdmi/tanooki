@@ -7,8 +7,11 @@ module Pokemons
   class BattleReplayComponent < ViewComponent::Base
     include SpriteHelper
 
-    SPRITE_RING = 'flex size-14 shrink-0 items-center justify-center border border-line bg-main ' \
+    SPRITE_RING = 'flex size-12 shrink-0 items-center justify-center border border-line bg-main ' \
                   'sm:size-16'
+    CONTROL = 'inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-4 ' \
+              'hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 ' \
+              'focus-visible:ring-line-strong disabled:pointer-events-none disabled:opacity-40'
 
     def initialize(battle:, folded: false)
       super()

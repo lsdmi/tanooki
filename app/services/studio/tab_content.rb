@@ -46,7 +46,7 @@ module Studio
     end
 
     def pokemons_content_loader
-      @pokemon_show = Pokemons::StudioTab.new(user, claim_visit: true)
+      @pokemon_show = Pokemons::StudioTab.new(user, claim_visit: true, defer_arena: true)
     end
 
     def teams_content_loader

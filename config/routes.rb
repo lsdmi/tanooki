@@ -305,6 +305,8 @@ Rails.application.routes.draw do
 
   get '/pokemon/wild', to: 'wild_encounters#show', as: :wild_encounter
   get '/pokemon/dex', to: redirect('/studio/pokemons')
+  get '/pokemon/leaderboard', to: 'pokemon_leaderboard#show', as: :pokemon_leaderboard
+  get '/pokemon/history', to: 'pokemon_history#show', as: :pokemon_history
   get '/pokemon/bag', to: 'pokemon_bag#show', as: :pokemon_bag
   get '/pokemon/shop', to: 'pokemon_shop#show', as: :pokemon_shop
   post '/pokemon/shop', to: 'pokemon_shop#create'

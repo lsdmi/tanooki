@@ -2,6 +2,7 @@
 
 import { Turbo } from "@hotwired/turbo-rails"
 import "turbo_transitions"
+import "cloudflare_challenge"
 import "controllers"
 import 'flowbite'
 import "adblock_early"

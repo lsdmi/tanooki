@@ -5,41 +5,42 @@
               **(folded ? { hidden: true, data: Pokemons::PanelComponent.open_target } : {}) %>
   <% else %>
     <%= tag.div(**stage_attributes) do %>
-      <div class="flex items-center justify-between gap-2 text-xs/4 text-fg-muted">
+      <div class="flex flex-col gap-2 text-xs/4 text-fg-muted sm:flex-row sm:items-center sm:justify-between">
         <span data-battle-replay-target="round"></span>
-        <div class="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+        <div class="flex flex-wrap items-center justify-end gap-x-1 gap-y-1">
           <button type="button"
-                  class="underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong disabled:pointer-events-none disabled:opacity-40"
+                  class="<%= Pokemons::BattleReplayComponent::CONTROL %>"
                   data-battle-replay-target="stepBack"
                   data-action="battle-replay#stepBack"
                   aria-label="<%= t('pokemons.battle.replay.step_back') %>">‹</button>
           <button type="button"
-                  class="underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong disabled:pointer-events-none disabled:opacity-40"
+                  class="<%= Pokemons::BattleReplayComponent::CONTROL %>"
                   data-battle-replay-target="stepForward"
                   data-action="battle-replay#stepForward"
                   aria-label="<%= t('pokemons.battle.replay.step_forward') %>">›</button>
           <button type="button"
-                  class="underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
+                  class="<%= Pokemons::BattleReplayComponent::CONTROL %>"
                   data-battle-replay-target="play"
                   data-action="battle-replay#togglePlay"><%= t('pokemons.battle.replay.play') %></button>
           <button type="button"
-                  class="underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
+                  class="<%= Pokemons::BattleReplayComponent::CONTROL %>"
                   data-action="battle-replay#skip"><%= t('pokemons.battle.replay.skip') %></button>
           <button type="button"
-                  class="tabular-nums underline-offset-4 hover:text-fg hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong"
+                  class="<%= Pokemons::BattleReplayComponent::CONTROL %> tabular-nums"
                   data-battle-replay-target="speed"
                   data-action="battle-replay#cycleSpeed"
-                  title="<%= t('pokemons.battle.replay.speed_hint') %>">1×</button>
+                  title="<%= t('pokemons.battle.replay.speed_hint') %>"
+                  aria-label="<%= t('pokemons.battle.replay.speed_hint') %>">1×</button>
         </div>
       </div>
 
-      <div class="grid cursor-pointer grid-cols-3 items-center gap-2 border border-line bg-surface p-3 sm:gap-3 sm:p-4"
+      <div class="grid cursor-pointer grid-cols-3 items-center gap-1 border border-line bg-surface p-2 sm:gap-3 sm:p-4"
            data-action="click->battle-replay#stepForward"
            title="<%= t('pokemons.battle.replay.step_forward') %>">
         <div class="flex min-w-0 flex-col items-center gap-1 justify-self-center">
           <span class="text-[10px]/3 text-fg-subtle"><%= t('pokemons.teams.attack') %></span>
           <div data-battle-replay-target="attackerRing" class="<%= Pokemons::BattleReplayComponent::SPRITE_RING %>">
-            <img data-battle-replay-target="attackerSprite" alt="" class="size-12 object-contain sm:size-14" hidden decoding="async">
+            <img data-battle-replay-target="attackerSprite" alt="" class="size-10 object-contain sm:size-14" hidden decoding="async">
           </div>
           <% if hp_bars? %>
             <div class="h-1.5 w-full max-w-[6.5rem] overflow-hidden bg-line"
@@ -63,7 +64,7 @@
         <div class="flex min-w-0 flex-col items-center gap-1 justify-self-center">
           <span class="text-[10px]/3 text-fg-subtle"><%= t('pokemons.teams.defense') %></span>
           <div data-battle-replay-target="defenderRing" class="<%= Pokemons::BattleReplayComponent::SPRITE_RING %>">
-            <img data-battle-replay-target="defenderSprite" alt="" class="size-12 object-contain sm:size-14" hidden decoding="async">
+            <img data-battle-replay-target="defenderSprite" alt="" class="size-10 object-contain sm:size-14" hidden decoding="async">
           </div>
           <% if hp_bars? %>
             <div class="h-1.5 w-full max-w-[6.5rem] overflow-hidden bg-line"

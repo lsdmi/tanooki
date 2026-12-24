@@ -15,7 +15,7 @@ class DefenseScoutViewTest < ActionView::TestCase
     render partial: 'users/pokemons/defense_scout', locals: { opponent: @opponent }
     label = I18n.t('pokemons.teams.scout')
 
-    assert_select 'details summary[aria-label=?][title=?] svg[aria-hidden=true]', label, label
+    assert_select 'details summary.size-6[aria-label=?][title=?] svg[aria-hidden=true][width="12"]', label, label
     assert_select 'details ol[aria-label=?]', label
   end
 

@@ -3,7 +3,7 @@
 <% roster = Pokemons::TeamRoster.new(opponent, :defense).records %>
 <% if roster.any? %>
   <details class="group relative">
-    <summary class="inline-flex size-6 cursor-pointer list-none items-center justify-center border border-line bg-main text-fg-subtle shadow-sm hover:border-line-strong hover:text-fg focus:outline-none focus-visible:ring-1 focus-visible:ring-brand [&::-webkit-details-marker]:hidden"
+    <summary class="inline-flex size-6 cursor-pointer list-none items-center justify-center border border-line bg-main text-fg-muted shadow-sm hover:border-line-strong hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-details-marker]:hidden"
              title="<%= t('pokemons.teams.scout') %>"
              aria-label="<%= t('pokemons.teams.scout') %>">
       <%= scout_icon('size-3') %>
