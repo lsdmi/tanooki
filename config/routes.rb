@@ -53,6 +53,14 @@ Rails.application.routes.draw do
     resources :api_limits, only: :index
     resources :api_rollbacks, only: %i[index create]
     resources :feature_requests, only: %i[index update]
+    resources :audiobooks, only: :index do
+      collection do
+        post :inbox
+        post :upload
+        post :decline
+        post :fulfill
+      end
+    end
     resources :buymeacoffee_events, only: %i[index update]
     resources :users, only: [:show]
     resources :site_announcements, except: %i[show]
@@ -132,6 +140,7 @@ Rails.application.routes.draw do
       post :record_progress
       get :comments
       get :chapter_list
+      get :audio, to: 'chapter_audios#show'
     end
     resources :revisions, only: [], module: :chapters do
       member do
@@ -244,6 +253,9 @@ Rails.application.routes.draw do
   namespace :webhooks do
     post 'buymeacoffee', to: 'buymeacoffee#create', as: :buymeacoffee
   end
+  get 'audio', to: 'audiobooks#show', as: :audio
+  post 'audio/requests', to: 'audiobook_requests#create', as: :audio_requests
+  post 'audio/unlocks', to: 'audiobook_unlocks#create', as: :audio_unlocks
   resources :feature_requests, only: %i[index create]
   resources :tales, only: %i[index show]
   resources :users, only: :update

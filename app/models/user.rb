@@ -22,6 +22,8 @@ class User < ApplicationRecord
                                             inverse_of: :readers_who_last_saw
   has_many :comments, dependent: :destroy
   has_many :feature_requests, dependent: :destroy
+  has_many :audiobook_requests, dependent: :destroy
+  has_many :audiobook_entitlements, dependent: :destroy
   has_many :buymeacoffee_events, dependent: :nullify
   has_many :site_credit_ledger_entries, dependent: :delete_all
 

@@ -35,6 +35,7 @@ class Fiction < ApplicationRecord
                             dependent: :nullify
 
   has_many :chapters, dependent: :destroy
+  has_many :audiobook_requests, dependent: false
   has_many :comments, as: :commentable, dependent: :destroy
   has_one_attached :banner, service: Rails.configuration.x.public_images.service
   has_one_attached :cover, service: Rails.configuration.x.public_images.service

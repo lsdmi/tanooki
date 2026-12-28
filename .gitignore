@@ -40,6 +40,7 @@ bin/db-local-access
 bin/prod/
 bin/analytics-sections
 bin/search-report
+bin/audiobooks
 coverage/*
 
 # Local performance audit notes (not for version control)

@@ -19,6 +19,7 @@ module ApplicationHelper
   include ExternalUrls::UrlsHelper
   include FeatureRequests::StatusHelper
   include SiteCredits::DisplayHelper
+  include Audiobooks::VisibilityHelper
 
   include Fictions::FormattingHelper
 

@@ -24,6 +24,20 @@
     <%= render 'reader_toolbar', chapter: @chapter, fiction: @chapter.fiction %>
     <%= render 'hero', chapter: @chapter, fiction: @chapter.fiction %>
 
+    <% if audiobook_can_listen?(@chapter) %>
+      <div class="mb-6">
+        <%= render 'audiobooks/player', chapter: @chapter, reader: true %>
+      </div>
+    <% elsif audiobook_promo_link?(@chapter) %>
+      <div class="mb-6">
+        <%= render 'audiobooks/reader_promo', chapter: @chapter %>
+      </div>
+    <% elsif audiobook_request_strip?(@chapter) %>
+      <div class="mb-6">
+        <%= render 'audiobooks/reader_request', chapter: @chapter %>
+      </div>
+    <% end %>
+
     <% if epub_download_requires_login?(@chapter) %>
       <div class="mx-auto max-w-5xl px-4 pb-2 sm:px-6">
         <%= render 'reader_epub_login_banner', fiction: @chapter.fiction %>

@@ -1,0 +1,34 @@
+<section class="mx-auto max-w-4xl px-4 py-10">
+  <h1 class="text-2xl font-normal text-fg"><%= t('admin.audiobooks.title') %></h1>
+  <p class="mt-2 text-sm/6 text-fg-muted"><%= t('admin.audiobooks.intro') %></p>
+  <p class="mt-2 text-sm/6 text-fg-secondary">
+    <%= t('admin.audiobooks.trace', queue: @trace.queue, ready: @trace.ready, failed: @trace.failed,
+                                    chars: @trace.month_chars) %>
+  </p>
+
+  <h2 class="mt-8 text-lg font-normal text-fg"><%= t('admin.audiobooks.requests') %></h2>
+  <% if @request_groups.empty? %>
+    <p class="mt-3 rounded-xl border border-line bg-main px-4 py-8 text-center text-sm/5 text-fg-muted">
+      <%= t('admin.audiobooks.empty') %>
+    </p>
+  <% else %>
+    <div class="mt-4 flex flex-col gap-4">
+      <% @request_groups.each do |fiction, requests| %>
+        <%= render 'request_group', fiction: fiction, requests: requests %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <h2 class="mt-10 text-lg font-normal text-fg"><%= t('admin.audiobooks.next_pilot') %></h2>
+  <% if @next_pilot_chapter %>
+    <article class="mt-4 rounded-xl border border-line bg-main p-4">
+      <p class="text-sm text-fg">
+        <%= @next_pilot_chapter.fiction.title %>
+        · <%= @next_pilot_chapter.display_title %>
+      </p>
+      <%= render 'actions', chapter: @next_pilot_chapter %>
+    </article>
+  <% else %>
+    <p class="mt-3 text-sm text-fg-muted"><%= t('admin.audiobooks.no_pilot') %></p>
+  <% end %>
+</section>

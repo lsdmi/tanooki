@@ -1,0 +1,28 @@
+<%# locals: chapter: %>
+<% duration = audiobook_duration_label(chapter) %>
+<div id="audiobook-promo-<%= chapter.id %>"
+     class="audiobook-reader-player border-b border-line/60 bg-page/95 py-2 dark:bg-reader-bg/95">
+  <div class="mx-auto flex max-w-5xl items-center gap-2.5 px-4 sm:px-6">
+    <span class="inline-flex size-7 shrink-0 items-center justify-center text-fg-muted" aria-hidden="true">
+      <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6.5v3h2.2L8.5 12V4L5.2 6.5H3z" />
+        <path d="M10.2 6.2a2.4 2.4 0 010 3.6M12 4.6a4.4 4.4 0 010 6.8" />
+      </svg>
+    </span>
+    <p class="min-w-0 flex-1 truncate text-[11px] text-fg-secondary">
+      Цей розділ можна слухати<% if duration %> · <%= duration %><% end %>
+    </p>
+    <% if !user_signed_in? %>
+      <%= link_to 'Увійти, щоб слухати', new_user_session_path,
+                  class: 'shrink-0 text-[11px] font-medium text-fg-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+    <% elsif current_user.site_credits.to_i >= 1 %>
+      <%= button_to 'Відкрити твір за 1 кредит',
+                    audio_unlocks_path,
+                    params: { fiction_id: chapter.fiction_id },
+                    class: 'shrink-0 cursor-pointer text-[11px] font-medium text-fg-brand hover:underline' %>
+    <% else %>
+      <%= link_to 'Відкрити аудіо', audio_path,
+                  class: 'shrink-0 text-[11px] font-medium text-fg-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+    <% end %>
+  </div>
+</div>

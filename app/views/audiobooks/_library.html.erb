@@ -1,0 +1,41 @@
+<% if @library.empty? %>
+  <%= render Ui::EditorialCardComponent.new do %>
+    <p class="text-sm leading-relaxed text-fg-secondary">Цього місяця ще наповнюємо.</p>
+  <% end %>
+<% else %>
+  <div data-controller="audiobook-player" class="space-y-6">
+    <% @library.each do |fiction, chapters| %>
+      <%= render Ui::EditorialCardComponent.new(padding: 'p-5 sm:p-6') do %>
+        <div class="flex items-start gap-4">
+          <%= link_to fiction_path(fiction), class: 'block w-16 shrink-0 overflow-hidden bg-surface sm:w-20', data: { turbo_frame: '_top' } do %>
+            <% if fiction.cover.attached? %>
+              <%= image_tag cover_thumbnail_url(fiction.cover),
+                            alt: fiction.title,
+                            class: 'aspect-[3/4] h-auto w-full object-cover',
+                            loading: 'lazy' %>
+            <% else %>
+              <span class="flex aspect-[3/4] items-center justify-center text-[10px] uppercase tracking-[0.14em] text-fg-muted">Без обкладинки</span>
+            <% end %>
+          <% end %>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-muted">
+              <%= chapters.size %> <%= audiobook_chapter_count_word(chapters.size) %>
+            </p>
+            <h2 class="mt-1 text-xl font-medium tracking-tight text-fg">
+              <%= link_to fiction.title, fiction_path(fiction), class: 'transition-colors hover:text-fg-brand', data: { turbo_frame: '_top' } %>
+            </h2>
+          </div>
+        </div>
+        <ul class="mt-5 divide-y divide-line/70 border-t border-line/70">
+          <% chapters.each do |chapter| %>
+            <% next unless audiobook_can_listen?(chapter) %>
+            <li>
+              <%= render 'chapter_row', chapter: chapter %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+    <%= render 'player', dock: true, standalone: false %>
+  </div>
+<% end %>

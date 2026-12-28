@@ -1,0 +1,31 @@
+<% next_chapter = Audiobooks::Pilot.next_unready(fiction) %>
+<article class="rounded-xl border border-line bg-main p-4">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h3 class="text-base/6 font-medium text-fg"><%= fiction.title %></h3>
+    <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+      <%= t('admin.audiobooks.request_count', count: requests.size) %>
+    </span>
+  </div>
+  <ul class="mt-3 space-y-2">
+    <% requests.each do |request| %>
+      <li class="flex flex-wrap items-center justify-between gap-2 text-sm text-fg-muted">
+        <span>
+          <%= link_to request.user.name, admin_user_path(request.user), class: 'hover:text-fg-brand' %>
+          · <%= l(request.created_at, format: :short) %>
+        </span>
+        <%= button_to t('admin.audiobooks.decline'),
+                      decline_admin_audiobooks_path(request_id: request.id),
+                      method: :post,
+                      class: 'cursor-pointer rounded-sm border border-line px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-surface-strong' %>
+      </li>
+    <% end %>
+  </ul>
+  <% if next_chapter %>
+    <p class="mt-4 text-sm text-fg"><%= next_chapter.display_title %></p>
+    <%= render 'actions', chapter: next_chapter %>
+  <% end %>
+  <%= button_to t('admin.audiobooks.fulfill'),
+                fulfill_admin_audiobooks_path(fiction_id: fiction.id),
+                method: :post,
+                class: 'mt-3 cursor-pointer rounded-sm border border-line px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-surface-strong' %>
+</article>

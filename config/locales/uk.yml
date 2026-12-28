@@ -477,6 +477,10 @@ uk:
       everyone: Усі
       signed_in: Лише залогінені
       trainers: Тренери Pokémon
+  audiobooks:
+    already_open: Підписка вже відкриває готову бібліотеку.
+    fiction_unlocked: Твір відкрито. Можна слухати вже озвучені розділи.
+    requested: Заявку прийнято. Доступ відкриється після наступного стосу розділів цього твору.
   feature_requests:
     created: Ідею надіслано. Дякуємо!
   site_credits:
@@ -487,6 +491,9 @@ uk:
       bmc_refund: Рефанд BuyMeACoffee
       spend_feature_request: Подача ідеї
       refund_feature_request_decline: Повернення за відхилену ідею
+      spend_audiobook_request: Заявка на озвучку твору
+      spend_audiobook_fiction: Відкриття озвучених розділів твору
+      refund_audiobook_request: Повернення за заявку на озвучку
       spend_shop_item: Покупка в магазині
       admin_adjust: Коригування адміна
   bookshelves:
@@ -2411,11 +2418,13 @@ uk:
       balance_title: Кредити Баки
       credits_abbr: кр.
       catalog_kicker: Каталог
-      catalog_title: Що купити
+      catalog_title: На що витратити кредити
       coming_soon_footer: Далі в магазині — арти / аватари, косметика гри та ориджинали.
       empty_balance: Немає кредитів — підтримай Баку на BuyMeACoffee.
       can_spend_before: "Можна витратити на "
       can_spend_ideas: пріоритетну ідею
+      can_spend_or: " або "
+      can_spend_audio: аудіо
       can_spend_after: "."
       recent_title: Останні операції
       price_credits:
@@ -2431,6 +2440,15 @@ uk:
           body: Одна подача в беклог розвитку Баки.
           cta: Подати ідею
           cta_need_credits: Отримати кредит
+        audio:
+          title: Аудіо
+          body: Слухати готові розділи або попросити озвучку твору.
+          cta: Відкрити аудіо
+          cta_listen: Слухати
+          library_open: Бібліотека відкрита
+          need_credit: Потрібен кредит
+          queued_fiction: "Заявка в черзі · %{title}"
+          queued_many: Заявки в черзі
 
     notifications:
       comments_title: Коментарі
@@ -2569,6 +2587,28 @@ uk:
         none: немає
         supporter: Прихильник
         patron: Меценат
+    audiobooks:
+      nav: Аудіо
+      title: Черга озвучки
+      intro: Заявки на твір ідуть першими. Сайт файл не генерує. Після пачки розділів відкрий заявникам усі готові розділи цього твору.
+      trace: 'Черга: %{queue} · готово %{ready} · не вдалось %{failed} · цього місяця %{chars} знаків'
+      requests: Заявки
+      empty: Заявок поки немає.
+      next_pilot: Наступна частина пілота
+      no_pilot: Немає наступної частини пілота без готового аудіо.
+      inbox: Покласти текст в inbox
+      file: MP3
+      duration: Секунди
+      upload: Залити після прослуховування
+      decline: Відхилити і повернути кредит
+      declined: Заявку відхилено, кредит повернуто.
+      fulfill: Відкрити доступ заявникам
+      fulfilled: Заявникам відкрито готові розділи цього твору.
+      request_count:
+        one: "%{count} заявка"
+        few: "%{count} заявки"
+        many: "%{count} заявок"
+        other: "%{count} заявки"
     feature_requests:
       nav: Ідеї
       title: Пропозиції ідей

@@ -1,0 +1,23 @@
+<% next_chapter = audiobook_next_listenable(chapter) %>
+<button type="button"
+        class="flex w-full items-center gap-3 py-3 text-left transition-colors hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        data-action="click->audiobook-player#choose"
+        data-audiobook-player-url-param="<%= audio_chapter_path(chapter) %>"
+        data-audiobook-player-title-param="<%= chapter.fiction.title %>"
+        data-audiobook-player-chapter-param="<%= chapter.display_title %>"
+        data-audiobook-player-next-url-param="<%= next_chapter ? audio_chapter_path(next_chapter) : '' %>"
+        data-audiobook-player-next-page-param=""
+        data-audiobook-player-chapter-id-param="<%= chapter.id %>"
+        data-audiobook-player-row>
+  <span class="flex size-9 shrink-0 items-center justify-center border border-line text-fg-secondary">
+    <svg class="size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M4 2.8v10.4L13.2 8 4 2.8z" />
+    </svg>
+  </span>
+  <span class="min-w-0 flex-1">
+    <span class="block truncate text-sm font-medium text-fg"><%= chapter.display_title %></span>
+    <% if (duration = audiobook_duration_label(chapter)) %>
+      <span class="mt-0.5 block text-xs text-fg-muted"><%= duration %></span>
+    <% end %>
+  </span>
+</button>

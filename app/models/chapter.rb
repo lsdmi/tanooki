@@ -9,6 +9,7 @@ class Chapter < ApplicationRecord
   include Draftable
   include Thankable
   include ChapterContentStats
+  include ChapterAudiobook
 
   normalizes_squished :title
   friendly_id :slug_candidates

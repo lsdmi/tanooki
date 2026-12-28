@@ -497,3 +497,68 @@ html:not(.turbo-transitioning) body {
   }
 }
 
+/* Dark chat button: white icon on orange, not dark icon on yellow. */
+.dark [data-chat-widget-target='toggle'] {
+  background-color: var(--color-amber-600);
+  border-color: var(--color-amber-600);
+  color: #fff;
+}
+
+.dark [data-chat-widget-target='toggle']:hover {
+  background-color: var(--color-amber-500);
+  border-color: var(--color-amber-500);
+}
+
+.audiobook-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.85rem;
+  margin: 0;
+  background: linear-gradient(
+    to right,
+    var(--color-brand) 0 var(--audiobook-progress, 0%),
+    color-mix(in srgb, var(--color-fg) 14%, transparent) var(--audiobook-progress, 0%) 100%
+  );
+  background-size: 100% 1px;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.audiobook-progress::-webkit-slider-runnable-track {
+  height: 1px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.audiobook-progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.18rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-brand);
+}
+
+.audiobook-progress::-moz-range-track {
+  height: 1px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.audiobook-progress::-moz-range-thumb {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-brand);
+}
+
+.audiobook-progress:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+

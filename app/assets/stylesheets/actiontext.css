@@ -133,11 +133,24 @@ html.dark #user-content .explanation,
   padding-left: 0.25rem;
 }
 
+/* Scene break: stored <hr>, shown as a centered * * * in the reader type color. */
 #user-content hr {
-  margin-bottom: 2rem;
-  border: none;
-  border-top: 1px solid #d1d5db;
-  margin-top: 2rem;
+  margin: 2rem 0;
+  border: 0;
+  height: auto;
+  background: none;
+  overflow: visible;
+  text-align: center;
+  line-height: 1;
+}
+
+#user-content hr::before {
+  content: "* * *";
+  color: inherit;
+  -webkit-text-fill-color: currentcolor;
+  letter-spacing: 0.15em;
+  padding-inline-start: 0.15em;
+  opacity: 0.85;
 }
 
 /* Strikethrough text styling */

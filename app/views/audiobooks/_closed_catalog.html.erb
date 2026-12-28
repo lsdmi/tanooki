@@ -1,0 +1,57 @@
+<% entitled_ids = @entitled_chapters.map(&:id) %>
+<section>
+  <h2 class="text-base font-medium tracking-tight text-fg">Що вже можна слухати</h2>
+  <p class="mt-1 text-sm text-fg-muted">Текст творів лишається відкритим.</p>
+
+  <% if @library.empty? %>
+    <p class="mt-4 text-sm leading-relaxed text-fg-secondary">Цього місяця ще наповнюємо.</p>
+  <% else %>
+    <ul class="mt-4 grid gap-x-10 border-y border-line/60 sm:grid-cols-2">
+      <% @library.each do |fiction, chapters| %>
+        <% opened_count = chapters.count { |chapter| entitled_ids.include?(chapter.id) } %>
+        <% fiction_open = opened_count == chapters.size && chapters.any? %>
+        <li class="flex items-start gap-3 border-b border-line/70 py-3">
+          <%= link_to fiction_path(fiction), class: 'block w-11 shrink-0 overflow-hidden bg-surface', data: { turbo_frame: '_top' } do %>
+            <% if fiction.cover.attached? %>
+              <%= image_tag cover_thumbnail_url(fiction.cover),
+                            alt: fiction.title,
+                            class: 'aspect-[3/4] h-auto w-full object-cover',
+                            loading: 'lazy' %>
+            <% else %>
+              <span class="flex aspect-[3/4] items-center justify-center text-[9px] uppercase tracking-[0.12em] text-fg-muted">—</span>
+            <% end %>
+          <% end %>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <h3 class="text-sm font-medium text-fg">
+                <%= link_to fiction.title, fiction_path(fiction),
+                            class: 'transition-colors hover:text-fg-brand',
+                            data: { turbo_frame: '_top' } %>
+              </h3>
+              <span class="text-[11px] tabular-nums text-fg-muted">
+                <%= chapters.size %> <%= audiobook_chapter_count_word(chapters.size) %>
+              </span>
+              <% if fiction_open %>
+                <span class="text-[11px] text-fg-brand">відкрито</span>
+              <% elsif opened_count.positive? %>
+                <span class="text-[11px] text-fg-brand"><%= opened_count %> відкрито</span>
+              <% end %>
+            </div>
+            <p class="mt-0.5 text-[11px] text-fg-muted">
+              <%= [audiobook_catalog_span(chapters), audiobook_catalog_duration_label(chapters)].compact.join(' · ') %>
+            </p>
+            <% if user_signed_in? && @credits >= 1 && !fiction_open %>
+              <p class="mt-1">
+                <%= button_to 'Відкрити твір за 1 кредит',
+                              audio_unlocks_path,
+                              params: { fiction_id: fiction.id },
+                              class: 'cursor-pointer text-[11px] font-medium text-fg-brand hover:underline' %>
+              </p>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -2,7 +2,7 @@
 <% if previous_chapter.present? || next_chapter.present? %>
   <% if placement == :top %>
     <% top_link_class = 'reader-chapter-nav__btn inline-flex items-center gap-1 text-xs font-medium text-fg-muted transition-colors hover:text-fg' %>
-    <nav class="reader-chapter-nav reader-chapter-nav--top pb-2" aria-label="Навігація розділів (зверху)">
+    <nav class="reader-chapter-nav reader-chapter-nav--top pt-1 pb-2" aria-label="Навігація розділів (зверху)">
       <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
         <% if previous_chapter.present? %>
           <%= link_to chapter_path(previous_chapter), turbo_drive_visit_data(preload: true).merge(class: top_link_class) do %>

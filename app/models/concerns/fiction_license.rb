@@ -22,6 +22,7 @@ module FictionLicense
 
     # Chapter.released is wall-clock, so a schedule left in place would go live after the license.
     after_save :revert_scheduled_chapters, if: :license_just_marked?
+    after_save :settle_audiobook_requests, if: :license_just_marked?
   end
 
   def licensed?
@@ -94,6 +95,10 @@ module FictionLicense
 
   def license_just_marked?
     saved_change_to_licensed_at? && licensed_at_before_last_save.nil?
+  end
+
+  def settle_audiobook_requests
+    Audiobooks::SettlePending.call
   end
 
   def revert_scheduled_chapters

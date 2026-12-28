@@ -101,12 +101,26 @@
   text-indent: 0;
 }
 
-/* Horizontal rules */
+/* Scene breaks in the chapter body. The title rule keeps its own short line below. */
 .epub-content hr {
   border: 0;
   border-top: 1px solid currentColor;
   opacity: 0.35;
   margin: 1.5em 15%;
+}
+
+.epub-content hr:not(.chapter-rule) {
+  border: 0;
+  height: auto;
+  margin: 1.5em 0;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.epub-content hr:not(.chapter-rule)::before {
+  content: "* * *";
+  letter-spacing: 0.15em;
+  padding-inline-start: 0.15em;
 }
 
 /* Links — inherit so night mode stays readable */

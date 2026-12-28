@@ -1,0 +1,32 @@
+<% content_for :title, 'Слухай Баку' %>
+<div class="home-theme relative min-h-screen overflow-x-clip bg-page">
+  <div class="relative z-10 mx-auto max-w-screen-xl px-3 pb-28 pt-8 sm:px-4 sm:pt-12 2xl:px-0">
+    <%= render Ui::PageHeroComponent.new(kicker: 'Аудіо Баки', title: 'Слухай', accent: 'Баку', watermark: 'АУДІО') do %>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-fg-secondary">
+        Бібліотека озвучених розділів.
+      </p>
+    <% end %>
+
+    <div class="space-y-6">
+      <% if !user_signed_in? && !audiobook_library_open? %>
+        <p class="text-center text-sm text-fg-secondary">
+          <%= link_to 'Увійти', new_user_session_path, class: 'font-medium text-fg-brand hover:underline' %>,
+          щоб відкрити твір кредитом або підпискою.
+        </p>
+      <% end %>
+      <%= render 'promo' %>
+      <p class="text-sm leading-relaxed text-fg-secondary">
+        Озвучка кожного розділу коштує грошей, тому аудіо платне.
+        Текст творів лишається безкоштовним.
+        <% unless audiobook_library_open? %>
+          Підписка відкриває готову бібліотеку; без неї доступ дає 1 кредит.
+        <% end %>
+      </p>
+      <% if audiobook_library_open? %>
+        <%= render 'library' %>
+      <% else %>
+        <%= render 'closed_library' %>
+      <% end %>
+    </div>
+  </div>
+</div>

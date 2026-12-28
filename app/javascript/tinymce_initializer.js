@@ -261,7 +261,8 @@ const editorContentCss = (isDark) => {
     #tinymce ol { list-style-type: decimal; }
     #tinymce li { margin: 0 0 0.5rem; padding-left: 0.25rem; line-height: 1.7; }
 
-    #tinymce hr { height: 0; margin: 2rem 0; border: 0; border-top: 1px solid #d1d5db; }
+    #tinymce hr { margin: 2rem 0; border: 0; height: auto; background: none; overflow: visible; text-align: center; line-height: 1; }
+    #tinymce hr::before { content: "* * *"; color: inherit; -webkit-text-fill-color: currentcolor; letter-spacing: 0.15em; padding-inline-start: 0.15em; opacity: 0.85; }
 
     #tinymce img {
       display: block;
@@ -735,6 +736,14 @@ const setupTypography = (editor) => {
   });
 };
 
+// The core hr button still inserts <hr>. The reader paints that as a centered * * *, so the toolbar matches.
+const setupSceneBreak = (editor) => {
+  editor.ui.registry.addIcon(
+    'horizontal-rule',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 8.5v7M3.4 9.7l5.2 4.6M8.6 9.7 3.4 14.3"/><path d="M12 8.5v7M9.4 9.7l5.2 4.6M14.6 9.7 9.4 14.3"/><path d="M18 8.5v7M15.4 9.7l5.2 4.6M20.6 9.7 15.4 14.3"/></g></svg>'
+  );
+};
+
 const setupExplanation = (editor) => {
   editor.on('PreInit', () => {
     editor.formatter.register('explanation', {
@@ -807,7 +816,7 @@ const initializeTinymce = () => {
     'Font sizes': 'Розмір шрифту',
     'General': 'Загальне',
     'Height': 'Висота',
-    'Horizontal line': 'Горизонтальна лінія',
+    'Horizontal line': 'Розрив сцени',
     'Increase indent': 'Збільшити відступ',
     'Insert/edit image': 'Вставити/редагувати зображення',
     'Insert/edit media': 'Вставити/редагувати медіа',
@@ -985,6 +994,7 @@ const initializeTinymce = () => {
       setupReaderAlign(editor);
       setupBlockSelection(editor);
       setupTypography(editor);
+      setupSceneBreak(editor);
       setupExplanation(editor);
 
       editor.on('BeforeSetContent', (event) => {
@@ -1197,7 +1207,11 @@ const initializeTinymce = () => {
             .tox-tbtn[data-mce-name="tooltip"] .tox-icon svg,
             .tox-tbtn[data-mce-name="tooltip"] .tox-icon svg path,
             .tox-tbtn[data-mce-name="tooltip"]:hover .tox-icon svg,
-            .tox-tbtn[data-mce-name="tooltip"]:hover .tox-icon svg path {
+            .tox-tbtn[data-mce-name="tooltip"]:hover .tox-icon svg path,
+            .tox-tbtn[data-mce-name="hr"] .tox-icon svg,
+            .tox-tbtn[data-mce-name="hr"] .tox-icon svg path,
+            .tox-tbtn[data-mce-name="hr"]:hover .tox-icon svg,
+            .tox-tbtn[data-mce-name="hr"]:hover .tox-icon svg path {
               fill: none !important;
               stroke: ${isDark ? '#f4f4f5' : '#374151'} !important;
             }

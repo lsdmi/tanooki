@@ -54,6 +54,12 @@ class LayoutFragmentCacheTest < ActionDispatch::IntegrationTest
                   alphabetical_fictions_path, 'Сховище', text: 'Сховище'
   end
 
+  test 'navbar omits the audio section' do
+    get fictions_path
+
+    assert_select 'nav[aria-label="Основна навігація"] a[href=?]', audio_path, count: 0
+  end
+
   test 'mobile tab bar carries the primary sections with icons' do
     get fictions_path
 

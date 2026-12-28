@@ -35,6 +35,36 @@
           <span class="hidden sm:inline"><%= t('chapters.reader_chapter_drawer.toc') %></span>
         </button>
       <% end %>
+      <% if audiobook_can_listen?(chapter) %>
+        <button type="button"
+                class="<%= link_text %>"
+                data-controller="audiobook-toolbar"
+                data-audiobook-toolbar-player-id-value="audiobook-player-<%= chapter.id %>"
+                data-action="click->audiobook-toolbar#toggle"
+                aria-label="Слухати розділ">
+          <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6.5v3h2.2L8.5 12V4L5.2 6.5H3z" />
+            <path d="M10.2 6.2a2.4 2.4 0 010 3.6M12 4.6a4.4 4.4 0 010 6.8" />
+          </svg>
+          <span class="hidden sm:inline">Аудіо</span>
+        </button>
+      <% elsif audiobook_promo_link?(chapter) %>
+        <%= link_to "#audiobook-promo-#{chapter.id}", class: link_text, aria: { label: 'Аудіо цього розділу' } do %>
+          <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6.5v3h2.2L8.5 12V4L5.2 6.5H3z" />
+            <path d="M10.2 6.2a2.4 2.4 0 010 3.6M12 4.6a4.4 4.4 0 010 6.8" />
+          </svg>
+          <span class="hidden sm:inline">Аудіо</span>
+        <% end %>
+      <% elsif audiobook_request_strip?(chapter) %>
+        <%= link_to "#audiobook-request-#{chapter.id}", class: link_text, aria: { label: 'Запросити озвучку' } do %>
+          <svg class="<%= icon_class %>" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6.5v3h2.2L8.5 12V4L5.2 6.5H3z" />
+            <path d="M10.2 6.2a2.4 2.4 0 010 3.6M12 4.6a4.4 4.4 0 010 6.8" />
+          </svg>
+          <span class="hidden sm:inline">Аудіо</span>
+        <% end %>
+      <% end %>
       <% if epub_download_available?(chapter) %>
         <div data-controller="epub-download" data-epub-download-url-value="<%= epub_download_path(chapter.content) %>">
           <button type="button"

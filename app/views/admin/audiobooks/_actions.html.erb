@@ -1,0 +1,24 @@
+<div class="mt-4 flex flex-col gap-3">
+  <%= button_to t('admin.audiobooks.inbox'),
+                inbox_admin_audiobooks_path(chapter_id: chapter.id),
+                method: :post,
+                class: 'w-fit cursor-pointer rounded-sm border border-line px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-surface-strong' %>
+
+  <%= form_with url: upload_admin_audiobooks_path(chapter_id: chapter.id),
+                method: :post,
+                multipart: true,
+                class: 'flex flex-wrap items-end gap-2' do |f| %>
+    <label class="text-sm text-fg-secondary">
+      <%= t('admin.audiobooks.file') %>
+      <%= f.file_field :file, name: 'chapter_audio[file]', accept: 'audio/mpeg', required: true,
+                              class: 'mt-1 block text-sm' %>
+    </label>
+    <label class="text-sm text-fg-secondary">
+      <%= t('admin.audiobooks.duration') %>
+      <%= f.number_field :duration_seconds, name: 'chapter_audio[duration_seconds]', min: 0, required: true,
+                                           class: 'mt-1 w-28 rounded-sm border border-line bg-surface px-2 py-1 text-sm text-fg' %>
+    </label>
+    <%= f.submit t('admin.audiobooks.upload'),
+                 class: 'cursor-pointer rounded-sm border border-line px-3 py-1.5 text-sm text-fg-secondary transition-colors hover:bg-surface-strong' %>
+  <% end %>
+</div>

@@ -1,0 +1,71 @@
+<% bmc_button = 'inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2.5 text-sm font-medium text-fg-on-brand transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+<div class="grid gap-4 sm:grid-cols-2">
+  <%= render Ui::EditorialCardComponent.new(padding: 'p-5 sm:p-6') do %>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-muted">Підписка</p>
+    <h2 class="mt-2 text-lg font-medium tracking-tight text-fg">Відкриває все готове</h2>
+    <p class="mt-2 text-sm leading-relaxed text-fg-secondary">
+      Уже озвучено розділів: <%= @ready_count %>.
+      Більше підписок — швидше наповнення.
+    </p>
+    <p class="mt-4">
+      <%= link_to 'Підтримати на Buy Me a Coffee', buymeacoffee_site_url,
+                  class: bmc_button, rel: 'noopener noreferrer', target: '_blank' %>
+    </p>
+  <% end %>
+
+  <%= render Ui::EditorialCardComponent.new(padding: 'p-5 sm:p-6') do %>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-muted">Кредит</p>
+    <h2 class="mt-2 text-lg font-medium tracking-tight text-fg">1 кредит — твір або заявка</h2>
+    <p class="mt-2 text-sm leading-relaxed text-fg-secondary">
+      <%= site_credits_rate_blurb %>.
+      Відкриває всі вже озвучені розділи одного твору або ставить твір у чергу на озвучку.
+      <% if user_signed_in? %>
+        Баланс: <%= @credits %>.
+      <% end %>
+    </p>
+    <% if user_signed_in? && @credits < 1 %>
+      <p class="mt-4">
+        <%= link_to 'Підтримати, щоб отримати кредит', buymeacoffee_site_url,
+                    class: 'text-sm font-medium text-fg-brand hover:underline',
+                    rel: 'noopener noreferrer', target: '_blank' %>
+      </p>
+    <% end %>
+  <% end %>
+</div>
+
+<%= render 'closed_catalog' %>
+
+<% if user_signed_in? %>
+  <p class="text-sm text-fg-secondary">
+    Озвучку твору можна запросити зі сторінки його розділу.
+  </p>
+<% end %>
+
+<% if @entitled_chapters.any? %>
+  <div data-controller="audiobook-player" class="space-y-6">
+    <%= render Ui::EditorialCardComponent.new(padding: 'p-5 sm:p-6') do %>
+      <h2 class="text-lg font-medium text-fg">Відкриті розділи</h2>
+      <ul class="mt-4 divide-y divide-line/70 border-t border-line/70">
+        <% @entitled_chapters.each do |chapter| %>
+          <% next unless audiobook_can_listen?(chapter) %>
+          <li>
+            <p class="pt-3 text-xs text-fg-muted"><%= chapter.fiction.title %></p>
+            <%= render 'chapter_row', chapter: chapter %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <%= render 'player', dock: true, standalone: false %>
+  </div>
+<% end %>
+
+<% if @pending_requests.any? %>
+  <%= render Ui::EditorialCardComponent.new do %>
+    <h2 class="text-lg font-medium text-fg">Заявки в черзі</h2>
+    <ul class="mt-3 space-y-2 text-sm text-fg-secondary">
+      <% @pending_requests.each do |request| %>
+        <li><%= request.fiction.title %></li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

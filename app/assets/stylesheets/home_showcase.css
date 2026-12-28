@@ -320,25 +320,6 @@ html:not(.dark) .fictions-showcase-pager-dot {
   }
 }
 
-/* Chat FAB: amber on home; white icon on orange (toggle uses text-white in the shell). */
-body:has(.home-theme) [data-chat-widget-target='toggle'] {
-  background-color: var(--color-amber-600);
-  color: #fff;
-}
-
-body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
-  background-color: var(--color-amber-500);
-}
-
-.dark body:has(.home-theme) [data-chat-widget-target='toggle'] {
-  background-color: var(--color-amber-500);
-  color: #fff;
-}
-
-.dark body:has(.home-theme) [data-chat-widget-target='toggle']:hover {
-  background-color: var(--color-amber-400);
-}
-
 /* Home-theme editorial pagination bar (shared by catalog, genre, and future showcase pages). */
 .home-theme nav.inline-flex[aria-label] {
   gap: 0.25rem;

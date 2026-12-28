@@ -8,6 +8,9 @@ class SiteCreditLedgerEntry < ApplicationRecord
     bmc_refund
     spend_feature_request
     refund_feature_request_decline
+    spend_audiobook_request
+    spend_audiobook_fiction
+    refund_audiobook_request
     spend_shop_item
     admin_adjust
   ].freeze

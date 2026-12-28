@@ -1,0 +1,97 @@
+<% chapter = local_assigns[:chapter] %>
+<% dock = local_assigns.fetch(:dock, false) %>
+<% standalone = local_assigns.fetch(:standalone, true) %>
+<% reader = local_assigns.fetch(:reader, false) %>
+<% src = chapter && audio_chapter_path(chapter) %>
+<% title = local_assigns[:title] || chapter&.fiction&.title %>
+<% chapter_label = local_assigns[:chapter_label] || chapter&.display_title %>
+<% next_chapter = chapter && standalone ? audiobook_next_listenable(chapter) : nil %>
+<% next_url = next_chapter ? audio_chapter_path(next_chapter) : '' %>
+<% next_page = next_chapter ? chapter_path(next_chapter) : '' %>
+<% player_id = chapter ? "audiobook-player-#{chapter.id}" : 'audiobook-library-player' %>
+<% duration = chapter&.chapter_audio&.duration_seconds.to_i %>
+<% clock_total = duration.positive? ? audiobook_clock_label(duration) : '--:--' %>
+<% player_class = if dock
+                    'sticky bottom-4 z-20 hidden border border-line/70 bg-page/95 px-3 py-2 shadow-sm backdrop-blur-md'
+                  elsif reader
+                    'audiobook-reader-player border-b border-line/60 bg-page/95 py-2 dark:bg-reader-bg/95'
+                  else
+                    'mt-3 border-y border-line/60 py-2'
+                  end %>
+<% icon_btn = 'inline-flex size-7 shrink-0 items-center justify-center text-fg-secondary transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+<% text_btn = 'text-[11px] tabular-nums text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand' %>
+<div id="<%= player_id %>"
+     class="<%= player_class %>"
+     <% if standalone %>
+       data-controller="audiobook-player"
+       data-audiobook-player-title-value="<%= title %>"
+       data-audiobook-player-chapter-value="<%= chapter_label %>"
+       data-audiobook-player-next-url-value="<%= next_url %>"
+       data-audiobook-player-next-page-value="<%= next_page %>"
+       data-audiobook-player-chapter-id-value="<%= chapter&.id %>"
+       data-audiobook-player-reader-value="<%= reader %>"
+     <% end %>
+     <% if dock %>
+       hidden
+       data-audiobook-player-target="dock"
+     <% end %>>
+  <div class="<%= reader ? 'mx-auto max-w-5xl px-4 sm:px-6' : '' %>">
+    <% if dock %>
+      <div class="mb-1.5 min-w-0">
+        <p class="truncate text-xs font-medium text-fg" data-audiobook-player-target="heading"><%= chapter_label %></p>
+        <p class="truncate text-[11px] text-fg-muted" data-audiobook-player-target="subheading"><%= title %></p>
+      </div>
+    <% end %>
+    <audio data-audiobook-player-target="audio"
+           class="hidden"
+           preload="metadata"
+           <% if src.present? %>
+             src="<%= src %>"
+           <% end %>>
+    </audio>
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      <button type="button"
+              class="<%= icon_btn %>"
+              data-action="click->audiobook-player#toggle"
+              data-audiobook-player-target="toggle"
+              aria-label="Слухати">
+        <svg class="size-3.5 translate-x-px" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-audiobook-player-target="playIcon">
+          <path d="M4 2.8v10.4L13.2 8 4 2.8z" />
+        </svg>
+        <svg class="hidden size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-audiobook-player-target="pauseIcon">
+          <path d="M4 3h2.6v10H4V3zm5.4 0H12v10H9.4V3z" />
+        </svg>
+      </button>
+      <button type="button"
+              class="<%= text_btn %>"
+              data-action="click->audiobook-player#skipBack"
+              aria-label="Назад на 15 секунд">
+        −15
+      </button>
+      <button type="button"
+              class="<%= text_btn %>"
+              data-action="click->audiobook-player#skipForward"
+              aria-label="Вперед на 15 секунд">
+        +15
+      </button>
+      <span class="text-[11px] tabular-nums text-fg-muted" data-audiobook-player-target="time">
+        0:00 / <%= clock_total %>
+      </span>
+      <label class="order-last min-w-0 basis-full sm:order-none sm:flex-1">
+        <span class="sr-only">Прогрес</span>
+        <input type="range" min="0" max="1000" value="0"
+               class="audiobook-progress"
+               autocomplete="off"
+               data-audiobook-player-target="progress"
+               data-action="input->audiobook-player#seek">
+      </label>
+      <button type="button"
+              class="ml-auto sm:ml-0 <%= text_btn %>"
+              data-action="click->audiobook-player#cycleSpeed"
+              data-audiobook-player-target="speed"
+              aria-label="Швидкість відтворення">
+        1×
+      </button>
+    </div>
+  </div>
+</div>

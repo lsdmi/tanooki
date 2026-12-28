@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_123000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -76,6 +76,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_123000) do
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
+  create_table "audiobook_entitlements", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "chapter_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chapter_id"], name: "index_audiobook_entitlements_on_chapter_id"
+    t.index ["user_id", "chapter_id"], name: "index_audiobook_entitlements_on_user_id_and_chapter_id", unique: true
+    t.index ["user_id"], name: "index_audiobook_entitlements_on_user_id"
+  end
+
+  create_table "audiobook_requests", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "fiction_id", null: false
+    t.string "status", limit: 16, default: "pending", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fiction_id"], name: "index_audiobook_requests_on_fiction_id"
+    t.index ["status"], name: "index_audiobook_requests_on_status"
+    t.index ["user_id", "fiction_id"], name: "index_audiobook_requests_on_user_id_and_fiction_id"
+    t.index ["user_id"], name: "index_audiobook_requests_on_user_id"
+  end
+
   create_table "avatars", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -128,6 +150,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_123000) do
     t.index ["source_type", "source_id"], name: "index_candy_transactions_on_source_type_and_source_id"
     t.index ["user_id", "created_at"], name: "index_candy_transactions_on_user_id_and_created_at"
     t.index ["user_id"], name: "index_candy_transactions_on_user_id"
+  end
+
+  create_table "chapter_audios", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "chapter_id", null: false
+    t.string "status", limit: 16, default: "pending", null: false
+    t.string "voice"
+    t.string "provider"
+    t.string "content_digest", limit: 64
+    t.integer "char_count"
+    t.integer "duration_seconds"
+    t.text "error_message"
+    t.datetime "generated_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chapter_id"], name: "index_chapter_audios_on_chapter_id", unique: true
   end
 
   create_table "chapter_revisions", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -1296,12 +1333,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_123000) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "api_tokens", "users"
+  add_foreign_key "audiobook_entitlements", "chapters", on_delete: :cascade
+  add_foreign_key "audiobook_entitlements", "users"
+  add_foreign_key "audiobook_requests", "fictions", on_delete: :cascade
+  add_foreign_key "audiobook_requests", "users"
   add_foreign_key "avatars", "contests", on_delete: :nullify
   add_foreign_key "bookshelf_fictions", "bookshelves"
   add_foreign_key "bookshelf_fictions", "fictions"
   add_foreign_key "bookshelves", "users"
   add_foreign_key "buymeacoffee_events", "users"
   add_foreign_key "candy_transactions", "users", on_delete: :cascade
+  add_foreign_key "chapter_audios", "chapters", on_delete: :cascade
   add_foreign_key "chapter_revisions", "api_tokens", on_delete: :nullify
   add_foreign_key "chapter_revisions", "chapters"
   add_foreign_key "chapter_revisions", "oauth_applications", on_delete: :nullify
