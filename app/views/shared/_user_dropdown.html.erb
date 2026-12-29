@@ -17,7 +17,8 @@
   admin_items = if current_user.admin?
                   [
                     { path: admin_contests_path, label: t('admin.contests.nav') },
-                    { path: admin_fiction_duplicates_path, label: 'Дублікати' },
+                    { path: admin_fiction_duplicates_path, label: t('admin.fiction_duplicates.nav') },
+                    { path: admin_scanlator_duplicates_path, label: t('admin.scanlator_duplicates.nav') },
                     { path: admin_fiction_tags_path, label: t('admin.fiction_tags.nav') },
                     { path: admin_feature_requests_path, label: t('admin.feature_requests.nav') },
                     { path: admin_audiobooks_path, label: t('admin.audiobooks.nav') },

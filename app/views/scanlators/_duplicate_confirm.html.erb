@@ -1,0 +1,8 @@
+<% if title_matches.present? %>
+  <label class="mb-6 flex items-start gap-3 border border-line-strong/70 bg-surface/40 p-4" for="scanlator_different_team">
+    <%= check_box_tag 'scanlator[different_team]', '1', params.dig(:scanlator, :different_team).to_s == '1',
+                      id: 'scanlator_different_team',
+                      class: 'mt-1 size-4 border-line-strong bg-main text-fg-brand focus:ring-brand' %>
+    <span class="text-sm font-medium text-fg-secondary"><%= t('scanlators.duplicates.confirm') %></span>
+  </label>
+<% end %>

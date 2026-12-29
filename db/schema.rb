@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   create_table "action_text_rich_texts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", size: :long
@@ -88,10 +88,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
 
   create_table "audiobook_requests", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.bigint "fiction_id", null: false
     t.string "status", limit: 16, default: "pending", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "fiction_id", null: false
     t.index ["fiction_id"], name: "index_audiobook_requests_on_fiction_id"
     t.index ["status"], name: "index_audiobook_requests_on_status"
     t.index ["user_id", "fiction_id"], name: "index_audiobook_requests_on_user_id_and_fiction_id"
@@ -936,6 +936,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
     t.index ["scanlator_id"], name: "index_scanlator_chapter_posts_on_scanlator_id"
   end
 
+  create_table "scanlator_duplicate_dismissals", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.bigint "scanlator_id", null: false
+    t.bigint "other_scanlator_id", null: false
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["other_scanlator_id"], name: "index_scanlator_duplicate_dismissals_on_other_scanlator_id"
+    t.index ["scanlator_id", "other_scanlator_id"], name: "index_scanlator_duplicate_dismissals_on_pair", unique: true
+    t.index ["scanlator_id"], name: "index_scanlator_duplicate_dismissals_on_scanlator_id"
+    t.index ["user_id"], name: "index_scanlator_duplicate_dismissals_on_user_id"
+    t.check_constraint "`scanlator_id` < `other_scanlator_id`", name: "scanlator_duplicate_dismissals_ordered_pair"
+  end
+
   create_table "scanlator_users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "scanlator_id", null: false
     t.bigint "user_id", null: false
@@ -959,6 +972,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "telegram_ready_at"
+    t.datetime "deleted_at"
+    t.bigint "merged_into_id"
+    t.index ["deleted_at"], name: "index_scanlators_on_deleted_at"
+    t.index ["merged_into_id"], name: "index_scanlators_on_merged_into_id"
     t.index ["slug"], name: "index_scanlators_on_slug", unique: true
   end
 
@@ -1438,8 +1455,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
   add_foreign_key "reading_progresses", "users", on_delete: :cascade
   add_foreign_key "scanlator_chapter_posts", "chapters", on_delete: :cascade
   add_foreign_key "scanlator_chapter_posts", "scanlators", on_delete: :cascade
+  add_foreign_key "scanlator_duplicate_dismissals", "scanlators", column: "other_scanlator_id", on_delete: :cascade
+  add_foreign_key "scanlator_duplicate_dismissals", "scanlators", on_delete: :cascade
+  add_foreign_key "scanlator_duplicate_dismissals", "users", on_delete: :nullify
   add_foreign_key "scanlator_users", "scanlators"
   add_foreign_key "scanlator_users", "users"
+  add_foreign_key "scanlators", "scanlators", column: "merged_into_id", on_delete: :nullify
   add_foreign_key "season_results", "pokemon_seasons"
   add_foreign_key "season_results", "users", on_delete: :cascade
   add_foreign_key "showcase_season_entries", "fictions"

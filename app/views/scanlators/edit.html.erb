@@ -6,6 +6,10 @@
            back_label: 'Назад до команд',
            action: link_to('Переглянути на сайті →', scanlator_path(@scanlator), turbo_drive_visit_data.merge(class: 'text-xs font-medium text-fg-muted transition-colors hover:text-fg-brand')) do %>
   <%= simple_form_for @scanlator, as: :scanlator, url: scanlator_path(@scanlator), method: :put, html: { class: "form", multipart: true }, data: { turbo: false } do |f| %>
+    <%= render 'title_matches',
+               matches: @title_matches || [],
+               chapter_counts: Scanlators::ReleasedChapterCounts.for(Array(@title_matches).map(&:id)) %>
+    <%= render 'duplicate_confirm', title_matches: @title_matches %>
     <%= render 'form', scanlator: @scanlator, f: f %>
   <% end %>
 <% end %>

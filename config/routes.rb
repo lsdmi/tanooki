@@ -71,6 +71,12 @@ Rails.application.routes.draw do
         post :dismiss
       end
     end
+    resources :scanlator_duplicates, only: :index do
+      collection do
+        post :merge
+        post :dismiss
+      end
+    end
     resources :contests do
       member do
         post :publish
@@ -213,6 +219,7 @@ Rails.application.routes.draw do
   resources :scanlators do
     collection do
       get :member_options
+      get :lookup
     end
   end
   resources :bookshelves, param: :sqid do

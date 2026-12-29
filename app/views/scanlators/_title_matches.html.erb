@@ -1,0 +1,25 @@
+<% if matches.any? %>
+  <section class="mb-6 border border-line-strong/70 bg-surface/40 p-4" aria-live="polite">
+    <h2 class="text-sm font-medium text-fg"><%= t('scanlators.duplicates.heading') %></h2>
+    <ul class="mt-3 space-y-3">
+      <% matches.each do |scanlator| %>
+        <li class="flex items-center gap-3">
+          <span class="relative size-10 shrink-0 overflow-hidden rounded-full bg-surface-strong">
+            <%= image_tag scanlator_avatar_url(scanlator.avatar), alt: '', class: 'size-full object-cover', width: 40, height: 40 %>
+          </span>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium text-fg"><%= scanlator.title %></p>
+            <p class="text-xs text-fg-muted">
+              <%= scanlator.slug %>
+              ·
+              <%= t('scanlators.duplicates.chapters', count: chapter_counts.fetch(scanlator.id, 0)) %>
+            </p>
+            <%= link_to t('scanlators.duplicates.open'),
+                        scanlator_path(scanlator),
+                        turbo_drive_visit_data.merge(class: 'mt-0.5 inline-block text-xs font-medium text-fg-brand underline-offset-2 hover:underline') %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

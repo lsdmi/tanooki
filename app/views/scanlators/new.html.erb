@@ -4,9 +4,19 @@
            title: 'Нова команда',
            back_path: studio_section_path(section: 'teams'),
            back_label: 'Назад до команд',
-           before_form: notice do %>
+           before_form: notice,
+           wrapper_data: {
+             controller: 'scanlator-title-lookup',
+             scanlator_title_lookup_url_value: lookup_scanlators_path
+           } do %>
   <%= simple_form_for @scanlator, as: :scanlator, url: scanlators_path, method: :post, html: { class: "form", multipart: true }, data: { turbo: false } do |f| %>
     <%= hidden_field_tag :return_to, @return_to if @return_to %>
-    <%= render 'form', scanlator: @scanlator, f: f %>
+    <div data-scanlator-title-lookup-target="results">
+      <%= render 'title_matches',
+                 matches: @title_matches || [],
+                 chapter_counts: Scanlators::ReleasedChapterCounts.for(Array(@title_matches).map(&:id)) %>
+    </div>
+    <%= render 'duplicate_confirm', title_matches: @title_matches %>
+    <%= render 'form', scanlator: @scanlator, f: f, lookup: true %>
   <% end %>
 <% end %>

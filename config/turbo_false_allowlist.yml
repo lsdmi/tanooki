@@ -8,7 +8,7 @@ allowed:
   - app/views/fictions/_contest_form.html.erb:8
   - app/views/contests/participations/new.html.erb:30
   - app/views/scanlators/edit.html.erb:8
-  - app/views/scanlators/new.html.erb:8
+  - app/views/scanlators/new.html.erb:12
   - app/views/chapters/edit.html.erb:10
   - app/views/chapters/new.html.erb:10
   - app/views/publications/_edit.html.erb:9

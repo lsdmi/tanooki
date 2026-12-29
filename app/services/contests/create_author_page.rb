@@ -3,6 +3,8 @@
 module Contests
   # Ensures the user has a personal Scanlator (author page), creating one with default art.
   class CreateAuthorPage
+    class TitleTaken < StandardError; end
+
     DEFAULT_AVATAR = Rails.root.join('app/assets/images/scanlator_avatar.webp').freeze
     DEFAULT_BANNER = Rails.root.join('app/assets/images/scanlator_banner.webp').freeze
 
@@ -15,6 +17,7 @@ module Contests
     def call
       existing = user.scanlators.order(:id).first
       return existing if existing
+      raise TitleTaken, I18n.t('contests.author_page.title_taken') if title_taken?
 
       create_personal_page
     end
@@ -22,6 +25,12 @@ module Contests
     private
 
     attr_reader :user
+
+    # A live team already uses this name. Do not create a second card, and do not
+    # attach the contest entry to someone else's team.
+    def title_taken?
+      Scanlators::ExactTitleMatch.new(title: user.name).call.any?
+    end
 
     def create_personal_page
       scanlator = Scanlator.new(title: user.name, member_ids: [user.id.to_s])

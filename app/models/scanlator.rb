@@ -2,6 +2,7 @@
 
 # Translation team (scanlator group) publishing fictions and chapters.
 class Scanlator < ApplicationRecord
+  include SoftDeletable
   include NormalizesWhitespace
   include ScanlatorLinks
 
@@ -11,6 +12,10 @@ class Scanlator < ApplicationRecord
   normalizes :telegram_id, with: ->(value) { value.to_s.delete_prefix('@').presence }
 
   friendly_id :slug_candidates
+
+  belongs_to :merged_into, class_name: 'Scanlator', optional: true, inverse_of: :merged_sources
+  has_many :merged_sources, class_name: 'Scanlator', foreign_key: :merged_into_id, inverse_of: :merged_into,
+                            dependent: :nullify
 
   has_one_attached :avatar, service: Rails.configuration.x.public_images.service
   has_one_attached :banner, service: Rails.configuration.x.public_images.service

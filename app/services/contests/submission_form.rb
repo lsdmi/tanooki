@@ -23,7 +23,7 @@ module Contests
 
       Contest.transaction { persist! }
       true
-    rescue ActiveRecord::RecordInvalid, SubmitEntry::Error => e
+    rescue ActiveRecord::RecordInvalid, SubmitEntry::Error, CreateAuthorPage::TitleTaken => e
       errors.add(:base, e.message)
       false
     end

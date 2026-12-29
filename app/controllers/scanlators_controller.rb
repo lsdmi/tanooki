@@ -7,6 +7,8 @@ class ScanlatorsController < ApplicationController
 
   include FictionQuery
   include Scanlators::ShowCatalog
+  include Scanlators::FindTeam
+  include Scanlators::TeamPersistence
 
   before_action :authenticate_user!, except: :show
   before_action :set_scanlator, only: %i[show edit update destroy]
@@ -27,6 +29,11 @@ class ScanlatorsController < ApplicationController
     render json: Scanlators::MemberSearch.call(query: params[:q])
   end
 
+  def lookup
+    matches = Scanlators::TitleLookup.new(params[:q]).call
+    render partial: 'scanlators/title_matches', locals: title_match_locals(matches)
+  end
+
   def new
     @scanlator = Scanlator.new
   end
@@ -34,26 +41,11 @@ class ScanlatorsController < ApplicationController
   def edit; end
 
   def create
-    @scanlator = Scanlator.new(scanlator_params)
-    ensure_creator_in_member_ids unless current_user.admin?
-
-    if @scanlator.save
-      Scanlators::SyncMembers.new(
-        scanlator_params[:member_ids], @scanlator, user: current_user, initial: true
-      ).call
-      redirect_after_create
-    else
-      render 'new', status: :unprocessable_content
-    end
+    persist_new_scanlator
   end
 
   def update
-    if @scanlator.update(scanlator_params)
-      Scanlators::SyncMembers.new(scanlator_params[:member_ids], @scanlator, user: current_user).call
-      redirect_to scanlator_path(@scanlator), notice: t('scanlators.notices.update_success')
-    else
-      render 'edit', status: :unprocessable_content
-    end
+    persist_existing_scanlator
   end
 
   def destroy
@@ -69,16 +61,6 @@ class ScanlatorsController < ApplicationController
   end
 
   private
-
-  def scanlator_params
-    params.expect(
-      scanlator: [
-        :avatar, :banner, :bank_url, :description, :notice, :convertable, :extra_url, :telegram_id,
-        :title,
-        { member_ids: [] }
-      ]
-    )
-  end
 
   def redirect_after_create
     if @return_to
@@ -108,10 +90,6 @@ class ScanlatorsController < ApplicationController
     else
       current_user.scanlators.includes(:avatar_attachment).order(:title)
     end
-  end
-
-  def set_scanlator
-    @scanlator = Scanlator.find(params.expect(:id))
   end
 
   def verify_permissions
