@@ -78,6 +78,12 @@ module Chapters
       assert_equal '<p>а б в</p>', clean("<!-- коментар --><p>а&nbsp;б\u00A0в</p>").html
     end
 
+    test 'keeps star scene breaks on a horizontal rule and drops other hr classes' do
+      result = clean('<hr class="scene-stars extra"><hr class="other"><hr>')
+
+      assert_equal '<hr class="scene-stars"><hr><hr>', result.html
+    end
+
     test 'empty inline wrappers are dropped so markdown never sees ****' do
       result = clean('<p><strong id="docs-internal-guid-x"></strong><em> </em>текст<s></s></p>')
 

@@ -20,6 +20,12 @@ class FictionsGuestIndexCacheTest < ActionDispatch::IntegrationTest
     assert_match(GUEST_PRIVATE_CACHE_CONTROL_PATTERN, response.headers['Cache-Control'])
   end
 
+  test 'guest fictions index varies on cookies so signing in skips the cached guest page' do
+    get fictions_path
+
+    assert_includes response.headers['Vary'].to_s.split(/,\s*/), 'Cookie'
+  end
+
   test 'signed in fictions index omits guest cache-control max-age' do
     sign_in users(:user_one)
 

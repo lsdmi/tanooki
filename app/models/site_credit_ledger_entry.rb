@@ -12,6 +12,7 @@ class SiteCreditLedgerEntry < ApplicationRecord
     spend_audiobook_fiction
     refund_audiobook_request
     spend_shop_item
+    spend_ads_free
     admin_adjust
   ].freeze
 

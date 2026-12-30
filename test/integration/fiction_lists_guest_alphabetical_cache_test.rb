@@ -20,6 +20,12 @@ class FictionListsGuestAlphabeticalCacheTest < ActionDispatch::IntegrationTest
     assert_match(GUEST_PRIVATE_CACHE_CONTROL_PATTERN, response.headers['Cache-Control'])
   end
 
+  test 'guest alphabetical varies on cookies so signing in skips the cached guest page' do
+    get alphabetical_fictions_path
+
+    assert_includes response.headers['Vary'].to_s.split(/,\s*/), 'Cookie'
+  end
+
   test 'signed in alphabetical omits guest cache-control max-age' do
     sign_in users(:user_one)
 

@@ -24,6 +24,7 @@ module Bookshelves
     def apply_guest_hub_http_cache
       response.etag = guest_hub_etag
       expires_in Fictions::ShowCacheHelper::GUEST_HTTP_EXPIRY, public: false, must_revalidate: true
+      response.headers['Vary'] = [response.headers['Vary'], 'Cookie'].compact_blank.join(', ')
     end
 
     def guest_hub_request?

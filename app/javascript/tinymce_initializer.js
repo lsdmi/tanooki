@@ -261,8 +261,9 @@ const editorContentCss = (isDark) => {
     #tinymce ol { list-style-type: decimal; }
     #tinymce li { margin: 0 0 0.5rem; padding-left: 0.25rem; line-height: 1.7; }
 
-    #tinymce hr { margin: 2rem 0; border: 0; height: auto; background: none; overflow: visible; text-align: center; line-height: 1; }
-    #tinymce hr::before { content: "* * *"; color: inherit; -webkit-text-fill-color: currentcolor; letter-spacing: 0.15em; padding-inline-start: 0.15em; opacity: 0.85; }
+    #tinymce hr { height: 0; margin: 2rem 0; border: 0; border-top: 1px solid #d1d5db; }
+    #tinymce hr.scene-stars { margin: 2rem 0; border: 0; height: auto; background: none; overflow: visible; text-align: center; line-height: 1; }
+    #tinymce hr.scene-stars::before { content: "* * *"; color: inherit; -webkit-text-fill-color: currentcolor; letter-spacing: 0.15em; padding-inline-start: 0.15em; opacity: 0.85; }
 
     #tinymce img {
       display: block;
@@ -637,11 +638,14 @@ const setupBlockSelection = (editor) => {
 const EXPLANATION_CLASS = 'explanation';
 // Kept in step with UserContent::LinkScrubber::CONTENT_CLASSES.
 const CONTENT_CLASSES = new Set(['note-reference', EXPLANATION_CLASS]);
+const SCENE_STARS_CLASS = 'scene-stars';
 
 const stripForeignClasses = (element) => {
   if (!element.hasAttribute('class')) return;
 
-  const kept = element.getAttribute('class').split(/\s+/).filter((name) => CONTENT_CLASSES.has(name));
+  const kept = element.getAttribute('class').split(/\s+/).filter((name) => (
+    CONTENT_CLASSES.has(name) || (element.tagName === 'HR' && name === SCENE_STARS_CLASS)
+  ));
   if (kept.length) element.setAttribute('class', kept.join(' '));
   else element.removeAttribute('class');
 };
@@ -736,12 +740,17 @@ const setupTypography = (editor) => {
   });
 };
 
-// The core hr button still inserts <hr>. The reader paints that as a centered * * *, so the toolbar matches.
-const setupSceneBreak = (editor) => {
+// The core hr button still inserts a plain <hr>, shown as a line. Stars are a separate marker.
+const setupSceneStars = (editor) => {
   editor.ui.registry.addIcon(
-    'horizontal-rule',
+    'scene-stars',
     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 8.5v7M3.4 9.7l5.2 4.6M8.6 9.7 3.4 14.3"/><path d="M12 8.5v7M9.4 9.7l5.2 4.6M14.6 9.7 9.4 14.3"/><path d="M18 8.5v7M15.4 9.7l5.2 4.6M20.6 9.7 15.4 14.3"/></g></svg>'
   );
+  editor.ui.registry.addButton('scenestars', {
+    icon: 'scene-stars',
+    tooltip: editor.translate('Insert scene stars'),
+    onAction: () => editor.insertContent(`<hr class="${SCENE_STARS_CLASS}">`)
+  });
 };
 
 const setupExplanation = (editor) => {
@@ -816,7 +825,8 @@ const initializeTinymce = () => {
     'Font sizes': 'Розмір шрифту',
     'General': 'Загальне',
     'Height': 'Висота',
-    'Horizontal line': 'Розрив сцени',
+    'Horizontal line': 'Горизонтальна лінія',
+    'Insert scene stars': 'Зірочки',
     'Increase indent': 'Збільшити відступ',
     'Insert/edit image': 'Вставити/редагувати зображення',
     'Insert/edit media': 'Вставити/редагувати медіа',
@@ -900,7 +910,7 @@ const initializeTinymce = () => {
     preview_styles: 'font-size font-weight font-style text-decoration color',
     // Chapter and publication editors share this toolbar. Font, size, line-height, color, and justify stay off it.
     // Indent stays: authors set flashbacks and letters apart with it.
-    toolbar: `${textarea.dataset.markdownImportUrl ? 'markdownimport | ' : ''}undo redo | blocks | bold italic underline strikethrough explanation | link tooltip | readeralign outdent indent | removeformat | image media | hr | searchreplace wordcount`,
+    toolbar: `${textarea.dataset.markdownImportUrl ? 'markdownimport | ' : ''}undo redo | blocks | bold italic underline strikethrough explanation | link tooltip | readeralign outdent indent | removeformat | image media | hr scenestars | searchreplace wordcount`,
     // Scales with the reader's font size; the 40px default eats a phone screen after two steps.
     indentation: '2em',
     media_alt_source: false,
@@ -986,7 +996,7 @@ const initializeTinymce = () => {
 
       walk(args.node);
     },
-    extended_valid_elements: 'span[class|data-note|data-note-id|style]',
+    extended_valid_elements: 'span[class|data-note|data-note-id|style],hr[class]',
     valid_children: '+body[style],+span[data-note]',
     setup: function(editor) {
       keepExistingInlineImages(editor);
@@ -994,7 +1004,7 @@ const initializeTinymce = () => {
       setupReaderAlign(editor);
       setupBlockSelection(editor);
       setupTypography(editor);
-      setupSceneBreak(editor);
+      setupSceneStars(editor);
       setupExplanation(editor);
 
       editor.on('BeforeSetContent', (event) => {
@@ -1208,10 +1218,10 @@ const initializeTinymce = () => {
             .tox-tbtn[data-mce-name="tooltip"] .tox-icon svg path,
             .tox-tbtn[data-mce-name="tooltip"]:hover .tox-icon svg,
             .tox-tbtn[data-mce-name="tooltip"]:hover .tox-icon svg path,
-            .tox-tbtn[data-mce-name="hr"] .tox-icon svg,
-            .tox-tbtn[data-mce-name="hr"] .tox-icon svg path,
-            .tox-tbtn[data-mce-name="hr"]:hover .tox-icon svg,
-            .tox-tbtn[data-mce-name="hr"]:hover .tox-icon svg path {
+            .tox-tbtn[data-mce-name="scenestars"] .tox-icon svg,
+            .tox-tbtn[data-mce-name="scenestars"] .tox-icon svg path,
+            .tox-tbtn[data-mce-name="scenestars"]:hover .tox-icon svg,
+            .tox-tbtn[data-mce-name="scenestars"]:hover .tox-icon svg path {
               fill: none !important;
               stroke: ${isDark ? '#f4f4f5' : '#374151'} !important;
             }

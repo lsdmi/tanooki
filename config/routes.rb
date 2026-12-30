@@ -263,6 +263,7 @@ Rails.application.routes.draw do
   get 'audio', to: 'audiobooks#show', as: :audio
   post 'audio/requests', to: 'audiobook_requests#create', as: :audio_requests
   post 'audio/unlocks', to: 'audiobook_unlocks#create', as: :audio_unlocks
+  post 'ads_free', to: 'ads_free/passes#create', as: :ads_free_pass
   resources :feature_requests, only: %i[index create]
   resources :tales, only: %i[index show]
   resources :users, only: :update

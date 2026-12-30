@@ -24,6 +24,8 @@ module Fictions
     def apply_guest_fiction_index_http_cache
       response.etag = guest_fiction_index_etag
       expires_in Fictions::ShowCacheHelper::GUEST_HTTP_EXPIRY, public: false, must_revalidate: true
+      # Signing in changes the cookies, so the browser must not reuse the guest page with AdSense slots.
+      response.headers['Vary'] = [response.headers['Vary'], 'Cookie'].compact_blank.join(', ')
     end
 
     def instrument_guest_fiction_index

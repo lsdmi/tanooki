@@ -101,7 +101,7 @@
   text-indent: 0;
 }
 
-/* Scene breaks in the chapter body. The title rule keeps its own short line below. */
+/* Horizontal rules */
 .epub-content hr {
   border: 0;
   border-top: 1px solid currentColor;
@@ -109,7 +109,7 @@
   margin: 1.5em 15%;
 }
 
-.epub-content hr:not(.chapter-rule) {
+.epub-content hr.scene-stars {
   border: 0;
   height: auto;
   margin: 1.5em 0;
@@ -117,7 +117,7 @@
   opacity: 0.85;
 }
 
-.epub-content hr:not(.chapter-rule)::before {
+.epub-content hr.scene-stars::before {
   content: "* * *";
   letter-spacing: 0.15em;
   padding-inline-start: 0.15em;

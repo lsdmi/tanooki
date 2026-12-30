@@ -56,9 +56,11 @@
             <%= t('studio.shop.can_spend_before') %>
             <%= link_to t('studio.shop.can_spend_ideas'), feature_requests_path,
                         turbo_drive_visit_data.merge(class: 'font-medium text-fg-brand transition-colors hover:text-fg') %>
-            <%= t('studio.shop.can_spend_or') %>
+            <%= t('studio.shop.can_spend_comma') %>
             <%= link_to t('studio.shop.can_spend_audio'), audio_path,
                         turbo_drive_visit_data.merge(class: 'font-medium text-fg-brand transition-colors hover:text-fg') %>
+            <%= t('studio.shop.can_spend_or') %>
+            <%= t('studio.shop.can_spend_ads_free') %>
             <%= t('studio.shop.can_spend_after') %>
           </p>
         <% else %>
@@ -137,6 +139,10 @@
             </span>
           </div>
         <% end %>
+      </li>
+      <li>
+        <%= render 'studio/tabs/shop_ads_free',
+                   credits:, shop_row:, shop_icon:, shop_actions:, shop_cta: %>
       </li>
     </ul>
 

@@ -102,7 +102,7 @@ class ApplicationController < ActionController::Base
   end
 
   def adsense_allowed?
-    Rails.env.production?
+    Rails.env.production? && !AdsFree::Access.active?(current_user)
   end
 
   def recent_ranobe

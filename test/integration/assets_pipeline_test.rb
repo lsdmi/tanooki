@@ -52,4 +52,12 @@ class AssetsPipelineTest < ActionDispatch::IntegrationTest
     assert_includes source, 'turbo:submit-start'
     assert_includes source, 'editor.save()'
   end
+
+  test 'chapter editor keeps the line button and adds a separate stars button' do
+    source = Rails.root.join('app/javascript/tinymce_initializer.js').read
+
+    assert_includes source, 'hr scenestars'
+    assert_includes source, 'scene-stars'
+    assert_includes source, '#tinymce hr { height: 0; margin: 2rem 0; border: 0; border-top: 1px solid #d1d5db; }'
+  end
 end

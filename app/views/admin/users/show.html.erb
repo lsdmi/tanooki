@@ -12,6 +12,22 @@
       <%= @user.buymeacoffee_tier.present? ? t("admin.users.tiers.#{@user.buymeacoffee_tier}") : t('admin.users.tiers.none') %>
     </span>
   </p>
+  <p class="mt-2 text-sm text-fg-secondary">
+    <%= t('admin.users.ads_free_until') %>:
+    <span class="font-medium text-fg">
+      <% if @user.ads_free_until.present? %>
+        <%= l(@user.ads_free_until, format: :short) %>
+      <% else %>
+        <%= t('admin.users.ads_free_until_none') %>
+      <% end %>
+    </span>
+  </p>
+  <p class="mt-2 text-sm text-fg-secondary">
+    <%= t('admin.users.ads_free_perk') %>:
+    <span class="font-medium text-fg">
+      <%= AdsFree::Access.active?(@user) ? t('admin.users.ads_free_perk_on') : t('admin.users.ads_free_perk_off') %>
+    </span>
+  </p>
 
   <div class="mt-8 rounded-xl border border-line bg-main p-4">
     <h2 class="text-base font-medium text-fg"><%= t('admin.users.balance') %></h2>

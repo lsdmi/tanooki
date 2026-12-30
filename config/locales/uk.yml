@@ -495,6 +495,7 @@ uk:
       spend_audiobook_fiction: Відкриття озвучених розділів твору
       refund_audiobook_request: Повернення за заявку на озвучку
       spend_shop_item: Покупка в магазині
+      spend_ads_free: Рік без реклами
       admin_adjust: Коригування адміна
   bookshelves:
     notices:
@@ -2434,8 +2435,10 @@ uk:
       empty_balance: Немає кредитів — підтримай Баку на BuyMeACoffee.
       can_spend_before: "Можна витратити на "
       can_spend_ideas: пріоритетну ідею
+      can_spend_comma: ", "
       can_spend_or: " або "
       can_spend_audio: аудіо
+      can_spend_ads_free: рік без реклами
       can_spend_after: "."
       recent_title: Останні операції
       price_credits:
@@ -2460,6 +2463,17 @@ uk:
           need_credit: Потрібен кредит
           queued_fiction: "Заявка в черзі · %{title}"
           queued_many: Заявки в черзі
+        ads_free:
+          title: Без реклами
+          body: Слоти AdSense зникають на дванадцять місяців. Підписка ховає їх, поки активна.
+          price: 1 кредит · 12 місяців
+          included: Входить у підписку
+          active_until: "До %{date}"
+          need_credit: Потрібен кредит
+          cta: Купити рік
+          cta_extend: Продовжити на рік
+          cta_need_credits: Отримати кредит
+          purchased: Рекламу вимкнено на рік.
 
     notifications:
       comments_title: Коментарі
@@ -2594,6 +2608,11 @@ uk:
       ledger_empty: Записів у ledger ще немає (баланс міг з’явитись до появи журналу).
       credits_short: "%{count} кр."
       membership_tier: Тир BuyMeACoffee
+      ads_free_until: Пас без реклами
+      ads_free_until_none: немає
+      ads_free_perk: Перк без реклами
+      ads_free_perk_on: активний
+      ads_free_perk_off: немає
       tiers:
         none: немає
         supporter: Прихильник

@@ -1,0 +1,30 @@
+<%# locals: credits, shop_row, shop_icon, shop_actions, shop_cta %>
+<% status = ads_free_shop_status(credits) %>
+<% cta = ads_free_shop_cta(credits) %>
+<% buyable = !ads_free_shop_membership? && credits.positive? %>
+<% row_body = capture do %>
+  <span class="<%= shop_icon %>" aria-hidden="true">
+    <%= stroke_icon(:eye, 'size-4') %>
+  </span>
+  <div class="min-w-0">
+    <p class="font-medium text-fg"><%= t('studio.shop.items.ads_free.title') %></p>
+    <p class="mt-1 text-sm text-fg-secondary"><%= t('studio.shop.items.ads_free.body') %></p>
+  </div>
+  <div class="<%= shop_actions %>">
+    <span class="text-sm text-fg-secondary"><%= status %></span>
+    <% if cta.present? %>
+      <span class="<%= shop_cta %>"><%= cta %></span>
+    <% end %>
+  </div>
+<% end %>
+<% if ads_free_shop_membership? %>
+  <div class="<%= shop_row %>"><%= row_body %></div>
+<% elsif buyable %>
+  <%= button_to ads_free_pass_path, class: shop_row, form_class: 'contents' do %>
+    <%= row_body %>
+  <% end %>
+<% else %>
+  <%= link_to buymeacoffee_site_url, target: '_blank', rel: 'noopener noreferrer', class: shop_row do %>
+    <%= row_body %>
+  <% end %>
+<% end %>

@@ -16,7 +16,15 @@ module Adsense
     end
 
     def adsense_slot_development_preview?
-      Rails.env.development?
+      Rails.env.development? && !adsense_reader_perk?
+    end
+
+    def adsense_reader_perk?
+      return false unless respond_to?(:current_user)
+
+      AdsFree::Access.active?(current_user)
+    rescue Devise::MissingWarden
+      false
     end
 
     def adsense_slot_renderable?(placement)

@@ -133,8 +133,15 @@ html.dark #user-content .explanation,
   padding-left: 0.25rem;
 }
 
-/* Scene break: stored <hr>, shown as a centered * * * in the reader type color. */
 #user-content hr {
+  margin-bottom: 2rem;
+  border: none;
+  border-top: 1px solid #d1d5db;
+  margin-top: 2rem;
+}
+
+/* Star scene break: stored <hr class="scene-stars">, shown as a centered * * *. */
+#user-content hr.scene-stars {
   margin: 2rem 0;
   border: 0;
   height: auto;
@@ -144,7 +151,7 @@ html.dark #user-content .explanation,
   line-height: 1;
 }
 
-#user-content hr::before {
+#user-content hr.scene-stars::before {
   content: "* * *";
   color: inherit;
   -webkit-text-fill-color: currentcolor;

@@ -37,6 +37,15 @@ module Admin
       assert_match I18n.t('admin.users.tiers.patron'), response.body
     end
 
+    test 'shows a live ads-free pass and perk state' do
+      @member.update!(buymeacoffee_tier: nil, ads_free_until: 2.months.from_now)
+      get admin_user_path(@member)
+
+      assert_response :success
+      assert_match I18n.l(@member.ads_free_until, format: :short), response.body
+      assert_match I18n.t('admin.users.ads_free_perk_on'), response.body
+    end
+
     test 'non-admin is redirected' do
       sign_in @member
       get admin_user_path(@member)

@@ -24,6 +24,7 @@ module Fictions
     def apply_guest_alphabetical_http_cache
       response.etag = guest_alphabetical_etag
       expires_in Fictions::ShowCacheHelper::GUEST_HTTP_EXPIRY, public: false, must_revalidate: true
+      response.headers['Vary'] = [response.headers['Vary'], 'Cookie'].compact_blank.join(', ')
     end
 
     def guest_alphabetical_request?

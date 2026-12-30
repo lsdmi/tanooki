@@ -16,6 +16,16 @@ module UserContent
       assert_equal %w[note-reference explanation], fragment.css('[class]').pluck('class')
     end
 
+    test 'keeps star scene breaks on a horizontal rule and drops that class elsewhere' do
+      html = rendered_html('<p class="scene-stars">текст</p><hr class="scene-stars"><hr class="other">')
+      fragment = Nokogiri::HTML5.fragment(html)
+      rules = fragment.css('hr')
+
+      assert_nil fragment.at_css('p')['class']
+      assert_equal 'scene-stars', rules[0]['class']
+      assert_nil rules[1]['class']
+    end
+
     test 'drops data attributes pasted from another site and keeps the note ones' do
       note = Nokogiri::HTML5.fragment(rendered_html(PASTED_CHAT)).at_css('.note-reference')
 

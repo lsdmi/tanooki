@@ -11,8 +11,9 @@ module Chapters
     TAGS = %w[p br strong b em i u s blockquote h1 h2 h3 h4 hr ul ol li table thead tbody tr th td a img span].freeze
     ATTRIBUTES = {
       'a' => %w[href], 'img' => %w[src alt], 'span' => %w[class data-note data-note-id],
-      'th' => %w[colspan rowspan], 'td' => %w[colspan rowspan]
+      'th' => %w[colspan rowspan], 'td' => %w[colspan rowspan], 'hr' => %w[class]
     }.freeze
+    SCENE_STARS_CLASS = 'scene-stars'
     RENAMES = { 'h5' => 'h4', 'h6' => 'h4', 'del' => 's', 'strike' => 's' }.freeze
     # Removed with everything inside; any other unknown tag is unwrapped and its text kept.
     DROP_WITH_CONTENT = %w[script style iframe frame frameset object embed applet noscript template svg math form
@@ -56,6 +57,7 @@ module Chapters
       when 'a' then check_link(node)
       when 'img' then check_image(node)
       when 'span' then check_span(node)
+      when 'hr' then check_hr(node)
       end
     end
 
@@ -101,6 +103,14 @@ module Chapters
 
     def note_span?(node)
       node['class'].to_s.split.include?('note-reference') && node['data-note'].present?
+    end
+
+    def check_hr(node)
+      if node['class'].to_s.split.include?(SCENE_STARS_CLASS)
+        node['class'] = SCENE_STARS_CLASS
+      else
+        node.remove_attribute('class')
+      end
     end
 
     def unwrap(node, change = nil, **details)

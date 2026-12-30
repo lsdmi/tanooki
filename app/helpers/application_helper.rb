@@ -20,6 +20,7 @@ module ApplicationHelper
   include FeatureRequests::StatusHelper
   include SiteCredits::DisplayHelper
   include Audiobooks::VisibilityHelper
+  include AdsFree::ShopHelper
 
   include Fictions::FormattingHelper
 

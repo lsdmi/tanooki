@@ -20,6 +20,7 @@ module UserContent
     # Text pasted from another site keeps its utility classes (`mx-auto max-w-3xl`), which the site's
     # Tailwind would apply to the article. Only classes the editor itself writes are kept.
     CONTENT_CLASSES = %w[note-reference explanation].freeze
+    SCENE_STARS_CLASS = 'scene-stars'
 
     def self.youtube_embed?(src)
       uri = https_uri(src)
@@ -95,6 +96,7 @@ module UserContent
       return unless node.key?('class')
 
       kept = node['class'].split & CONTENT_CLASSES
+      kept << SCENE_STARS_CLASS if node.name == 'hr' && node['class'].split.include?(SCENE_STARS_CLASS)
       kept.empty? ? node.remove_attribute('class') : node['class'] = kept.join(' ')
     end
 
