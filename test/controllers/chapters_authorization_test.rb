@@ -39,6 +39,7 @@ class ChaptersAuthorizationTest < ActionDispatch::IntegrationTest
   test 'scanlator member can create chapter on fiction using own team' do
     sign_in users(:user_two)
     fiction = fictions(:one)
+    FictionScanlator.create!(fiction:, scanlator: scanlators(:two))
 
     assert_difference('Chapter.count') do
       post chapters_url, params: {
@@ -51,6 +52,7 @@ class ChaptersAuthorizationTest < ActionDispatch::IntegrationTest
 
   test 'user_id spoof is ignored on chapter create' do
     sign_in users(:user_two)
+    FictionScanlator.create!(fiction: fictions(:one), scanlator: scanlators(:two))
 
     post chapters_url, params: {
       chapter: chapter_params(number: 93, title: 'Spoofed author chapter', user_id: users(:user_one).id)

@@ -1,0 +1,14 @@
+<%# locals: (row:, show_team:, keep_open:) %>
+<% pair_state = AiTranslationMarkers::Pair.new(row.pair) %>
+<details class="group">
+  <summary class="flex cursor-pointer list-none flex-wrap items-baseline gap-x-2 text-xs hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-details-marker]:hidden"
+           aria-label="<%= t('ai_translation_markers.studio.change_label', team: row.scanlator.title) %>">
+    <% if show_team %>
+      <span class="max-w-[9rem] truncate text-fg-muted"><%= row.scanlator.title %></span>
+    <% end %>
+    <span class="text-fg"><%= ai_translation_state_label(pair_state.state_key) %></span>
+  </summary>
+  <div class="mt-1">
+    <%= render 'ai_translation_markers/pair_form', row:, show_team: false, keep_open: %>
+  </div>
+</details>

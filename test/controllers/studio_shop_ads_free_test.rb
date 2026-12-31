@@ -23,6 +23,7 @@ class StudioShopAdsFreeTest < ActionDispatch::IntegrationTest
     ]
 
     assert_equal(snippets, snippets.select { |text| response.body.include?(text) })
+    assert_select "form[action='#{ads_free_pass_path}'] button span.grid", count: 1
   end
 
   test 'shop tab shows the pass end date and extend action' do

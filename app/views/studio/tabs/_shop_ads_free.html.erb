@@ -20,8 +20,11 @@
 <% if ads_free_shop_membership? %>
   <div class="<%= shop_row %>"><%= row_body %></div>
 <% elsif buyable %>
-  <%= button_to ads_free_pass_path, class: shop_row, form_class: 'contents' do %>
-    <%= row_body %>
+  <%# Keep the shop grid on an inner span: WebKit does not lay out button children as grid items. %>
+  <%= button_to ads_free_pass_path,
+                form: { class: 'contents', data: { turbo_frame: '_top' } },
+                class: 'block w-full cursor-pointer appearance-none border-0 bg-transparent p-0 text-left' do %>
+    <span class="<%= shop_row %>"><%= row_body %></span>
   <% end %>
 <% else %>
   <%= link_to buymeacoffee_site_url, target: '_blank', rel: 'noopener noreferrer', class: shop_row do %>

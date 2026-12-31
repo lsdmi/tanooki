@@ -1,6 +1,9 @@
 <%= f.input :fiction_id, as: :hidden, input_html: { value: chapter.fiction&.id || Fiction.find_by(slug: params[:fiction])&.id } %>
 
 <div class="mx-auto space-y-4">
+  <% if chapter.errors[:base].any? %>
+    <%= tag.p chapter.errors[:base].to_sentence, class: 'text-sm text-status-danger-solid' %>
+  <% end %>
   <!-- Single compact metadata row: title | number | volume | team -->
   <div class="grid grid-cols-2 gap-3 lg:grid-cols-12">
     <div class="col-span-2 lg:col-span-4">

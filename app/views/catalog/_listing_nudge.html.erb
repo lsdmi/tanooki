@@ -22,26 +22,30 @@
     </div>
     <div class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2">
       <% if nudge.kind == Catalog::ListingNudge::CONTENT_RATING %>
-        <%= form_with url: mark_sixteen_fiction_listing_nudge_path(fiction), method: :post, class: 'inline' do %>
+        <%= form_with url: mark_sixteen_fiction_listing_nudge_path(fiction), method: :post, class: 'inline',
+                      data: { turbo_frame: '_top' } do %>
           <%= ui_button(corners: :square, as: :submit, size: :xs, label: t('fictions.listing_nudges.content_rating.mark_sixteen')) %>
         <% end %>
-        <%= form_with url: mark_eighteen_fiction_listing_nudge_path(fiction), method: :post, class: 'inline' do %>
+        <%= form_with url: mark_eighteen_fiction_listing_nudge_path(fiction), method: :post, class: 'inline',
+                      data: { turbo_frame: '_top' } do %>
           <%= ui_button(corners: :square, as: :submit, size: :xs, label: t('fictions.listing_nudges.content_rating.mark_eighteen')) %>
         <% end %>
       <% elsif link_kinds.include?(nudge.kind) %>
         <%= ui_button(corners: :square, as: :link, href: primary_url, size: :xs, label: t("fictions.listing_nudges.#{nudge.kind}.action"),
                       html: (field_links == :fragment ? {} : turbo_drive_visit_data)) %>
       <% else %>
-        <%= form_with url: primary_url, method: :post, class: 'inline' do %>
+        <%= form_with url: primary_url, method: :post, class: 'inline', data: { turbo_frame: '_top' } do %>
           <%= ui_button(corners: :square, as: :submit, size: :xs, label: t("fictions.listing_nudges.#{nudge.kind}.action")) %>
         <% end %>
       <% end %>
       <% if nudge.kind == Catalog::ListingNudge::STALE_PLAN %>
-        <%= form_with url: clear_expected_fiction_listing_nudge_path(fiction), method: :post, class: 'inline' do %>
+        <%= form_with url: clear_expected_fiction_listing_nudge_path(fiction), method: :post, class: 'inline',
+                      data: { turbo_frame: '_top' } do %>
           <%= button_tag t('fictions.listing_nudges.stale_plan.clear'), type: :submit, class: text_action_class %>
         <% end %>
       <% end %>
-      <%= form_with url: dismiss_fiction_listing_nudge_path(fiction), method: :post, class: 'inline' do %>
+      <%= form_with url: dismiss_fiction_listing_nudge_path(fiction), method: :post, class: 'inline',
+                    data: { turbo_frame: '_top' } do %>
         <%= button_tag t("fictions.listing_nudges.#{nudge.kind}.dismiss"), type: :submit, class: text_action_class %>
       <% end %>
     </div>

@@ -7,6 +7,7 @@ module Catalog
     setup do
       @fiction = fictions(:eighteen)
       @release_at = 3.hours.from_now.change(usec: 0)
+      FictionScanlator.create!(fiction: @fiction, scanlator: scanlators(:one))
       Chapters::Persist.call(
         chapter: Chapter.new(user: users(:user_one)),
         attributes: { content: 'x' * 500, fiction_id: @fiction.id, number: 1, published_at: @release_at,

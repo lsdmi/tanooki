@@ -246,6 +246,7 @@ Rails.application.routes.draw do
                          }
   namespace :studio do
     resources :paragraph_reports, only: :update
+    patch 'ai_assist', to: 'ai_assists#update', as: :ai_assist
   end
   resource :notification_badge, only: :show
   # Row actions of the /library cards: read a fiction's new chapters, follow or mute a fiction.

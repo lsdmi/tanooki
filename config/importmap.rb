@@ -36,6 +36,7 @@ pin 'channels/index', preload: false
 pin 'fetch_json', preload: false
 pin 'reader_preferences', preload: false
 pin 'reading_resume', preload: false
+pin 'audiobook_player_media', preload: false
 pin 'reading_progress_rules', preload: false
 pin 'guest_reading', preload: false
 pin 'guest_reading_store', preload: false

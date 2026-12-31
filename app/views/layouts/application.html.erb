@@ -62,6 +62,10 @@
     <meta name="view-transition" content="same-origin">
     <meta name="turbo-refresh-method" content="morph">
     <meta name="turbo-refresh-scroll" content="preserve">
+    <% if turbo_frame_flash_reload? %>
+      <meta name="turbo-visit-control" content="reload">
+    <% end %>
+
     <%# data-turbo-track="reload" — digested Propshaft assets only; CDN URLs (flatpickr, Google Fonts) omit track %>
     <%= preload_link_tag 'montserrat-cyrillic.woff2' %>
     <%= preload_link_tag 'montserrat-latin.woff2' %>

@@ -43,5 +43,15 @@ module Fictions
 
       assert_equal [@scanlator_two.id], @fiction.scanlators.ids
     end
+
+    test 'a newly linked team stays unspecified' do
+      fiction = fictions(:eighteen)
+
+      SyncScanlatorAssociations.new([scanlators(:one).id.to_s], fiction, user: users(:user_one)).call
+
+      pair = FictionScanlator.find_by!(fiction:, scanlator: scanlators(:one))
+
+      assert_nil pair.ai_assist
+    end
   end
 end

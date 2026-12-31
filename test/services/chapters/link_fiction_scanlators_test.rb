@@ -13,7 +13,9 @@ module Chapters
 
       LinkFictionScanlators.call(chapter:)
 
-      assert FictionScanlator.exists?(fiction_id: fiction.id, scanlator_id: other_team.id)
+      pair = FictionScanlator.find_by!(fiction_id: fiction.id, scanlator_id: other_team.id)
+
+      assert_nil pair.ai_assist
     end
 
     test 'is idempotent when called more than once' do

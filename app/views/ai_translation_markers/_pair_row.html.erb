@@ -1,0 +1,6 @@
+<%# locals: (row:, show_team:, keep_open:) %>
+<% if AiTranslationMarkers::Pair.new(row.pair).unspecified? %>
+  <%= render 'ai_translation_markers/pair_form', row:, show_team:, keep_open: %>
+<% else %>
+  <%= render 'ai_translation_markers/pair_answered', row:, show_team:, keep_open: %>
+<% end %>

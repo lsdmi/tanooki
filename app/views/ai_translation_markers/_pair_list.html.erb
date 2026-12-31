@@ -1,0 +1,39 @@
+<%# locals: (rows:, fiction: nil, saved: false, error: nil, open: false) %>
+<% fiction ||= rows.first&.fiction %>
+<% if fiction && rows.any? %>
+  <% show_team = ai_translation_show_team?(rows) %>
+  <% collapse = ai_translation_collapse_pairs?(rows) %>
+  <div id="<%= ai_translation_studio_dom_id(fiction) %>" class="mt-1.5 flex flex-col gap-1">
+    <% if collapse %>
+      <details class="group" <%= 'open' if open %>>
+        <summary class="flex cursor-pointer list-none flex-wrap items-baseline gap-x-1.5 text-xs text-fg-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-details-marker]:hidden">
+          <span><%= t('ai_translation_markers.studio.field') %></span>
+          <span aria-hidden="true">·</span>
+          <span><%= ai_translation_admin_summary(rows) %></span>
+          <svg class="size-3 shrink-0 text-fg-subtle transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <div class="mt-1 flex flex-col gap-1">
+          <%= render 'ai_translation_markers/pair_rows', rows:, show_team: true, keep_open: true %>
+        </div>
+      </details>
+    <% else %>
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span class="text-xs text-fg-muted"><%= t('ai_translation_markers.studio.field') %></span>
+        <% if rows.one? %>
+          <%= render 'ai_translation_markers/pair_row', row: rows.first, show_team:, keep_open: false %>
+        <% end %>
+      </div>
+      <% if rows.many? %>
+        <%= render 'ai_translation_markers/pair_rows', rows:, show_team:, keep_open: false %>
+      <% end %>
+    <% end %>
+    <% if saved %>
+      <p class="text-[11px] text-fg-subtle" aria-live="polite"><%= t('ai_translation_markers.studio.saved_quiet') %></p>
+    <% end %>
+    <% if error.present? %>
+      <p class="text-[11px] text-status-danger-solid" aria-live="polite"><%= error %></p>
+    <% end %>
+  </div>
+<% end %>

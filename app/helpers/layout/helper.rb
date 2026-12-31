@@ -9,6 +9,7 @@ module Layout
     include AdultContentHelper
     include SweetAlertHelper
     include FlashToastHelper
+    include TurboFrameFlashHelper
     include TinymceAssetsHelper
     include LayoutFragmentKeysHelper
     include ThemeHelper

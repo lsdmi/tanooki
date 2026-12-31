@@ -1,0 +1,6 @@
+<%# locals: (rows:, show_team:, keep_open:) %>
+<div class="flex flex-col gap-1">
+  <% rows.each do |row| %>
+    <%= render 'ai_translation_markers/pair_row', row:, show_team:, keep_open: %>
+  <% end %>
+</div>

@@ -16,6 +16,7 @@ module ApplicationHelper
   include Studio::EpubExportsHelper
   include Studio::InboxTimelineHelper
   include Studio::MenuHelper
+  include AiTranslationMarkers::StudioHelper
   include ExternalUrls::UrlsHelper
   include FeatureRequests::StatusHelper
   include SiteCredits::DisplayHelper

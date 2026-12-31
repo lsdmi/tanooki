@@ -24,7 +24,7 @@ allowed:
   - app/views/studio/tabs/_bookshelves.html.erb:40
   - app/views/studio/tabs/_teams.html.erb:61
   - app/views/users/dashboard/_fictions.html.erb:59
-  - app/views/users/dashboard/_fictions.html.erb:126
+  - app/views/users/dashboard/_fictions.html.erb:139
   - app/views/users/dashboard/_no_scanlators_screen.html.erb:74
   - app/views/users/dashboard/_publications.html.erb:76
   - app/views/users/dashboard/_publications.html.erb:111

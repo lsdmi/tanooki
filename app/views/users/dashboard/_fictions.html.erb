@@ -90,6 +90,15 @@
     </div>
 
     <%= turbo_frame_tag 'fictions-results', class: 'block space-y-5' do %>
+      <% ai_board = ai_translation_studio_board(fictions) %>
+      <% if ai_board.any? %>
+        <div class="space-y-1">
+          <p class="text-xs text-fg-muted"><%= t('ai_translation_markers.studio.hint') %></p>
+          <% if ai_board.reminder? %>
+            <p class="text-xs text-fg-muted"><%= t('ai_translation_markers.studio.reminder') %></p>
+          <% end %>
+        </div>
+      <% end %>
       <% if fictions.any? %>
         <div class="grid grid-cols-1 gap-px border border-line/70 bg-line/60 lg:grid-cols-2">
           <% fictions.each do |fiction| %>
@@ -119,6 +128,10 @@
                     <%= render 'users/dashboard/listing_nudge_flag', flag: nudge_flag, fiction: fiction %>
                   </div>
                 <% end %>
+
+                <%= render 'ai_translation_markers/pair_list',
+                           fiction:,
+                           rows: ai_board.rows_for(fiction) %>
               </div>
 
               <div class="flex items-center justify-end gap-0.5 border-t border-line/50 pt-2 sm:col-start-2 sm:row-start-1 sm:border-t-0 sm:pt-0">

@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { hasMediaSource, reviveMediaSource } from "audiobook_player_media"
 
 const RATES = [1, 1.25, 1.5]
 const SPEED_KEY = "audiobook.playbackRate"
@@ -22,12 +23,8 @@ export default class extends Controller {
 
   connect() {
     this.lastSavedAt = 0
+    this.bindMedia(this.audioTarget)
     this.restoreSpeed()
-    this.audioTarget.addEventListener("timeupdate", this.syncProgress)
-    this.audioTarget.addEventListener("loadedmetadata", this.onMetadata)
-    this.audioTarget.addEventListener("ended", this.onEnded)
-    this.audioTarget.addEventListener("play", this.onPlay)
-    this.audioTarget.addEventListener("pause", this.onPause)
     this.syncSpeedButton()
     this.syncTime()
     this.bindMediaSession()
@@ -37,15 +34,42 @@ export default class extends Controller {
   disconnect() {
     this.savePosition()
     this.audioTarget.pause()
-    this.audioTarget.removeAttribute("src")
-    this.audioTarget.load()
+    this.unbindMedia()
+    this.stopToolbarObserver()
+    if (navigator.mediaSession) navigator.mediaSession.metadata = null
+  }
+
+  // Page refresh can morph the player in place and swap the chapter without reconnecting.
+  chapterIdValueChanged() {
+    if (!this.element.isConnected || !this.hasAudioTarget) return
+
+    this.audioTarget.pause()
+    reviveMediaSource(this.audioTarget)
+    this.restoreSpeed()
+    this.syncToggle()
+    this.syncTime()
+  }
+
+  bindMedia(audio) {
+    this.unbindMedia()
+    reviveMediaSource(audio)
+    audio.addEventListener("timeupdate", this.syncProgress)
+    audio.addEventListener("loadedmetadata", this.onMetadata)
+    audio.addEventListener("ended", this.onEnded)
+    audio.addEventListener("play", this.onPlay)
+    audio.addEventListener("pause", this.onPause)
+    this.mediaBound = true
+  }
+
+  unbindMedia() {
+    if (!this.mediaBound || !this.hasAudioTarget) return
+
     this.audioTarget.removeEventListener("timeupdate", this.syncProgress)
     this.audioTarget.removeEventListener("loadedmetadata", this.onMetadata)
     this.audioTarget.removeEventListener("ended", this.onEnded)
     this.audioTarget.removeEventListener("play", this.onPlay)
     this.audioTarget.removeEventListener("pause", this.onPause)
-    this.stopToolbarObserver()
-    if (navigator.mediaSession) navigator.mediaSession.metadata = null
+    this.mediaBound = false
   }
 
   choose(event) {
@@ -62,7 +86,8 @@ export default class extends Controller {
   }
 
   toggle() {
-    if (!this.audioTarget.getAttribute("src")) return
+    if (!hasMediaSource(this.audioTarget)) return
+    if (!this.audioTarget.src) reviveMediaSource(this.audioTarget)
     if (this.audioTarget.paused) this.audioTarget.play()
     else this.audioTarget.pause()
   }
