@@ -20,12 +20,13 @@ module Fictions
 
     def guest_fiction_show_fragment_parts(fiction, show_presenter)
       [
-        'fiction_show/v93/guest',
+        'fiction_show/v94/guest',
         fiction,
         show_presenter.order,
         I18n.locale,
         (adult_content_acknowledged? if fiction.age_labelled?),
-        remembered_chapter_team(fiction)
+        remembered_chapter_team(fiction),
+        fiction.fiction_scanlators.maximum(:updated_at)&.utc&.to_i
       ]
     end
 

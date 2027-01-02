@@ -24,6 +24,15 @@ module ContentFilters
       assert_equal 'open', Preference.open.fingerprint
     end
 
+    test 'hiding AI translations makes the filter active and changes the fingerprint' do
+      preference = Preference.new(hide_ai_translations: true)
+
+      assert_predicate preference, :active?
+      assert_not_equal 'open', preference.fingerprint
+      assert_equal "#{Preference.new(max_rating: 16).fingerprint}-ai",
+                   Preference.new(max_rating: 16, hide_ai_translations: true).fingerprint
+    end
+
     test 'a rating of 16 drops 18+ only' do
       preference = Preference.new(max_rating: 16, hidden_genre_ids: [].freeze)
 
@@ -80,6 +89,22 @@ module ContentFilters
       preference = Preference.new(package_keys: %w[shelves another_world], hidden_genre_ids: ids)
 
       assert_equal [@eighteen.id], listed_ids(preference)
+    end
+
+    test 'hiding AI translations drops a work only when every team is assisted' do
+      fiction_scanlators(:one).update!(ai_assist: 'assisted')
+      FictionScanlator.create!(fiction: @sixteen, scanlator: scanlators(:two), ai_assist: 'none')
+      preference = Preference.new(hide_ai_translations: true)
+
+      assert_equal [@sixteen.id, @eighteen.id], listed_ids(preference)
+    end
+
+    test 'an original stays listed even if a leftover pair says assisted' do
+      FictionGenre.create!(fiction: @everyone, genre: genres(:original))
+      fiction_scanlators(:one).update_columns(ai_assist: 'assisted')
+      preference = Preference.new(hide_ai_translations: true)
+
+      assert_includes listed_ids(preference), @everyone.id
     end
 
     test 'rating and genres compose' do

@@ -21,6 +21,11 @@ module Fictions
       self
     end
 
+    def hide_assisted(flag)
+      @hide_ai = flag == true
+      self
+    end
+
     def call(offset: 0, limit: nil)
       scope.includes(:scanlators).reorder(list_order_sql).offset(offset.to_i.clamp(0..).nonzero?).limit(limit)
     end
@@ -41,9 +46,15 @@ module Fictions
     private
 
     def scope
-      @scope ||= team_scope(
-        read_filter_scope(apply_section_filter(Library::ChapterCatalog.chapters_scope_for_list(@fiction, @viewer)))
+      @scope ||= ai_scope(
+        team_scope(
+          read_filter_scope(apply_section_filter(Library::ChapterCatalog.chapters_scope_for_list(@fiction, @viewer)))
+        )
       )
+    end
+
+    def ai_scope(scope)
+      AiTranslationMarkers::TocVisibility.new(@fiction, hide: @hide_ai).apply(scope)
     end
 
     def team_scope(scope)

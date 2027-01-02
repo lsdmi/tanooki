@@ -10,6 +10,7 @@ module ApplicationHelper
   include Chapters::ReaderBottomHelper
   include Comments::PresentationHelper
   include Contests::PagesHelper
+  include AnnualAwards::NavHelper
   include Notifications::NavBadgeHelper
   include Pokemons::AnalyticsHelper
   include Pokemons::StudioPanesHelper
@@ -17,6 +18,7 @@ module ApplicationHelper
   include Studio::InboxTimelineHelper
   include Studio::MenuHelper
   include AiTranslationMarkers::StudioHelper
+  include AiTranslationMarkers::PublicHelper
   include ExternalUrls::UrlsHelper
   include FeatureRequests::StatusHelper
   include SiteCredits::DisplayHelper

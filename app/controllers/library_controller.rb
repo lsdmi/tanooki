@@ -78,11 +78,8 @@ class LibraryController < ApplicationController
         exclude_ids: @history.to_set(&:fiction_id)
       ).call_ids
     end
-    ordered_records(Fiction.includes(cover_attachment: :blob), ids)
-  end
-
-  def ordered_records(scope, ids)
-    scope.where(id: ids).index_by(&:id).values_at(*ids).compact
+    visible = current_content_filter.apply(Fiction.where(id: ids)).includes(cover_attachment: :blob).index_by(&:id)
+    ids.filter_map { |id| visible[id] }
   end
 
   def section_param

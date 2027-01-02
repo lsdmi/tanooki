@@ -53,6 +53,19 @@
         </div>
       </fieldset>
 
+      <fieldset>
+        <label class="flex cursor-pointer items-start gap-3 px-1 py-1.5" for="content_filter_hide_ai">
+          <%= hidden_field_tag :hide_ai_translations, '0', id: nil %>
+          <%= check_box_tag :hide_ai_translations, '1', preference.hide_ai_translations,
+                id: 'content_filter_hide_ai',
+                class: 'mt-1 h-4 w-4 border-line-strong bg-main text-fg-brand focus:ring-brand' %>
+          <span class="min-w-0">
+            <span class="block font-medium text-fg"><%= t('content_filters.hide_ai') %></span>
+            <span class="block text-sm text-fg-muted"><%= t('content_filters.hide_ai_hint') %></span>
+          </span>
+        </label>
+      </fieldset>
+
       <% if local_assigns[:error].present? %>
         <p class="text-sm text-status-danger-solid"><%= local_assigns[:error] %></p>
       <% end %>

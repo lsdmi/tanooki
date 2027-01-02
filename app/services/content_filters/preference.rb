@@ -1,13 +1,14 @@
 # frozen_string_literal: true
 
 module ContentFilters
-  # Immutable list filter. Open matches today's catalogue: no rating cap, no hidden genres.
-  Preference = Data.define(:max_rating, :hidden_genre_ids, :package_keys) do
-    def initialize(max_rating: nil, hidden_genre_ids: [].freeze, package_keys: [].freeze)
+  # Immutable list filter. Open matches today's catalogue: no rating cap, no hidden genres, AI translations visible.
+  Preference = Data.define(:max_rating, :hidden_genre_ids, :package_keys, :hide_ai_translations) do
+    def initialize(max_rating: nil, hidden_genre_ids: [].freeze, package_keys: [].freeze, hide_ai_translations: false)
       super(
         max_rating:,
         hidden_genre_ids: Array(hidden_genre_ids).freeze,
-        package_keys: Array(package_keys).map(&:to_s).freeze
+        package_keys: Array(package_keys).map(&:to_s).freeze,
+        hide_ai_translations: hide_ai_translations == true
       )
     end
 
@@ -16,7 +17,7 @@ module ContentFilters
     end
 
     def active?
-      !max_rating.nil? || hidden_genre_ids.any? || package_keys.any?
+      !max_rating.nil? || hidden_genre_ids.any? || package_keys.any? || hide_ai_translations
     end
 
     def hides_eighteen?
@@ -37,13 +38,15 @@ module ContentFilters
       return 'open' unless active?
 
       token = "#{hidden_genre_ids.sort.join(',')}|#{package_keys.sort.join(',')}"
-      "r#{max_rating || 'x'}-#{Digest::SHA1.hexdigest(token)[0, 8]}"
+      fingerprint = "r#{max_rating || 'x'}-#{Digest::SHA1.hexdigest(token)[0, 8]}"
+      hide_ai_translations ? "#{fingerprint}-ai" : fingerprint
     end
 
     def apply(scope)
       scope = cap_rating(scope)
       scope = drop_hidden_genres(scope)
-      drop_plain_romance(scope)
+      scope = drop_plain_romance(scope)
+      drop_ai_only(scope)
     end
 
     def rejects_genre_ids?(genre_ids)

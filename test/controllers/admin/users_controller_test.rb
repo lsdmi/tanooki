@@ -46,6 +46,22 @@ module Admin
       assert_match I18n.t('admin.users.ads_free_perk_on'), response.body
     end
 
+    test 'shows the reader AI-translation flag as off by default' do
+      get admin_user_path(@member)
+
+      assert_response :success
+      assert_match I18n.t('admin.users.hide_ai_translations'), response.body
+      assert_match I18n.t('admin.users.hide_ai_off'), response.body
+    end
+
+    test 'shows the reader AI-translation flag when the account hides them' do
+      @member.update!(hide_ai_translations: true)
+      get admin_user_path(@member)
+
+      assert_response :success
+      assert_match I18n.t('admin.users.hide_ai_on'), response.body
+    end
+
     test 'non-admin is redirected' do
       sign_in @member
       get admin_user_path(@member)

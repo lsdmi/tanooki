@@ -5,11 +5,14 @@
         title: 'Популярне',
         accent: 'ранобе',
         id: 'genre-new-releases',
-        margin_class: 'mb-6 lg:mb-8'
-      ) %>
+        variant: :quiet,
+        margin_class: 'mb-5'
+      ) do %>
+    <%= render 'home/section_more_link', path: alphabetical_fictions_path(genre: skeleton.genre.id) %>
+  <% end %>
 
   <% if popular_fictions.any? %>
-    <%= render 'home/fictions', fictions: popular_fictions %>
+    <%= render 'home/popular_rail', fictions: popular_fictions %>
   <% else %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% end %>

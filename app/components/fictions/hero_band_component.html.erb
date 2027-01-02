@@ -44,10 +44,13 @@
         <% if scanlators.any? %>
           <span class="<%= CREDIT_ITEM %>">
             <span class="<%= CREDIT_LABEL %>"><%= t('fictions.hero.translation') %>:</span>
-            <span class="flex flex-wrap gap-x-2 max-md:justify-center">
-              <%= safe_join(scanlators.map { |scanlator| link_to(scanlator.title, scanlator_path(scanlator), class: CREDIT_LINK) }, ', ') %>
+            <span class="flex flex-wrap items-center gap-x-2 gap-y-1 max-md:justify-center">
+              <% scanlators.each_with_index do |scanlator, index| %><%= ', ' if index.positive? %><span class="inline-flex min-w-0 flex-wrap items-center gap-1"><%= link_to scanlator.title, scanlator_path(scanlator), class: CREDIT_LINK %><%= helpers.ai_translation_mark(fiction, scanlator, key: 'hero') %></span><% end %>
             </span>
           </span>
+          <% if helpers.ai_translation_guest_hint?(fiction, user:) %>
+            <%= helpers.render 'ai_translation_markers/guest_hint', fiction: %>
+          <% end %>
         <% end %>
       </p>
 

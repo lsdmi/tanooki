@@ -91,7 +91,7 @@ module Reading
     end
 
     test 'new completion clears library and fiction caches' do
-      keys = ["user:#{@user.id}:related_fictions:active", "fiction-#{@fiction.slug}-stats"]
+      keys = ["user:#{@user.id}:related_fictions_v2:active", "fiction-#{@fiction.slug}-stats"]
       keys.each { |key| Rails.cache.write(key, 'stale') }
       complete(@chapters[3])
 

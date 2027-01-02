@@ -29,5 +29,13 @@ module AiTranslationMarkers
 
       assert_not Pair.new(pair.reload).marked?
     end
+
+    test 'a loaded original genre skips the extra exists query' do
+      fiction = fictions(:one)
+      FictionGenre.create!(fiction:, genre: genres(:original))
+      fiction.genres.load
+
+      assert Pair.original?(fiction)
+    end
   end
 end

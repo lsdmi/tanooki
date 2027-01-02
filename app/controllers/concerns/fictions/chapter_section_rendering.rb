@@ -56,13 +56,17 @@ module Fictions
         section_key: params[:section],
         order: order,
         read_filter: chapter_section_read_filter
-      ).for_team(chapter_section_team_id)
+      ).for_team(chapter_section_team_id).hide_assisted(chapter_section_hide_ai?)
     end
 
     def chapter_section_team_id
       return if chapter_section_reader_drawer?
 
       params[:team].presence
+    end
+
+    def chapter_section_hide_ai?
+      !chapter_section_reader_drawer? && current_content_filter.hide_ai_translations
     end
 
     def chapter_section_read_filter

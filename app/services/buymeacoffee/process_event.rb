@@ -104,7 +104,7 @@ module Buymeacoffee
       event.currency == currency && event.amount_cents >= min
     end
 
-    def user_for(email) = email.present? ? User.find_by(email:) : nil
+    def user_for(email) = FindUser.call(email)
 
     def membership_tier
       MembershipCredits.tier_for_name(@data['membership_level_name'])

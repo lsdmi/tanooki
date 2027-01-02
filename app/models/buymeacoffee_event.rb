@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # A BuyMeACoffee webhook event we accepted. status says what it did:
-# matched (credit granted to the user), unmatched (no Baka account with that email yet; an admin can bind it later),
-# refunded, ignored (type we do not act on).
+# matched (credit granted to the user), unmatched (no Baka account and no earlier bind for that BMC email;
+# an admin can bind it later), refunded, ignored (type we do not act on).
 class BuymeacoffeeEvent < ApplicationRecord
   belongs_to :user, optional: true
   has_many :feature_requests, dependent: :nullify

@@ -34,7 +34,12 @@ module ContentFilters
 
       keys = package_keys(rows)
       genre_ids = genre_cache.fetch(keys) { genre_cache[keys] = Packages.genre_ids_for(keys) }
-      Preference.new(max_rating: rows.first.first, package_keys: keys, hidden_genre_ids: genre_ids)
+      Preference.new(
+        max_rating: rows.first.first,
+        package_keys: keys,
+        hidden_genre_ids: genre_ids,
+        hide_ai_translations: hide_ai?(rows)
+      )
     end
     private_class_method :build
 
@@ -42,7 +47,9 @@ module ContentFilters
       User.where(id: user.id)
           .left_outer_joins(:content_filter, :hidden_packages)
           .order(Arel.sql('user_hidden_packages.created_at ASC, user_hidden_packages.id ASC'))
-          .pluck('user_content_filters.max_content_rating', 'user_hidden_packages.package_key')
+          .pluck('user_content_filters.max_content_rating',
+                 'user_hidden_packages.package_key',
+                 'users.hide_ai_translations')
     end
     private_class_method :account_rows
 
@@ -52,14 +59,22 @@ module ContentFilters
       User.where(id: user_ids)
           .left_outer_joins(:content_filter, :hidden_packages)
           .order(Arel.sql('users.id ASC, user_hidden_packages.created_at ASC, user_hidden_packages.id ASC'))
-          .pluck('users.id', 'user_content_filters.max_content_rating', 'user_hidden_packages.package_key')
+          .pluck('users.id',
+                 'user_content_filters.max_content_rating',
+                 'user_hidden_packages.package_key',
+                 'users.hide_ai_translations')
     end
     private_class_method :account_rows_for
 
     def self.package_keys(rows)
-      rows.filter_map(&:last).uniq.select { |key| Packages.key?(key) }.first(Packages::MAX)
+      rows.filter_map { |row| row[1] }.uniq.select { |key| Packages.key?(key) }.first(Packages::MAX)
     end
     private_class_method :package_keys
+
+    def self.hide_ai?(rows)
+      ActiveModel::Type::Boolean.new.cast(rows.first[2]) == true
+    end
+    private_class_method :hide_ai?
 
     def self.for_guest(cookies)
       return Preference.open unless cookies&.signed&.[](COOKIE_KEY) == GUEST_HIDE_EIGHTEEN

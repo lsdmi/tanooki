@@ -20,6 +20,7 @@ module Adsense
         bookshelf youtube_video youtube_index tales_index tales_show
         fictions_index_top fictions_index_mid genres_show_top genres_show_mid
         contests_show_top contests_show_mid fiction_show scanlator_show profile
+        annual_awards
       ].each do |placement|
         assert adsense_slot_live?(placement), "expected #{placement} to be live"
         assert_equal Adsense::SLOTS[placement], adsense_slot_id(placement)

@@ -14,7 +14,7 @@ module Audiobooks
     MAX_CHARS = 100_000
     ENDPOINT = "https://api.elevenlabs.io/v1/text-to-speech/#{VOICE_ID}?output_format=mp3_44100_128".freeze
     OPEN_TIMEOUT = 15
-    READ_TIMEOUT = 1_200
+    READ_TIMEOUT = 3_600
 
     def self.call(text, previous_text: nil, next_text: nil)
       new.call(text, previous_text:, next_text:)

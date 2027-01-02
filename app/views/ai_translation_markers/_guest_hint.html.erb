@@ -1,0 +1,7 @@
+<%# locals: fiction: %>
+<p class="text-xs/5 text-fg-muted">
+  <%= t('ai_translation_markers.public.guest_hint_html',
+        login: link_to(t('ai_translation_markers.public.guest_login'),
+                       new_user_session_path(return_to: fiction_path(fiction)),
+                       class: 'font-medium text-fg-brand underline-offset-2 hover:underline')) %>
+</p>

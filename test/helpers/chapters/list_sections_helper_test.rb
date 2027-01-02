@@ -5,6 +5,7 @@ require 'test_helper'
 module Chapters
   class ListSectionsHelperTest < ActionView::TestCase
     include ListSectionsHelper
+    include AiTranslationMarkers::PublicHelper
 
     test 'fiction_chapter_section_path builds chapter section route' do
       fiction = fictions(:one)

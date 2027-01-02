@@ -38,6 +38,9 @@
             <%= link_to 'Календар', calendar_fictions_path, class: footer_link_class %>
             <%= link_to 'Каталог', alphabetical_fictions_path, class: footer_link_class %>
             <%= link_to 'Полиці', bookshelves_path, class: footer_link_class %>
+            <% if (awards_year = latest_annual_awards_year) %>
+              <%= link_to 'Підсумки', annual_awards_path(year: awards_year), class: footer_link_class %>
+            <% end %>
           </nav>
         </div>
 

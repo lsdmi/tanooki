@@ -48,6 +48,17 @@ class StudioAiAssistWorksTest < ActionDispatch::IntegrationTest
     assert_select 'details summary', text: /не вказано/
   end
 
+  test 'an admin sees each team declaration on the works list' do
+    FictionScanlator.find_by!(fiction: @fiction, scanlator: scanlators(:one)).update!(ai_assist: 'assisted')
+    FictionScanlator.find_by!(fiction: @fiction, scanlator: scanlators(:two)).update!(ai_assist: 'none')
+    sign_in users(:user_one)
+
+    get studio_section_path(section: 'works')
+
+    assert_select 'summary', text: /#{Regexp.escape(I18n.t('ai_translation_markers.states.assisted'))}/
+    assert_select 'summary', text: /#{Regexp.escape(I18n.t('ai_translation_markers.states.none'))}/
+  end
+
   test 'fiction edit page does not set one mark for the whole work' do
     sign_in users(:user_one)
 

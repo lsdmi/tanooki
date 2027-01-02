@@ -16,7 +16,7 @@ module Layout
 
     def footer_fragment_cache_key
       [
-        'footer/v26',
+        'footer/v27',
 
         I18n.locale,
         Time.zone.now.year,

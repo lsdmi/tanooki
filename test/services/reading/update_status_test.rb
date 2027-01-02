@@ -70,7 +70,7 @@ module Reading
 
     def broad_keys
       slug = @reading_progress.fiction.slug
-      ["user:#{@user.id}:related_fictions:active", "fiction-#{slug}-stats", "fiction-#{slug}-ranks"]
+      ["user:#{@user.id}:related_fictions_v2:active", "fiction-#{slug}-stats", "fiction-#{slug}-ranks"]
     end
 
     def write_caches = broad_keys.each { |key| Rails.cache.write(key, 'stale') }

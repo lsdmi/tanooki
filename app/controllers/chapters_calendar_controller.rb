@@ -72,6 +72,7 @@ class ChaptersCalendarController < ApplicationController
     @content_filter_hidden = 0
     return days unless current_content_filter.active?
 
+    @ai_only_ids = calendar_ai_only_ids
     days.map { |day| day.merge(updates: visible_calendar_updates(day)) }
   end
 
@@ -83,8 +84,15 @@ class ChaptersCalendarController < ApplicationController
 
   def calendar_update_visible?(update)
     return false if rating_hidden?(update[:content_rating])
+    return false if @ai_only_ids.include?(update[:fiction_id])
 
     !current_content_filter.rejects_genre_ids?(update[:genre_ids])
+  end
+
+  def calendar_ai_only_ids
+    return Set.new unless current_content_filter.hide_ai_translations
+
+    ContentFilters::AiOnlyFictions.ids.to_set
   end
 
   def rating_hidden?(rating)

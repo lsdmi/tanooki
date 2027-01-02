@@ -1,0 +1,33 @@
+<%# locals: fiction_id:, scanlator:, key:, html_class: nil, popover: true %>
+<% html_class = local_assigns[:html_class] %>
+<% popover = local_assigns.fetch(:popover, true) %>
+<% label = t('ai_translation_markers.states.assisted') %>
+<% hint_id = "ai-translation-mark-#{key}-#{fiction_id}-#{scanlator.id}" %>
+<% icon_class = ['relative z-10 inline-flex size-5 items-center justify-center text-fg-brand',
+                 'transition-colors hover:text-fg-brand-hover focus:outline-none focus-visible:ring-2',
+                 'focus-visible:ring-brand', html_class].compact.join(' ') %>
+<% if popover %>
+  <span class="relative inline-flex items-center"
+        data-controller="hint-popover"
+        data-action="keydown.esc@window->hint-popover#close click@window->hint-popover#closeOutside">
+    <button type="button"
+            class="<%= icon_class %>"
+            data-hint-popover-target="button"
+            data-action="hint-popover#toggle"
+            aria-expanded="false"
+            aria-controls="<%= hint_id %>"
+            aria-label="<%= label %>"
+            title="<%= label %>">
+      <%= studio_origami_icon(:bot, 'block size-5 shrink-0') %>
+    </button>
+    <span id="<%= hint_id %>"
+          class="absolute left-1/2 top-full z-40 mt-1.5 w-max -translate-x-1/2 border border-line-strong/80 bg-surface/95 px-2.5 py-2 text-left text-[11px]/4 font-normal normal-case tracking-normal text-fg-secondary shadow-lg backdrop-blur-sm"
+          data-hint-popover-target="panel"
+          role="tooltip"
+          hidden><%= label %></span>
+  </span>
+<% else %>
+  <span class="<%= icon_class %>" title="<%= label %>" aria-label="<%= label %>">
+    <%= studio_origami_icon(:bot, 'block size-5 shrink-0') %>
+  </span>
+<% end %>

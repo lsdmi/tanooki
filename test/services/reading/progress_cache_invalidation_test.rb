@@ -56,7 +56,7 @@ module Reading
 
     def sidebar_keys
       ReadingProgress.statuses.keys.flat_map do |section|
-        ["user:#{@user.id}:related_fictions:#{section}", "user:#{@user.id}:favourite_translators:#{section}"]
+        ["user:#{@user.id}:related_fictions_v2:#{section}", "user:#{@user.id}:favourite_translators:#{section}"]
       end
     end
 

@@ -24,6 +24,17 @@ module ContentFilters
       assert_empty user.hidden_packages.to_a
     end
 
+    test 'saving hide AI translations keeps the flag when the rating returns to all' do
+      user = users(:user_one)
+      Replace.call(user:, max_content_rating: '16', package_keys: [], hide_ai_translations: true)
+
+      result = Replace.call(user:, max_content_rating: '', package_keys: [])
+
+      assert_predicate result, :success?
+      assert user.reload.hide_ai_translations
+      assert_nil user.content_filter
+    end
+
     test 'an unknown rating writes nothing' do
       user = users(:user_one)
 

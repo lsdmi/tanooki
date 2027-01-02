@@ -4,7 +4,7 @@ module Chapters
   # View helpers for chapter list accordion sections.
   module ListSectionsHelper
     def chapter_list_section_index(fiction, order:, viewer: current_user, read_filter: nil, team_filter: nil)
-      listed = Library::ChapterCatalog.listed_chapters(fiction, viewer:)
+      listed = ai_toc_listed(fiction, Library::ChapterCatalog.listed_chapters(fiction, viewer:))
       sections = ListSectionIndex.new(listed, order:).call
       filtered_sections(sections, listed, team_filter, read_filter)
     end

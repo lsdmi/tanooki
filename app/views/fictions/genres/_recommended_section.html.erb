@@ -4,7 +4,8 @@
         title: 'Нові',
         accent: 'релізи',
         id: 'genre-recommended',
-        margin_class: 'mb-5 lg:mb-6'
+        variant: :quiet,
+        margin_class: 'mb-5'
       ) do %>
     <%= render 'home/section_more_link', path: alphabetical_fictions_path(genre: skeleton.genre.id) %>
   <% end %>

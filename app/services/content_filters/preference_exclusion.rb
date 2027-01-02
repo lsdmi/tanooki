@@ -17,6 +17,12 @@ module ContentFilters
       scope.where.not(id: FictionGenre.where(genre_id: hidden_genre_ids).select(:fiction_id))
     end
 
+    def drop_ai_only(scope)
+      return scope unless hide_ai_translations
+
+      scope.where.not(id: AiOnlyFictions.relation.select(:id))
+    end
+
     def drop_plain_romance(scope)
       romance_id = Packages.romance_id
       return scope unless hides_plain_romance? && romance_id

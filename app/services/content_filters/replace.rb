@@ -10,14 +10,15 @@ module ContentFilters
       end
     end
 
-    def self.call(user:, max_content_rating:, package_keys:)
-      new(user:, max_content_rating:, package_keys:).call
+    def self.call(user:, max_content_rating:, package_keys:, hide_ai_translations: nil)
+      new(user:, max_content_rating:, package_keys:, hide_ai_translations:).call
     end
 
-    def initialize(user:, max_content_rating:, package_keys:)
+    def initialize(user:, max_content_rating:, package_keys:, hide_ai_translations: nil)
       @user = user
       @max_content_rating = max_content_rating
       @package_keys = package_keys
+      @hide_ai_translations = hide_ai_translations
     end
 
     def call
@@ -41,6 +42,7 @@ module ContentFilters
     def persist
       @user.transaction do
         sync_rating
+        sync_hide_ai
         @user.hidden_packages.delete_all
         keys.each { |key| @user.hidden_packages.create!(package_key: key) }
       end
@@ -55,6 +57,12 @@ module ContentFilters
 
       filter ||= @user.build_content_filter
       filter.update!(max_content_rating: rating)
+    end
+
+    def sync_hide_ai
+      return if @hide_ai_translations.nil?
+
+      @user.update!(hide_ai_translations: @hide_ai_translations)
     end
 
     def rating

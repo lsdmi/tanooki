@@ -1,5 +1,8 @@
 <% hl = '<mark class="bg-transparent font-semibold text-fg-brand">\1</mark>' %>
 <%= turbo_frame_tag 'search-overlay-results' do %>
+  <% if current_content_filter.active? %>
+    <%= render Ui::FilteredNoticeComponent.new(count: nil, change_path: content_filter_change_path) %>
+  <% end %>
   <div class="sr-only"
        aria-live="polite"
        role="status"

@@ -58,6 +58,17 @@ module ContentFilters
       assert_equal 'open', preference.fingerprint
     end
 
+    test 'an account hide AI flag is part of the preference' do
+      user = users(:user_one_one_zero)
+      user.update!(hide_ai_translations: true)
+
+      preference = Resolver.call(user:, cookies: nil)
+
+      assert_predicate preference, :hide_ai_translations
+      assert_predicate preference, :active?
+      assert_equal Resolver.for_accounts([user.id]).fetch(user.id), preference
+    end
+
     test 'a guest cookie hides 18+' do
       preference = Resolver.call(user: nil, cookies: cookie_jar(Resolver::GUEST_HIDE_EIGHTEEN))
 

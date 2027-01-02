@@ -26,7 +26,7 @@ module Adsense
     fiction_show: '8311601798',
     scanlator_show: '2428656082',
     profile: '3053404245',
-    annual_awards: nil
+    annual_awards: '7220070222'
   }.freeze
 
   HOME_BANNER_PLACEMENTS = {

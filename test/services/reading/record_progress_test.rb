@@ -99,7 +99,7 @@ module Reading
     private
 
     def history_key = "user:#{@user.id}:reading_history"
-    def related_key = "user:#{@user.id}:related_fictions:active"
+    def related_key = "user:#{@user.id}:related_fictions_v2:active"
     def stats_key = "fiction-#{@fiction.slug}-stats"
 
     def write_caches

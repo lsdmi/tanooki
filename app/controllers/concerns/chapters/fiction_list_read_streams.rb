@@ -36,7 +36,7 @@ module Chapters
 
     # Every group, not only the toggled one: the first read switches all headers from counts to progress.
     def counter_streams(progress)
-      listed = Library::ChapterCatalog.listed_chapters(fiction, viewer: current_user)
+      listed = list_visible_chapters
       team_filter = list_team_filter
       sections = Chapters::ListSectionIndex.new(listed, order: :asc).call
       sections = team_filter.sections(sections, listed) if team_filter.active?
@@ -52,6 +52,10 @@ module Chapters
       total = Library::ChapterNavigation.unique_chapters(listed).size
       locals = { fiction:, listed:, total:, list_progress: progress }
       turbo_stream.replace('chapter_list_progress', partial: 'fictions/chapter_list_progress', locals:)
+    end
+
+    def list_visible_chapters
+      helpers.ai_toc_listed(fiction, Library::ChapterCatalog.listed_chapters(fiction, viewer: current_user))
     end
 
     def list_team_filter

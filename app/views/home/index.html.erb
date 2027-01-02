@@ -6,11 +6,17 @@
 
   <section class="relative z-10 mx-auto w-full max-w-screen-xl px-3 pb-4 pt-8 sm:px-4 sm:pb-6 sm:pt-10 lg:pt-14 2xl:px-0">
     <div class="mb-8">
-      <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Популярне', accent: 'ранобе', id: 'home-popular-ranobe', variant: :quiet, margin_class: 'mb-5') do %>
+      <%= render Ui::ShowcaseSectionHeaderComponent.new(
+            title: 'Популярне',
+            accent: 'ранобе',
+            id: 'home-popular-ranobe',
+            variant: :quiet,
+            margin_class: @top_fictions_hidden.to_i.positive? ? 'mb-1.5' : 'mb-5'
+          ) do %>
         <%= render 'home/section_more_link', path: fictions_path %>
       <% end %>
 
-      <%= render Ui::FilteredNoticeComponent.new(count: @top_fictions_hidden, change_path: content_filter_change_path) %>
+      <%= render Ui::FilteredNoticeComponent.new(count: @top_fictions_hidden, change_path: content_filter_change_path, compact: true) %>
       <% if @top_fictions.blank? && @top_fictions_hidden.to_i.positive? %>
         <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
       <% else %>

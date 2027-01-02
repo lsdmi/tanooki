@@ -51,6 +51,45 @@ module Buymeacoffee
       assert_equal 0, @user.reload.site_credits
     end
 
+    test 'a later donation from a previously bound BMC email grants to that user' do
+      event = BuymeacoffeeEvent.create!(
+        external_event_id: 'bound-don-1', event_type: 'donation.created', status: :unmatched,
+        amount_cents: 500, currency: 'CAD', supporter_email: 'bmc-other@example.com', payload: {}
+      )
+      BindEvent.call(event:, user: @user)
+
+      outcome = process(donation('e9', email: 'BMC-Other@example.com'))
+
+      assert_equal :matched, outcome
+      assert_equal 2, @user.reload.site_credits
+      assert_equal @user.id, BuymeacoffeeEvent.find_by!(external_event_id: 'e9').user_id
+    end
+
+    test 'a refund from a previously bound BMC email takes the credit from that user' do
+      event = BuymeacoffeeEvent.create!(
+        external_event_id: 'bound-don-2', event_type: 'donation.created', status: :unmatched,
+        amount_cents: 500, currency: 'CAD', supporter_email: 'bmc-refund@example.com', payload: {}
+      )
+      BindEvent.call(event:, user: @user)
+
+      assert_equal :refunded, process(refund('e10', email: 'bmc-refund@example.com'))
+      assert_equal 0, @user.reload.site_credits
+    end
+
+    test 'a matching Baka email still wins over an older bind of the same BMC email' do
+      other = users(:user_one)
+      other.update!(site_credits: 0)
+      BuymeacoffeeEvent.create!(
+        external_event_id: 'bound-don-3', event_type: 'donation.created', status: :matched,
+        amount_cents: 500, currency: 'CAD', supporter_email: @user.email, user: other, payload: {}
+      )
+
+      process(donation('e11', email: @user.email))
+
+      assert_equal 1, @user.reload.site_credits
+      assert_equal 0, other.reload.site_credits
+    end
+
     test 'a refund never takes the balance below zero' do
       assert_equal :refunded, process(refund('e7', email: @user.email))
       assert_equal 0, @user.reload.site_credits

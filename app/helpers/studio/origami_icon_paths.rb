@@ -99,7 +99,8 @@ module Studio
         { d: 'M4 8 L7 3 H17 L20 8 Z' },
         { d: 'M9 11 H11 V16 H9 Z', opacity: '0.9' },
         { d: 'M13 11 H15 V16 H13 Z', opacity: '0.9' }
-      ]
+      ],
+      bot: OrigamiBotIconPaths::FACETS
     }.freeze
   end
 end

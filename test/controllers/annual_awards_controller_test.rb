@@ -64,8 +64,10 @@ class AnnualAwardsControllerTest < ActionDispatch::IntegrationTest
       get '/awards/2026'
     end
 
-    assert_select 'nav a[href=?]', '/awards/2025', text: 'Підсумки 2025'
-    assert_select 'nav a[href=?]', '/awards/2026', count: 0
+    assert_select 'nav[aria-label="Попередні підсумки"]' do
+      assert_select 'a[href=?]', '/awards/2025', text: 'Підсумки 2025'
+      assert_select 'a[href=?]', '/awards/2026', count: 0
+    end
   end
 
   test 'guests see 18+ covers blurred, and a viewer who acknowledged 18+ sees them clear' do

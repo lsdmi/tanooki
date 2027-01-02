@@ -1,12 +1,19 @@
 <%# locals: fictions:, latest_chapters_by_fiction:, hidden_count: 0 %>
 <% cards = fictions.present? ? recently_updated_cards(fictions, latest_chapters_by_fiction) : [] %>
+<% hidden_count = local_assigns[:hidden_count].to_i %>
 
 <section class="mb-8" aria-labelledby="home-recently-updated">
-  <%= render Ui::ShowcaseSectionHeaderComponent.new(title: 'Нові', accent: 'релізи', id: 'home-recently-updated', variant: :quiet, margin_class: 'mb-5') do %>
+  <%= render Ui::ShowcaseSectionHeaderComponent.new(
+        title: 'Нові',
+        accent: 'релізи',
+        id: 'home-recently-updated',
+        variant: :quiet,
+        margin_class: hidden_count.positive? ? 'mb-1.5' : 'mb-5'
+      ) do %>
     <%= render 'home/section_more_link', path: calendar_fictions_path, label: 'Календар' %>
   <% end %>
 
-  <%= render Ui::FilteredNoticeComponent.new(count: local_assigns[:hidden_count].to_i, change_path: content_filter_change_path) %>
+  <%= render Ui::FilteredNoticeComponent.new(count: hidden_count, change_path: content_filter_change_path, compact: true) %>
   <% if cards.empty? %>
     <p class="text-sm font-medium text-fg-muted"><%= t('content_filters.empty') %></p>
   <% else %>

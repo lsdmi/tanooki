@@ -32,7 +32,8 @@ module Fictions
     end
 
     def visible_fiction_ids
-      @filter.apply(Fiction.where(id: @user.readings.select(:fiction_id))).select(:id)
+      @filter.with(hide_ai_translations: false)
+             .apply(Fiction.where(id: @user.readings.select(:fiction_id))).select(:id)
     end
   end
 end

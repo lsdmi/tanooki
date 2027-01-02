@@ -10,10 +10,11 @@ module Fictions
     private
 
     def chapter_jump_payload(order)
-      listed = Library::ChapterCatalog.listed_chapters(@fiction, viewer: current_user)
+      catalog = Library::ChapterCatalog.listed_chapters(@fiction, viewer: current_user)
+      listed = helpers.ai_toc_listed(@fiction, catalog)
       visible = chapter_jump_filter.listed(chapter_jump_team.listed(listed))
       result = chapter_jump_result(visible, order)
-      return { error: chapter_jump_error(result, listed) } unless result.found?
+      return { error: chapter_jump_error(result, listed, catalog) } unless result.found?
 
       html = render_to_string(partial: 'fictions/chapter_section_items', formats: :html,
                               locals: chapter_jump_locals(result, order))
@@ -32,21 +33,21 @@ module Fictions
       ).call
     end
 
-    def chapter_jump_error(result, listed)
+    def chapter_jump_error(result, listed, catalog)
       return t('fictions.chapters_tab.jump.invalid') if result.error == :invalid
       return t('fictions.chapters_tab.jump.failed') unless result.number
 
       number = Chapters::Formatting.format_decimal(result.number)
-      unlisted = chapter_jump_unlisted_reason(result.number, listed)
+      unlisted = chapter_jump_unlisted_reason(result.number, catalog)
       return t("fictions.chapters_tab.jump.#{unlisted}", number:) if unlisted
 
       t('fictions.chapters_tab.jump.missing', number:, range: helpers.chapter_number_range(listed))
     end
 
-    def chapter_jump_unlisted_reason(number, listed)
+    def chapter_jump_unlisted_reason(number, catalog)
       return :licensed if @fiction.licensed? && @fiction.license_preview.hidden_number?(number)
 
-      :filtered if listed.any? { |chapter| chapter.number == number }
+      :filtered if catalog.any? { |chapter| chapter.number == number }
     end
 
     def chapter_jump_locals(result, order)

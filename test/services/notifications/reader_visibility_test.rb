@@ -41,6 +41,14 @@ module Notifications
       assert_equal [other.id], visible
     end
 
+    test 'hiding AI translations still notifies the reader about an AI-only work' do
+      reader = users(:user_two)
+      reader.update!(hide_ai_translations: true)
+      fiction_scanlators(:one).update!(ai_assist: 'assisted')
+
+      assert_equal [reader.id], ReaderVisibility.call(user_ids: [reader.id], fiction: fictions(:one))
+    end
+
     test 'readers without a filter row see everything' do
       reader = create_reader('a')
 

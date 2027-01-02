@@ -22,5 +22,11 @@ module Ui
 
       assert_no_selector 'p'
     end
+
+    test 'a compact notice uses the smaller type under a section title' do
+      render_inline(FilteredNoticeComponent.new(count: 1, change_path: '/studio?tab=profile', compact: true))
+
+      assert_selector 'p[role="status"].text-xs.mb-5', text: I18n.t('content_filters.hidden_count', count: 1)
+    end
   end
 end

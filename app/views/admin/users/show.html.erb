@@ -28,6 +28,12 @@
       <%= AdsFree::Access.active?(@user) ? t('admin.users.ads_free_perk_on') : t('admin.users.ads_free_perk_off') %>
     </span>
   </p>
+  <p class="mt-2 text-sm text-fg-secondary">
+    <%= t('admin.users.hide_ai_translations') %>:
+    <span class="font-medium text-fg">
+      <%= @user.hide_ai_translations? ? t('admin.users.hide_ai_on') : t('admin.users.hide_ai_off') %>
+    </span>
+  </p>
 
   <div class="mt-8 rounded-xl border border-line bg-main p-4">
     <h2 class="text-base font-medium text-fg"><%= t('admin.users.balance') %></h2>

@@ -29,7 +29,7 @@ module Reading
 
     def clear_user_caches
       ReadingProgress.statuses.each_key do |section|
-        Rails.cache.delete("user:#{@user.id}:related_fictions:#{section}")
+        Rails.cache.delete("user:#{@user.id}:related_fictions_v2:#{section}")
         Rails.cache.delete("user:#{@user.id}:favourite_translators:#{section}")
       end
       clear_reading_history

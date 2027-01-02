@@ -7,6 +7,7 @@
   <% choices.each do |value, label| %>
     <% selected = team_filter.value == value %>
     <% team_thanks = value && thanks.fetch(value, 0) %>
+    <% team = value && team_filter.teams.find { |candidate| candidate.id == value } %>
     <%= button_to chapter_team_fiction_path(fiction, order:, filter: read_filter.value, team: value),
                   form: { class: 'flex flex-none' },
                   data: { turbo_stream: '' },
@@ -14,6 +15,7 @@
                   class: ['inline-flex items-center gap-1.5 rounded-none px-3 py-1.5 text-xs/5 font-semibold uppercase tracking-[0.08em] transition-colors sm:px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-line-strong',
                           selected ? 'bg-amber-600 text-white' : 'text-fg-muted hover:bg-amber-400/15 hover:text-fg-brand'] do %>
       <%= label %>
+      <%= ai_translation_mark(fiction, team, key: 'filter', popover: false, html_class: ('text-white/90' if selected)) if team %>
       <% if team_thanks&.positive? %>
         <span class="inline-flex items-center gap-0.5 text-[11px]/4 font-semibold tabular-nums <%= selected ? 'text-white/90' : 'text-fg-muted' %>">
           <span class="sr-only"><%= t('chapters.thanks.list_aria') %></span>

@@ -18,7 +18,7 @@
     </div>
   </section>
 <% else %>
-  <% listed = listed_chapters(fiction, viewer: current_user) %>
+  <% listed = ai_toc_listed(fiction, listed_chapters(fiction, viewer: current_user)) %>
   <% newest_first = order.to_sym == :desc %>
   <% list_progress = reader_chapter_drawer_progress(fiction) if user_signed_in? %>
   <% read_filter = Chapters::ReadFilter.new(local_assigns[:filter], progress: list_progress) %>
@@ -27,7 +27,7 @@
   <% latest = scoped.first %>
   <% total = unique_chapters(scoped).size %>
   <% continue_chapter = local_assigns[:continue_chapter] %>
-  <% continue_chapter = nil unless continue_chapter && read_filter.match?(continue_chapter) && team_filter.match?(continue_chapter) %>
+  <% continue_chapter = nil unless continue_chapter && read_filter.match?(continue_chapter) && team_filter.match?(continue_chapter) && ai_toc_listed(fiction, [continue_chapter]).any? %>
   <% license_partial = fiction.license_chapters_state == :partial %>
   <section class="flex flex-col gap-2.5 md:gap-3"
            data-controller="chapter-jump"

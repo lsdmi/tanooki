@@ -17,7 +17,8 @@ module Users
       result = ContentFilters::Replace.call(
         user: current_user,
         max_content_rating: rating_param,
-        package_keys: filter_params[:package_keys]
+        package_keys: filter_params[:package_keys],
+        hide_ai_translations: hide_ai_param
       )
       streams = result.success? ? turbo_stream_notice(t('content_filters.saved')) : turbo_stream_alert(result.error)
       status = result.success? ? :ok : :unprocessable_content
@@ -49,7 +50,15 @@ module Users
     end
 
     def filter_params
-      params.permit(:max_content_rating, package_keys: [])
+      params.permit(:max_content_rating, :hide_ai_translations, package_keys: [])
+    end
+
+    def hide_ai_param
+      return unless params.key?(:hide_ai_translations)
+
+      value = filter_params[:hide_ai_translations]
+      value = value.last if value.is_a?(Array)
+      ActiveModel::Type::Boolean.new.cast(value)
     end
 
     def rating_param

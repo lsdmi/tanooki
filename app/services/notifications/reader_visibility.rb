@@ -17,7 +17,7 @@ module Notifications
       visible_by_preference = {}
 
       ids.select do |id|
-        preference = preferences.fetch(id)
+        preference = preferences.fetch(id).with(hide_ai_translations: false)
         next true unless preference.active?
 
         visible_by_preference.fetch(preference) do
